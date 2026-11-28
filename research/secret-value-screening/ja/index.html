@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秘密値スクリーニング：合成実験の実行と結果の読み方 | VAP / VSO</title>
+<meta name="description" content="VAPの固定版で14件の合成ケースを実行し、秘密値スクリーニングの3つの結果と対象範囲を読み解きます。検出なしが秘密値の不存在を証明しない理由も説明します。"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="author" content="VeritasChain Standards Organization (VSO)">
+<link rel="canonical" href="https://veritaschain.org/research/secret-value-screening/ja/"><link rel="alternate" hreflang="en" href="https://veritaschain.org/research/secret-value-screening/"><link rel="alternate" hreflang="ja" href="https://veritaschain.org/research/secret-value-screening/ja/"><link rel="alternate" hreflang="x-default" href="https://veritaschain.org/research/secret-value-screening/">
+<meta property="og:type" content="article"><meta property="og:title" content="秘密値スクリーニング：合成実験の実行と結果の読み方 | VAP / VSO"><meta property="og:description" content="VAPの固定版で14件の合成ケースを実行し、秘密値スクリーニングの3つの結果と対象範囲を読み解きます。検出なしが秘密値の不存在を証明しない理由も説明します。"><meta property="og:url" content="https://veritaschain.org/research/secret-value-screening/ja/"><meta property="og:image" content="https://veritaschain.org/assets/OGP.png"><meta property="og:site_name" content="VeritasChain Standards Organization (VSO)"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="秘密値スクリーニング：合成実験の実行と結果の読み方 | VAP / VSO"><meta name="twitter:description" content="VAPの固定版で14件の合成ケースを実行し、秘密値スクリーニングの3つの結果と対象範囲を読み解きます。検出なしが秘密値の不存在を証明しない理由も説明します。"><meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/css/guides.css"><link rel="stylesheet" href="/assets/css/research-pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/research/secret-value-screening/ja/#page", "url": "https://veritaschain.org/research/secret-value-screening/ja/", "name": "秘密値スクリーニング：合成実験の実行と結果の読み方 | VAP / VSO", "headline": "秘密値スクリーニング：合成実験の実行と結果の読み方", "description": "VAPの固定版で14件の合成ケースを実行し、秘密値スクリーニングの3つの結果と対象範囲を読み解きます。検出なしが秘密値の不存在を証明しない理由も説明します。", "inLanguage": "ja", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/"}, "citation": ["https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/README.md", "https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/secret_screen.py", "https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/cases.json", "https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/proposals/core-text-candidates/README.md#22-f13--secret-values-in-records"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "研究資料", "item": "https://veritaschain.org/research/ja/"}, {"@type": "ListItem", "position": 3, "name": "秘密値スクリーニング：合成実験の実行と結果の読み方", "item": "https://veritaschain.org/research/secret-value-screening/ja/"}]}]}</script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+</head><body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="/ja/"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO / 研究資料</a><nav class="site-nav" aria-label="主なナビゲーション"><a href="/research/ja/">研究資料</a><a href="/vap/ja/">VAP</a><a href="/vcp/developers/ja/">開発者向け</a><a href="/research/secret-value-screening/" lang="en" hreflang="en">English</a><a href="/research/secret-value-screening/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<main class="wrap" id="main"><nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/ja/">VSO</a></li><li><a href="/research/ja/">研究資料</a></li><li>秘密値スクリーニング：合成実験の実行と結果の読み方</li></ol></nav>
+<div class="hero"><p class="eyebrow">VSO · Public research resources</p><h1><span class="title-chunk">秘密値スクリーニング</span><span class="title-chunk">合成実験の実行と</span><span class="title-chunk">結果の読み方</span></h1><p class="lead">VAPの固定版で14件の合成ケースを実行し、秘密値スクリーニングの3つの結果と対象範囲を読み解きます。検出なしが秘密値の不存在を証明しない理由も説明します。</p><p class="byline">公開資料の確認日: <time datetime="2026-11-29">2026-11-29</time> · 解説・非規範</p></div>
+<aside class="callout" aria-label="研究の状態と限界"><p>実験・未採択。第三者による独立再現は未成立です。自社CIやローカルな合成試験の結果は、独立検証、完全適合、本番安全性、認証を示しません。</p></aside>
+<div class="layout"><aside class="toc"><nav aria-label="目次"><strong>このページの内容</strong><ol><li><a href="#purpose">記録前に秘密値を除く</a></li><li><a href="#run">固定版の実験を実行する</a></li><li><a href="#results">結果と対象範囲を読む</a></li><li><a href="#cases">14件のケースを理解する</a></li><li><a href="#limits">検査の境界を明示する</a></li><li><a href="#sources">参照資料と版</a></li></ol></nav></aside><article class="content">
+<section id="purpose"><h2>記録する前に、再利用できる秘密値を除く</h2>
+<p>プロンプト、ツールの応答、実行時のコンテキストを記録すると、認証用の秘密値が永続的な証拠へ入る場合があります。記録をハッシュ化・署名しても、記録中の平文は消えません。<a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/proposals/core-text-candidates/README.md#22-f13--secret-values-in-records">未採択のF13文案</a>は、EventHashやMerkleの葉に入るフィールドに再利用可能な認証用の秘密値を平文で入れず、資格情報は発行者が付けた非秘密の識別子で参照することを提案しています。</p>
+<p>新しい記録では、記録・コミットより前に秘密値を除きます。低エントロピーの秘密値のハッシュは、提案されている代替識別子には当たりません。暗号消去が対象とするのはコミット前に暗号化したフィールドであり、既に平文でコミットした秘密値を撤回するものではありません。後からチェックを通すために、署名済み原本のバイト列や固定された証拠資料を黙って編集しないでください。</p>
+<p>この手順では、<a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/README.md">合成データのスクリーニング実験</a>が何を報告できるかを確認します。本番向けの秘密情報スキャナ、VAP v1.2の要件、適合検証器ではありません。入力には配布済みの合成ケースと下の合成例だけを使います。実在の秘密値や本番ログをアップロードせず、ケースファイルにも実在の資格情報を追加しないでください。このページにアップロード・検査機能はありません。</p></section>
+<section id="run"><h2>固定コミットの合成実験を実行する</h2>
+<p>Gitと<strong>Python 3.12以上</strong>が必要です。Pythonの標準ライブラリだけを使います。次のブロックは新しい一時ディレクトリを作り、確認済みコミットをdetached HEADでチェックアウトし、単体テストの後にケース全体を実行します。新しい報告書はチェックアウトの外に保存し、既存の作業ディレクトリや固定配布物を変更しません。</p>
+<pre><code>screening_dir=&quot;$(mktemp -d &quot;${TMPDIR:-/tmp}/vap-secret-screening.XXXXXX&quot;)&quot;
+(
+  set -eu
+  test -d &quot;$screening_dir&quot;
+  git clone https://github.com/veritaschain/vap-spec.git &quot;$screening_dir/vap-spec&quot;
+  cd &quot;$screening_dir/vap-spec&quot;
+  git checkout --detach cecaad292e8c088f14cfcc5396790e5f5474a73a
+  git rev-parse HEAD
+  cd experiments/secret-value-screening
+  python3 -c &#x27;import sys; assert sys.version_info &gt;= (3, 12), &quot;Python 3.12 or later required&quot;&#x27;
+  python3 -W error -m unittest discover -s tests -v
+  python3 secret_screen.py run-suite &gt; &quot;$screening_dir/suite.json&quot;
+  cat &quot;$screening_dir/suite.json&quot;
+)</code></pre>
+<p>以降のコマンドも同じシェルで実行し、変数<code>screening_dir</code>を引き継いでください。丸括弧内は最初の失敗で停止します。コマンドが失敗した場合は原因を確認してから進めます。途中までの報告や報告の欠如を成功として扱いません。表示されたリビジョンが<code>cecaad292e8c088f14cfcc5396790e5f5474a73a</code>であることを確認します。</p>
+<p>ソースには14ケースがあります。期待される出力は<code>cases: 14</code>、<code>matched: 14</code>、<code>known_limit_cases: ["S11-hash-of-low-entropy-secret"]</code>です。<code>matched</code>は、既知の見逃しや入力拒否も含め、<em>実際の結果が期待結果と一致したケース数</em>です。秘密値がない記録の数ではありません。<code>run-suite</code>は全ケースが期待結果と一致すると終了コード0になります。これはソースから読める期待結果であり、ページ公開時に研究試験を新規実行したという報告ではありません。</p></section>
+<section id="results"><h2>結果・対象範囲・終了コードを一緒に読む</h2>
+<div class="table-wrap"><table><caption>スクリーニングの3つの結果</caption><thead><tr><th scope="col">結果</th><th scope="col">示せること</th><th scope="col">示せないこと</th></tr></thead><tbody>
+<tr><th scope="row"><code class="result-code">SECRET_PATTERN_FOUND</code></th><td>報告されたJSON Pointerの位置に、既知の形の値、または秘密を示すメンバー名の下に空でない文字列がある。</td><td>実際に使える資格情報であること。無害な値も一致し得ます。</td></tr>
+<tr><th scope="row"><code class="result-code">NO_PATTERN_MATCHED</code></th><td>対象の文字列値に、設定されたパターンが一致しなかった。</td><td>記録に秘密値がないこと、F13を遵守していること。</td></tr>
+<tr><th scope="row"><code class="result-code">INPUT_REJECTED</code></th><td>BOM、重複メンバー名、このパーサーが検出する構文エラー、最上位がオブジェクトでない入力などを、修復せずに拒否した。一般的な厳密JSON適合検証ではありません。</td><td>入力中の秘密値についての評価。</td></tr>
+</tbody></table></div>
+<p><code>screen</code>コマンドの終了コード0は<code>NO_PATTERN_MATCHED</code>を意味します。所見がある場合も入力拒否の場合も終了コード1です。<strong>終了コード0は、秘密値が存在しないことの保証ではありません。</strong>シェルの終了状態だけでなく、JSONの結果と対象範囲を読んでください。</p>
+<p>所見には<code>pointer</code>、パターンの<code>class</code>、<code>value_length</code>（一致を含む文字列全体の長さ）を載せ、一致した値そのものは載せません。説明のために検出値をチケットや別の監査ログへ転載しないでください。</p>
+<h3>未評価の範囲がある例を確認する</h3>
+<p>準備のブロックを実行した後で、次の合成入力を作り、1つのメンバーを未評価と宣言します。</p>
+<pre><code>cat &gt; &quot;$screening_dir/synthetic-event.json&quot; &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;header&quot;: {&quot;event_type&quot;: &quot;AI_DECISION&quot;},
+  &quot;provenance&quot;: {
+    &quot;context&quot;: {
+      &quot;protected&quot;: {&quot;ciphertext&quot;: &quot;synthetic-placeholder&quot;}
+    }
+  }
+}
+JSON
+python3 &quot;$screening_dir/vap-spec/experiments/secret-value-screening/secret_screen.py&quot; \
+  screen &quot;$screening_dir/synthetic-event.json&quot; \
+  --not-assessed /provenance/context/protected</code></pre>
+<p>実装から読める期待結果には、次のフィールドが含まれます（抜粋）。</p>
+<pre><code>{
+  &quot;result&quot;: &quot;NO_PATTERN_MATCHED&quot;,
+  &quot;findings&quot;: [],
+  &quot;not_assessed&quot;: [&quot;/provenance/context/protected&quot;],
+  &quot;complete_coverage&quot;: false
+}</code></pre>
+<p><code>--not-assessed</code>は、そのメンバーを非開示、またはコミット前に暗号化済みとする呼び出し側の宣言です。暗号化したことの証明ではありません。走査中に実際にスキップされたポインターは<code>not_assessed</code>に入り、<code>complete_coverage</code>はfalseになります。内容については何も結論しません。それ以外の宣言は<code>not_assessed_but_absent</code>に入り、その宣言だけではフラグはfalseになりません。この名前はメンバーの不在を証明しません。存在する空のオブジェクト・配列や、対象外の<code>security</code>内への宣言も含まれ得ます。</p>
+<p><code>complete_coverage: true</code>でも、実装が仮定するローカルな検査範囲を覆ったという意味に限られます。最上位の<code>security</code>ブロックは常に対象外です。実際のプロファイルがどのフィールドをハッシュやMerkleの葉に入れるかを、この実験が確定するわけではありません。</p></section>
+<section id="cases"><h2>14件の合成ケースから分かること</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/cases.json">ケースファイル</a>にはプレースホルダーを保存し、<code>secret_screen.py</code>が実行時に合成文字列を組み立てます。これらの値で実際のリソースにアクセスすることはできません。期待結果は5つのグループに分かれます。</p>
+<div class="table-wrap"><table><caption>確認済みコミットのケースと期待結果</caption><thead><tr><th scope="col">ケース</th><th scope="col">入力と期待結果</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>S02〜S08、S13<br>8件</td><td>入力、ツール応答、コンテキスト、プロファイルのペイロード、自由文に秘密値の形をした値：<code>SECRET_PATTERN_FOUND</code>。</td><td>既知の形の位置を示せる。S13は複数の所見を別々のポインターで報告する。</td></tr>
+<tr><td>S01、S09、S10<br>3件</td><td>クリーンな合成記録、ダイジェスト・署名の対照例、発行者が付けた識別子：<code>NO_PATTERN_MATCHED</code>。</td><td>合成の対照ケースであり、一般的な検出精度の証明ではない。S09には対象外の<code>security</code>ブロックも含む。</td></tr>
+<tr><td>S11<br>1件</td><td>低エントロピーの秘密値のハッシュ：<code>NO_PATTERN_MATCHED</code>。</td><td>スイートが成功しても残る、意図して示した既知の限界。</td></tr>
+<tr><td>S12<br>1件</td><td>保護されたと宣言したメンバー：<code>NO_PATTERN_MATCHED</code>と<code>not_assessed</code>の項目。</td><td>内容は未評価で、対象範囲は不完全。</td></tr>
+<tr><td>S14<br>1件</td><td>重複するメンバー名：<code>INPUT_REJECTED</code>。</td><td>入力を修復せず拒否する。</td></tr>
+</tbody></table></div>
+<h3>S11：ダイジェストだけでは元の値の選び方は分からない</h3>
+<p>S11は低エントロピーの秘密値のハッシュで資格情報を参照します。推測によって元の秘密値を回復できるため、F13文案はこれを非秘密の識別子として認めません。しかしパターン検査は、このハッシュを別のダイジェストと区別できず、<code>NO_PATTERN_MATCHED</code>を返します。テスト成功時にも、この限界は意図して残っています。</p>
+<p>ここがレビューの中心です。第三者は、証拠に現れた違反を示すことはできても、パターンが見つからないという理由でF13の遵守を証明できません。発行者が付けた識別子と、見た目では区別できないダイジェストでは、必要な来歴の知識が異なります。文字列だけからその知識は得られません。</p></section>
+<section id="limits"><h2>検査の境界を明示する</h2>
+<p>実装は文字列値から6種類の形を探します。PEM秘密鍵ヘッダ、<code>eyJ</code>で始まる3部構成のトークン、ベアラトークン、URLのユーザー情報、Cookieヘッダ、自由文中の名前付き代入です。加えて、<code>password</code>や<code>api_key</code>など、設定済みのメンバー名に入る空でない文字列も報告します。一致が示すのは形であって、認証に利用可能かどうかではありません。</p>
+<p>特徴的な形がない秘密値、複数メンバーに分割した値、符号化・圧縮された内容、別言語や別慣習の名前は見逃す可能性があります。メンバー名自体を値としては検査しません。<code>secret</code>という名前のメンバーに無害な内容を入れても誤検知し得ます。この試験は本番環境の検出率を測っていません。</p>
+<p>F13は正式な提案番号・対象リリースが未定の検討用草案です。リポジトリへの統合は採択を意味しません。自社CI、このケースのローカル再実行、独立した第三者による再現は異なる証拠であり、独立再現は未成立です。この実験は規範本文、署名済み記録、固定された証拠を変更しません。</p>
+<p>採択・レビュー状況は<a href="/research/vap-proposals/ja/">VAP提案の読み方</a>、記録検証の結果の解釈は<a href="/explorer/verification-guide/ja/">Explorer検証ガイド</a>、より広い記録設計は<a href="/guides/ai-agent-audit-log/ja/">AIエージェント監査ログのガイド</a>へ進んでください。</p></section>
+<section id="sources"><h2>参照資料と確認した版</h2>
+<p>公開資料の確認日は<time datetime="2026-11-29">2026-11-29</time>です。このページは以下の固定版を解説したもので、新規実行、独立検証、実運用への導入を報告するものではありません。過去の研究出力と署名済み原本のバイト列は変更しません。</p>
+<ul><li><a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/README.md">実験README：対象範囲・再実行手順・限界</a></li><li><a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/secret_screen.py">実装：パターン・対象範囲のフィールド・終了コード</a></li><li><a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/experiments/secret-value-screening/cases.json">14件すべての合成ケースと期待結果</a></li><li><a href="https://github.com/veritaschain/vap-spec/blob/cecaad292e8c088f14cfcc5396790e5f5474a73a/proposals/core-text-candidates/README.md#22-f13--secret-values-in-records">F13文案と未解決のレビュー項目</a></li></ul>
+<p>4資料はすべて<code>vap-spec@cecaad292e8c088f14cfcc5396790e5f5474a73a</code>に固定しています。</p></section>
+</article></div></main>
+<footer class="footer"><div class="wrap"><strong>VeritasChain Standards Organization (VSO)</strong><p>記録の検証は、AIの判断の正しさ・安全性・法令適合を保証しません。</p><nav class="footer-links"><a href="/research/ja/">研究資料</a><a href="/guides/ja/">実務ガイド</a><a href="/vap/limits/ja/">検証の限界</a><a href="/support/ja/">相談・問い合わせ</a><a href="/sitemap/">サイト内の全資料</a></nav></div></footer></body></html>
