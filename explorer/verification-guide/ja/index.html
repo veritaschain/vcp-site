@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCP Explorer の検証ガイド：画面と結果の読み方 | VCP / VSO</title>
+<meta name="description" content="VCP Explorer の表示、Merkle 包含照合、Hash Chain の値比較、SDK Evidence Demo の判定を読み分け、未完了の検証と元の証拠を記録する手順。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<link rel="canonical" href="https://veritaschain.org/explorer/verification-guide/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/explorer/verification-guide/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/explorer/verification-guide/ja/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/explorer/verification-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VCP Explorer の検証ガイド：画面と結果の読み方 | VCP / VSO">
+<meta property="og:description" content="VCP Explorer の表示、Merkle 包含照合、Hash Chain の値比較、SDK Evidence Demo の判定を読み分け、未完了の検証と元の証拠を記録する手順。">
+<meta property="og:url" content="https://veritaschain.org/explorer/verification-guide/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta property="og:image:alt" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-11-29T00:00:00+09:00">
+<meta property="article:modified_time" content="2026-11-29T00:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VCP Explorer の検証ガイド：画面と結果の読み方 | VCP / VSO">
+<meta name="twitter:description" content="VCP Explorer の表示、Merkle 包含照合、Hash Chain の値比較、SDK Evidence Demo の判定を読み分け、未完了の検証と元の証拠を記録する手順。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/guides.css">
+<link rel="stylesheet" href="/assets/css/research-pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/explorer/verification-guide/ja/#page", "url": "https://veritaschain.org/explorer/verification-guide/ja/", "name": "VCP Explorer の検証ガイド：画面と結果の読み方 | VCP / VSO", "headline": "VCP Explorer の検証ガイド：画面と結果の読み方", "description": "VCP Explorer の表示、Merkle 包含照合、Hash Chain の値比較、SDK Evidence Demo の判定を読み分け、未完了の検証と元の証拠を記録する手順。", "inLanguage": "ja", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "author": {"@type": "Organization", "@id": "https://veritaschain.org/#organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "image": "https://veritaschain.org/assets/OGP.png", "mainEntityOfPage": "https://veritaschain.org/explorer/verification-guide/ja/", "citation": ["https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/README.md", "https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/EVIDENCE_DEMO_INTEGRATION.md", "https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/HASH_CHAIN_INSPECTION.md", "https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/QUERY_STATES.md", "https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/src/components/features/StatusBadge.tsx", "https://github.com/veritaschain/vcp-explorer-api/blob/6004d377ca5f1881857220f1956962c92554e36e/docs/EVIDENCE_DEMO.md", "https://github.com/veritaschain/vcp-sdk/blob/0832f1d84af9b130db6a17d36c343a8abd7002a8/docs/EXPLORER_REPLAY_CLI.md", "https://github.com/veritaschain/vcp-site/blob/96ac7f7b17cad12a1845b60adef27dd45c503b1d/maintenance/github-update-2026-11-28/explorer-build.json"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "実用ガイド", "item": "https://veritaschain.org/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "VCP Explorer の検証ガイド：画面と結果の読み方", "item": "https://veritaschain.org/explorer/verification-guide/ja/"}]}]}</script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="/ja/"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO / 実用ガイド</a><nav class="site-nav" aria-label="メインナビゲーション"><a href="/guides/ja/">実用ガイド</a><a href="/explorer/ja/">Explorer</a><a href="/research/ja/">研究資料</a><a href="/explorer/verification-guide/" lang="en" hreflang="en">English</a><a href="/explorer/verification-guide/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<main class="wrap" id="main">
+<nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="/ja/">VSO</a></li><li><a href="/guides/ja/">実用ガイド</a></li><li aria-current="page">Explorer 検証ガイド</li></ol></nav>
+<div class="hero"><p class="eyebrow">VSO · 実用的な検証ガイド</p><h1>VCP Explorer の検証ガイド：画面と結果の読み方</h1><p class="lead">VCP Explorer の表示、Merkle 包含照合、Hash Chain の値比較、SDK Evidence Demo の判定を読み分け、未完了の検証と元の証拠を記録する手順。</p><p class="byline">公開資料・ビルドの確認日: <time datetime="2026-11-29">2026-11-29</time> · 参考情報・非規範的</p></div>
+<aside class="callout" aria-label="検証範囲と研究状況"><p>対象は合成データによるデモです。Local VALID と Full evidence の INDETERMINATE は両立します。提案・実験的拡張は未採用で、独立した第三者による再現は未確立です。第一者 CI と独立再現を区別し、接続エラーを INVALID 判定へ読み替えないでください。</p></aside>
+<div class="layout">
+<aside class="toc"><nav aria-label="このページの内容"><strong>このページの内容</strong><ol><li><a href="#start">確かめたいことから画面を選ぶ</a></li><li><a href="#screens">画面ごとに、表示が示す範囲を読む</a></li><li><a href="#inclusion">Merkle Proof：提示された root と size への照合</a></li><li><a href="#chain">Hash Chain：履歴の完全性を仮定せずリンクを比較</a></li><li><a href="#evidence">SDK Evidence Demo：三つのケースを比較する</a></li><li><a href="#unavailable">API が使えない場合は「結果なし」と記録する</a></li><li><a href="#retain">別のレビューに必要な証拠を保管する</a></li><li><a href="#versions">ソースの版と公開サービスを分けて確認する</a></li><li><a href="#sources">参照資料と固定した版</a></li><li><a href="#next">次に進む資料</a></li></ol></nav></aside>
+<article class="content">
+<section id="start"><h2>確かめたいことから画面を選ぶ</h2><p><a class="button" href="/explorer/app/">VCP Explorer を開く</a><a class="button secondary" href="/explorer/app/#/evidence-demo">SDK Evidence Demo を開く</a></p>
+<ol><li><strong>画面の使い方を確認する：</strong>ダッシュボードとイベント詳細を開きます。公開版の従来画面は合成したモック記録を使うため、バッジを読む前にデータの出所を記録します。</li><li><strong>提示された包含証明を調べる：</strong>イベントから <strong>Merkle Proof</strong> を開き、ブラウザーの検証を実行します。イベントハッシュ・葉の index・audit path・root・tree size を一組で保持します。</li><li><strong>署名付きの合成ケースを比較する：</strong><strong>SDK Evidence Demo</strong> でケースを選び、<strong>Run verification</strong> を押します。Local checks と Full evidence の両方を読み、個別チェックへ進みます。</li></ol>
+<p>公開アプリの URL は <code>/explorer/app/#/evidence-demo</code> のようなハッシュ形式です。検索欄の UUID は <strong>Trace ID</strong> として扱われます。単一イベントを開く場合は <strong>Open as Event ID</strong> を選びます。未対応の文字列やハッシュの検索には入力メッセージが表示されます。詳細は<a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/QUERY_STATES.md">固定版の検索仕様</a>を参照してください。</p></section>
+<section id="screens"><h2>画面ごとに、表示が示す範囲を読む</h2><div class="table-wrap"><table><caption>画面の表示 → 意味 → 次に確認すること</caption><thead><tr><th scope="col">表示</th><th scope="col">意味</th><th scope="col">次の確認</th></tr></thead><tbody>
+<tr><th scope="row">Demo data / 従来のダッシュボード</th><td>画面操作用の合成記録です。API モードへの切り替えは取得元を変えますが、内容の信頼性を確立しません。</td><td>mock/API モードと応答元を記録します。</td></tr>
+<tr><th scope="row">Anchored / Pending / Failed</th><td>提示された状態のメタデータです。取引情報の表示だけでは外部アンカーを認証できません。</td><td>外部証拠を別途取得し、その真正性を確認します。</td></tr>
+<tr><th scope="row">Verified (API-reported)</th><td>取得元の状態が <code>VERIFIED</code> です。このバッジはブラウザー検証を実行しません。</td><td>元のレポートと鍵の信頼設定を確認します。</td></tr>
+<tr><th scope="row">Unknown</th><td>状態が未提示または未認識です。成功へ読み替えられません。</td><td>応答を調べ、不足情報を確認します。</td></tr>
+<tr><th scope="row">Merkle proof の一致</th><td>ブラウザーで計算した結果が、提示された tree size を使って提示された root と一致しました。</td><td>次の包含証明の節で検証範囲を確認します。</td></tr>
+<tr><th scope="row">Event certificate</th><td>イベント情報の JSON／印刷ビューです。</td><td>表示資料として保管します。VC-Certified 認証や適合性判断ではありません。</td></tr>
+</tbody></table></div><p>バッジの表示文言は <a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/src/components/features/StatusBadge.tsx">StatusBadge.tsx</a> で定義されています。API が報告する状態、ブラウザーの包含計算、SDK レポートは、それぞれ異なる根拠です。</p></section>
+<section id="inclusion"><h2>Merkle Proof：提示された root と size への照合</h2><p>ブラウザーは SHA-256 を用い、提示されたイベントハッシュ・葉の index・audit path を、提示された root と <code>tree_size</code> に照合します。size は正の JavaScript 安全整数である必要があり、index、完全な 32 バイトの16進ハッシュ、経路の正確な長さも入力チェックを受けます。tree size がない従来形式の応答は<strong>未検証</strong>のままで、経路から size を推測しません。</p>
+<p>一致しても、表示された payload からのイベントハッシュ再計算、イベント／root 署名の検証、root や size の真正性確認、外部アンカーの検証は行っていません。従来のモックは <code>SHA-256("0")</code> から <code>SHA-256("11")</code> に由来する12葉の合成フィクスチャです。これらは表示されたイベント payload のハッシュではありません。</p>
+<p>入力エラーや root 不一致は、該当する証明応答と一緒に保管します。画面移動や更新で結果が消えた場合は、新しく表示された証明に対して再実行します。異なる応答へ以前の結果を引き継がないでください。方式とフィクスチャは<a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/README.md">固定版 README</a>、結果を無効化する条件は<a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/QUERY_STATES.md">リクエスト状態の説明</a>に記載されています。</p></section>
+<section id="chain"><h2>Hash Chain：履歴の完全性を仮定せずリンクを比較</h2><p>Hash Chain 画面は、提示された各 <code>prev_hash</code> と直前に返された記録の <code>event_hash</code> を比較します。返された記録の順序と選択範囲が結果に影響します。</p>
+<div class="table-wrap"><table><caption>Hash Chain の比較結果</caption><thead><tr><th scope="col">結果</th><th scope="col">意味と次の行動</th></tr></thead><tbody>
+<tr><th scope="row"><code>LINKS_MATCH</code></th><td>2件以上を調べ、比較した値が一致しました。記録の順序と比較したリンク数を保管します。</td></tr>
+<tr><th scope="row"><code>LINK_MISMATCH</code></th><td>比較した値が異なります。改ざんと判断する前に、途中の記録の欠落や並べ替えを確認します。</td></tr>
+<tr><th scope="row"><code>INSUFFICIENT_DATA</code></th><td>比較する記録が不足しています。必要な記録を取得します。成功したチェックではありません。</td></tr>
+<tr><th scope="row"><code>INVALID_DATA</code></th><td>不正なハッシュ、重複したイベント ID、ID の不整合など、入力チェックに失敗しました。提示されたデータを確認します。</td></tr>
+</tbody></table></div>
+<p>リンクが一致しても、暗号学的な完全性は <code>NOT_CHECKED</code>、履歴の網羅性は <code>NOT_ESTABLISHED</code> です。この画面は payload ハッシュの再計算、署名やアンカーの検証、先頭記録の前身の認証、全活動が記録されたことの証明を行いません。<a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/HASH_CHAIN_INSPECTION.md">Hash Chain の範囲説明</a>では、SDK 経由の検証と区別しています。</p></section>
+<section id="evidence"><h2>SDK Evidence Demo：三つのケースを比較する</h2><p>この第一者による統合デモは、Python SDK で生成した署名付き合成証拠を使います。API が TypeScript SDK を実行してレポートを返し、ブラウザーはそのレポートを表示します。ブラウザーが同じ暗号検証を独立して繰り返すわけではありません。</p>
+<ol><li><strong>SDK Evidence Demo</strong> を開き、表示された API と注意書きを読みます。ケース一覧はメタデータであり、一覧の読み込みだけでは検証は実行されていません。</li><li>ケースを選んで <strong>Run verification</strong> を押します。<strong>Local checks</strong>、<strong>Full evidence</strong>、信頼設定、各チェックの理由、未確認の外部チェックを読みます。</li><li>残りのケースでも実行します。ケースを変えると前の結果は消えます。API が利用できない場合や応答が不整合な場合は、代替判定を作らずエラーを表示します。</li></ol>
+<div class="table-wrap"><table><caption>固定した合成ケースの期待結果</caption><thead><tr><th scope="col">ケース</th><th scope="col">Local checks</th><th scope="col">Full evidence</th><th scope="col">理由</th></tr></thead><tbody>
+<tr><th scope="row">Intact（未変更）</th><td><code>VALID</code></td><td><code>INDETERMINATE</code></td><td>設定した鍵によるチェックは成功しますが、独立に真正性を確認した外部アンカー証拠がありません。</td></tr>
+<tr><th scope="row">Tampered（変更）</th><td><code>INVALID</code></td><td><code>INVALID</code></td><td>再署名せずに署名済み注文の payload を変えているため、再計算ハッシュ・署名・包含チェックが失敗します。</td></tr>
+<tr><th scope="row">Missing key（鍵なし）</th><td><code>INDETERMINATE</code></td><td><code>INDETERMINATE</code></td><td>未変更と同じバイト列ですが、actor／root の信頼する検証鍵が設定されていません。</td></tr>
+</tbody></table></div>
+<p>SDK 経由では payload からハッシュを再計算し、別途選択した鍵に対してイベント／root 署名を検証し、バッチとチェーンの関係や包含証明とイベント・バッチの結び付きを確認します。ローカル集約から除外されるのは <code>external_anchor</code> と <code>root_authenticity</code> だけです。この二つも表示され、Full evidence に反映されます。<strong>Local VALID は証拠全体の検証完了ではありません。</strong></p>
+<p>署名鍵は公開された RFC 8032 TEST 1 のテスト材料であり、誰でも署名できます。実運用の主体の身元を証明しません。AnchorRecord のメタデータ整合性チェックも、root のみを対象とする署名範囲を拡大しません。<a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/EVIDENCE_DEMO_INTEGRATION.md">統合手順</a>と<a href="https://github.com/veritaschain/vcp-explorer-api/blob/6004d377ca5f1881857220f1956962c92554e36e/docs/EVIDENCE_DEMO.md">API の検証範囲</a>を参照してください。</p></section>
+<section id="unavailable"><h2>API が使えない場合は「結果なし」と記録する</h2><p>タイムアウト、HTTP エラー、オフラインによる待機、不正なレポートは、暗号学的な <code>INVALID</code> 判定ではありません。リクエストが正常に完了しなければ、そのリクエストによる検証結果は得られていません。読み込み中、空の結果、記録の既知の不在、取得エラーは別の状態です。失敗した更新や未解決の更新に対し、キャッシュを新しい証拠として扱わないでください。</p>
+<p><strong>Connect an evidence API</strong> は API が未設定で検証未実行です。<strong>Evidence API unavailable</strong> や <strong>Verification did not complete</strong> が出たら、エラー・URL・時刻を保存し、必要に応じて再試行します。Evidence Demo が従来のモック結果へ自動で切り替わることはありません。</p>
+<p>続ける場合は、<a href="https://github.com/veritaschain/vcp-sdk/blob/0832f1d84af9b130db6a17d36c343a8abd7002a8/docs/EXPLORER_REPLAY_CLI.md">固定版のオフライン再検証手順</a>を明示的に選びます。確認済み SDK のチェックアウトを用意し、依存関係の導入とビルドを終えた後、一つの入力モードを使います。</p>
+<pre><code># 確認済み SDK に同梱された合成ケース
+node tools/replay_explorer_demo.mjs
+
+# 実際に保存済みの完全な検証応答
+node tools/replay_explorer_demo.mjs --api-response ./complete-api-response.json --json</code></pre>
+<p>二つ目のコマンドには完全な API 応答が必要で、イベント JSONL だけでは足りません。再検証は別途選択したローカルの信頼設定を使い、セットアップ後は通信しません。同梱ケースは欠落した応答の復元にもサービス稼働の証明にもなりません。終了コード <code>0</code> は改変ケースを含むデモの期待結果との一致を表し、すべてが VALID という意味ではありません。<code>fixture_bytes_match</code>、<code>matches_expected_outcome</code>、応答モードの <code>matches_api_claim</code> は別々の主張として記録します。</p></section>
+<section id="retain"><h2>別のレビューに必要な証拠を保管する</h2><ul><li><strong>状況：</strong>日時、アプリの URL と画面経路、選択したケース／イベント／Trace ID、取得モード、表示された接続先、確認したリビジョン。</li><li><strong>結果：</strong>二つの集約判定、理由・scope・subject を含む全チェック、信頼設定の注意書き、HTTP／入力エラー。</li><li><strong>入力：</strong>取得できた場合の完全な API 検証応答、正確なイベント JSONL と AnchorRecord の文字列、root・tree size・index・audit path を含む全証明フィールド。</li><li><strong>再検証：</strong>入力モード、ソース commit、別途選択した信頼設定、新しい実行の全出力。新しい実行と保存済みの過去の証拠を分けて保管します。</li></ul>
+<p>Evidence Demo が正常な応答を返した後の <strong>Download event JSONL</strong> と <strong>Download AnchorRecord</strong> は、API の内側の生文字列を保持します。この二つのファイルは完全な検証応答の代わりにはなりません。署名対象の内側の JSON を通常の JavaScript 数値でパースして再シリアライズしないでください。<code>1793145600123456789</code> のようなナノ秒整数が丸められる可能性があります。元の署名対象バイト列を保ち、計算には SDK の厳密なパーサーを使います。</p>
+<p>再検証用の完全な応答を保存する場合は、ブラウザーの Network パネルで、成功した <code>GET /v1/evidence-demo/cases/{case-id}/verification</code> の JSON 応答本文を UTF-8 テキストとして保存します。イベント JSONL だけを保存したファイルを、完全な API 応答として扱わないでください。</p><p>スクリーンショットや印刷した certificate は表示の記録であり、検証入力一式ではありません。入力やレポートを取得できなかった場合は、フィクスチャで置き換えず、その不在を記録します。</p></section>
+<section id="versions"><h2>ソースの版と公開サービスを分けて確認する</h2><p>このガイドの確認日は <time datetime="2026-11-29">2026年11月29日</time>です。公開された静的 GUI ビルドは <code>vcp-explorer-gui@3627b075</code> に基づきます。従来画面はモックモードでビルドされ、Evidence Demo には別途 API 接続先が設定されています。設定があることだけでは、現在の接続可否やサーバーで稼働するソースを確認できません。</p><p>ビルドの source commit・設定・成果物ハッシュは、<a href="https://github.com/veritaschain/vcp-site/blob/96ac7f7b17cad12a1845b60adef27dd45c503b1d/maintenance/github-update-2026-11-28/explorer-build.json">11月28日の公開 GUI ビルド記録</a>で確認できます。API の再デプロイは行われていません。</p>
+<p>ここで参照する API ソースは <code>vcp-explorer-api@6004d377</code> に固定しています。その参照は、任意提供の公開サービスが同じ版で動く証拠にはなりません。静的 GUI やこのガイドの公開によって API がデプロイされることもありません。ローカル統合手順には専用の SDK／API 固定版があるため、実行時はその組み合わせを維持します。オフライン手順は別に確認した SDK <code>0832f1d</code> を参照します。</p>
+<p>これらは第一者によるデモです。第一者 CI、保存済み証拠の再確認、第三者の独立した新規実行は別であり、独立した第三者による再現は未確立です。修正提案と実験的拡張は未採用です。画面表示、ローカルチェックの成功、CI の成功によって、完全な VCP／VAP 適合、実運用への適性、法令適合、認証が確立するわけではありません。</p></section>
+<section id="sources"><h2>参照資料と固定した版</h2><p>参照先を commit に固定しています。このページの作成は新しい暗号検証実験や公開 API の稼働確認ではありません。</p><ul><li><a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/README.md">GUI README：表示と検証範囲</a> · <code>vcp-explorer-gui@3627b075</code></li><li><a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/EVIDENCE_DEMO_INTEGRATION.md">SDK → API → GUI 統合手順</a> · <code>vcp-explorer-gui@3627b075</code></li><li><a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/HASH_CHAIN_INSPECTION.md">Hash Chain の比較範囲</a> · <code>vcp-explorer-gui@3627b075</code></li><li><a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/docs/QUERY_STATES.md">検索・取得・更新時の状態</a> · <code>vcp-explorer-gui@3627b075</code></li><li><a href="https://github.com/veritaschain/vcp-explorer-gui/blob/3627b075dcb0aadf42f01794edb1d3f77ef3f120/src/components/features/StatusBadge.tsx">状態バッジの実装</a> · <code>vcp-explorer-gui@3627b075</code></li><li><a href="https://github.com/veritaschain/vcp-explorer-api/blob/6004d377ca5f1881857220f1956962c92554e36e/docs/EVIDENCE_DEMO.md">API の証拠デモと可用性の扱い</a> · <code>vcp-explorer-api@6004d377</code></li><li><a href="https://github.com/veritaschain/vcp-sdk/blob/0832f1d84af9b130db6a17d36c343a8abd7002a8/docs/EXPLORER_REPLAY_CLI.md">SDK のオフライン再検証</a> · <code>vcp-sdk@0832f1d</code></li><li><a href="https://github.com/veritaschain/vcp-site/blob/96ac7f7b17cad12a1845b60adef27dd45c503b1d/maintenance/github-update-2026-11-28/explorer-build.json">公開 GUI ビルドの source・設定・成果物記録</a> · <code>vcp-site@96ac7f7</code></li></ul></section>
+<section id="next"><h2>次に進む資料</h2><ul><li><a href="/research/vap-proposals/ja/">VAP 提案と実験の読み方</a></li><li><a href="/research/secret-value-screening/ja/">秘密値スクリーニングの範囲</a></li><li><a href="/software/status/ja/">ソフトウェアの公開・検証状況</a></li><li><a href="/research/vcp-integrity/ja/">VCP の完全性・数値表現・移行研究</a></li></ul></section>
+
+</article></div></main>
+<footer class="footer"><div class="wrap"><strong>VeritasChain Standards Organization (VSO)</strong><p>記録の検証は、判断の正しさ・安全性・法令適合性を保証しません。</p><nav class="footer-links"><a href="/guides/ja/">実用ガイド</a><a href="/research/ja/">研究資料</a><a href="/software/status/ja/">ソフトウェア状況</a><a href="/vap/limits/ja/">検証の限界</a><a href="/support/ja/">お問い合わせ</a></nav></div></footer>
+</body></html>
