@@ -1,0 +1,40 @@
+VAP research review example / 上村十勝 (Tokachi Kamimura)
+Published: 2026-11-29
+Type: internal synthetic research; not a customer assessment or independent audit.
+Repository: https://github.com/veritaschain/vap-spec
+Pinned source commit: cecaad292e8c088f14cfcc5396790e5f5474a73a
+Source digest (implementation's canonical source digest): ac9e1736718bac3b98257b54a78a33bedce9f14f39997929bafcda48f5f47be5
+
+Reproduce on Python 3.12 or later (commands below use a POSIX shell):
+
+git clone https://github.com/veritaschain/vap-spec.git vap-review-source
+cd vap-review-source
+git checkout --detach cecaad292e8c088f14cfcc5396790e5f5474a73a
+python3 -m venv .venv-scope
+.venv-scope/bin/python -m pip install -r experiments/declared-scope-verifier/requirements.txt
+cd experiments/declared-scope-verifier
+../../.venv-scope/bin/python -m scope_verifier run-suite --output generated
+../../.venv-scope/bin/python -m unittest discover -s tests -v
+../../.venv-scope/bin/python -m scope_verifier verify generated/fixtures/02.evidence.json --trust generated/fixtures/02.trust.json --evaluation-time 2000000400 --mode experimental-scope --allow-synthetic --output generated/case02.report.json
+
+Read generated/summary.json and the named axes in each report. run-suite exit 0
+means the test expectations matched; verify exit 0 means a report was generated.
+Neither means the evidence passed all requirements. overall_pass is null and
+full_vap_conformance is not_assessed. INT-004, INT-007 and INT-009 remain
+indeterminate in these cases. The experimental extension is unadopted.
+
+This run used an isolated source snapshot obtained through the GitHub connector.
+Git commit fields in the generated report are unavailable, and its dirty-tree
+flag does not attest to a clean checkout. The explicit source lock and source
+digest identify the input. A new clone may have different runtime/git metadata;
+compare named outcomes, input digests and source digest, not the entire report.
+Python: 3.14.3
+Dependencies: {"cffi": "2.1.1", "cryptography": "50.0.2", "pycparser": "3.12", "rfc8785": "0.1.4"}
+No production credentials, customer evidence or independently observed events
+were used. Receipts and source assurances use public test keys. Do not reuse
+the synthetic trust configuration for production. The author is affiliated
+with VSO and VeritasChain; independent reproduction is not established.
+
+Source credit: VeritasChain Standards Organization (VSO), CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The review text is newly written; AI assistance was used for preparation.
