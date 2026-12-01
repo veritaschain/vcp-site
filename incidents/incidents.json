@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-01",
  "license": "CC BY 4.0",
  "excluded_counts": [
   {
@@ -14359,6 +14359,316 @@
    "references_without_url": [
     "NPR report of 29 November 2026 in which a College Board spokesperson is quoted on ARTEX (page not retrieved; known from search-result text and from outlets that quote it)",
     "Reuters report of 28 November 2026 on reuters.com (page not retrieved; read as published by Yahoo News)"
+   ],
+   "corrections": []
+  },
+  {
+   "id": "V1129RHYSIDA",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "CloudSEK reports that a ransomware operator it assesses as a Rhysida affiliate used the open-source coding agent OpenCode, with structured handover files, in intrusions across several countries; the account rests on the operator's exposed server, and Hunt.io, reporting overlapping infrastructure four days earlier, attributed the activity differently",
+    "ja": "CloudSEK、Rhysidaのaffiliateと評価するランサムウェアの運用者が、構造化した引き継ぎファイルとともにオープンソースのコーディングエージェントOpenCodeを使い、複数国で侵入を行ったと報告（分析は運用者の公開状態のサーバーに基づく。4日前に重なる基盤を報告したHunt.ioは別の帰属を示していた）"
+   },
+   "event_date": "activity dated from early October 2026 (reconnaissance of TJMG, per CloudSEK), with a launcher event on 2026-10-14 and operating rules approved on 2026-10-25 (per Hunt.io); Rhysida listed TJMG on its leak site in November 2026 (per CloudSEK); overlapping infrastructure reported 2026-11-25 by Hunt.io; Rhysida attribution and OpenCode use reported 2026-11-29 by CloudSEK. Neither source gives a start or end date for the campaign",
+   "verified": "2026-12-01",
+   "jurisdiction": {
+    "en": "Multiple: CloudSEK reports data stolen from organisations in the United States, Europe, India, Brazil and Indonesia. The named case is a Brazilian state court (TJMG); Hunt.io's overlapping report describes organisations including a US hospital system, a US manufacturer and a Swiss tax office. No regulator or law-enforcement statement is reported other than Hunt.io's notice to CISA",
+    "ja": "複数：CloudSEKは、米国、欧州、インド、ブラジル、インドネシアの組織からデータが取得されたとしている。名前が挙がっているのはブラジルの州裁判所（TJMG）。重なる基盤を報告したHunt.ioは、米国の病院グループ、米国の製造業者、スイスの税務署などを記述している。規制当局や法執行機関の発表は、Hunt.ioのCISAへの通知のほかに報じられていない"
+   },
+   "category": "security incident campaign report (attacker-side records; attribution differs between the two reports)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "On 29 November 2026 CloudSEK's threat research division published an analysis of an exposed open directory and staging server that held an operator's working environment: a custom command-and-control framework, mass-exploitation tooling, builds of the Rhysida encryptor, operating notes in Russian and data taken from victims. CloudSEK does not say when or how it found the directory. It assesses with high confidence that a ransomware affiliate is deploying Rhysida-branded ransomware, and that the operator used OpenCode, an open-source AI coding agent, as part of the operational workflow. The OpenCode finding rests on the operator's helper scripts, which target the OpenCode desktop process, inspect its session database and read its saved tool output, and on a runbook that refers to OpenCode's temporary directory. CloudSEK does not name the model or provider behind it. Handover notes written in Russian, one of them headed “REENTRY PROMPT”, are meant to be pasted into a new agent session. They restore a target's context, access and constraints, including an instruction not to validate stolen credentials without the operator's command, and tell the agent to read task.md, facts.md and progress.md in a per-engagement folder. Handovers for the Metabase work assign batches of networks to an “ops-agent”. In CloudSEK's description the agent handled reconnaissance, tooling and session continuity while a human operator directed targets and approved sensitive actions. CloudSEK says the data came from organisations in the United States, Europe, India, Brazil and Indonesia, and gives no total number of victims. The cases it describes come from the operator's own files. At a school network, the operator's impact ledger records encryption across backup and file servers; the same ledger notes that cloud backups under compliance retention were untouched. At a healthcare organisation, a deployment script copies the encryptor to every host's administrative share and schedules a task that deletes Veeam backup files, and encryption starts only after the deletion reports completion; CloudSEK does not say whether the deletion or the encryption succeeded. A flaw in Metabase, CVE-2026-72898, let the operator forge administrator sessions through the unauthenticated password-reset endpoint. Through it the operator read identity, tax and bank records of a logistics company's delivery partners, and credentials, API tokens and OAuth client secrets at an internet provider and an e-commerce company. Every confirmed foothold, CloudSEK says, came from leaked credentials, default passwords or that unpatched application; the leaked credentials worked on VPN gateways without multi-factor authentication. Attempts on Confluence and PHP-FPM flaws and large password-spraying waves failed. CloudSEK assesses with high confidence that this operator's activity is the most likely route to a breach at the Tribunal de Justiça de Minas Gerais (TJMG), a Brazilian state court that Rhysida listed on its leak site in November and that, according to CloudSEK, publicly confirmed a file leak. VSO did not retrieve the court's statement. CloudSEK says it notified the organisations before publication. On 25 November Hunt.io had published research on three exposed open directories. CloudSEK links the two collections through a proxy and a Mythic command-and-control host that appear in both, and through shared victims, among them a US manufacturer and the Swiss tax office. The attributions differ. Hunt.io read the operator scripts' Chinese comments and a UTC+7 working-hours setting as a Chinese-speaking, Southeast Asia-based crew running a Russian-authored toolkit, and tied it to no named group. CloudSEK says its directory, whose handovers and logs are in fluent Russian, links the activity to a Russian-speaking Rhysida affiliate, and gives no confidence level for that link. Hunt.io's page does not mention Rhysida, ransomware or OpenCode. It records a Claude Code client and an agent-mode session in the crew's environment, and a file listing that indexes Claude desktop and OpenAI Codex credential and state files on a victim host, and it says its records do not establish AI-led exploitation. Neither report describes a statement by an affected organisation other than the court.",
+    "ja": "2026年11月29日、CloudSEKの脅威調査部門は、ある運用者の作業環境を収めた公開状態のディレクトリとステージングサーバーの分析を公表しました。中身は、独自のC2（指令・制御）基盤、大量悪用のツール、Rhysidaの暗号化ツールのビルド、ロシア語の作業メモ、被害者から取得したデータです。ディレクトリをいつ、どのように見つけたかは書かれていません。CloudSEKは、ランサムウェアのaffiliateがRhysidaの名を冠したランサムウェアを展開していること、運用者がオープンソースのAIコーディングエージェントOpenCodeを作業の一部に使ったことを、いずれも高い確度で評価しています。OpenCodeについての根拠は、OpenCodeのデスクトップのプロセスを対象にし、そのセッションのデータベースを調べ、保存されたツールの出力を読む運用者の補助スクリプトと、OpenCodeの一時ディレクトリに触れた作業手順書です。背後のモデルや提供者の名前は書かれていません。ロシア語で書かれた引き継ぎ文（その一つは「REENTRY PROMPT」と題されています）は、新しいエージェントのセッションに貼り付けて使うものです。標的の文脈、利用できるアクセス、制約（運用者の指示なしに盗んだ資格情報を検証しないという指示を含む）を復元し、案件ごとのフォルダにあるtask.md、facts.md、progress.mdを読むようエージェントに指示します。Metabaseの作業の引き継ぎでは、ネットワークの束が「ops-agent」に割り当てられていました。CloudSEKの説明では、エージェントが偵察、ツールの作成、セッションの継続を担い、人間の運用者が標的を指示し、慎重を要する操作を承認していました。CloudSEKは、データが米国、欧州、インド、ブラジル、インドネシアの組織から取得されたとし、被害者の総数は示していません。記述されている事例は、運用者自身のファイルに基づくものです。ある学校のネットワークでは、運用者の被害台帳（impact ledger）が、バックアップサーバーとファイルサーバーにわたる暗号化を記録しています。同じ台帳は、コンプライアンス保持の設定がされたクラウドのバックアップは無事だったと記しています。ある医療機関については、暗号化ツールを各ホストの管理共有に複製し、Veeamのバックアップファイルを削除するタスクを登録し、削除の完了が報告されてから暗号化を始める展開スクリプトが記述されています。削除や暗号化が成功したかどうかは書かれていません。MetabaseのCVE-2026-72898により、運用者は認証不要のパスワードリセット窓口から管理者のセッションを偽造できました。これを通じて、物流会社の配達パートナーの本人確認・税・銀行の記録や、インターネット接続事業者とEC企業の資格情報、APIトークン、OAuthのクライアントシークレットを読み出していました。CloudSEKによれば、確認された足場はすべて、流出済みの資格情報、初期パスワード、またはこの未修正のアプリケーションによるもので、流出済みの資格情報は多要素認証のないVPNゲートウェイで通っていました。ConfluenceやPHP-FPMの脆弱性を狙った試みと、大規模なパスワードスプレーは失敗していました。CloudSEKは、ブラジルの州裁判所であるミナスジェライス州司法裁判所（TJMG）の侵害について、この運用者の活動が最も可能性の高い経路だと高い確度で評価しています。RhysidaはTJMGを11月にリークサイトに掲載し、CloudSEKによれば裁判所はファイルの流出を公に認めました。VSOは裁判所の発表を取得していません。CloudSEKは公表前に各組織に通知したとしています。これより前の11月25日、Hunt.ioは3つの公開状態のディレクトリについての調査を公表していました。CloudSEKは、両方に現れるプロキシとMythicのC2ホスト、そして米国の製造業者やスイスの税務署を含む共通の被害者によって、二つの資料をつないでいます。帰属は食い違っています。Hunt.ioは、運用者のスクリプトの中国語のコメントとUTC+7の勤務時間の設定から、ロシア語話者が作ったツールキットを使う、東南アジアを拠点とする中国語話者の集団と読み、特定のグループには結び付けていません。CloudSEKは、引き継ぎ文とログが流暢なロシア語で書かれた自らのディレクトリによって、活動がロシア語話者のRhysidaのaffiliateに結び付くとしていますが、この結び付けの確度は示していません。Hunt.ioのページは、Rhysida、ランサムウェア、OpenCodeに触れていません。同ページは、集団の環境でClaude Codeのクライアントとエージェントモードのセッションが動いていたこと、被害ホスト上のClaudeのデスクトップアプリとOpenAI Codexの資格情報・状態のファイルを索引化したファイル一覧があったことを記録し、記録はAIが主導した悪用を立証しないとしています。どちらの報告も、裁判所以外の被害組織の発表を記述していません。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "CloudSEK published its findings on 29 November 2026.",
+      "ja": "CloudSEKは2026年11月29日に調査結果を公表した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "The article “Caught in 4K: The Rhysida Files” is dated 29 November 2026 and credited to CloudSEK TRIAD, its threat research division, with no individual author. The time of publication is not shown. The same operating infrastructure had been reported by Hunt.io on 25 November; see the claims on attribution and on Hunt.io below.",
+      "ja": "記事「Caught in 4K: The Rhysida Files」の日付は2026年11月29日で、著者は同社の脅威調査部門CloudSEK TRIADとされ、個人名はない。公開時刻は示されていない。同じ作業基盤は11月25日にHunt.ioが報告しており、帰属とHunt.ioについての下記の主張を参照。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The operator is a Rhysida affiliate.",
+      "ja": "運用者はRhysidaのaffiliate（協力攻撃者）である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek",
+      "huntio"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "Confirmed as CloudSEK's assessment, not as an established fact. CloudSEK's high-confidence statement is that a ransomware affiliate is deploying Rhysida-branded ransomware; its link of the operator to a Russian-speaking Rhysida affiliate rests on Russian-language handovers and logs, and it gives that link no confidence level. Hunt.io, describing overlapping infrastructure, assessed a Chinese-speaking, Southeast Asia-based crew running a Russian-authored toolkit and tied it to no named group. VSO did not find a statement by Rhysida or by a law-enforcement body.",
+      "ja": "CloudSEKの評価として確認したもので、確定した事実ではない。CloudSEKが高い確度で評価しているのは、ランサムウェアのaffiliateがRhysidaの名を冠したランサムウェアを展開していることである。運用者をロシア語話者のRhysidaのaffiliateに結び付ける根拠はロシア語の引き継ぎ文とログで、この結び付けの確度は示されていない。重なる基盤を報告したHunt.ioは、ロシア語話者が作ったツールキットを使う東南アジア拠点の中国語話者の集団と評価し、特定のグループに結び付けていない。Rhysidaや法執行機関の発表は見つからなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The operator used the AI tool OpenCode, and CloudSEK assesses its involvement with high confidence.",
+      "ja": "運用者はAIツールOpenCodeを使っており、CloudSEKはその関与を高い確度で評価している。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK assesses with high confidence that the operator used OpenCode, which it calls an open-source AI coding agent, as part of the operational workflow. The basis is the operator's helper scripts, which target the OpenCode desktop process, inspect its session database and read its saved tool output, and a runbook that refers to OpenCode's temporary directory. CloudSEK does not name the model or provider behind it, or say on whose machine that desktop process ran. VSO found no statement by the OpenCode project.",
+      "ja": "CloudSEKは、運用者がOpenCode（同社の説明ではオープンソースのAIコーディングエージェント）を作業の一部に使ったと高い確度で評価している。根拠は、OpenCodeのデスクトップのプロセスを対象にし、そのセッションのデータベースを調べ、保存されたツールの出力を読む運用者の補助スクリプトと、OpenCodeの一時ディレクトリに触れた作業手順書である。背後のモデルや提供者、そのデスクトップのプロセスが誰の端末で動いていたかは書かれていない。OpenCodeのプロジェクトの発表は見つからなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The material was found on a server that the attacker left accessible from outside.",
+      "ja": "資料は、攻撃者が外部からアクセスできる状態にしていたサーバーから見つかった。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK describes an exposed open directory and staging server holding the operator's command-and-control code, exploitation tooling, encryptor builds, notes and stolen data. It does not say when or how it found the directory.",
+      "ja": "CloudSEKは、運用者のC2のコード、悪用ツール、暗号化ツールのビルド、メモ、窃取データを収めた公開状態のディレクトリとステージングサーバーを記述している。いつ、どのように見つけたかは書かれていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attack period includes October and November 2026.",
+      "ja": "攻撃の期間は2026年10月と11月を含む。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek",
+      "huntio"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "Neither source gives a start or end date for the campaign. The dated points are reconnaissance of TJMG in early October 2026 and the listing of TJMG on Rhysida's leak site in November (CloudSEK), and a launcher event on 14 October and an operating-rules file approved on 25 October (Hunt.io). VSO found no dated intrusion step in November other than the leak-site listing.",
+      "ja": "どちらの資料も、活動の開始日と終了日を示していない。日付があるのは、2026年10月上旬のTJMGの偵察と、11月のRhysidaのリークサイトへのTJMGの掲載（CloudSEK）、10月14日の起動の記録と10月25日に承認された運用規則のファイル（Hunt.io）である。11月の侵入の段階を示す日付は、リークサイトへの掲載のほかに見つからなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Victims are in the United States, Europe, India, Brazil and Indonesia.",
+      "ja": "被害は米国、欧州、インド、ブラジル、インドネシアに及ぶ。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK says data was stolen from organisations across these five places. The cases described in the text are a school network, a healthcare organisation, an Asian logistics company, a Latin American internet provider, a European e-commerce company, a forestry company and a Brazilian state court. Individual victims in India and Indonesia are not described in the text.",
+      "ja": "CloudSEKは、この5か所の組織からデータが取得されたとしている。本文で記述される事例は、学校のネットワーク、医療機関、アジアの物流会社、中南米のインターネット接続事業者、欧州のEC企業、林業会社、ブラジルの州裁判所である。インドとインドネシアの個別の被害者は本文で記述されていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "File and backup servers at an educational institution were encrypted.",
+      "ja": "教育機関のファイルサーバーとバックアップサーバーが暗号化された。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "Confirmed as recorded in the operator's own impact ledger, which CloudSEK quotes. The same ledger notes that cloud backups under compliance retention were untouched and that shadow copies disappeared under storage pressure. VSO found no statement by the school.",
+      "ja": "CloudSEKが引用する運用者自身の被害台帳の記録として確認した。同じ台帳は、コンプライアンス保持の設定がされたクラウドのバックアップは無事だったこと、シャドウコピーは容量の逼迫で消えたことを記している。学校の発表は見つからなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attacker sought to destroy a healthcare organisation's backups.",
+      "ja": "攻撃者は医療機関のバックアップの破壊を図った。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "What CloudSEK describes is a deployment script that copies the encryptor to every host's administrative share and schedules a task to find and delete Veeam backup files, with encryption starting only after the deletion reports completion. CloudSEK's key findings say ransomware was deployed or staged against education and healthcare organisations. It does not say whether the deletion or the encryption at the healthcare organisation succeeded.",
+      "ja": "CloudSEKが記述しているのは、暗号化ツールを各ホストの管理共有に複製し、Veeamのバックアップファイルを探して削除するタスクを登録し、削除の完了が報告されてから暗号化を始める展開スクリプトである。主な所見は、教育と医療の組織に対してランサムウェアが展開または準備されたとしている。医療機関での削除や暗号化が成功したかどうかは書かれていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Identity documents, bank account information and API tokens were stolen.",
+      "ja": "身分証明書、銀行口座の情報、APIトークンなどが窃取された。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK lists identity documents, banking details, subscriber credentials, API tokens and internal network documentation among the exposed data. Most of it was read through Metabase: delivery partners' identity, tax and bank records at an Asian logistics company, and credentials, API tokens and OAuth client secrets at a Latin American internet provider and a European e-commerce company. The account rests on the data found on the operator's server.",
+      "ja": "CloudSEKは、露出したデータとして身分証明書、銀行の情報、加入者の資格情報、APIトークン、社内ネットワークの文書を挙げている。大半はMetabase経由で読み出されたもので、アジアの物流会社の配達パートナーの本人確認・税・銀行の記録、中南米のインターネット接続事業者と欧州のEC企業の資格情報、APIトークン、OAuthのクライアントシークレットである。説明は運用者のサーバーで見つかったデータに基づく。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attacker gained administrator-level access to company databases in several countries.",
+      "ja": "攻撃者は複数国の企業のデータベースに管理者権限で不正にアクセスした。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK says a single Metabase flaw, CVE-2026-72898, gave the operator administrator access to business databases across multiple countries. The operator inserted a superuser row into Metabase's session table through the unauthenticated password-reset endpoint, creating a valid administrator session without credentials, and queried connected databases through it. The handover queue held more than a hundred connection strings; according to the operator's rules, queries were read-only and settings and passwords were left unchanged.",
+      "ja": "CloudSEKは、Metabaseの単一の脆弱性CVE-2026-72898によって、運用者が複数国の業務用データベースに管理者としてアクセスしたとしている。運用者は認証不要のパスワードリセット窓口からMetabaseのセッション表にスーパーユーザーの行を挿入し、資格情報なしで有効な管理者セッションを作り、それを通じて接続先のデータベースを照会した。引き継ぎの待ち行列には100を超える接続文字列があった。運用者の規則では、照会は読み取りのみで、設定やパスワードは変更しなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The number of victim organisations and the total loss are not established.",
+      "ja": "被害組織の総数と被害総額は確定していない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK gives no total count of confirmed victims and no loss figure. It refers to a roster image and to a larger set of organisations on the operator's target lists. It says the identified organisations were notified before publication, and that national CERTs were notified for organisations not yet on Rhysida's leak site.",
+      "ja": "CloudSEKは確認した被害者の総数も損害額も示していない。被害者の一覧の画像と、運用者の標的一覧にあるより多くの組織に触れている。特定した組織には公表前に通知し、まだRhysidaのリークサイトに載っていない組織については各国のCERTにも通知したとしている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The AI agent kept persistent working records and continued several attacks in parallel across sessions.",
+      "ja": "AIエージェントは永続的な作業記録を持ち、セッションをまたいで複数の攻撃を並行して続けた。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "The records are the operator's files. A Russian-language handover headed “REENTRY PROMPT” is pasted into a new agent session to restore a target's context, access and constraints, and re-entry notes tell the agent to read task.md, facts.md and progress.md in a per-engagement folder named by date, time and target. CloudSEK calls this a way to run many parallel engagements with persistent notes. Metabase handovers assign batches of networks to an “ops-agent”.",
+      "ja": "記録は運用者のファイルである。「REENTRY PROMPT」と題したロシア語の引き継ぎ文を新しいエージェントのセッションに貼り付けると、標的の文脈、アクセス、制約が復元される。再開のメモは、日時と標的で名付けた案件ごとのフォルダにあるtask.md、facts.md、progress.mdを読むようエージェントに指示している。CloudSEKはこれを、永続的なメモで多数の案件を並行して進める方法と表現している。Metabaseの引き継ぎは、ネットワークの束を「ops-agent」に割り当てている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The AI handled information gathering, tool development and handovers, while a human chose targets and approved important operations; the operation was not fully autonomous.",
+      "ja": "AIが情報収集、ツール開発、作業の引き継ぎを担い、人間が標的の選定と重要な操作の承認を担った。完全な自律型ではない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "This matches CloudSEK's description: the agent handled reconnaissance, tooling and session continuity, while a human operator directed targets and approved sensitive actions. The re-entry prompt forbids validating stolen credentials without the operator's command. “Not fully autonomous” is the brief's summary; CloudSEK does not quantify the agent's share of the work.",
+      "ja": "CloudSEKの説明と一致する。エージェントが偵察、ツールの作成、セッションの継続を担い、人間の運用者が標的を指示し、慎重を要する操作を承認していた。再開の引き継ぎ文は、運用者の指示なしに盗んだ資格情報を検証することを禁じている。「完全な自律型ではない」はブリーフの要約で、CloudSEKはエージェントが担った作業の割合を数値で示していない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The causes were leaked credentials, missing multi-factor authentication, default passwords and unpatched vulnerabilities.",
+      "ja": "原因は、流出済みの認証情報、多要素認証の欠如、初期パスワード、未修正の脆弱性だった。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK says every confirmed foothold came from leaked credentials, default passwords or an unpatched application. The leaked credentials were accepted by VPN gateways without multi-factor authentication, in one case through a guest account; a forestry company's internal management service accepted its default administrator password; the unpatched application was Metabase (CVE-2026-72898). A Confluence flaw, a PHP-FPM memory-corruption exploit and password spraying failed. Proof-of-concept builds for a Veeam flaw (CVE-2024-40711) were kept but are not described as used successfully.",
+      "ja": "CloudSEKは、確認された足場はすべて流出済みの資格情報、初期パスワード、未修正のアプリケーションによるものだとしている。流出済みの資格情報は多要素認証のないVPNゲートウェイで受け付けられ、1件はゲストアカウント経由だった。林業会社の社内管理サービスは初期の管理者パスワードを受け付けた。未修正のアプリケーションはMetabase（CVE-2026-72898）である。Confluenceの脆弱性、PHP-FPMのメモリ破壊の悪用、パスワードスプレーは失敗した。Veeamの脆弱性（CVE-2024-40711）の実証コードは保持されていたが、使って成功したとは書かれていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "CloudSEK recommends MFA, credential rotation, prompt patching, immutable offline backups and auditing the operations of AI agents with administrative privileges.",
+      "ja": "CloudSEKの推奨は、MFAの徹底、認証情報の更新、迅速なパッチ適用、変更できないオフラインのバックアップ、管理権限を持つAIエージェントの操作の監査である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "CloudSEK lists seven mitigations. The last does not concern agents that hold administrative privileges: it says to treat AI coding agents on administrative and security endpoints as privileged software, log their use, restrict their credentials and review their session stores. The brief omitted the other items: patching Metabase and reviewing its session table, restricting internal management services to administrative networks, alerting on Group Policy changes and on Veeam backup deletion, and monitoring AzCopy and transfers to unknown Azure Blob Storage accounts.",
+      "ja": "CloudSEKの対策は7項目ある。最後の項目は、管理権限を持つエージェントについてのものではない。管理・セキュリティ用の端末上のAIコーディングエージェントを特権ソフトウェアとして扱い、利用を記録し、資格情報を制限し、セッションの保存領域を点検するよう述べている。ブリーフは、Metabaseの修正とセッション表の点検、社内管理サービスの管理用ネットワークへの限定、グループポリシーの変更とVeeamのバックアップ削除の警告、AzCopyと未知のAzure Blob Storageへの転送の監視を挙げていなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Actual intrusion and data theft are confirmed.",
+      "ja": "実際の侵害とデータの窃取が確認されている。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "Confirmed by CloudSEK from the operator's own files: the impact ledger, handover notes and the stolen data on the server. The only affected organisation's statement mentioned is TJMG's confirmation of a file leak, which VSO knows from CloudSEK and did not retrieve; CloudSEK's link between that leak and this operator is its own assessment.",
+      "ja": "CloudSEKが運用者自身のファイル（被害台帳、引き継ぎ文、サーバー上の窃取データ）から確認したものである。被害組織の発表として挙がっているのは、TJMGがファイルの流出を認めたことだけで、VSOはこれをCloudSEKを通じて知っており、発表そのものは取得していない。その流出とこの運用者の結び付けは、CloudSEKの評価である。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Hunt.io's report of 25 November is related research.",
+      "ja": "Hunt.ioの11月25日の報告は関連調査である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "huntio",
+      "cloudsek"
+     ],
+     "claim_as_of": "2026-12-01",
+     "evidence_note": {
+      "en": "More than related: CloudSEK describes the same operating infrastructure, a proxy (194.213.18[.]54) and a Mythic host (45.83.182[.]68) that appear in both collections, and shared victims including a US manufacturer and the Swiss tax office. Hunt.io's report came first and attributes the activity differently. It does not mention Rhysida, ransomware or OpenCode. It records a Claude Code client and an agent-mode session in the crew's environment and a file listing that indexes Claude desktop and OpenAI Codex credential and state files on a victim host, and says its records do not establish AI-led exploitation. Hunt.io distinguishes confirmed access from targeting and says it notified CISA before publishing.",
+      "ja": "関連以上のものである。CloudSEKは、両方の資料に現れるプロキシ（194.213.18[.]54）とMythicのホスト（45.83.182[.]68）、そして米国の製造業者やスイスの税務署を含む共通の被害者によって、同じ作業基盤だとしている。Hunt.ioの報告が先で、帰属は異なる。同報告はRhysida、ランサムウェア、OpenCodeに触れていない。集団の環境でClaude Codeのクライアントとエージェントモードのセッションが動いていたこと、被害ホスト上のClaudeのデスクトップアプリとOpenAI Codexの資格情報・状態のファイルを索引化したファイル一覧があったことを記録し、記録はAIが主導した悪用を立証しないとしている。Hunt.ioは確認されたアクセスと標的化を区別しており、公表前にCISAに通知したとしている。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: the AI system at issue is the operator's own. VAP places no obligation on an attacker's tools and cannot require an attacker to keep or disclose records. What is known comes from the operator's exposed files — handover prompts, per-engagement notes, an impact ledger and helper scripts — read by two research firms that disagree about who the operator is. Those files are not VAP records and were not anchored, and a reader cannot tell from them whether an entry was true when it was written; v1.2 has no field that distinguishes an actor's own account from an independent observation (candidate F7 in the CHANGE-002 preparation register, not adopted). The systems reached — VPN gateways, Metabase, file and backup servers — are not reported to make AI decisions, and VAP is not a general-purpose logging framework (§1.3). The brief VSO checked listed six design topics under VAP: session continuity, memory provenance, human authorisation, causal traceability, evidence preservation and completeness. None of them is a VAP v1.2 term. The brief also said that INT-008 “guarantees” detection of omissions within anchored batches. INT-008 makes post-anchor omission of in-scope events, and split-view presentation, detectable by a verifier holding the anchor, at anchor time and batch granularity only (§4.1.2, §4.1.7). An event never included in an anchored batch is not revealed by INT-008 alone, and an event that was never measured is outside the reach of any provenance mechanism (§11.1; Appendix A, Pre-measurement drop). The brief's proposed test of verification by external anchor after production systems and backups are destroyed needs the same limit. External anchoring makes alteration and post-anchor omission of anchored records detectable (INT-006, INT-008); it does not bring back records that were lost before anchoring or never kept. An agent's memory file could likewise be checked for later alteration only if its writes had been recorded and anchored. CloudSEK's seventh mitigation — treat AI coding agents on administrative and security endpoints as privileged software, log their use, restrict their credentials and review their session stores — concerns defenders' own agents. A general-purpose coding agent falls outside every registered domain profile (§4.5.2; candidate F10). A log of such an agent holds tool output and may hold credentials, so the log itself becomes a path of exposure; Hunt.io's report shows an attacker indexing AI-tool credential files on a victim host (candidate F13). Whether a valid credential or session means an authorised action, and whether an approved action matches the one carried out, are the questions of candidates F11 and F9. None of these candidates is adopted, and the register has no row on an agent's persistent memory across sessions. VCP is the finance profile and does not apply.",
+    "ja": "設計上の示唆：問題のAIシステムは運用者自身のものです。VAPは攻撃者のツールに何の義務も課さず、記録の保持や開示を求めることもできません。分かっていることは、運用者の公開状態のファイル（引き継ぎ文、案件ごとのメモ、被害台帳、補助スクリプト）に由来し、それを読んだ2つの調査会社は運用者が誰かについて食い違っています。これらのファイルはVAPの記録ではなく、アンカーもされておらず、記載が書かれた時点で正しかったかどうかは読み手には分かりません。v1.2には、行為者自身の記載と独立の観測を区別する欄がありません（CHANGE-002準備用登録簿の候補F7、未採択）。到達されたシステム（VPNゲートウェイ、Metabase、ファイルサーバーとバックアップサーバー）はAIの判断を行うとは報じられておらず、VAPは汎用のログの枠組みではありません（§1.3）。VSOが確認したブリーフは、VAPへの示唆として6つの設計課題（セッションの連続性、メモリーの来歴、人間の承認、因果の追跡、証跡の保全、完全性）を挙げていました。いずれもVAP v1.2の用語ではありません。またブリーフは、INT-008がアンカー済みバッチの範囲での省略の検知を「保証」するとしていました。INT-008が検出可能にするのは、アンカーを持つ検証者にとっての、対象イベントのアンカー後の省略とsplit-viewの提示で、アンカー時点・バッチ粒度に限られます（§4.1.2、§4.1.7）。一度もアンカー済みバッチに入らなかったイベントはINT-008単独では明らかにならず、計測されなかったイベントはどの来歴の仕組みも届きません（§11.1、Appendix AのPre-measurement drop）。本番環境とバックアップが破壊された後の外部アンカーによる検証というブリーフの試験案にも、同じ限界が付きます。外部アンカーは、アンカー済みの記録の改変とアンカー後の省略を検出可能にします（INT-006、INT-008）。アンカー前に失われた記録や、残されなかった記録を取り戻すことはありません。エージェントのメモリーのファイルも、書き込みが記録されアンカーされていた場合に限り、後からの改変を確かめられます。CloudSEKの7つ目の対策（管理・セキュリティ用の端末上のAIコーディングエージェントを特権ソフトウェアとして扱い、利用を記録し、資格情報を制限し、セッションの保存領域を点検する）は、防御側自身のエージェントについてのものです。汎用のコーディングエージェントは、登録済みのどの領域プロファイルにも入りません（§4.5.2、候補F10）。そうしたエージェントのログはツールの出力を含み、資格情報を含みうるため、ログ自体が露出の経路になります。Hunt.ioの報告は、攻撃者が被害ホスト上のAIツールの資格情報のファイルを索引化していたことを示しています（候補F13）。有効な資格情報やセッションが認可された操作を意味するのか、承認された操作が実行された操作と一致するのかは、候補F11とF9が扱う問いです。いずれの候補も未採択で、セッションをまたぐエージェントの永続メモリーについての行は登録簿にありません。VCPは金融のプロファイルで、本件には当てはまりません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not detect, block or interrupt the intrusions or the encryption, protect backups, patch Metabase or enforce multi-factor authentication. It places no obligation on the operator's agent, on OpenCode or on any model provider, cannot require an attacker to keep or disclose records, and does not cover the targeted VPN, analytics and backup systems, which make no AI decisions. It does not identify the operator, settle the disagreement between the two reports' attributions, establish whose data was taken, or recover actions that nobody recorded.",
+    "ja": "VAPは、侵入や暗号化を検知・遮断・中断せず、バックアップを守らず、Metabaseを修正せず、多要素認証を強制しません。運用者のエージェント、OpenCode、どのモデルの提供者にも何の義務も課さず、攻撃者に記録の保持や開示を求めることもできず、AIの判断を行わない標的のVPN・分析・バックアップのシステムは対象外です。運用者を特定せず、2つの報告の帰属の食い違いを決着させず、誰のデータが取得されたかを立証せず、誰も記録しなかった操作を取り戻すこともありません。"
+   },
+   "sources": [
+    {
+     "id": "cloudsek",
+     "label": "CloudSEK TRIAD — Caught in 4K: The Rhysida Files (29 November 2026)",
+     "url": "https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks",
+     "kind": "primary"
+    },
+    {
+     "id": "huntio",
+     "label": "Hunt.io — US hospital credentials taken, a US manufacturer's cloud accessed, law firms and federal agencies next (25 November 2026)",
+     "url": "https://hunt.io/blog/open-directory-us-hospital-manufacturer-law-firms",
+     "kind": "primary"
+    }
+   ],
+   "references_without_url": [
+    "TJMG's public confirmation of a file leak, as described by CloudSEK; not retrieved by VSO",
+    "Expert Insights — “Exposed Server Shows a Rhysida Affiliate Working Alongside an AI Coding Agent”, a headline seen on the site's news listing; the article itself was not retrieved by VSO"
    ],
    "corrections": []
   }
