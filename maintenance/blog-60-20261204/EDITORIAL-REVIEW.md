@@ -25,7 +25,8 @@ Primary references and VSO's proposals are identified separately. Examples are s
 - The rendered pages retain unadopted experimental status, the absence of established independent third-party reproduction, and the distinction between first-party CI, independent reproduction, main and fixed distributions.
 - The local responsive review covered all 60 pages at 1440, 390 and 360 CSS pixels, with representative visual inspection. Covers and HTML metadata were also checked.
 - Publication is tested in copies of the repository. Future articles remain excluded from the deployed site, blog listing and sitemap until their release is prepared.
-- Scheduler review found and corrected partial-write recovery and backdated-clock paths. These are internal development checks, not external independent reproduction.
+- Scheduler review found and corrected partial-write recovery and backdated-clock paths. The final local suite passes 72 Python tests (39 scheduler and 33 existing). These are internal development checks, not external independent reproduction.
+- In a disposable repository copy, all 60 publication pages, images and discovery entries pass existing SEO, CSP, analytics and legacy-URL checks, 68 Node tests, and locked asset/CSS build checks. No generated future page from that rehearsal is committed here. GitHub CI and actual public delivery remain separate steps.
 
 The primary-source link correction for article 028 is recorded in `editorial-corrections.json`; it changes the URL to the same NIST edition's DOI and records the before/after article hashes. Schedules and image bytes are unchanged.
 
