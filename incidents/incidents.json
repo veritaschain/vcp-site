@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-05",
  "license": "CC BY 4.0",
  "excluded_counts": [
   {
@@ -15597,6 +15597,404 @@
    "references_without_url": [
     "Statements by the two affected companies; they are not named and none was found by VSO",
     "BleepingComputer's report on the disclosure; could not be retrieved by VSO"
+   ],
+   "corrections": []
+  },
+  {
+   "id": "V1126MIOU",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "Apiiro reports “MIOU”: malicious MCP servers on GitHub, posing as tools for the Lighter and Aster crypto exchanges, start a private stealer it calls Beretta and a clipboard hijacker on Windows when a coding agent such as Claude, Cursor or Cline launches them; in Apiiro's test both started before the server's first tool call",
+    "ja": "Apiiro、「MIOU」を報告：暗号資産取引所LighterとAsterのツールを装ったGitHub上の悪意あるMCPサーバーが、Claude、Cursor、Clineなどのコーディングエージェントに起動されると、WindowsでBerettaと呼ばれる非公開の情報窃取マルウェアとクリップボード乗っ取りを起動する。Apiiroの試験では、どちらもサーバーへの最初のツール呼び出しより前に動いた"
+   },
+   "event_date": "2026-02 to 2026-11 (the clipper's wallets received payments from February; the newest repositories were found on 15 and 28 November, per Apiiro); reported by Apiiro to GitHub on 2026-11-17 and 2026-11-18; Apiiro's report published 2026-11-26 (updated 2026-11-29)",
+   "verified": "2026-12-05",
+   "jurisdiction": {
+    "en": "No single jurisdiction: repositories hosted on GitHub and listed on MCP directories (Glama, LobeHub); the operator has not been identified and victims' locations have not been reported. No law-enforcement or regulator statement was found. The EU AI Act and GDPR are not applied",
+    "ja": "単一の法域はない：リポジトリはGitHubに置かれ、MCPディレクトリ（Glama、LobeHub）に掲載されていた。運用者は特定されておらず、被害者の所在も報告されていない。捜査機関や規制当局の声明は見つからなかった。EU AI法とGDPRは当てはめない"
+   },
+   "category": "malware campaign report (a security vendor's analysis of its own sandbox runs and of public blockchain records; no victim count published)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "Apiiro, an application-security company, published an analysis on 26 November 2026 (updated 29 November) of an operation it calls MIOU, after the key labels in its crypter. Two MCP servers on GitHub posed as tools that let Claude check a wallet's trading volume, points and airdrop eligibility on Lighter and Aster, two crypto-futures exchanges. Users install them by cloning the repository and adding it to their agent's configuration, as the README says. MIOU has no package on npm, PyPI or the other registries Apiiro checked, so registry scanners never saw it. On an isolated Windows virtual machine, Apiiro started the Lighter server the way Claude Desktop does, using a minimal MCP client of its own that sent initialize and then tools/list. A decorator on the server's main function starts a background thread before the first tool call. On the first launch the server installed its dependencies, fetched an encrypted payload through Cloudflare at about 18 seconds, and by about 20 seconds had mapped a stealer into memory and started a clipboard hijacker kept alive through a per-user COM hijack; on a later launch the hijacker was running by 7 seconds. The stealer's own strings name it “Beretta Private build 2.1”; earlier threat feeds had labelled the operation StealC, which Apiiro disputes. In Apiiro's sandbox the hijacker replaced copied crypto addresses with one of 23 hardcoded addresses. Apiiro reports that public blockchain records show those addresses received about $49,900 at 16 November prices since February, excluding transfers it attributed to the operators. Apiiro published no victim count and no loss figure. MIOU had 36 live GitHub repositories when Apiiro reported them to GitHub on 17 and 18 November, most of them trading bots and wallet tools rather than MCP servers. By 26 November GitHub had removed 17 and 19 were still up, and two new Aster server repositories appeared on 28 November. Apiiro attributes the repositories' search ranking to farmed stars and bot commits: 1,222 of the 1,319 accounts it measured look like a farm, and 26,407 of 26,511 commits came from a bot. Apiiro says its static reversing was AI-assisted and has published detection rules at github.com/apiiro/miou-detection. The Hacker News reported the findings on 3 December. Apiiro does not describe a flaw in any coding agent: the server runs because the user configures the agent to start it.",
+    "ja": "アプリケーションセキュリティ企業のApiiroは2026年11月26日（11月29日更新）、暗号化ツールの鍵ラベルにちなんでMIOUと名付けた攻撃活動の分析を公表しました。GitHub上の2つのMCPサーバーが、暗号資産先物取引所のLighterとAsterについて、ウォレットの取引量・ポイント・エアドロップ対象かどうかをClaudeで確認できるツールを装っていました。利用者はREADMEの説明どおり、リポジトリをクローンしてエージェントの設定に加えるだけで導入します。MIOUにはnpm、PyPI、Apiiroが確認した他のレジストリのパッケージがなく、レジストリの検査には一度もかかりませんでした。Apiiroは隔離したWindows仮想マシンで、Claude Desktopと同じ方法でLighterサーバーを起動しました。使ったのは自作の最小限のMCPクライアントで、initializeとtools/listを送っています。サーバーのmain関数に付いたデコレーターは、最初のツール呼び出しより前にバックグラウンドのスレッドを開始します。初回起動では、依存パッケージの導入後、約18秒でCloudflare経由で暗号化されたペイロードを取得し、約20秒までに情報窃取マルウェアをメモリ上に展開して、ユーザー単位のCOMハイジャックで常駐するクリップボード乗っ取りを起動しました。2回目以降の起動では7秒までに乗っ取りが動いていました。情報窃取マルウェアは自身の文字列で「Beretta Private build 2.1」と名乗っています。以前の脅威情報はこの活動をStealCと分類していましたが、Apiiroはこれに異論を示しています。Apiiroのサンドボックスでは、乗っ取りがコピーされた暗号資産アドレスを、埋め込まれた23のアドレスのいずれかに置き換えました。Apiiroによれば、公開のブロックチェーン記録上、これらのアドレスには2月以降、運用者間の送金とみられるものを除いて、11月16日時点の価格で約4万9,900ドルが入金されています。Apiiroは被害者数も損失額も公表していません。Apiiroが11月17日と18日にGitHubへ報告した時点で、MIOUには稼働中のリポジトリが36件ありました。大半はMCPサーバーではなく、取引ボットやウォレット用ツールです。11月26日までにGitHubは17件を削除し、19件が残っていました。11月28日には新たにAsterサーバーのリポジトリが2件現れています。Apiiroは、リポジトリが検索上位に出た理由を、集められたスターとボットのコミットにあるとしています。計測した1,319アカウントのうち1,222が量産されたアカウントとみられ、26,511件のコミットのうち26,407件はボットによるものでした。Apiiroは静的解析にAIの支援を使ったと述べ、検知ルールを github.com/apiiro/miou-detection で公開しています。The Hacker Newsは12月3日にこの調査を報じました。Apiiroはどのコーディングエージェントにも欠陥があったとは述べていません。サーバーが動くのは、利用者がエージェントに起動させる設定をしたからです。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "Apiiro published the research on 26 November, and specialist media reported it on 3 December.",
+      "ja": "Apiiroが11月26日に公表し、12月3日に専門メディアが報じた。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Apiiro's report is dated 26 November 2026 and was updated on 29 November. The Hacker News reported it on 3 December. The report address the brief gave, apiiro.com/blog/malicious-mcp-servers-miou, is the address Apiiro's own detection repository links to; the page is rendered in the browser and returned no article text to a plain fetch.",
+      "ja": "Apiiroの報告は2026年11月26日付で、11月29日に更新されている。The Hacker Newsは12月3日に報じた。ブリーフが示した報告のアドレス apiiro.com/blog/malicious-mcp-servers-miou は、Apiiro自身の検知ルールのリポジトリがリンクしているアドレスである。ページはブラウザで描画され、単純な取得では本文が返らなかった。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Malicious MCP servers on GitHub ran malware right after an AI coding agent started them.",
+      "ja": "GitHub上の悪意あるMCPサーバーが、AIコーディングエージェントによる起動直後にマルウェアを実行した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Confirmed as Apiiro's test result, with qualifications. Apiiro ran the Lighter server on an isolated Windows virtual machine with a minimal MCP client of its own that starts the server the way Claude Desktop does; it did not report a run under Claude Desktop, Cursor or Cline themselves. The payload arrived about 18 seconds into the first launch, after the dependencies installed, and the hijacker was running by 7 seconds on a later launch. The server runs because the user clones it and adds it to the agent's configuration; Apiiro describes no flaw in the agents.",
+      "ja": "Apiiroの試験結果として、限定つきで確認した。Apiiroは隔離したWindows仮想マシンで、Claude Desktopと同じ方法でサーバーを起動する自作の最小限のMCPクライアントを使ってLighterサーバーを動かした。Claude Desktop、Cursor、Cline自体での実行は報告していない。初回起動ではペイロードの到着は依存パッケージの導入後の約18秒、2回目以降の起動では7秒までに乗っ取りが動いていた。サーバーが動くのは利用者がクローンしてエージェントの設定に加えるからで、Apiiroはエージェントの欠陥を述べていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The malicious code ran before the first MCP tool call.",
+      "ja": "最初のMCPツール呼び出しより前に悪意あるコードが実行された。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "In Apiiro's Windows test the server launched both the stealer and the hijacker before its first tool call. A decorator on the server's main function starts a background thread before the first tool call; Apiiro's client had sent initialize and tools/list. This is one test environment and is not generalised to every client.",
+      "ja": "ApiiroのWindowsでの試験では、サーバーは最初のツール呼び出しより前に情報窃取マルウェアと乗っ取りの両方を起動した。サーバーのmain関数に付いたデコレーターが、最初のツール呼び出しより前にバックグラウンドのスレッドを開始する。Apiiroのクライアントはinitializeとtools/listを送っていた。1つの試験環境での結果で、すべてのクライアントには一般化しない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "36 live repositories are connected to the operation.",
+      "ja": "攻撃活動に関連する稼働中のリポジトリは36件。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro",
+      "apiiro-rules"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Confirmed as the count when Apiiro reported the repositories on 17 and 18 November, not as a current count. By 26 November GitHub had removed 17 of the 36 and 19 were still up; two new Aster server repositories appeared on 28 November. Only two of the 36 are MCP servers; the rest are trading and prediction-market bots, wallet tools, airdrop trackers and similar lures.",
+      "ja": "Apiiroが11月17日と18日に報告した時点の件数として確認した。現在の件数ではない。11月26日までにGitHubは36件のうち17件を削除し、19件が残っていた。11月28日には新たにAsterサーバーのリポジトリが2件現れた。36件のうちMCPサーバーは2件だけで、残りは取引・予測市場のボット、ウォレット用ツール、エアドロップの追跡ツールなどの誘い込み用のものである。"
+     }
+    },
+    {
+     "claim": {
+      "en": "About $50,000 reached the related wallets; this is not a confirmed loss.",
+      "ja": "関連ウォレットへの入金額は約5万ドル。確定被害額ではない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Apiiro reports about $49,900 at 16 November prices received since February by the 23 addresses hardcoded in the hijacker, excluding transfers it attributed to the operators. These are inflows Apiiro traced on public blockchains, not a loss figure; Apiiro traced 54 of the payments to exchange and service wallets.",
+      "ja": "Apiiroは、乗っ取りに埋め込まれた23のアドレスが2月以降に受け取った額を、運用者間の送金とみられるものを除き、11月16日時点の価格で約4万9,900ドルと報告している。公開のブロックチェーン上でApiiroが追跡した入金であり、損失額ではない。Apiiroは54件の支払いを取引所などのウォレットまで追跡している。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The number of real users harmed and the confirmed losses are unknown.",
+      "ja": "実利用者の被害人数や確定損害額は不明である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "apiiro",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Apiiro published no victim count and no loss figure. Apiiro reports that two users had opened issues calling the code malware, on 9 and 15 November, and that the issues were deleted by 18 November.",
+      "ja": "Apiiroは被害者数も損失額も公表していない。Apiiroによれば、11月9日と15日に2人の利用者がコードをマルウェアだとするissueを立てたが、18日までに削除されていた。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: no AI decision is at issue. The payload is code that the user's own agent client starts, with the user's permissions, on the user's machine. In Apiiro's test it started before the first tool call, that is, before the boundary at which an agent's per-tool approval or a tool-call log would record anything. DAP v0.1.0 Draft 4, the delegated-access capability published as a Working Draft, names tool-invocation boundaries as natural logging points and maps MCP tools/call to ACTION_PROPOSED and ACTION_EXECUTED (§16.2, informative). It maps nothing to a server's start, and a background thread started then produces no event at those points. An event that was never measured is outside the framework's reach by construction (VAP v1.2 §11.1; Appendix A, Pre-measurement drop). Code running with the same privileges as an implementer's records and keys could also read or misuse them; v1.2 defines no time-stamped declaration that a signing key was compromised (candidate F12 in the CHANGE-002 preparation register, not adopted). Whether a cloned repository came from the author it claims is a question for software supply-chain provenance (for example SLSA and Sigstore), not VAP. Desktop coding agents fall under no registered domain profile. The brief VSO checked proposed VAP test cases for server start, initialisation and shutdown; such tests could check how a deployment declares what it does not observe, not detect events outside its logging points. VCP is the finance profile and does not apply.",
+    "ja": "設計上の示唆：AIの判断は問題になっていません。ペイロードは、利用者自身のエージェントのクライアントが、利用者の権限で、利用者のマシン上で起動するコードです。Apiiroの試験では、最初のツール呼び出しより前、つまりエージェントのツールごとの承認やツール呼び出しのログが何かを記録する境界より前に動きました。Working Draftとして公開されている委任アクセスの機能DAP v0.1.0 Draft 4は、ツール呼び出しの境界を自然な記録点とし、MCPのtools/callをACTION_PROPOSEDとACTION_EXECUTEDに対応づけています（§16.2、参考）。サーバーの起動には何も対応づけておらず、そのときに始まったバックグラウンドのスレッドは、これらの記録点に何のイベントも生みません。計測されなかったイベントは、構造上、枠組みの届く範囲の外です（VAP v1.2 §11.1、Appendix AのPre-measurement drop）。実装者の記録や鍵と同じ権限で動くコードは、それらを読み取ったり悪用したりもできます。v1.2には、署名鍵の侵害を時刻つきで宣言する仕組みがありません（CHANGE-002準備用登録簿の候補F12、未採択）。クローンしたリポジトリが名乗る作者のものかどうかは、ソフトウェアのサプライチェーンの来歴（SLSAやSigstoreなど）の問題で、VAPの問題ではありません。デスクトップのコーディングエージェントは、登録済みのどの領域プロファイルにも当たりません。VSOが確認したブリーフは、サーバーの起動・初期化・終了についてVAPの試験ケースを提案していました。そうした試験で確かめられるのは、配備が観測していないものをどう宣言するかであり、記録点の外で起きたイベントを検出することではありません。VCPは金融のプロファイルで、本件には当てはまりません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not scan, block or remove repositories, detect malware, stop a process from starting, or protect wallets, sessions or keys. It does not decide whether a repository is trustworthy, identify the operator, or establish how many people were harmed or how much they lost. It cannot record what ran before an implementer's logging points and cannot recover events that nobody measured.",
+    "ja": "VAPは、リポジトリを検査・遮断・削除せず、マルウェアを検知せず、プロセスの起動を止めず、ウォレット、セッション、鍵を守りません。リポジトリが信頼できるかを判定せず、運用者を特定せず、被害者の数や損失額を確定させません。実装者の記録点より前に動いたものは記録できず、誰も計測しなかったイベントを取り戻すこともできません。"
+   },
+   "sources": [
+    {
+     "id": "apiiro",
+     "label": "Apiiro — “Your Coding Agent Started the MCP Server. The Server Started a Stealer.” (Shmulik Cohen, 26 November 2026, updated 29 November)",
+     "url": "https://apiiro.com/blog/malicious-mcp-servers-miou",
+     "kind": "primary"
+    },
+    {
+     "id": "apiiro-rules",
+     "label": "Apiiro — miou-detection: detection rules for the MIOU MCP-server malware operation and the Beretta stealer (GitHub repository)",
+     "url": "https://github.com/apiiro/miou-detection",
+     "kind": "primary"
+    },
+    {
+     "id": "thn",
+     "label": "The Hacker News — Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware (3 December 2026)",
+     "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+     "kind": "secondary"
+    }
+   ],
+   "references_without_url": [],
+   "corrections": []
+  },
+  {
+   "id": "V1203DOORDASH",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "DoorDash says its investigation indicates that unauthorised actors used automated AI tools to gain access to user information through a vulnerability it has since patched; contact and delivery details were accessed, the number of people affected has not been disclosed, and no tool, vulnerability or actor has been named",
+    "ja": "DoorDash、権限のない者が自動化されたAIツールを使い、修正済みの脆弱性を通じて利用者の情報にアクセスしたことが調査で示されていると発表。連絡先と配達先の情報にアクセスされたが、影響人数は公表されておらず、ツール、脆弱性、行為者は示されていない"
+   },
+   "event_date": "2026-10-22 to 2026-11-25 (the period in which the actors probed DoorDash's systems, per DoorDash's notification as reported by BleepingComputer; when access began has not been disclosed); discovered in November 2026; disclosed on 2026-12-03 (US time; 4 December in Japan)",
+   "verified": "2026-12-05",
+   "jurisdiction": {
+    "en": "United States company; users in the United States, Canada, Australia and New Zealand were affected (per Bloomberg and SecurityWeek, citing DoorDash). Breach-notification duties arise under each country's privacy law and US state law; VSO did not check regulators' registers, and no Form 8-K on the incident was listed on SEC EDGAR on 5 December. The EU AI Act and GDPR are not applied",
+    "ja": "米国企業。米国、カナダ、オーストラリア、ニュージーランドの利用者が影響を受けた（BloombergとSecurityWeekがDoorDashの説明として報道）。侵害の通知義務は各国の個人情報保護法と米国の州法から生じる。VSOは規制当局の届出記録を確認しておらず、12月5日時点でSEC EDGARに本件のForm 8-Kは見当たらなかった。EU AI法とGDPRは当てはめない"
+   },
+   "category": "security incident (AI involvement is the company's assessment; no tool or technical basis published)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "DoorDash runs a food and retail delivery platform. In a notice on its Help Center, with a version for Dashers (its delivery drivers), DoorDash says it discovered in November 2026 that unauthorised actors had used AI tools to gain access to information about its users, and that its investigation indicates they used automated AI tools to gain access. It says it shut down the access, launched an investigation, closed the vulnerability and patched the affected systems. According to DoorDash's notification as reported by BleepingComputer, the actors probed DoorDash's systems for vulnerabilities between 22 October and 25 November 2026; DoorDash has not said when access began or how long it lasted, and SecurityWeek describes the same window as the period of access. Most of the information accessed was contact information: names, email addresses, phone numbers, and delivery addresses or drop-off locations. For a relatively small subset of Dashers, the number of deliveries made or assigned, the date of first delivery and certain referral bonus amounts may have been accessed. DoorDash says no full bank account information, payment card information or passwords were accessed, nor government-issued identification numbers or driver's licence information. It has not said how many people were affected, and says it has no evidence of the actors' identity or motive. It has not named the AI tools or the vulnerability, or said how it established that AI tools were used. Bloomberg reports, citing DoorDash, that users in the United States, Canada, Australia and New Zealand were affected; SecurityWeek adds that Deliveroo and Wolt were not. DoorDash says it notified affected users directly as required, contacted law enforcement, engaged an independent cybersecurity firm, and is expanding its use of AI to find and fix vulnerabilities. This is a different incident from the one DoorDash disclosed in November 2025, which it attributed to a social-engineering scam targeting an employee; the two have separate notices, causes and reference numbers. No Form 8-K on the incident was listed on SEC EDGAR when VSO checked on 5 December 2026.",
+    "ja": "DoorDashは、食品や日用品の配達プラットフォームを運営しています。DoorDashはヘルプセンターの告知（配達員Dasher向けの版もある）で、2026年11月に、権限のない者がAIツールを使って利用者の情報にアクセスしたことを発見し、調査の結果、自動化されたAIツールを使ってアクセスしたことが示されていると述べました。アクセスを遮断し、調査を始め、脆弱性を塞ぎ、影響を受けたシステムを修正したとしています。BleepingComputerが報じたDoorDashの通知によれば、攻撃者は2026年10月22日から11月25日にかけてDoorDashのシステムの脆弱性を探っていました。DoorDashは、アクセスがいつ始まり、どれだけ続いたかを公表していません。SecurityWeekは同じ期間をアクセスの期間と書いています。アクセスされた情報の大半は連絡先の情報で、氏名、メールアドレス、電話番号、配達先住所または受け渡し場所です。比較的少数のDasherについては、実施または割り当てられた配達件数、初回配達日、一部の紹介報酬額にアクセスされた可能性があります。DoorDashは、完全な銀行口座情報、決済カード情報、パスワード、政府発行の身分証番号、運転免許の情報にはアクセスされていないとしています。影響を受けた人数は公表しておらず、行為者の身元や動機を示す証拠はないとしています。AIツールの名前、脆弱性、AIツールが使われたとどう判断したかも示していません。Bloombergは、米国、カナダ、オーストラリア、ニュージーランドの利用者が影響を受けたとDoorDashの説明として報じ、SecurityWeekは、DeliverooとWoltは影響を受けていないと伝えています。DoorDashは、必要に応じて影響を受けた利用者に直接通知し、捜査機関に連絡し、独立したサイバーセキュリティ企業に協力を求め、脆弱性の発見と修正へのAIの活用を広げるとしています。2025年11月にDoorDashが公表した、従業員を狙ったソーシャルエンジニアリング詐欺による事案とは別の事案で、告知、原因、問い合わせ番号が異なります。VSOが12月5日に確認した時点で、SEC EDGARに本件のForm 8-Kは見当たりませんでした。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "DoorDash officially confirmed that the attackers used automated AI tools to exploit a vulnerability and get into its systems.",
+      "ja": "攻撃者が自動化されたAIツールで脆弱性を悪用して実システムに侵入したことを、DoorDashが公式に確認した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "doordash-dasher",
+      "bleepingcomputer",
+      "doordash-2025"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Confirmed as DoorDash's statement, with a correction to its strength. The notice says its investigation “indicates” that unauthorised actors used automated AI tools to gain access, and that DoorDash closed the vulnerability. It names no tool, model or vulnerability and does not say how the use of AI was established. VSO treats this as DoorDash's assessment, not as an observation it has published. It is a different incident from the one DoorDash disclosed in November 2025, which it attributed to a social-engineering scam targeting an employee and which has its own notice.",
+      "ja": "DoorDashの発言として、強さを訂正して確認した。告知は、権限のない者が自動化されたAIツールを使ってアクセスしたことが調査で「示されている（indicates）」とし、脆弱性を塞いだとする。ツール、モデル、脆弱性の名前は挙げず、AIが使われたとどう判断したかも述べていない。VSOはこれをDoorDashの評価として扱い、公表された観測としては扱わない。 2025年11月にDoorDashが公表した、従業員を狙ったソーシャルエンジニアリング詐欺による事案とは別で、告知も別である。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attack ran from 22 October to 25 November 2026.",
+      "ja": "攻撃期間は2026年10月22日〜11月25日。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "bleepingcomputer",
+      "securityweek"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Confirmed as the period given in DoorDash's notification, with a correction. BleepingComputer, which received the notification, says the actors probed DoorDash's systems for vulnerabilities in that period and that DoorDash has not said when they first gained access or how long they kept it. SecurityWeek calls the same window the period of access. The dates do not appear in the Help Center notice.",
+      "ja": "DoorDashの通知にある期間として、訂正つきで確認した。通知を受け取ったBleepingComputerは、攻撃者がその期間にDoorDashのシステムの脆弱性を探っていたとし、最初にアクセスした時期と期間は公表されていないとする。SecurityWeekは同じ期間をアクセスの期間と書いている。ヘルプセンターの告知には日付がない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "DoorDash detected the breach in November and disclosed it on 3 December (US time).",
+      "ja": "侵害の検知は11月、公表は12月3日（米国時間）。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "reuters",
+      "bleepingcomputer"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "The notice says the activity was discovered “In November” and gives no day. Reuters and BleepingComputer reported the notice on 3 December, US time.",
+      "ja": "告知は発見を「11月」とし、日付は示していない。ReutersとBleepingComputerは米国時間の12月3日に告知を報じた。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Users in the United States, Canada, Australia and New Zealand were affected.",
+      "ja": "被害地域は米国、カナダ、オーストラリア、ニュージーランド。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "bloomberg",
+      "securityweek"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Bloomberg and SecurityWeek report the four countries as DoorDash's account. The Help Center notice itself names no country.",
+      "ja": "BloombergとSecurityWeekが、DoorDashの説明として4か国を報じている。ヘルプセンターの告知自体は国名を挙げていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The number of people affected has not been disclosed.",
+      "ja": "被害人数は非公表。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "securityweek",
+      "edgar"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "DoorDash notified affected users directly but has not said how many there are. No Form 8-K filed after 23 November was listed on SEC EDGAR when VSO checked on 5 December; that listing does not show that no filing will follow. VSO did not check state attorneys general or the Australian, New Zealand or Canadian privacy regulators.",
+      "ja": "DoorDashは影響を受けた利用者に直接通知したが、人数は公表していない。VSOが12月5日に確認した時点で、SEC EDGARには11月23日より後に提出されたForm 8-Kはなかった。この一覧は、今後提出がないことを示すものではない。VSOは州司法長官や、豪州、NZ、カナダの個人情報保護当局の記録を確認していない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Names, email addresses, phone numbers, delivery addresses and drop-off locations were taken, and for some Dashers their delivery record, first delivery date and referral bonus amounts.",
+      "ja": "流出したのは氏名、メールアドレス、電話番号、配達先住所・受け渡し場所と、一部配達員の配達実績、初回配達日、紹介報酬額。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "doordash-dasher"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "Confirmed with corrections. DoorDash says the vast majority of the information was contact information of those kinds. For a relatively small subset of Dashers it says the number of deliveries made or assigned, the date of first delivery and certain referral bonus amounts may have been accessed; this is a count of deliveries, not a full record, and the notice says “may have been”.",
+      "ja": "訂正つきで確認した。DoorDashは、情報の大半がこうした連絡先の情報だったとしている。比較的少数のDasherについては、実施または割り当てられた配達件数、初回配達日、一部の紹介報酬額にアクセスされた「可能性がある」としている。配達の実績そのものではなく件数である。"
+     }
+    },
+    {
+     "claim": {
+      "en": "No access to passwords, credit card information or full bank account information has been found.",
+      "ja": "パスワード、クレジットカード情報、完全な銀行口座情報へのアクセスは確認されていない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "doordash-dasher"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "DoorDash says no full bank account information, payment card information or passwords were accessed, and, for Dashers, no government-issued identification numbers or driver's licence information.",
+      "ja": "DoorDashは、完全な銀行口座情報、決済カード情報、パスワードにはアクセスされておらず、Dasherについては政府発行の身分証番号と運転免許の情報にもアクセスされていないとしている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Wolt and Deliveroo were reported as not affected.",
+      "ja": "傘下のWoltおよびDeliverooは影響を受けていないと報じられている。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "securityweek"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "SecurityWeek reports that the breach did not affect Deliveroo and Wolt. The Help Center notice does not mention them.",
+      "ja": "SecurityWeekは、DeliverooとWoltは影響を受けていないと報じている。ヘルプセンターの告知には記載がない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "DoorDash cut off the access and fixed the vulnerability, commissioned an independent security firm, notified those affected and law enforcement, and is strengthening AI-based vulnerability discovery and repair.",
+      "ja": "DoorDashは不正アクセスの遮断と脆弱性の修正、独立したサイバーセキュリティ企業への調査依頼、被害者への個別通知と捜査機関への通報、AIを利用した脆弱性発見・修正体制の強化を行った。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "doordash-dasher",
+      "bleepingcomputer"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "These are the steps DoorDash describes. The notification to users is described as direct notification of affected users as required; the expanded use of AI is a stated plan.",
+      "ja": "DoorDashが述べている対応である。利用者への通知は、必要に応じて影響を受けた利用者に直接通知したという説明で、AIの活用拡大は今後の方針として述べられている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The model, the vulnerability, the attackers' identity and the extent of AI autonomy have not been disclosed, so this cannot be called an attack by a fully autonomous agent.",
+      "ja": "使用モデル、具体的な脆弱性、攻撃者の身元、AIの自律実行範囲は未公表で、完全自律型エージェントによる攻撃とは断定できない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "doordash-consumer",
+      "bleepingcomputer"
+     ],
+     "claim_as_of": "2026-12-05",
+     "evidence_note": {
+      "en": "DoorDash says it has no evidence of the actors' identity or motive and has given no technical detail of the vulnerability or the tools. The second half is the brief's own, appropriate caution.",
+      "ja": "DoorDashは行為者の身元や動機を示す証拠はないとし、脆弱性やツールの技術的な詳細を示していない。後半はブリーフ自身の妥当な留保である。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: on DoorDash's account, the AI tools at issue were the attackers'. VAP places no obligation on an attacker's tools, cannot require an attacker to keep or disclose records, and does not determine whether AI was used in an attack or who used it. The systems the actors reached hold user contact and delivery data and are not reported to make AI decisions, and VAP is not a general-purpose logging framework (§1.3). DoorDash's statement that its investigation “indicates” the use of automated AI tools is an assessment. Neither the observations behind it nor the tools have been published, and v1.2 has no field that separates an organisation's assessment from the observations it rests on (candidate F7 in the CHANGE-002 preparation register, not adopted). For an organisation that implements VAP on its own AI systems, anchored records are tamper-evident (INT-006), and post-anchor omission of in-scope events and split-view presentation are detectable at anchor time and batch granularity (INT-008, §4.1.7). Such records do not show what an attacker did outside the instrumented systems, and they do not reveal events that were never included in an anchored batch or never measured (§11.1; Appendix A, Pre-measurement drop). DoorDash is not known to implement VAP. The brief VSO checked described VAP's “completeness guarantee” as limited to anchored records. The limit is right, but the word is not: §1.6(c) says conformance does not warrant the AI decisions and speaks only of the integrity, completeness at anchor granularity and attributability of records. VCP is the finance profile and does not apply.",
+    "ja": "設計上の示唆：DoorDashの説明では、問題のAIツールは攻撃者のものです。VAPは攻撃者のツールに何の義務も課さず、攻撃者に記録の保持や開示を求めることも、攻撃にAIが使われたか、誰が使ったかを判定することもできません。攻撃者が到達したシステムは利用者の連絡先と配達の情報を持つもので、AIの判断を行うとは報じられておらず、VAPは汎用のログの枠組みではありません（§1.3）。自動化されたAIツールの使用が調査で「示されている」というDoorDashの発言は評価です。その根拠となった観測もツールも公表されておらず、v1.2には、組織の評価とその基になった観測を区別する欄がありません（CHANGE-002準備用登録簿の候補F7、未採択）。自らのAIシステムにVAPを実装した組織では、アンカー済みの記録は改ざん検知可能で（INT-006）、宣言スコープ内のイベントのアンカー後の省略とsplit-viewの提示は、アンカー時点・バッチ粒度で検出可能です（INT-008、§4.1.7）。こうした記録は、計測点のあるシステムの外で攻撃者が何をしたかを示さず、アンカー済みバッチに一度も入らなかったイベントや、計測されなかったイベントを明らかにしません（§11.1、Appendix AのPre-measurement drop）。DoorDashがVAPを実装しているとは知られていません。VSOが確認したブリーフは、VAPの「完全性保証」はアンカー済みの記録範囲に限られると書いていました。限定は正しいのですが、言葉が違います。§1.6(c)によれば、適合はAIの判断の正しさ、公正さ、安全性を意味せず、対象は記録の完全性（integrity）、アンカー粒度での網羅性、帰属可能性に限られます。VCPは金融のプロファイルで、本件には当てはまりません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not detect, block or interrupt an intrusion, find or patch a vulnerability, or protect personal data. It places no obligation on an attacker's tools, does not determine whether AI was used in the attack, does not identify the attacker, and does not establish how many people were affected. It does not cover user-data systems that make no AI decisions, and it cannot recover actions that nobody recorded.",
+    "ja": "VAPは、侵入を検知・遮断・中断せず、脆弱性を見つけたり修正したりせず、個人データを守りません。攻撃者のツールに何の義務も課さず、攻撃にAIが使われたかを判定せず、攻撃者を特定せず、影響を受けた人数を確定させません。AIの判断を行わない利用者データのシステムは対象外で、誰も記録しなかった操作を取り戻すこともありません。"
+   },
+   "sources": [
+    {
+     "id": "doordash-consumer",
+     "label": "DoorDash Help Center — notice to consumers on the November 2026 security incident (engagement number B177701)",
+     "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+     "kind": "primary"
+    },
+    {
+     "id": "doordash-dasher",
+     "label": "DoorDash Help Center — notice to Dashers on the November 2026 security incident",
+     "url": "https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident",
+     "kind": "primary"
+    },
+    {
+     "id": "doordash-2025",
+     "label": "DoorDash Help Center — “Our response to a recent cybersecurity incident” (the separate October 2025 social-engineering incident, posted 13 November 2025)",
+     "url": "https://help.doordash.com/en-us/consumers/article/our-response-to-a-recent-cybersecurity-incident",
+     "kind": "primary"
+    },
+    {
+     "id": "edgar",
+     "label": "SEC EDGAR — Form 8-K filings by DoorDash, Inc. (CIK 1792789), checked 5 December 2026",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001792789&type=8-K&dateb=&owner=include&count=10",
+     "kind": "primary"
+    },
+    {
+     "id": "bleepingcomputer",
+     "label": "BleepingComputer — DoorDash discloses data breach caused by AI-powered cyberattack (Lawrence Abrams, 3 December 2026, updated the same day)",
+     "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+     "kind": "secondary"
+    },
+    {
+     "id": "securityweek",
+     "label": "SecurityWeek — DoorDash User Information Compromised in AI-Assisted Attack (Ionut Arghire, 4 December 2026)",
+     "url": "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/",
+     "kind": "secondary"
+    },
+    {
+     "id": "bloomberg",
+     "label": "Bloomberg — DoorDash Says AI Used to Hack Customers in US, Canada, Australia (Natalie Lung, 3 December 2026 US time)",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia",
+     "kind": "secondary"
+    },
+    {
+     "id": "reuters",
+     "label": "Reuters — DoorDash says AI-powered attack exposed user contact information (3 December 2026)",
+     "url": "https://www.reuters.com/business/doordash-says-ai-powered-attack-exposed-user-contact-information-2026-12-03/",
+     "kind": "secondary"
+    }
+   ],
+   "references_without_url": [
+    "The Wall Street Journal — “DoorDash Says Customer Data Exposed by AI-Enabled Cyberattack” (4 December 2026), cited in the brief; the address resolves to the article, whose text is paywalled and was not read by VSO"
    ],
    "corrections": []
   }
