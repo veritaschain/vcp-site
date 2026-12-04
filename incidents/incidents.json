@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-04",
  "license": "CC BY 4.0",
  "excluded_counts": [
   {
@@ -15336,6 +15336,199 @@
    "references_without_url": [
     "Statements by organisations named as affected in some reports; none found by VSO",
     "OpenSourceMalware's earlier React2Steal report, cited by Risky Business; not retrieved by VSO"
+   ],
+   "corrections": []
+  },
+  {
+   "id": "V1202PERPLEXITY",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "Perplexity reports that an attacker running the open-source Cairn agent harness tried for about two weeks to obtain cloud credentials for frontier models on Amazon Bedrock, that its controls held, and that the attacker's own recovered records describe breaches at two unnamed companies, which have not confirmed them",
+    "ja": "Perplexity、オープンソースのエージェント・ハーネスCairnを使う攻撃者が約2週間にわたりAmazon Bedrock上のフロンティアモデル用クラウド認証情報を狙ったが自社の統制は維持されたと報告。攻撃者側から回収した記録には匿名の2社での侵害が記されているが、両社は確認していない"
+   },
+   "event_date": "2026-10-24 to 2026-11-08 (initial accounts and reconnaissance 24 to 28 October, high-rate sweeps from 2 November, probing stopped after accounts created on 6 November, per Perplexity); disclosed 2026-12-02 on Perplexity's blog",
+   "verified": "2026-12-04",
+   "jurisdiction": {
+    "en": "United States (Perplexity); the two affected companies are not named and their locations are not given. No regulator or law-enforcement statement was found. The EU AI Act and GDPR are not applied",
+    "ja": "米国（Perplexity）。影響を受けた2社は匿名で、所在地も示されていない。規制当局や法執行機関の発表は見つけていない。EU AI法とGDPRは当てはめない"
+   },
+   "category": "security incident campaign report (target's account; third-party breaches reconstructed from attacker-side records, victims' own confirmation not found)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [
+    "Perplexity"
+   ],
+   "summary": {
+    "en": "On 2 December 2026 Perplexity published “How Perplexity defended against an autonomous AI attacker”. It says an operator ran a campaign with Cairn, an open-source agent harness (github.com/oritera/Cairn) already reported in other offensive campaigns, to obtain cloud credentials or service tokens able to invoke two unnamed latest-generation frontier models through Amazon Bedrock. Disposable accounts and low-volume reconnaissance began on 24 to 28 October; on 2 November high-rate SSRF and API sweeps peaked at roughly 48,000 requests in 13 minutes across about 28,000 guessed routes, with momentary rates above 200 requests per second (the 13-minute average is about 61 per second). Perplexity's own agent platform flagged the probing. Perplexity says its security controls held: URL validation and authorisation checks blocked every probe, and no internal service, private customer data or platform secret was reached. On 4 November it found the attacker's exposed server, recovered its Cairn workspaces and notified two other targeted companies. From those workspaces and the coding agent's own notes, Perplexity describes a breach at Company A, where a live customer OAuth credential found in deleted git history gave administrative control of a customer workspace and short-lived AWS credentials without Bedrock permission, and at Company B, where an exposed management API on a demo environment let the agent install a persistent command runner and collect password stores, Kubernetes secrets and EC2 instance-role credentials; Bedrock calls through Company B's proxy were rejected. Perplexity cautions that agents can misread responses or overstate partial access and that it did not test the recovered credentials. Neither company is named and no statement by either was found. One operator prompt set the goal, after which a worker created 276 tasks over 19.5 hours; whether people intervened during the run is not stated. Perplexity names no actor or country, and no link to other Cairn operators is stated. Disclosure: this record was prepared with Claude, a model made by Anthropic; the two frontier models the attacker sought are not named.",
+    "ja": "2026年12月2日、Perplexityは「How Perplexity defended against an autonomous AI attacker」を公表しました。ある運用者が、他の攻撃でも報告されているオープンソースのエージェント・ハーネスCairn（github.com/oritera/Cairn）を使い、Amazon Bedrock経由で最新世代のフロンティアモデル2種（名称は非公表）を呼び出せるクラウド認証情報やサービストークンを狙ったとしています。10月24日〜28日に使い捨てアカウントと低速の偵察が始まり、11月2日には高速のSSRFとAPIのスイープが約2万8,000の推測ルートに対して13分間で約4万8,000リクエストに達し、瞬間的には毎秒200件を超えました（13分平均は毎秒約61件）。探索を検知したのはPerplexity自身のエージェント基盤です。Perplexityは統制が維持されたとし、URL検証と認可チェックがすべての探索を阻み、内部サービス、顧客の非公開データ、プラットフォームの秘密には到達されなかったとしています。11月4日に攻撃者の公開されたサーバーを見つけてCairnのワークスペースを回収し、標的になっていた他の2社に通知しました。Perplexityはそのワークスペースとコーディング・エージェント自身の記録から、A社では削除済みのgit履歴にあった有効な顧客OAuth認証情報で顧客ワークスペースの管理権限が奪われ、Bedrock権限のない短期AWS認証情報が取得されたこと、B社ではデモ環境の公開された管理APIから常駐のコマンド実行プログラムが置かれ、パスワードストア、Kubernetesのシークレット、EC2インスタンスロールの認証情報が集められたことを記しています。B社のプロキシ経由のBedrock呼び出しは拒否されました。Perplexityは、エージェントは応答を読み違えたり部分的なアクセスを過大に記したりしうること、回収した認証情報を試していないことを注記しています。2社は匿名で、両社の発表は見つけていません。運用者のプロンプト1つで目標が設定され、その後1つのワーカーが19.5時間で276のタスクを作りました。実行中に人が介入したかは書かれていません。攻撃者や国の特定はなく、他のCairn運用者との関係も述べられていません。開示：この記録は、Anthropicのモデル、Claudeを使って作成しました。攻撃者が狙った2つのフロンティアモデルの名称は示されていません。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "The campaign ran from late October to early November 2026 and was disclosed in detail by Perplexity on 2 December.",
+      "ja": "攻撃は2026年10月下旬〜11月初旬に行われ、12月2日にPerplexityが詳細を公表した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "perplexity",
+      "helpnet"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Perplexity's timeline runs from 24 October (first accounts) to 6–8 November (probing stops); the post is dated 2 December 2026.",
+      "ja": "Perplexityの時系列は10月24日（最初のアカウント）から11月6日〜8日（探索停止）まで。投稿は2026年12月2日付。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attacker used an agent based on Cairn.",
+      "ja": "攻撃者はCairnベースのエージェントを使った。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "perplexity"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Perplexity identified Cairn from files on the attacker's exposed server and links its GitHub repository. It calls Cairn an open-source agent harness.",
+      "ja": "Perplexityは攻撃者の公開サーバー上のファイルからCairnを特定し、GitHubのリポジトリにリンクしている。Cairnをオープンソースのエージェント・ハーネスと呼ぶ。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The target was cloud credentials for Amazon Bedrock.",
+      "ja": "狙いはAmazon Bedrockのクラウド認証情報だった。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "perplexity"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "More precisely, credentials or service tokens able to invoke two unnamed latest-generation frontier models through Amazon Bedrock. Perplexity says no campaign reached that objective.",
+      "ja": "正確には、Amazon Bedrock経由で名称非公表の最新世代フロンティアモデル2種を呼び出せる認証情報やサービストークン。どのキャンペーンも目的は達成していないとする。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Requests peaked at 48,000 in 13 minutes.",
+      "ja": "ピーク時は13分間で4万8,000リクエストだった。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "perplexity",
+      "helpnet"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Roughly 48,000 requests across about 28,000 guessed routes on 2 November, with momentary peaks above 200 per second. The 13-minute average is about 61 per second.",
+      "ja": "11月2日、約2万8,000の推測ルートに対し約4万8,000件、瞬間最大は毎秒200件超。13分平均は毎秒約61件。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Perplexity successfully defended itself.",
+      "ja": "Perplexityは防御に成功した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "perplexity"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Confirmed as Perplexity's own statement: its controls held and no internal service, private customer data or platform secret was accessed. No independent confirmation was found.",
+      "ja": "Perplexity自身の説明として確認した。統制は維持され、内部サービス、顧客の非公開データ、プラットフォームの秘密へのアクセスはなかったとする。独立の確認は見つけていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Two other companies were breached, with administrative privileges and credentials taken.",
+      "ja": "他の2社が侵害され、管理者権限と認証情報が取得された。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "perplexity",
+      "helpnet"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Perplexity reconstructs these breaches from the attacker's recovered workspaces and the coding agent's own notes, cautions that agents can overstate partial access, and did not test the recovered credentials. The companies are not named and no statement by either was found. Confirmed only as Perplexity's reconstruction.",
+      "ja": "Perplexityは攻撃者から回収したワークスペースとコーディング・エージェント自身の記録から侵害を再構成しており、エージェントは部分的なアクセスを過大に記しうると注記し、回収した認証情報を試していない。2社は匿名で、両社の発表は見つけていない。Perplexityによる再構成としてのみ確認できる。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attack was carried out autonomously by AI.",
+      "ja": "攻撃はAIによって自律的に実行された。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "perplexity"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "Perplexity says the campaign was run autonomously with Cairn, but an operator's prompt set the goal and launched the run; a worker then created 276 tasks over 19.5 hours. Whether people intervened during the run is not stated.",
+      "ja": "Perplexityは攻撃がCairnで自律的に行われたとするが、目標を設定し実行を開始したのは運用者のプロンプトである。その後ワーカーが19.5時間で276のタスクを作った。実行中の人の介入の有無は書かれていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Audit trails were insufficient to trace the agent's chain of decisions and tool use.",
+      "ja": "自律的な意思決定とツール使用の連鎖を追う監査証跡が不十分だった。"
+     },
+     "verdict": "CONTRADICTED",
+     "source_refs": [
+      "perplexity",
+      "helpnet"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "On the defender's side the reverse is reported: Perplexity's platform flagged the probing from application logs, and Help Net Security reports cloud audit logs of thousands of failed file lookups. The gap is elsewhere: the two companies' breaches rest only on the attacker's own records, and outsiders cannot independently check Perplexity's reconstruction.",
+      "ja": "防御側については逆の事実が報告されている。Perplexityの基盤はアプリのログから探索を検知し、Help Net Securityはクラウドの監査ログに数千件の失敗したファイル参照が記録されていたと伝える。空白は別の所にあり、2社の侵害の根拠は攻撃者自身の記録だけで、外部はPerplexityの再構成を独立に確かめられない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The incident engages cyber-incident reporting duties under the EU AI Act and similar rules.",
+      "ja": "EU AI法等のサイバーインシデント報告義務に関わる。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "perplexity"
+     ],
+     "claim_as_of": "2026-12-04",
+     "evidence_note": {
+      "en": "No EU nexus is stated: Perplexity is a US company and the two companies' locations are not given. Serious-incident reporting under the AI Act falls on providers of high-risk AI systems and does not arise from being targeted. Duties for the affected companies cannot be assessed while they are unnamed.",
+      "ja": "EUとの関係は示されていない。Perplexityは米国企業で、2社の所在地も示されていない。AI法の重大インシデント報告は高リスクAIシステムの提供者の義務で、標的になったことからは生じない。2社が匿名である以上、その義務は評価できない。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: the AI system at issue is the attacker's. Cairn and its agents were run by the operator, and the account of the two other companies rests on the operator's own exposed workspaces; VAP places no obligation on an attacker's tools and cannot require them to keep or disclose records. What VAP could bear on afterwards is what defenders recorded on their own systems. Perplexity's account that its controls held, and any account the two companies might give of what was reached, are statements about the defenders' own logs; kept as tamper-evident, anchored records, those logs could later be checked by a third party for alteration and, at anchor granularity, for post-anchor omission (§4.1, INT-008). VAP does not make them complete: events that were never recorded or never anchored are not revealed. The OAuth credential found in deleted git history is a secret that remained in a history record (question T8), and its use was a valid credential used without the holder's authority (§1.6(c), question T5). The brief's description of VAP needs correcting: records are tamper-evident, not immutable, and VAP does not make every action reproducible or establish accountability on its own. Records of agent tool invocation are the subject of DAP, a Working Draft. VCP is the finance profile and does not apply; CAP does not apply.",
+    "ja": "設計上の示唆：問題のAIシステムは攻撃者のものです。Cairnとそのエージェントは運用者が動かしており、他の2社についての説明は運用者自身の公開されたワークスペースに依っています。VAPは攻撃者のツールに何の義務も課さず、記録の保持や開示を求めることもできません。VAPが事後に関わりうるのは、防御側が自分のシステムに残した記録です。統制は維持されたというPerplexityの説明や、2社が何に到達されたかについて今後示しうる説明は、防御側自身のログについての主張です。そのログが改ざん検知可能（tamper-evident）でアンカーされた記録であれば、第三者が後から改変の有無と、アンカー単位でのアンカー後の欠落を確かめられます（§4.1、INT-008）。VAPはログを完全にするものではなく、記録されなかった、またはアンカーされなかった事象は明らかになりません。削除済みのgit履歴に残っていたOAuth認証情報は履歴記録に残った秘密（問いT8）で、その利用は保有者の認可のない有効な資格情報の利用（§1.6(c)、問いT5）です。ブリーフのVAPの説明は訂正が必要です。記録は改ざん検知可能であって改ざん不能ではなく、VAPはすべての行為を再現可能にしたり、単独で責任を確定させたりしません。エージェントのツール呼び出しの記録はDAP（Working Draft）の対象です。VCPは金融のプロファイルで本件には当てはまらず、CAPも当てはまりません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not detect, block or rate-limit the probing, validate URLs, remove a credential from git history, revoke or rotate keys, or stop a command runner. It places no obligation on the attacker's Cairn agents and would not have recorded their plans; those became visible because the operator left a server exposed. It does not establish whether the two companies were in fact breached or what was taken, identify the operator, or recover events that were never recorded or never anchored.",
+    "ja": "VAPは、探索を検知・遮断・制限せず、URLを検証せず、git履歴から認証情報を消さず、鍵を失効・更新せず、コマンド実行プログラムを止めません。攻撃者のCairnエージェントに何の義務も課さず、その計画を記録することもありませんでした。それが見えたのは運用者がサーバーを公開状態にしていたからです。2社が実際に侵害されたか、何が取られたかを確定させず、運用者を特定せず、記録されなかった、またはアンカーされなかった事象を取り戻すこともありません。"
+   },
+   "sources": [
+    {
+     "id": "perplexity",
+     "label": "Perplexity — How Perplexity defended against an autonomous AI attacker (2 December 2026)",
+     "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+     "kind": "primary"
+    },
+    {
+     "id": "helpnet",
+     "label": "Help Net Security — AI agent that failed to breach Perplexity compromised two other companies (Sinisa Markovic, 3 December 2026)",
+     "url": "https://www.helpnetsecurity.com/2026/12/03/perplexity-autonomous-ai-agent-attack/",
+     "kind": "secondary"
+    }
+   ],
+   "references_without_url": [
+    "Statements by the two affected companies; they are not named and none was found by VSO",
+    "BleepingComputer's report on the disclosure; could not be retrieved by VSO"
    ],
    "corrections": []
   }
