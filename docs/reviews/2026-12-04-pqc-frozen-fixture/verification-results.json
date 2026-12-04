@@ -1,0 +1,216 @@
+{
+  "checked_utc": "2026-12-04T09:20:27.645360+00:00",
+  "rules": "https://www.ietf.org/archive/id/draft-jones-scitt-pqc-migration-01.txt",
+  "archive_sha256": "85ec4f67c935db28dcf73f31610e3fb1c35d755f0510f234cd3de99873a2871c",
+  "previous_saved_manifest_sha256": "d64a6927094872c5e7a7c3b89bc14fad0153383a57352dbb98c925f040962165",
+  "previous_outputs_unchanged": true,
+  "openssl": {
+    "command": [
+      "openssl",
+      "version"
+    ],
+    "returncode": 0,
+    "stdout": "OpenSSL 4.0.3 29 Sep 2026 (Library: OpenSSL 4.0.3 29 Sep 2026)",
+    "stderr": ""
+  },
+  "provider": "default",
+  "bundle_manifest": [
+    {
+      "file": "check.py",
+      "sha256": "7f72490b69a6506ea4566a7f27d4b83e72486f3181b5678f5d9af2a6d7befd1a",
+      "match": true
+    },
+    {
+      "file": "observed.txt",
+      "sha256": "058595594e00201a2efdf562a9e92b41808f76abfd3870bc6a66400cb3b5064f",
+      "match": true
+    },
+    {
+      "file": "legacy.pem",
+      "sha256": "a8f54e754e00f44d2c2c6581eba86480b5b6ef3139cbaa0729cd6cd2f0f664f3",
+      "match": true
+    },
+    {
+      "file": "pq.pem",
+      "sha256": "34ea6a26f1135587f360be14db11a93155529fcbefc3541ac1f9a89907a3d775",
+      "match": true
+    },
+    {
+      "file": "legacy.sig",
+      "sha256": "c6eee081f30476ab2e03cb896e4b504a0f78fb4187ab5b6f2c730e0c55144c37",
+      "match": true
+    },
+    {
+      "file": "pq.sig",
+      "sha256": "88a040da909d7951c1462c06f6f6e7922078fdaab4fa8f8625f3f69a78156770",
+      "match": true
+    },
+    {
+      "file": "legacy.cbor",
+      "sha256": "5c5b2da0a95ee190415a1f9ea34b5ce2e086b368d4eaa5f31bf39acbe2ff2ed9",
+      "match": true
+    },
+    {
+      "file": "pq.cbor",
+      "sha256": "ee07e15f98fac394fd87676393ff971b2acf9a1ded0fd29c3dfc7df0177b25d5",
+      "match": true
+    }
+  ],
+  "author_check_py_executed": false,
+  "earlier_xml_used_as_rules": false,
+  "algorithms": {
+    "ed25519": {
+      "public_key_algorithm": "ED25519",
+      "signing_input_sha256": "7724acc7cde3b83b2217465a33d4b34805215ebc85b24426d44ba65a615ea031",
+      "public_key_file_sha256": "a8f54e754e00f44d2c2c6581eba86480b5b6ef3139cbaa0729cd6cd2f0f664f3",
+      "signature_length_bytes": 64,
+      "signature_verification": {
+        "result": "PASS",
+        "command": [
+          "openssl",
+          "pkeyutl",
+          "-verify",
+          "-provider",
+          "default",
+          "-pubin",
+          "-rawin",
+          "-inkey",
+          "bundle/pqc/legacy.pem",
+          "-in",
+          "../pqc-encoding-check-2026-12-04/generated/ed25519-sig-structure.bin",
+          "-sigfile",
+          "bundle/pqc/legacy.sig"
+        ],
+        "returncode": 0,
+        "stdout": "Signature Verified Successfully",
+        "stderr": ""
+      },
+      "negative_control": {
+        "result": "REJECTED",
+        "changed_offset_zero_based": 131,
+        "original_byte": 125,
+        "mutated_byte": 124,
+        "command": [
+          "openssl",
+          "pkeyutl",
+          "-verify",
+          "-provider",
+          "default",
+          "-pubin",
+          "-rawin",
+          "-inkey",
+          "bundle/pqc/legacy.pem",
+          "-in",
+          "negative-controls/ed25519-last-bit-flipped.bin",
+          "-sigfile",
+          "bundle/pqc/legacy.sig"
+        ],
+        "returncode": 1,
+        "stdout": "Signature Verification Failure",
+        "stderr": "00D3540B02000000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ED25519 digest_verify:"
+      },
+      "envelope": {
+        "result": "MATCH",
+        "length_bytes": 188,
+        "sha256": "5c5b2da0a95ee190415a1f9ea34b5ce2e086b368d4eaa5f31bf39acbe2ff2ed9",
+        "tag": 18,
+        "array_elements": 4,
+        "unprotected_map_empty": true,
+        "minimal_definite_lengths": true,
+        "no_trailing_bytes": true,
+        "component_content_offsets_zero_based": {
+          "protected": 3,
+          "payload": 9,
+          "signature": 124
+        },
+        "embedded_protected_hex": "a10132",
+        "protected_matches_saved_profile_bytes": true,
+        "payload_matches_saved_payload": true,
+        "signature_matches_standalone_fixture": true,
+        "complete_envelope_byte_for_byte_match": true,
+        "first_difference": null
+      }
+    },
+    "mldsa87": {
+      "public_key_algorithm": "ML-DSA-87",
+      "signing_input_sha256": "b530337af1150c63882df6b15b6535a95406bec900f9c01750fce958f3196409",
+      "public_key_file_sha256": "34ea6a26f1135587f360be14db11a93155529fcbefc3541ac1f9a89907a3d775",
+      "signature_length_bytes": 4627,
+      "signature_verification": {
+        "result": "PASS",
+        "command": [
+          "openssl",
+          "pkeyutl",
+          "-verify",
+          "-provider",
+          "default",
+          "-pubin",
+          "-rawin",
+          "-inkey",
+          "bundle/pqc/pq.pem",
+          "-in",
+          "../pqc-encoding-check-2026-12-04/generated/mldsa87-sig-structure.bin",
+          "-sigfile",
+          "bundle/pqc/pq.sig",
+          "-pkeyopt",
+          "message-encoding:1",
+          "-pkeyopt",
+          "context-string:"
+        ],
+        "returncode": 0,
+        "stdout": "Signature Verified Successfully",
+        "stderr": ""
+      },
+      "negative_control": {
+        "result": "REJECTED",
+        "changed_offset_zero_based": 132,
+        "original_byte": 125,
+        "mutated_byte": 124,
+        "command": [
+          "openssl",
+          "pkeyutl",
+          "-verify",
+          "-provider",
+          "default",
+          "-pubin",
+          "-rawin",
+          "-inkey",
+          "bundle/pqc/pq.pem",
+          "-in",
+          "negative-controls/mldsa87-last-bit-flipped.bin",
+          "-sigfile",
+          "bundle/pqc/pq.sig",
+          "-pkeyopt",
+          "message-encoding:1",
+          "-pkeyopt",
+          "context-string:"
+        ],
+        "returncode": 1,
+        "stdout": "Signature Verification Failure",
+        "stderr": "00D3540B02000000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:570:ML-DSA-87 digest_verify:"
+      },
+      "envelope": {
+        "result": "MATCH",
+        "length_bytes": 4753,
+        "sha256": "ee07e15f98fac394fd87676393ff971b2acf9a1ded0fd29c3dfc7df0177b25d5",
+        "tag": 18,
+        "array_elements": 4,
+        "unprotected_map_empty": true,
+        "minimal_definite_lengths": true,
+        "no_trailing_bytes": true,
+        "component_content_offsets_zero_based": {
+          "protected": 3,
+          "payload": 10,
+          "signature": 126
+        },
+        "embedded_protected_hex": "a1013831",
+        "protected_matches_saved_profile_bytes": true,
+        "payload_matches_saved_payload": true,
+        "signature_matches_standalone_fixture": true,
+        "complete_envelope_byte_for_byte_match": true,
+        "first_difference": null
+      }
+    }
+  },
+  "scope": "Frozen synthetic signatures, input mutation control and exact envelope/component agreement only; no signer authority, SCITT receipts, production or general implementation conformance assessment."
+}
