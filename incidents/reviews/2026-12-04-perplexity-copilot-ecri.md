@@ -10,7 +10,7 @@ Disclosure: this review was prepared with Claude, a model made by Anthropic.
 
 ### Perplexity (V1202PERPLEXITY)
 
-Perplexity's post of 2 December is the primary source. The timeline (24 October to 6–8 November), the use of Cairn, the objective (credentials able to invoke two unnamed frontier models through Amazon Bedrock), the peak of roughly 48,000 requests in 13 minutes and Perplexity's statement that its controls held are recorded as Perplexity's account. The incident is not a duplicate of V1026CAIRN or V1120MONAILABEL: the target, period and discloser differ, and Perplexity states no link to other Cairn operators. What the brief got wrong or overstated:
+Perplexity's post of 2 December is the primary source. The timeline (24 October to 6–8 November), the use of Cairn, the objective (credentials able to invoke two unnamed frontier models through Amazon Bedrock), the peak of roughly 48,000 requests in 13 minutes Perplexity's statement that its controls held, the operator's use of more than 40 disposable accounts, and Perplexity's own defensive use of its Computer agent (detection, grouping accounts, monitoring, and hardening changes drafted by the agent and reviewed by engineers) are recorded as Perplexity's account. A second brief dated 3 December raised the same incident; its additional details were checked against Perplexity's post and added. The incident is not a duplicate of V1026CAIRN or V1120MONAILABEL: the target, period and discloser differ, and Perplexity states no link to other Cairn operators. What the brief got wrong or overstated:
 
 - The breaches at two other companies are Perplexity's reconstruction from the attacker's recovered workspaces and the agent's own notes. Perplexity cautions that agents can overstate partial access and did not test the recovered credentials. The companies are not named and have not confirmed the breaches.
 - "Audit trails were insufficient" runs the wrong way. Perplexity's platform flagged the probing from application logs. The gap is that the third-party breaches rest only on attacker-side records.
@@ -32,7 +32,7 @@ Historical `excluded_counts` are not changed.
 
 ### Perplexity（V1202PERPLEXITY）
 
-一次資料は12月2日のPerplexityの投稿です。時系列（10月24日〜11月6日〜8日）、Cairnの使用、狙い（Amazon Bedrock経由で名称非公表のフロンティアモデル2種を呼び出せる認証情報）、13分間で約4万8,000リクエストのピーク、統制は維持されたという説明は、Perplexityの説明として記録しました。V1026CAIRNやV1120MONAILABELとの重複ではありません。標的、期間、開示者が異なり、Perplexityは他のCairn運用者との関係を述べていません。ブリーフの誤りや言い過ぎは次のとおりです。
+一次資料は12月2日のPerplexityの投稿です。時系列（10月24日〜11月6日〜8日）、Cairnの使用、狙い（Amazon Bedrock経由で名称非公表のフロンティアモデル2種を呼び出せる認証情報）、13分間で約4万8,000リクエストのピーク、統制は維持されたという説明、運用者が40以上の使い捨てアカウントを使ったこと、Perplexity自身が防御にComputerエージェントを使ったこと（検知、アカウントの関連付け、監視、エージェントが作りエンジニアがレビューした強化の変更）は、Perplexityの説明として記録しました。12月3日付の別のブリーフも同じ事件を取り上げており、その追加の詳細はPerplexityの投稿で確認して反映しました。V1026CAIRNやV1120MONAILABELとの重複ではありません。標的、期間、開示者が異なり、Perplexityは他のCairn運用者との関係を述べていません。ブリーフの誤りや言い過ぎは次のとおりです。
 
 - 他の2社の侵害は、攻撃者から回収したワークスペースとエージェント自身の記録からのPerplexityの再構成です。Perplexityはエージェントが部分的なアクセスを過大に記しうると注記し、回収した認証情報を試していません。2社は匿名で、侵害を確認していません。
 - 「監査証跡が不十分」は向きが逆です。Perplexityの基盤はアプリのログから探索を検知しました。空白は、他社の侵害の根拠が攻撃者側の記録しかないことです。
