@@ -1,0 +1,32 @@
+{
+  "id": "post-030",
+  "title": "OpenTelemetryのトレースと監査証拠をつなぐ：Trace IDで分かること・分からないこと",
+  "slug": "opentelemetry-audit-evidence",
+  "cluster": "実装者向けの入力・署名・相互運用",
+  "intent": "OpenTelemetry 監査ログ Trace ID",
+  "description": "OpenTelemetryのTrace IDと証拠IDを対応付ける合成例を紹介。相関、サンプリング、信頼境界、暗号検証、秘密情報の扱いを分けて考えます。",
+  "body_html": "<p>AIエージェントがAPIを呼んだ経路を追うために、OpenTelemetryのトレースは役立ちます。しかし、同じTrace IDのログが見つかったことと、その記録が署名され、必要な操作を全部含んでいることは別です。既存の監視を捨てずに証拠検証へつなぐなら、識別子の役割を分けるところから始めます。</p>\n<h2>Trace IDは相関の手がかり</h2>\n<p><a href=\"https://opentelemetry.io/docs/concepts/context-propagation/\">OpenTelemetryのコンテキスト伝播</a>は、複数のサービスにまたがるシグナルを関連付ける仕組みです。ログにTrace IDやSpan IDがあれば、同じ処理のどこで遅延や失敗が起きたかを調べやすくなります。ここで関連付いたという事実だけから、利用者の権限や記録の真正性が証明されたとは考えません。</p>\n<table><caption>合成のツール実行と証拠の対応</caption><thead><tr><th>識別子</th><th>対象</th><th>確認したい関係</th></tr></thead><tbody><tr><td>Trace ID T</td><td>一連の分散処理</td><td>どのサービスを通ったか</td></tr><tr><td>Span ID S1</td><td>API送信区間</td><td>要求ID Rとの対応</td></tr><tr><td>Evidence ID E1</td><td>保存した事前記録</td><td>主体・引数・承認との結合</td></tr><tr><td>Evidence ID E2</td><td>受領した結果記録</td><td>RとE1への参照</td></tr><tr><td>Policy ID P</td><td>評価時の条件</td><td>必須証拠の定義</td></tr></tbody></table>\n<p>これはVSOの設計例です。Trace IDをそのまま証拠IDに置き換えるのでなく、「どのトレースのどの操作が、どの保存物に対応するか」を明示します。証拠ファイルのハッシュと保存先、生成者、検証結果は別に記録します。</p>\n<h2>同じIDでも、別の信頼境界をまたぐ</h2>\n<p>外部サービスから受け取るトレースヘッダーは、相手が設定した入力です。内部の信頼された実行者IDとして利用しないようにします。必要なら外部の相関IDと内部の処理IDを分け、対応関係を記録します。どの境界でIDを再生成したかが分かれば、後から関連付ける際の根拠も説明できます。</p>\n<p><a href=\"https://www.w3.org/TR/trace-context/#privacy-considerations\">W3C Trace Contextのプライバシーに関する節</a>は、traceparentやtracestateへ個人を識別できる情報や機微情報を入れないことを定めています。口座番号やAPIキーを相関しやすいからという理由で埋め込まないことが大切です。別の管理された対応表を使う場合も、閲覧権限と保持期間を決めます。</p>\n<h2>サンプリングされたトレースから全量を推定しない</h2>\n<p>観測基盤では、負荷や費用のためにトレースを間引くことがあります。また、エクスポーターやコレクターの障害で送信されない場合もあります。トレースが見つからないときは、「操作がなかった」「記録されたが送られなかった」「サンプルに選ばれなかった」を区別できる情報が必要です。</p>\n<p>合成試験では、正常な全記録、意図したサンプリング、コレクター停止、エクスポート失敗の四条件を作ります。アプリケーション側の要求件数と、観測基盤へ到着した件数、証拠として保存した件数を別々に数えます。監視ダッシュボードの件数だけを、期待する証拠の全量として採用しません。</p>\n<h2>接続を小さく試す手順</h2>\n<ol><li>一種類の模擬API操作だけを選び、要求IDを発行する。</li><li>事前記録と結果記録へ要求IDを入れ、トレースと対応付ける。</li><li>保存したバイト列を、合意した検証方法で別途確認する。</li><li>トレース欠落・証拠欠落を一つずつ作り、判定の差を見る。</li><li>必要な証拠の全量を、どの記録元から判断したか報告する。</li></ol>\n<p>このとき、OpenTelemetryの導入がVAPへの完全適合を意味するわけではありません。特定のトレース形式を研究用アダプターへ変換したなら、その変換規則と未対応フィールドを残します。元ログは保持し、変換後だけを原本として扱わないようにします。</p>\n<h2>監視と証拠の二つの結果を並べる</h2>\n<p>運用者には「どこで失敗したか」を示すトレースが必要で、評価者には「何を根拠にどの要件を確認したか」を示す証拠が必要です。両者は補完できますが、同じ成功表示へまとめる必要はありません。相関ができた範囲、署名などを検証した範囲、未観測・未提出の範囲を分ければ、既存の監視投資を生かしながら、説明可能な提出物を作れます。</p>",
+  "sources": [
+    {
+      "title": "OpenTelemetry — Context propagation",
+      "url": "https://opentelemetry.io/docs/concepts/context-propagation/"
+    },
+    {
+      "title": "W3C Trace Context — Privacy Considerations",
+      "url": "https://www.w3.org/TR/trace-context/#privacy-considerations"
+    }
+  ],
+  "related": [
+    {
+      "label": "AI監査ログの実務ガイド",
+      "url": "/guides/ai-audit-trail/ja/"
+    },
+    {
+      "label": "AIエージェントの監査ログ",
+      "url": "/guides/ai-agent-audit-log/ja/"
+    }
+  ],
+  "cover_alt": "「OpenTelemetryのトレースと監査証拠をつなぐ：Trace IDで分かること・分からないこと」のアイキャッチ。確認・不一致・不明を分けたマス目を描いた概念図。",
+  "cover_file": "cover.webp",
+  "reviewed_at": "2026-12-04"
+}
