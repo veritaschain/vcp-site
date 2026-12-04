@@ -1,0 +1,32 @@
+{
+  "id": "post-021",
+  "title": "JSONのtrueと1を同じ扱いにしない：証拠チェッカーの型テスト例",
+  "slug": "json-boolean-integer-boundaries",
+  "cluster": "実装者向けの入力・署名・相互運用",
+  "intent": "JSON 真偽値 数値 検証",
+  "description": "JSONのtrue・1・1.0・文字列を使った合成例で、証拠チェッカーの型検査、値比較、構造化された失敗出力を確認する方法を解説します。",
+  "body_html": "<p>証拠の件数を検査するとき、期待値が <code>1</code> で、提出された値が <code>true</code> だったら、同じものとして受け入れてよいでしょうか。プログラミング言語によっては等価比較が成立します。しかし、件数として合意した整数と、真偽を表す値は別です。値の比較だけを先に行うと、入力契約に反した証拠を通す可能性があります。</p>\n<p>この記事は、VSOが提案する小さな入力テストの設計例です。現行VCPの数値型を変更するものでも、特定の研究チェッカーが以下の全ケースを実装済みとするものでもありません。</p>\n<h2>値より先に、受け付ける型を決める</h2>\n<p><a href=\"https://www.rfc-editor.org/rfc/rfc8259.html\">RFC 8259</a>は、JSONの数値、文字列、真偽値を別の値として定義しています。一方、JSONの数値には、整数専用の字句型があるわけではありません。受信した <code>1</code> と <code>1.0</code> をどう扱うかは、JSONの解析後の型だけでなく、アプリケーションの契約で決める必要があります。</p>\n<p>ここでは合成の <code>event_count</code> に「0以上、上限100、真偽値と文字列は不可、指数表記や小数点を使わない整数トークン」という厳しい実験条件を置きます。これは説明用の選択です。数学的に整数なら小数表記も認める契約なら、<code>1.0</code>の期待結果は変わります。</p>\n<table><caption>合成の件数フィールドの受け入れ表</caption><thead><tr><th>JSON入力</th><th>この実験での扱い</th><th>確認する境界</th></tr></thead><tbody><tr><td><code>1</code></td><td>受理</td><td>整数トークン・範囲内</td></tr><tr><td><code>true</code></td><td>拒否</td><td>数値への暗黙変換をしない</td></tr><tr><td><code>1.0</code></td><td>拒否</td><td>整数値と字句表現を混同しない</td></tr><tr><td><code>\"1\"</code></td><td>拒否</td><td>文字列の自動変換をしない</td></tr><tr><td><code>-1</code>、<code>101</code></td><td>拒否</td><td>下限・上限</td></tr><tr><td><code>null</code>、欠落</td><td>別々の理由で拒否</td><td>空値と未提出を区別</td></tr></tbody></table>\n<h2>Pythonの短い再現から、受信経路全体へ</h2>\n<p>Pythonでは <code>True == 1</code> が真になり、<code>isinstance(True, int)</code> も真になります。整数だけを受け付ける判定なら、例えば <code>type(value) is int</code> を確認してから範囲を調べます。ただし、これは解析後の型を検査する一部分です。元の <code>1.0</code> の字句まで保存して検査する必要がある契約では、パーサーの設定や元トークンの保持も必要になります。</p>\n<pre><code># 合成データの解析後チェック。VCPの規範コードではない。\ndef check_count(value):\n    if type(value) is not int:\n        return {\"status\": \"FAIL\", \"reason\": \"count_type\"}\n    if not 0 &lt;= value &lt;= 100:\n        return {\"status\": \"FAIL\", \"reason\": \"count_range\"}\n    return {\"status\": \"PASS\", \"reason\": \"count_in_range\"}\n</code></pre>\n<p>テストでは関数へ直接値を渡すだけでなく、JSONファイルを読む入口から実行します。APIゲートウェイ、スキーマバリデーター、デシリアライザーが、先に文字列を数値へ変えていないかを見ます。入力時点の型が消えてから検査しても、元の契約違反は見つけられません。</p>\n<h2>例外終了と、内容の不一致を分けて試す</h2>\n<p>配列やオブジェクトも投入し、未処理例外でプロセスが落ちないことを確認します。失敗のレポートにはフィールド位置、実際の型、理由コードを残し、秘密値を含む原文全体は出力しません。型の失敗があった場合でも、別の検証項目まで「成功」に丸めないようにします。署名検査を実行しなかったなら、その項目は未実行と表示します。</p>\n<p>さらに、入力の <code>signature_valid: true</code> を署名の成功根拠として使っていないかも確認します。型が正しい真偽値でも、その意味が「提出者の自己申告」なら、実際の署名検証結果とは別です。型検査の成功は、暗号学的検証の代わりになりません。</p>\n<h2>レビューで残す三つの記録</h2>\n<ol><li>受け付けるJSON表現と、その理由を入力契約へ明記する。</li><li>元の入力バイト列、パーサーと設定、期待する理由コードを合成ケースに保存する。</li><li>API入口と内部関数の両方で実行し、差が出た場所を記録する。</li></ol>\n<p>VSOの設計上の提案は、「数が合った」より前に「何という型と意味で受け取ったか」を確定することです。入力が拒否されたという結果と、記録された行動が不正だったという結論も分けます。この小さな境界テストは、件数の照合で誤合格を作らないための確認材料になります。</p>",
+  "sources": [
+    {
+      "title": "RFC 8259 — JSON Data Interchange Format",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+    },
+    {
+      "title": "Python 組み込み型 — Boolean Type",
+      "url": "https://docs.python.org/3/library/stdtypes.html#boolean-type-bool"
+    }
+  ],
+  "related": [
+    {
+      "label": "証拠検証と再現キットの選び方",
+      "url": "/research/evidence-verification/ja/"
+    },
+    {
+      "label": "VCPの整合性・数値表現の研究",
+      "url": "/research/vcp-integrity/ja/"
+    }
+  ],
+  "cover_alt": "「JSONのtrueと1を同じ扱いにしない：証拠チェッカーの型テスト例」のアイキャッチ。確認・不一致・不明を分けたマス目を描いた概念図。",
+  "cover_file": "cover.webp",
+  "reviewed_at": "2026-12-04"
+}

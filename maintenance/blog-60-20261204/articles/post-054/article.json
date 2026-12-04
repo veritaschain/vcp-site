@@ -1,0 +1,36 @@
+{
+  "id": "post-054",
+  "title": "Pythonの再現環境を記録する：バージョン番号だけで足りない理由",
+  "slug": "python-reproduction-environment-record",
+  "cluster": "試験・研究成果の評価と公開",
+  "intent": "Python 再現環境 依存関係 記録",
+  "description": "Pythonの版だけでは実行環境を再現できません。OS・依存パッケージ・入力・コマンド・終了状態を、秘密情報を含めずに記録する環境票を示します。",
+  "body_html": "<p>「Pythonのバージョンは同じです」という報告だけでは、結果の違いを切り分けられないことがあります。OS、CPU、依存ライブラリ、入力ファイル、作業ディレクトリが違うかもしれません。再現に向けて最初に作るべきものは、巨大な環境ダンプではなく、実行に関係する差を読める一枚の環境票です。</p>\n<h2>環境票は入力・実行器・結果を混ぜない</h2>\n<table><thead><tr><th>欄</th><th>記録すること</th><th>避けたい書き方</th></tr></thead><tbody><tr><td>ソース</td><td>リポジトリ、コミット、未コミット変更の有無</td><td>「最新版」だけ</td></tr><tr><td>実行器</td><td>Python実装名・版、OS・アーキテクチャ</td><td>「Pythonあり」だけ</td></tr><tr><td>依存</td><td>直接・間接依存の版、ロックファイルのハッシュ</td><td>主なライブラリだけ</td></tr><tr><td>入力</td><td>ファイルID・サイズ・ハッシュ、設定と信頼情報の版</td><td>同名だから同じ入力と判断</td></tr><tr><td>実行</td><td>作業場所、コマンド、開始・終了時刻、制限</td><td>記憶に基づく概略</td></tr><tr><td>結果</td><td>標準出力・標準エラー・終了コード</td><td>成功画面の一部分だけ</td></tr></tbody></table>\n<p>実行者やホスト名を公開する必要がない場合、内部の管理IDと公開用の表記を分けます。環境変数をすべて出力すると、APIキーや認証情報が混ざり得ます。必要な変数名と非機密の値だけを選び、秘密値の有無や設定方法は値そのものと別に記録します。</p>\n<h2>依存の固定には段階がある</h2>\n<p><a href=\"https://pip.pypa.io/en/stable/topics/repeatable-installs/\">pipの公式文書</a>は、パッケージ版の固定、ハッシュを使う確認など、再現可能なインストールに向けた段階を説明しています。版を列挙しただけで、取得したファイルの同一性やOS依存の差までなくなったと扱わないことが大切です。</p>\n<p>次のコマンドは、管理下の作業用環境で情報を記録する例です。既存プロジェクトのインストール手順を置き換える指示ではありません。出力ファイルにも内部パスや取得先が含まれ得るため、外部へ渡す前に内容を確認します。</p>\n<pre><code>python --version\npython -m pip --version\npython -m pip freeze\npython -m pip check</code></pre>\n<p>依存一覧の取得に成功しても、本体の試験を実行したことにはなりません。インストールの検査、本体の起動、各ケースの判定は、それぞれ別に結果を保存します。</p>\n<h2>同じ入力なのに違う場合の調査順</h2>\n<ol><li>入力ファイルのバイト列とハッシュが一致しているか。</li><li>コマンドが同じモード・同じ設定・同じ信頼ファイルを読んでいるか。</li><li>Pythonと依存の版、OS、利用した実行器が一致しているか。</li><li>時刻、ロケール、パス、外部サービスなど、結果に影響する条件が残っていないか。</li><li>比較しているものが判定結果なのか、時刻を含むレポート全体なのか。</li></ol>\n<p><a href=\"https://reproducible-builds.org/docs/definition/\">Reproducible Buildsの定義</a>が扱うビルド成果物のバイト一致と、研究実験での判定一致は、確認対象が異なります。実行時刻が違うレポートの全ハッシュが異なることだけで、判定の再現に失敗したとは言えません。一方、どの差でも許容してよいわけではなく、比較するフィールドと許容差は事前に決めます。</p>\n<h2>環境差分も成果として残す</h2>\n<p>使い捨ての新しい環境で依存を導入できなかったなら、「実行不能」として停止位置を報告します。期待値や入力条件を変えて成功に見せません。代替環境で試す場合は新しい実行記録にし、最初の失敗を残します。VSOが環境の設定を代行したなら、その支援も環境票の一部です。記録同士が整合していても、ホストや実行者の真正性が自動的に証明されたわけではありません。</p>",
+  "sources": [
+    {
+      "title": "pip：Repeatable Installs",
+      "url": "https://pip.pypa.io/en/stable/topics/repeatable-installs/"
+    },
+    {
+      "title": "Reproducible Builds：定義",
+      "url": "https://reproducible-builds.org/docs/definition/"
+    },
+    {
+      "title": "VSO：独立再現ガイド",
+      "url": "https://veritaschain.org/research/independent-reproduction/ja/"
+    }
+  ],
+  "related": [
+    {
+      "label": "関連するVSOの実務資料",
+      "url": "/research/independent-reproduction/ja/"
+    },
+    {
+      "label": "検証できること・できないこと",
+      "url": "/vap/limits/ja/"
+    }
+  ],
+  "cover_alt": "「Pythonの再現環境を記録する：バージョン番号だけで足りない理由」のアイキャッチ。チェック項目と確認マークを描いた概念図。",
+  "cover_file": "cover.webp",
+  "reviewed_at": "2026-12-04"
+}

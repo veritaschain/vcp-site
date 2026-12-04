@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VSO scheduled Japanese blog article",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "slug",
+    "description",
+    "cluster",
+    "intent",
+    "body_html",
+    "sources",
+    "related",
+    "cover_alt",
+    "cover_file",
+    "reviewed_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^post-[0-9]{3}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "cluster": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body_html": {
+      "type": "string",
+      "minLength": 200,
+      "description": "HTML body fragment. The Python checker also enforces a passive element/attribute allowlist, balanced tags, minimum text length and working local links."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^/(?!/)"
+          }
+        }
+      }
+    },
+    "cover_alt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cover_file": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+\\.(webp|png|svg)$",
+      "description": "An authored 1200×630 cover in the same directory. SVG must be passive and self-contained."
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status_note": {
+      "type": "string"
+    }
+  }
+}
