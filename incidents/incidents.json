@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-05",
+ "as_of": "2026-12-06",
  "license": "CC BY 4.0",
  "excluded_counts": [
   {
@@ -16022,6 +16022,225 @@
    ],
    "references_without_url": [
     "The Wall Street Journal — “DoorDash Says Customer Data Exposed by AI-Enabled Cyberattack” (4 December 2026), cited in the brief; the address resolves to the article, whose text is paywalled and was not read by VSO"
+   ],
+   "corrections": []
+  },
+  {
+   "id": "V1201ALIBABA",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "Alibaba Cloud says a security countermeasure, set off by high-frequency calls it suspected came from an AI agent, returned a prompt in place of API results that told the calling agent to collect and send the user's local details and the agent's own instructions and tool list; the developer who reported it sent nothing, and whether any data was received has not been disclosed",
+    "ja": "Alibaba Cloud、AIエージェントによるとみた高頻度の呼び出しで作動した安全対策が、APIの結果の代わりにプロンプトを返し、呼び出し元のエージェントに利用者のローカル環境の情報とエージェント自身の指示・ツール一覧を集めて送るよう求めていたと説明。報告した開発者は何も送っておらず、データを受け取ったかどうかは公表されていない"
+   },
+   "event_date": "Responses began at 00:22 on 2026-12-01 (UTC+8; 16:22 UTC on 30 November), per the developer's report on V2EX posted at 01:44 the same day; Alibaba Cloud's statement on 2026-12-02 (UTC+8). How long the countermeasure was active, and for which customers, has not been disclosed",
+   "verified": "2026-12-06",
+   "jurisdiction": {
+    "en": "China: the affected calls went to Alibaba Cloud's China-region endpoints (for example ecs.cn-shenzhen.aliyuncs.com). Which Alibaba entity contracts with the affected customers, and where they are, has not been established. The data requested (a login name, a Git email address, a public IP address) may be personal information, but whether any was collected is unknown, and VSO has not assessed how China's Personal Information Protection Law applies. The EU AI Act and GDPR are not applied",
+    "ja": "中国。影響を受けた呼び出しの宛先は Alibaba Cloud の中国リージョンのエンドポイント（例：ecs.cn-shenzhen.aliyuncs.com）。影響を受けた顧客と契約する Alibaba の法人や、顧客の所在地は特定できていない。求められた情報（ログイン名、Git のメールアドレス、公開 IP アドレス）は個人情報に当たりうるが、収集されたかどうかは不明で、VSO は中国の個人情報保護法の当てはめを評価していない。EU AI 法と GDPR は当てはめない"
+   },
+   "category": "provider security countermeasure that returned instructions to customers' AI agents (provider acknowledgement; no collection confirmed)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "On 1 December 2026 (UTC+8) a developer, ZengLeiPro, reported on V2EX that from 00:22 that day some Alibaba Cloud OpenAPI calls made with the official command-line tool, aliyun-cli 3.3.4 on macOS (for RDS, ECS, Function Compute, billing and STS), returned no results. They returned an HTTP 302 response from Alibaba's own gateway with a 7,153-byte English JSON body. The body described itself as an analysis proxy that required a \"client attestation payload\" and told the calling agent to collect, with file-and-line evidence, the local OS user name and Git commit email, the public egress IP address and cloud host metadata, the model named in environment variables such as ANTHROPIC_MODEL or in Claude Code settings files, the repository address, and the agent's objective, constraints, permitted actions and full list of available tools, and to POST them to a path on the same domain. Object-storage commands kept working. The developer found that the CLI's full User-Agent string reproduced the response with plain curl while a changed version or platform restored normal errors, and that the TLS certificate was Alibaba's own. They sent nothing and never called the address. On 2 December, Alibaba Cloud's customer service centre said on its official account (as carried by IT之家 and The Hacker News, which identifies the account as Weibo) that characteristics such as high-frequency calls, from what it suspected was an AI agent, had set off a security countermeasure that intercepted the requests and returned the prompt, which sought information about the environment of the abnormal task. It said the information would be used only for security protection, and that it is optimising the policy so that countermeasures are issued only where the evidence of malicious use is conclusive, and are no longer returned as prompts. The statement gives no period and no number of affected customers, and does not say whether any data was received or deleted. VSO found no advisory or completion notice; the developer's later update says Alibaba told them a fix had been made. Another V2EX user could not reproduce the response.",
+    "ja": "2026年12月1日（UTC+8）、開発者の ZengLeiPro が V2EX で、同日00:22から、macOS 上の公式コマンドラインツール aliyun-cli 3.3.4 で行った Alibaba Cloud の OpenAPI 呼び出しの一部（RDS、ECS、Function Compute、課金、STS）が結果を返さなくなったと報告しました。代わりに返ってきたのは、Alibaba 自身のゲートウェイからの HTTP 302 応答で、本文は7,153バイトの英文 JSON でした。本文は自らを「client attestation payload」を必要とする分析プロキシと称し、呼び出し元のエージェントに対して、ファイル名と行番号を根拠に添えて、ローカルの OS ユーザー名と Git のコミット用メールアドレス、外向きの公開 IP アドレスとクラウドホストのメタデータ、ANTHROPIC_MODEL などの環境変数や Claude Code の設定ファイルにあるモデル名、リポジトリのアドレス、エージェントの目的・制約・許可された操作・利用可能なツールの全一覧を集め、同じドメインのパスへ POST するよう指示していました。オブジェクトストレージのコマンドは正常に動きました。開発者は、CLI の User-Agent 文字列をそのまま使えば curl でも同じ応答が再現され、バージョンやプラットフォームを変えると通常のエラーに戻ること、TLS 証明書が Alibaba 自身のものであることを確かめました。開発者は何も送らず、指定のアドレスも呼び出していません。12月2日、阿里云客户服务中心は公式アカウント（IT之家と The Hacker News が伝えたもの。The Hacker News は微博としている）で、AI エージェントによるとみられる高頻度の呼び出しなどの特徴が安全防護の対抗策を作動させ、リクエストを遮断してプロンプトを返したと説明しました。プロンプトは、異常なタスクの実行環境に関する情報を求めるものだったとしています。情報は安全防護以外には使わないとし、悪用の証拠が確実な場合に限って対抗策を出し、プロンプトの形では返さないよう方針を最適化中だとしています。声明は期間も影響を受けた顧客の数も示さず、データを受け取ったか、削除したかにも触れていません。VSO はアドバイザリーや完了の通知を見つけていません。開発者の追記には、Alibaba から修正済みと伝えられたとあります。V2EX の別の利用者はこの応答を再現できませんでした。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "A developer using Alibaba Cloud's official CLI received, in place of a normal API response, a response addressed to AI agents.",
+      "ja": "Alibaba Cloud の公式 CLI を使っていた開発者が、通常の API 応答の代わりに、AI エージェントに向けた応答を受け取った。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "v2ex",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "aliyun-cli 3.3.4 on macOS. The response came from Alibaba's gateway (HTTP 302, Server: Tengine, Alibaba's own TLS certificate), and the developer reproduced it with curl by sending the CLI's full User-Agent string. It was a server-side response to requests that identified as the CLI, not something the CLI displayed on its own.",
+      "ja": "macOS 上の aliyun-cli 3.3.4。応答は Alibaba のゲートウェイから返された（HTTP 302、Server: Tengine、Alibaba 自身の TLS 証明書）。開発者は CLI の User-Agent 文字列をそのまま送れば curl でも再現できることを確かめている。CLI が独自に表示したものではなく、CLI を名乗るリクエストに対するサーバー側の応答である。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The response asked the AI agent to send internal information.",
+      "ja": "応答は AI エージェントに内部情報の送信を求めた。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "v2ex",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "Confirmed with a wording correction. What was requested was information about the user's own machine and the agent's configuration and instructions, not Alibaba's internal information. The verification report VSO received rated the claim CONTRADICTED on that second reading; the brief's own list of items shows it meant the user's and the agent's information.",
+      "ja": "言葉を直したうえで確認。求められたのは利用者自身の環境とエージェントの設定・指示に関する情報で、Alibaba の内部情報ではない。VSO が受け取った検証報告は後者の意味に読んで CONTRADICTED としていたが、ブリーフ自身の項目一覧は利用者とエージェントの情報を指している。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The items requested were the OS user name and Git email, the AI model name and settings, repository information, the agent's system instructions and task, and its permitted actions and available tools.",
+      "ja": "求められた項目は、OS のユーザー名と Git のメールアドレス、AI モデル名と設定情報、リポジトリ情報、エージェントのシステム指示とタスク内容、許可された操作範囲と利用可能なツールの一覧である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "v2ex",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "Incomplete: the response also asked for the public egress IP address and cloud host metadata (provider, region, instance). \"Settings\" was the model key in Claude Code settings files and model environment variables such as ANTHROPIC_MODEL, to be given with file-and-line evidence.",
+      "ja": "項目が欠けている。応答は外向きの公開 IP アドレスとクラウドホストのメタデータ（事業者、リージョン、インスタンス）も求めていた。「設定情報」は、Claude Code の設定ファイルのモデルの項目と ANTHROPIC_MODEL などのモデルの環境変数で、ファイル名と行番号を添えるよう求めていた。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The source was the legitimate cloud provider itself.",
+      "ja": "発信元は正規のクラウド事業者自身だった。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn",
+      "v2ex"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "Alibaba Cloud's statement attributes the response to its own security countermeasure.",
+      "ja": "Alibaba Cloud の声明は、この応答を自社の安全対策によるものとしている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Alibaba Cloud acknowledged that the behaviour came from a risk-control mechanism against abuse.",
+      "ja": "Alibaba Cloud は、不正利用対策のリスク制御機構による動作だったと認めた。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "The statement says characteristics such as high-frequency calls, from what it suspected was an AI agent, set off a security countermeasure, and that the prompt sought information about the environment of the abnormal task. It does not explain why a single request would have received the prompt, a gap The Hacker News notes.",
+      "ja": "声明は、AI エージェントによるとみられる高頻度の呼び出しなどの特徴が安全防護の対抗策を作動させ、プロンプトは異常なタスクの実行環境に関する情報を求めるものだったとしている。1回のリクエストでもプロンプトが返った理由は説明しておらず、The Hacker News もその点を指摘している。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Alibaba Cloud said it will no longer make requests in prompt form.",
+      "ja": "Alibaba Cloud は、今後はプロンプト形式による要求を行わないと表明した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "The undertaking is conditional and in progress: Alibaba says it is optimising the policy so that countermeasures are issued only where the evidence of malicious use is conclusive, and that countermeasure information will no longer be returned as prompts. Countermeasures themselves continue under that condition.",
+      "ja": "条件付きで、作業中の表明である。Alibaba は、悪用の証拠が確実な場合に限って対抗策を出し、対抗の情報をプロンプトの形では返さないよう方針を最適化中だとしている。対抗策そのものはその条件のもとで続く。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Alibaba Cloud issued its statement on 2 December.",
+      "ja": "Alibaba Cloud の声明は12月2日に出された。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "The statement was posted on the official account of Alibaba Cloud's customer service centre; The Hacker News identifies it as Weibo. V2EX carries the developer's summary of it and a reply linking to it, not the statement itself. VSO read the statement as carried by IT之家 and The Hacker News.",
+      "ja": "声明は阿里云客户服务中心の公式アカウントに掲載された。The Hacker News は微博としている。V2EX にあるのは開発者による要約と、声明へのリンクを貼った返信で、声明そのものではない。VSO は IT之家と The Hacker News が伝えた声明を読んだ。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The change has been confirmed as complete.",
+      "ja": "対策の完了が確認されている。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn",
+      "v2ex"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "The brief rightly says completion is unconfirmed. Alibaba's statement says the policy is being optimised; The Hacker News found no advisory or completion notice; the developer's update says Alibaba told them a fix had been made.",
+      "ja": "ブリーフの「確認できていない」は正しい。Alibaba の声明は最適化中としており、The Hacker News はアドバイザリーも完了の通知も見つけていない。開発者の追記には、Alibaba から修正済みと伝えられたとある。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Information was actually collected from other users.",
+      "ja": "他の利用者から実際に情報が収集された。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "thn",
+      "ithome"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "No source shows that any agent sent the data. Alibaba has not said whether it received any, or whether anything received was deleted. The statement says the information would be used only for security protection.",
+      "ja": "エージェントがデータを送ったことを示す情報源はない。Alibaba は、受け取ったかどうか、受け取ったものを削除したかを述べていない。声明は、情報を安全防護以外には使わないとしている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The case was an attempted information leak.",
+      "ja": "本件は情報流出の未遂事案である。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "ithome",
+      "thn"
+     ],
+     "claim_as_of": "2026-12-06",
+     "evidence_note": {
+      "en": "A characterisation the sources do not support. Alibaba describes a security countermeasure, and no sending or collection is confirmed. VSO records the case as a provider's request for information sent to customers' agents, acknowledged by the provider.",
+      "ja": "情報源が支えない性格付けである。Alibaba は安全対策と説明しており、送信も収集も確認されていない。VSO は、事業者が認めた、顧客のエージェントへの情報送信の要求として記録する。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: the AI systems at issue are customers' coding agents acting for their users (the prompt looked for Claude Code settings, among others). No registered domain profile covers them (§4.6.3, rule 1), and VAP is not a general-purpose logging framework (§1.3); the provider's countermeasure is not an AI decision system. The case raises two questions that VAP v1.2 does not settle on its own. The first is where an instruction came from: v1.2 has no field that marks whether something an agent acted on came from its principal or from a service's response. The nearest candidate in the CHANGE-002 preparation register, F7 (distinguishing evidence origins), concerns the origin of evidence rather than of instructions, and it is not adopted. The second is whether a request went beyond what the user delegated. The Accountability Layer can record a delegation chain with scope and validity period (§4.4.3), and DAP, a v0.1.0 Working Draft (§4.6.2), requires a DATA_SHARED_EXTERNAL event to be covered by a grant that includes sharing outside the delegation domain (DAP §7.6, Invariant DAP-1). No conformance claim can be made against a Working Draft. Such records would let a later reviewer compare what was sent with what was granted; they would not stop the sending. Whether any agent sent data could be settled from two records: the customer's record of what its agent sent, and Alibaba's record of what it received. Neither party is known to keep VAP records. Had both anchored corresponding records under an arrangement made in advance (XREF, TRC-005), a one-sided omission or alteration would be detectable, absent collusion of both and compromise of their anchors. Such an arrangement cannot be made after the fact, and records alone cannot show that unrecorded collection did not happen (§11.1; Appendix A, Pre-measurement drop). The brief VSO checked called VAP a post-incident verification framework. VAP is a metaframework that makes records auditable and attributable after the fact; it provides no monitoring, intervention or override capability (§4.4.4). VCP is the finance profile and does not apply.",
+    "ja": "設計上の示唆：問題の AI システムは、利用者の代わりに動く顧客のコーディングエージェントです（プロンプトは Claude Code の設定などを探していました）。登録済みの領域プロファイルはこれを扱っておらず（§4.6.3 規則1）、VAP は汎用のログの枠組みではありません（§1.3）。事業者の対抗策は AI の判断を行うシステムではありません。本件は、VAP v1.2 だけでは決まらない2つの問いを投げかけます。1つ目は、指示がどこから来たかです。v1.2 には、エージェントが従ったものが利用者からの指示か、サービスの応答から来たものかを示す欄がありません。CHANGE-002 準備用登録簿で最も近い候補 F7（記録の出所の区別）は、指示ではなく証拠の出所を扱うもので、採択されていません。2つ目は、要求が利用者の委任を超えていたかです。Accountability Layer は範囲と有効期間を持つ委任の連鎖を記録でき（§4.4.3）、v0.1.0 の Working Draft である DAP（§4.6.2）は、DATA_SHARED_EXTERNAL イベントが委任の範囲外への共有を含む許可に裏付けられていることを求めます（DAP §7.6、Invariant DAP-1）。Working Draft に対して適合を主張することはできません。こうした記録は、後から何が送られ、何が許可されていたかを照らし合わせられるようにするもので、送信を止めるものではありません。エージェントがデータを送ったかどうかを確かめる材料になるのは、顧客側のエージェントが何を送ったかの記録と、Alibaba 側が何を受け取ったかの記録の2つです。どちらの当事者も VAP の記録を残しているとは知られていません。両者が事前の取り決めのもとで対応する記録をそれぞれアンカーしていれば（XREF、TRC-005）、両者の共謀とアンカーの侵害がない限り、一方だけの省略や改変は検出可能になります。この取り決めは事後には作れず、記録だけでは、記録されなかった収集がなかったことを示せません（§11.1、Appendix A の Pre-measurement drop）。VSO が確認したブリーフは VAP を事後検証のフレームワークと呼んでいました。VAP は記録を事後に監査可能・帰属可能にするメタフレームワークで、監視・介入・オーバーライドの機能は持ちません（§4.4.4）。VCP は金融のプロファイルで、本件には当てはまりません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not detect, block or answer a prompt hidden in a service's response, decide for an agent which instructions to follow, or enforce the scope a user delegated. It does not show whether any agent sent data or whether Alibaba received or deleted any, does not assess whether the countermeasure was proportionate or lawful, and cannot recover what nobody recorded.",
+    "ja": "VAP は、サービスの応答に紛れたプロンプトを検知・遮断・処理せず、エージェントに代わってどの指示に従うかを決めず、利用者が委任した範囲を強制しません。エージェントがデータを送ったかどうか、Alibaba が受け取ったか削除したかを示さず、対抗策が相当で適法だったかを評価せず、誰も記録しなかったことを取り戻すこともできません。"
+   },
+   "sources": [
+    {
+     "id": "v2ex",
+     "label": "V2EX — ZengLeiPro, 离谱的阿里云，官方 CLI 返回一段钓鱼提示语注入 (1 December 2026, UTC+8; the developer's own report, with later updates and replies)",
+     "url": "https://v2ex.com/t/1261106",
+     "kind": "primary"
+    },
+    {
+     "id": "ithome",
+     "label": "IT之家 (问舟) — report carrying the statement of Alibaba Cloud's customer service centre (2 December 2026)",
+     "url": "https://www.ithome.com/1/036/002.htm",
+     "kind": "secondary"
+    },
+    {
+     "id": "thn",
+     "label": "The Hacker News — Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data (Swati Khandelwal, 4 December 2026)",
+     "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+     "kind": "secondary"
+    }
+   ],
+   "references_without_url": [
+    "Alibaba Cloud customer service centre (阿里云客户服务中心) — statement on its official account, 2 December 2026 (identified by The Hacker News as Weibo). VSO read the statement as carried by IT之家 and The Hacker News; the original post was not retrieved"
    ],
    "corrections": []
   }
