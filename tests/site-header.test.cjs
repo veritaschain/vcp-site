@@ -98,3 +98,22 @@ test('Japanese language switch can point directly to EVIDECT', () => {
   assert.equal(urls.en, '/use-cases/security-research/');
   assert.equal(urls.ja, 'https://evidect.veritaschain.org/');
 });
+
+test('certification receipts link to the published file in each language', () => {
+  const paths = {
+    en: '/certified/thanks.html',
+    ja: '/ja/certified/thanks.html',
+    zh: '/zh/certified/thanks.html'
+  };
+  for (const currentPath of Object.values(paths)) {
+    location.pathname = currentPath;
+    const html = fs.readFileSync('.' + currentPath, 'utf8');
+    const header = html.match(/<vcp-header\b[^>]*>/)[0];
+    const attributes = new Map([...header.matchAll(/([\w-]+)="([^"]+)"/g)].map(m => [m[1], m[2]]));
+    const urls = Header.prototype.generateLangUrls.call({ getAttribute: key => attributes.get(key) });
+    for (const [language, target] of Object.entries(paths)) {
+      assert.equal(urls[language], target);
+      assert.ok(fs.existsSync('.' + target));
+    }
+  }
+});
