@@ -13,6 +13,7 @@ test('versioned header loads styles and motion at valid versioned URLs', () => {
       document: {
         currentScript: { src: `https://veritaschain.org/assets/js/vcp-header.js${query}` },
         getElementById: () => null,
+        scripts: [],
         createElement: () => ({}),
         head: { appendChild: element => assets.push(element) }
       },
@@ -25,6 +26,23 @@ test('versioned header loads styles and motion at valid versioned URLs', () => {
     ]);
     assert.equal(assets[2].defer, true);
   }
+});
+test('editorial pages keep their existing motion script while loading its stylesheet', () => {
+  const assets = [];
+  vm.runInNewContext(source, {
+    URL, HTMLElement: class {},
+    document: {
+      currentScript: { src: 'https://veritaschain.org/assets/js/vcp-header.js?v=editorial' },
+      scripts: [{ src: '' }, { src: 'https://veritaschain.org/assets/js/site-motion.js?v=previous' }],
+      getElementById: id => id === 'vcp-header-css' ? {} : null,
+      createElement: () => ({}),
+      head: { appendChild: element => assets.push(element) }
+    },
+    customElements: { define() {} }
+  });
+  assert.deepEqual(assets.map(asset => asset.href || asset.src), [
+    'https://veritaschain.org/assets/css/site-motion.css?v=editorial'
+  ]);
 });
 vm.runInNewContext(source, {
   URL, HTMLElement: class {}, window: { location },

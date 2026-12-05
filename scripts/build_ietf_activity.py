@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+from editorial_header import HEADER_ASSETS, editorial_header
 from site_security import apply_csp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -332,10 +333,10 @@ def page(lang, data):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{SITE}{t["url"]}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}</style>\n'
-        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{ANALYTICS}<link rel="stylesheet" href="/assets/css/interior.css"></head>\n')
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{ANALYTICS}<link rel="stylesheet" href="/assets/css/interior.css">{HEADER_ASSETS}</head>\n')
     nav = ''.join(f'<a href="{alt[c]}" lang="{c}"' + (' aria-current="page"' if c == lang else '') +
                   f'>{T[c]["langname"]}</a>' for c in ('en', 'ja'))
-    top = f'<body><header>{a(*t["back"])}<nav aria-label="Language">{nav}</nav></header>\n'
+    top = f'<body>{editorial_header(lang)}<header class="vso-context-bar">{a(*t["back"])}<nav aria-label="Language">{nav}</nav></header>\n'
     main = (f'<main><p class="eyebrow">{esc(t["eyebrow"])}</p><h1>{esc(t["h1"])}</h1>'
             f'<p class="intro">{esc(intro)}</p>\n'
             f'<p class="small">{a(t["links"], DATA_URL)} · {a(t["std"], t["std_url"])} · {a(t["corr"], t["corr_url"])}</p>\n'

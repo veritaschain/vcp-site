@@ -6,6 +6,7 @@ are retained; individual article files are never changed by this generator.
 from pathlib import Path
 from html import escape as e
 import json,re,collections
+from editorial_header import HEADER_ASSETS, editorial_header
 from site_security import apply_csp
 ROOT=Path(__file__).resolve().parents[1]
 TEXT={
@@ -42,8 +43,8 @@ def page(lang,rows):
  head+=f'<link rel="canonical" href="{url}">\n'
  for l in ['en','ja','zh','x-default']:head+=f'<link rel="alternate" hreflang="{l}" href="https://veritaschain.org{archive_path("en" if l=="x-default" else l)}">\n'
  schema={'@context':'https://schema.org','@type':'CollectionPage','name':t['title'],'description':t['desc'],'url':url,'inLanguage':lang,'publisher':{'@type':'Organization','name':'VeritasChain Standards Organization (VSO)'},'mainEntity':{'@type':'ItemList','numberOfItems':len(rows),'itemListElement':[{'@type':'ListItem','position':i+1,'name':r['title'],'url':r['url'] or url+'#'+r['id']} for i,r in enumerate(rows)]}}
- head+='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script>\n<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/css/news-archive.css"><script src="/assets/js/news-archive.js" defer></script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"></head>\n'
- out=head+'<body class="news-archive" style="margin:0;background:#0b1220"><div class="news-shell"><header class="archive-header"><a href="'+homepage(lang)+'">'+t['home']+'</a><nav aria-label="'+t['lang']+'">'
+ head+='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script>\n<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/css/news-archive.css"><script src="/assets/js/news-archive.js" defer></script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css">'+HEADER_ASSETS+'</head>\n'
+ out=head+'<body class="news-archive" style="margin:0;background:#0b1220">'+editorial_header(lang)+'<div class="news-shell"><header class="archive-header vso-context-bar"><a href="'+homepage(lang)+'">'+t['home']+'</a><nav aria-label="'+t['lang']+'">'
  for l,label in [('en','English'),('ja','日本語'),('zh','中文')]:out+=f'<a href="{archive_path(l)}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if l==lang else '')+'>'+label+'</a>'
  out+='</nav></header><main><div class="archive-hero"><span class="archive-eyebrow">VCP / VSO · NEWS ARCHIVE</span><h1>'+t['title']+'</h1><p>'+t['intro']+'</p></div><aside class="news-status"><p>'+t['status']+'</p></aside><p class="archive-history-label">'+t['history']+'</p>'
  months=sorted(set(r['date'][:7] for r in rows),reverse=True)

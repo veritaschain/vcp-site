@@ -181,6 +181,51 @@ async function checkPage(browser, language, viewport) {
   return result;
 }
 
+// The dated article has its own flex rules for nav and a separate language bar.
+// Exercise the real document so those rules cannot silently shrink the global bar.
+async function checkEditorialHeader(browser, viewport) {
+  const file = 'vso/announcements/2026-12-05-vap-ltep-proposal/ja/index.html';
+  const { context, page, errors } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const nav = page.locator('vcp-header .main-nav');
+    const shell = nav.locator('.nav-container');
+    const section = page.locator('header.vso-context-bar');
+    const group = nav.locator('.dropdown-toggle').first();
+    await shell.waitFor({ state: 'visible' });
+    const shellBounds = await shell.boundingBox();
+    assert.equal(shellBounds.width, Math.min(viewport.width, 1184), 'Header uses the full available track');
+    assert.ok((await section.boundingBox()).y >= 56, 'The local links start below the fixed bar');
+    assert.equal(await section.locator('a[aria-current="page"]').textContent(), '日本語');
+    assert.equal(await page.locator('vcp-header .language-switcher').count(), 0, 'Language links appear only in the local bar');
+    const logo = nav.locator('.nav-logo img');
+    assert.ok(await logo.evaluate(image => image.complete && image.naturalWidth > 0), 'Official logo has loaded');
+    const mobile = viewport.width <= 1024;
+    if (mobile) {
+      const toggle = nav.locator('.nav-toggle');
+      await toggle.focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await section.locator('a').first().evaluate(a => a === document.activeElement), true, 'Tab skips the closed menu');
+      assert.equal(await group.getAttribute('aria-expanded'), 'false');
+      const cdp = await context.newCDPSession(page);
+      const { root } = await cdp.send('DOM.getDocument');
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#vcp-nav-menu button' });
+      const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false });
+      assert.ok(nodes[0]?.ignored, 'The closed menu is excluded from the browser accessibility tree');
+      await cdp.detach();
+      await toggle.click();
+    }
+    await group.focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await group.getAttribute('aria-expanded'), 'true');
+    assert.ok(await nav.locator('.dropdown-menu a').first().evaluate(a => a === document.activeElement));
+    await page.keyboard.press('Escape');
+    assert.equal(await group.getAttribute('aria-expanded'), 'false');
+    await assertNoHorizontalOverflow(page, 'Editorial header ' + viewport.width);
+    assert.deepEqual(errors, []);
+    return { file, viewport, failures: [], shellWidth: shellBounds.width };
+  } finally { await context.close(); }
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -191,7 +236,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH at 1440, 390 and 360 pixels; content, routes, native skip-link focus, keyboard navigation, mobile menu, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice at 1440 and 390 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -203,6 +248,11 @@ async function main() {
         fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
       }
     }
+    for (const viewport of widths.slice(0, 2)) {
+      report.cases.push(await checkEditorialHeader(browser, viewport));
+      console.log('PASS editorial header ' + viewport.width + 'px');
+    }
+    fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   } finally { await browser.close(); }
   const failures = report.cases.filter(result => result.failures.length);
   console.log(JSON.stringify({ cases: report.cases.length, failures: failures.length, evidence: output }));

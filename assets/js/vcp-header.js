@@ -44,10 +44,19 @@
         css.rel = 'stylesheet';
         css.href = assetURL('../css/site-motion.css');
         document.head.appendChild(css);
-        const script = document.createElement('script');
-        script.src = assetURL('site-motion.js');
-        script.defer = true;
-        document.head.appendChild(script);
+        // Standalone articles already include the motion script in their HTML.
+        const motionURL = new URL('site-motion.js', scriptURL);
+        const alreadyLoaded = Array.from(document.scripts).some(element => {
+            if (!element.src) return false;
+            const url = new URL(element.src);
+            return url.origin === motionURL.origin && url.pathname === motionURL.pathname;
+        });
+        if (!alreadyLoaded) {
+            const script = document.createElement('script');
+            script.src = assetURL('site-motion.js');
+            script.defer = true;
+            document.head.appendChild(script);
+        }
     }
 })();
 
