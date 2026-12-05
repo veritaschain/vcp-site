@@ -9,6 +9,8 @@
  *   - theme: "dark" (default), "light", or "blue"
  *     <vcp-header theme="light"></vcp-header>
  *     <vcp-header theme="blue"></vcp-header>
+ *   - design: "showcase" opts in to the compact homepage presentation
+ *     <vcp-header theme="light" design="showcase"></vcp-header>
  *   - lang: "en" (default), "ja", or "zh" - sets active language
  *     <vcp-header lang="ja"></vcp-header>
  *   - show-lang-switcher: "true" (default) or "false" - show/hide language switcher
@@ -383,7 +385,7 @@ class VCPHeader extends HTMLElement {
     }
 
     static get observedAttributes() {
-        return ['theme', 'lang', 'show-lang-switcher', 'available-langs', 'ja-url'];
+        return ['theme', 'lang', 'show-lang-switcher', 'available-langs', 'ja-url', 'design'];
     }
 
     connectedCallback() {
@@ -582,6 +584,8 @@ class VCPHeader extends HTMLElement {
     }
 
     generateLangSwitcherLinks(availableLangs, langUrls, currentLang) {
+        // The compact homepage uses language names without national flags.
+        const showcase = this.getAttribute('design') === 'showcase';
         // Language display configuration
         const langConfig = {
             zh: { flag: '🇨🇳', label: '中文' },
@@ -595,7 +599,7 @@ class VCPHeader extends HTMLElement {
             if (availableLangs.includes(langCode)) {
                 const config = langConfig[langCode];
                 const isActive = currentLang === langCode ? 'active' : '';
-                links.push(`<a href="${langUrls[langCode]}" class="lang-link ${isActive}">${config.flag} ${config.label}</a>`);
+                links.push(`<a href="${langUrls[langCode]}" class="lang-link ${isActive}"${showcase && isActive ? ' aria-current="page"' : ''}>${showcase ? config.label : `${config.flag} ${config.label}`}</a>`);
             }
         });
 
