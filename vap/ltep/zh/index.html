@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长期证据保全（LTEP）提案：原始记录、证明更新与历史验证 | VAP / VSO</title>
+<meta name="description" content="了解 VAP 长期证据保全（LTEP）提案如何保存原始字节、签名和历史验证资料，以及何时需要更新证明或重建哈希树。附订单记录示例、VSO 实验结果和待定事项。">
+<meta property="og:description" content="了解 VAP 长期证据保全（LTEP）提案如何保存原始字节、签名和历史验证资料，以及何时需要更新证明或重建哈希树。附订单记录示例、VSO 实验结果和待定事项。">
+<meta name="twitter:description" content="了解 VAP 长期证据保全（LTEP）提案如何保存原始字节、签名和历史验证资料，以及何时需要更新证明或重建哈希树。附订单记录示例、VSO 实验结果和待定事项。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="长期证据保全（LTEP）提案：原始记录、证明更新与历史验证 | VAP / VSO">
+<meta name="twitter:title" content="长期证据保全（LTEP）提案：原始记录、证明更新与历史验证 | VAP / VSO">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://veritaschain.org/vap/ltep/zh/">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vap/ltep/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vap/ltep/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vap/ltep/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://veritaschain.org/vap/ltep/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vap/ltep/">
+<link rel="icon" href="/favicon.ico">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/ltep.css">
+<script defer src="/assets/js/vcp-footer.js"></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://veritaschain.org/vap/ltep/zh/#article","headline":"长期证据保全（LTEP）","name":"长期证据保全（LTEP）提案：原始记录、证明更新与历史验证 | VAP / VSO","description":"了解 VAP 长期证据保全（LTEP）提案如何保存原始字节、签名和历史验证资料，以及何时需要更新证明或重建哈希树。附订单记录示例、VSO 实验结果和待定事项。","inLanguage":"zh-CN","url":"https://veritaschain.org/vap/ltep/zh/","mainEntityOfPage":"https://veritaschain.org/vap/ltep/zh/","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Organization","name":"VeritasChain Standards Organization (VSO)","url":"https://veritaschain.org/vso/"},"publisher":{"@type":"Organization","name":"VeritasChain Standards Organization (VSO)","url":"https://veritaschain.org/vso/"},"citation":["https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/spec/v1.2/VAP_Framework_Specification.md","https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/CHANGE-002-CANDIDATES.md#r7-renewal-of-existing-evidence-and-historical-verification-ltep","https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/anchor-statement-candidates/README.md","https://github.com/veritaschain/vap-spec/pull/100","https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md","https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/experiments/ltep/README.md","https://github.com/veritaschain/vap-spec/actions/runs/47502569796","https://github.com/veritaschain/vcp-spec/blob/083f90c32d4b6575f3c7e1f4f9651f90d2c5916d/proposals/integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md","https://www.rfc-editor.org/rfc/rfc4998.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VAP","item":"https://veritaschain.org/vap/zh/"},{"@type":"ListItem","position":2,"name":"长期证据保全（LTEP）","item":"https://veritaschain.org/vap/ltep/zh/"}]}]}</script>
+</head>
+<body class="ltep-page">
+<a class="skip" href="#main">跳至正文</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header>
+<header class="vso-context-bar"><a href="/vap/zh/">VAP 概览</a><nav aria-label="页面语言"><a href="/vap/ltep/" lang="en" hreflang="en">English</a><a href="/vap/ltep/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vap/ltep/zh/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></nav></header>
+<main id="main" tabindex="-1">
+<header class="ltep-hero"><div class="ltep-wrap">
+<p class="ltep-kicker">VAP Shared Assurance Core · 尚未采纳的提案</p>
+<h1>长期证据保全（LTEP）</h1>
+<p class="ltep-lead">几年后，审计人员怎样核对一笔订单的原始记录？即使当年的证书已经过期、系统已经更换，也需要知道哪些字节经过签名、当时适用哪项策略。长期证据保全（Long-Term Evidence Preservation，LTEP）是 VAP 为此提出的一项设计，目前尚未采纳。</p>
+<div class="ltep-actions"><a href="#evidence" class="ltep-primary">查看需要保存的材料</a> <a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md">阅读 GitHub 设计草案</a></div>
+</div></header>
+<section id="lifecycle" class="ltep-section" aria-labelledby="lifecycle-heading"><div class="ltep-wrap">
+<h2 id="lifecycle-heading">从首次记录到多年后的验证</h2>
+<p>先明确将来要核实的事项。核实某条记录当时已经存在、将签名归属于某个角色，以及确认一批记录齐全，各自需要不同的证据。</p><ol class="ltep-flow">
+<li><h3>首次保存</h3><p>记录本次提交涵盖哪些对象，保留原始字节、签名和外部证明，并记下采用的编码规则、密钥和策略版本。</p></li>
+<li><h3>及时更新</h3><p>判断哪一环的保护即将失效。在相应的密钥、算法或信任条件仍能支持原有结论时，将所需材料与前一代证明绑定，取得新证明。</p></li>
+<li><h3>日后验证</h3><p>验证者按当时适用的策略核对原始证据和每次更新，再用当前可信资料检查最后一份证明，逐项说明可以得出哪些结论。</p></li>
+</ol>
+</div></section>
+<section id="evidence" class="ltep-section ltep-tint" aria-labelledby="evidence-heading"><div class="ltep-wrap">
+<h2 id="evidence-heading">需要保存哪些材料？</h2>
+<p>材料应足以让验证者重新计算当年的承诺，并查明这份承诺覆盖什么。保留范围同时受适用的授权和保存期限限制。</p><dl class="ltep-definitions">
+<div><dt>原始字节与编码</dt><dd>保留当初计算事件哈希时输入的确切字节、编码版本和单独存放的对象。若提交的是密文，应按授权保存原始密文字节；将内容重新导出为 JSON 可能产生不同的字节。</dd></div>
+<div><dt>签名与权限依据</dt><dd>保存签名值、签名所覆盖的数据和受保护的头部。核对签名密钥所属角色和归档方的更新权限，还需要独立可信的策略、证书及适用的历史状态资料。</dd></div>
+<div><dt>顺序与时间依据</dt><dd>保留原始批次根、树的构造规则、包含证明、时间戳以及各代证明的引用。时间戳可以支持“至迟在此时已经存在”；仅有包含证明时，还需另行核对时间依据。</dd></div>
+<div><dt>覆盖范围与缺项</dt><dd>在清单中列明批次、纳入的记录、排除项和无法取得的对象，并将清单与新证明绑定。只保留部分记录时，应能证明它们属于原批次，并将结论限定在这部分记录。</dd></div>
+</dl>
+</div></section>
+<section id="renewal" class="ltep-section" aria-labelledby="renewal-heading"><div class="ltep-wrap">
+<h2 id="renewal-heading">何时更新证明，何时重建哈希树？</h2>
+<div class="ltep-grid">
+<article><h3>更新证明</h3><p>如果原有内容哈希仍可信，但旧时间戳或签名所依赖的保护即将失效，应在失效前，对前一代证明的确切字节及其覆盖范围取得新的可信证明。</p></article>
+<article><h3>更新哈希树</h3><p>如果原有内容哈希本身即将失去可信度，应使用可接受的新哈希算法，对原始对象的确切字节、历史签名材料及前代证明重新计算承诺，记录新树的范围。只对旧根再做一次哈希，仍然依赖旧哈希对原始内容的绑定。</p></article>
+</div><p class="ltep-note">草案没有规定统一的更新日期。验证者还需要核对更新方的权限、截止条件和可信时间依据。事后补签无法填补已经出现的证据缺口；获授权的保管方签署更新，也不能据此确认当初下单的人是谁。</p>
+</div></section>
+<section id="assessment" class="ltep-section ltep-tint" aria-labelledby="assessment-heading"><div class="ltep-wrap">
+<h2 id="assessment-heading">示例：复核一笔历史订单</h2>
+<p>假设要核实的是“目前提交的订单字节与当时批次中承诺的该条记录一致”。在草案提出的逐项判定方式下，结果取决于这项主张所需的材料。</p><dl class="ltep-definitions">
+<div><dt>一致（VALID）</dt><dd>订单原始字节和批次包含证明均可核对。若这项主张需要更新链，链上每一环的范围、权限和时间依据也都满足适用策略。结论只覆盖这条记录。</dd></div>
+<div><dt>不一致（INVALID）</dt><dd>按已确认的原始编码重新计算，提交的订单字节与可信证明中绑定的摘要不符。这项可验证的矛盾足以判定不一致。</dd></div>
+<div><dt>无法确定（INDETERMINATE）</dt><dd>旧哈希已不再足以支持这项主张，档案中仅剩旧摘要，缺少原始字节或足以独立支持结论的证据。新取得的时间戳也无法补证当年的原始内容。</dd></div>
+</dl><p class="ltep-note">如果当初承诺的是密文，仍可对合法保留的密文做完整性检查。密钥是否已销毁、能否取得明文，需要分别核实。这些检查也不能重建从未记录的操作，或判断订单内容是否属实。</p>
+</div></section>
+<section id="research-status" class="ltep-section" aria-labelledby="research-status-heading"><div class="ltep-wrap">
+<h2 id="research-status-heading">设计与实验进展</h2>
+<p>截至 2026 年 12 月 5 日，R7 的设计问题与 P13 修订版 0.1（PR #98）已合入 vap-spec 主分支，供讨论。PR #100 仍为未合并的草案，包含 P13 修订版 0.2、LTEP 生命周期说明 0.1 和下列 VSO 实验。以下记录对应提交 36dc65d。</p><dl class="ltep-definitions">
+<div><dt>字节与签名绑定 · E 系列 22 项</dt><dd>用合成记录检查原始对象、签名集、更新范围及前代证明之间的绑定；另用 Python 复核了 Node.js 生成的部分样本字节。</dd></div>
+<div><dt>本地时间戳 · T 系列 18 项</dt><dd>使用实验室签发的 RFC 3161 时间戳，核对首次证明、证明更新、哈希树更新这三代证据。</dd></div>
+<div><dt>后量子签名与包含证明 · P 系列 32 项</dt><dd>实际验证 Ed25519、ML-DSA-65 和 SLH-DSA-SHA2-192s 签名，并检查嵌套 COSE 签名和本地包含回执。实验未连接外部 SCITT 服务。</dd></div>
+<div><dt>跨代更新 · G 系列 16 项</dt><dd>用新清单绑定早期各代的原始对象、证明字节和验证资料，再取得新的本地时间戳。覆盖不全时，即使新证明本身有效，也不足以支持全部历史记录的主张。</dd></div>
+<div><dt>历史策略与证书状态 · H 系列 28 项、X 系列 12 项</dt><dd>分别检验策略切换、密钥可能失去可信度的时间区间，以及本地证书路径和吊销列表。部分时间、权限与范围由样本预设。</dd></div>
+</dl><p class="ltep-note">L01–L18 是尚未执行的 18 个设计评审案例，与上述实验分开记录。该提交的 VSO 自有 CI 已通过，第三方独立复现尚未成立。LTEP 仍是工作名称，正式标识、发布版本、互操作格式和更新策略仍待审议。实验也尚未验证生产部署或真实算法退役情形。</p>
+</div></section>
+<section id="sources" class="ltep-section ltep-tint" aria-labelledby="sources-heading"><div class="ltep-wrap">
+<h2 id="sources-heading">提案、实验与一手资料</h2>
+<ul class="ltep-sources">
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/spec/v1.2/VAP_Framework_Specification.md">VAP v1.2 Draft 3 规范正文</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/CHANGE-002-CANDIDATES.md#r7-renewal-of-existing-evidence-and-historical-verification-ltep">主分支上的 R7 长期保存与更新议题</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/anchor-statement-candidates/README.md">主分支上的 P13 修订版 0.1</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/pull/100">PR #100 的最新讨论与状态</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md">固定版本的 LTEP 生命周期草案</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/experiments/ltep/README.md">固定版本的 LTEP 实验与结果</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/actions/runs/47502569796">该提交的 VSO 实验 CI 记录</a></li>
+<li><a href="https://github.com/veritaschain/vcp-spec/blob/083f90c32d4b6575f3c7e1f4f9651f90d2c5916d/proposals/integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md">VCP 对 CP-004 / CP-007 的评审资料</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4998.html">RFC 4998：证据记录语法（ERS）</a></li>
+<li><a href="/vso/announcements/2026-12-05-vap-ltep-proposal/zh/">阅读 2026 年 12 月 5 日的提案公告</a></li>
+</ul>
+</div></section>
+</main>
+<vcp-footer theme="light" lang="zh"></vcp-footer>
+</body>
+</html>
