@@ -15,6 +15,7 @@
  *     <vcp-header lang="ja"></vcp-header>
  *   - show-lang-switcher: "true" (default) or "false" - show/hide language switcher
  *     <vcp-header show-lang-switcher="false"></vcp-header>
+ *   - en-url, ja-url, zh-url: optional explicit translations for nonstandard routes
  *   - available-langs: comma-separated list of languages to show in switcher (default: "en,ja,zh")
  *     <vcp-header available-langs="en,ja"></vcp-header>
  *
@@ -44,10 +45,19 @@
         css.rel = 'stylesheet';
         css.href = assetURL('../css/site-motion.css');
         document.head.appendChild(css);
-        const script = document.createElement('script');
-        script.src = assetURL('site-motion.js');
-        script.defer = true;
-        document.head.appendChild(script);
+        // Standalone articles already include the motion script in their HTML.
+        const motionURL = new URL('site-motion.js', scriptURL);
+        const alreadyLoaded = Array.from(document.scripts).some(element => {
+            if (!element.src) return false;
+            const url = new URL(element.src);
+            return url.origin === motionURL.origin && url.pathname === motionURL.pathname;
+        });
+        if (!alreadyLoaded) {
+            const script = document.createElement('script');
+            script.src = assetURL('site-motion.js');
+            script.defer = true;
+            document.head.appendChild(script);
+        }
     }
 })();
 
@@ -385,7 +395,7 @@ class VCPHeader extends HTMLElement {
     }
 
     static get observedAttributes() {
-        return ['theme', 'lang', 'show-lang-switcher', 'available-langs', 'ja-url', 'design'];
+        return ['theme', 'lang', 'show-lang-switcher', 'available-langs', 'en-url', 'ja-url', 'zh-url', 'design'];
     }
 
     connectedCallback() {
@@ -577,9 +587,9 @@ class VCPHeader extends HTMLElement {
         // Generate URLs for each language
         // English is the base path, ja/zh are suffixes
         return {
-            en: basePath,
+            en: this.getAttribute('en-url') || basePath,
             ja: this.getAttribute('ja-url') || basePath + 'ja/',
-            zh: basePath + 'zh/'
+            zh: this.getAttribute('zh-url') || basePath + 'zh/'
         };
     }
 

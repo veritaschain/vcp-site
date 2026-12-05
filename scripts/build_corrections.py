@@ -9,6 +9,7 @@ import html
 import json
 from pathlib import Path
 
+from editorial_header import HEADER_ASSETS, editorial_header
 from site_security import apply_csp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,8 +124,8 @@ def page(lang, data):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{t["url"]}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}</style>\n'
-        f'<script type="application/ld+json">{ld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"></head>\n'
-        f'<body><header><a href="{t["home"]}">{t["back"]}</a><nav aria-label="Language">{nav}</nav></header>\n'
+        f'<script type="application/ld+json">{ld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css">{HEADER_ASSETS}</head>\n'
+        f'<body>{editorial_header(lang)}<header class="vso-context-bar"><a href="{t["home"]}">{t["back"]}</a><nav aria-label="Language">{nav}</nav></header>\n'
         f'<main><div class="eyebrow">{t["eyebrow"]} · {t["updated"]} <time datetime="{data["updated"]}">{data["updated"]}</time></div>'
         f'<h1>{t["h1"]}</h1><p class="intro">{esc(t["intro"])}</p>\n'
         f'<ol>{"".join(items)}</ol></main>\n'

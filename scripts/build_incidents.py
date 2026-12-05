@@ -18,6 +18,7 @@ import json
 import sys
 from pathlib import Path
 
+from editorial_header import HEADER_ASSETS, editorial_header
 from site_security import apply_csp
 from incident_evidence import binding_html, followups_html, source_id, validate_evidence_metadata
 
@@ -142,7 +143,7 @@ def head(lang, title, desc, url, alt_urls, ld, extra_style='', extra_assets=''):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{SITE}{url}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}{extra_style}</style>\n{extra_assets}'
-        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"></head>\n')
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css">{HEADER_ASSETS}</head>\n')
 
 
 def top(lang, alt_urls, body_class=''):
@@ -151,7 +152,7 @@ def top(lang, alt_urls, body_class=''):
         f'<a href="{alt_urls[code]}" lang="{code}"' + (' aria-current="page"' if code == lang else '') +
         f'>{COMMON[code]["langname"]}</a>' for code in ('en', 'ja'))
     body_attr = f' class="{esc(body_class)}"' if body_class else ''
-    return f'<body{body_attr}><header>{a(*c["back"])}<nav aria-label="Language">{nav}</nav></header>\n'
+    return f'<body{body_attr}>{editorial_header(lang)}<header class="vso-context-bar">{a(*c["back"])}<nav aria-label="Language">{nav}</nav></header>\n'
 
 
 def footer():

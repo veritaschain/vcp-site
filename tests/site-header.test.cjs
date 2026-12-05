@@ -13,6 +13,7 @@ test('versioned header loads styles and motion at valid versioned URLs', () => {
       document: {
         currentScript: { src: `https://veritaschain.org/assets/js/vcp-header.js${query}` },
         getElementById: () => null,
+        scripts: [],
         createElement: () => ({}),
         head: { appendChild: element => assets.push(element) }
       },
@@ -25,6 +26,23 @@ test('versioned header loads styles and motion at valid versioned URLs', () => {
     ]);
     assert.equal(assets[2].defer, true);
   }
+});
+test('editorial pages keep their existing motion script while loading its stylesheet', () => {
+  const assets = [];
+  vm.runInNewContext(source, {
+    URL, HTMLElement: class {},
+    document: {
+      currentScript: { src: 'https://veritaschain.org/assets/js/vcp-header.js?v=editorial' },
+      scripts: [{ src: '' }, { src: 'https://veritaschain.org/assets/js/site-motion.js?v=previous' }],
+      getElementById: id => id === 'vcp-header-css' ? {} : null,
+      createElement: () => ({}),
+      head: { appendChild: element => assets.push(element) }
+    },
+    customElements: { define() {} }
+  });
+  assert.deepEqual(assets.map(asset => asset.href || asset.src), [
+    'https://veritaschain.org/assets/css/site-motion.css?v=editorial'
+  ]);
 });
 vm.runInNewContext(source, {
   URL, HTMLElement: class {}, window: { location },
@@ -79,4 +97,23 @@ test('Japanese language switch can point directly to EVIDECT', () => {
   const urls = Header.prototype.generateLangUrls.call({ getAttribute: name => name === 'ja-url' ? 'https://evidect.veritaschain.org/' : null });
   assert.equal(urls.en, '/use-cases/security-research/');
   assert.equal(urls.ja, 'https://evidect.veritaschain.org/');
+});
+
+test('certification receipts link to the published file in each language', () => {
+  const paths = {
+    en: '/certified/thanks.html',
+    ja: '/ja/certified/thanks.html',
+    zh: '/zh/certified/thanks.html'
+  };
+  for (const currentPath of Object.values(paths)) {
+    location.pathname = currentPath;
+    const html = fs.readFileSync('.' + currentPath, 'utf8');
+    const header = html.match(/<vcp-header\b[^>]*>/)[0];
+    const attributes = new Map([...header.matchAll(/([\w-]+)="([^"]+)"/g)].map(m => [m[1], m[2]]));
+    const urls = Header.prototype.generateLangUrls.call({ getAttribute: key => attributes.get(key) });
+    for (const [language, target] of Object.entries(paths)) {
+      assert.equal(urls[language], target);
+      assert.ok(fs.existsSync('.' + target));
+    }
+  }
 });
