@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>長期証拠保全（LTEP）とは｜署名済み記録の保全と検証 | VAP / VSO</title>
+<meta name="description" content="署名鍵やハッシュ関数が変わった後も、過去のAIの判断記録をどう検証できるか。VSOによる長期証拠保全（LTEP）の提案を、注文記録の例、保存すべき証拠、更新方法、GitHub上の研究状況から解説します。">
+<meta property="og:description" content="署名鍵やハッシュ関数が変わった後も、過去のAIの判断記録をどう検証できるか。VSOによる長期証拠保全（LTEP）の提案を、注文記録の例、保存すべき証拠、更新方法、GitHub上の研究状況から解説します。">
+<meta name="twitter:description" content="署名鍵やハッシュ関数が変わった後も、過去のAIの判断記録をどう検証できるか。VSOによる長期証拠保全（LTEP）の提案を、注文記録の例、保存すべき証拠、更新方法、GitHub上の研究状況から解説します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="長期証拠保全（LTEP）とは｜署名済み記録の保全と検証 | VAP / VSO">
+<meta name="twitter:title" content="長期証拠保全（LTEP）とは｜署名済み記録の保全と検証 | VAP / VSO">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://veritaschain.org/vap/ltep/ja/">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vap/ltep/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vap/ltep/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vap/ltep/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://veritaschain.org/vap/ltep/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vap/ltep/">
+<link rel="icon" href="/favicon.ico">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/ltep.css">
+<script defer src="/assets/js/vcp-footer.js"></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://veritaschain.org/vap/ltep/ja/#article","headline":"長期証拠保全（LTEP）","name":"長期証拠保全（LTEP）とは｜署名済み記録の保全と検証 | VAP / VSO","description":"署名鍵やハッシュ関数が変わった後も、過去のAIの判断記録をどう検証できるか。VSOによる長期証拠保全（LTEP）の提案を、注文記録の例、保存すべき証拠、更新方法、GitHub上の研究状況から解説します。","inLanguage":"ja","url":"https://veritaschain.org/vap/ltep/ja/","mainEntityOfPage":"https://veritaschain.org/vap/ltep/ja/","datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Organization","name":"VeritasChain Standards Organization (VSO)","url":"https://veritaschain.org/vso/"},"publisher":{"@type":"Organization","name":"VeritasChain Standards Organization (VSO)","url":"https://veritaschain.org/vso/"},"citation":["https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/spec/v1.2/VAP_Framework_Specification.md","https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/CHANGE-002-CANDIDATES.md#r7-renewal-of-existing-evidence-and-historical-verification-ltep","https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/anchor-statement-candidates/README.md","https://github.com/veritaschain/vap-spec/pull/100","https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md","https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/experiments/ltep/README.md","https://github.com/veritaschain/vap-spec/actions/runs/47502569796","https://github.com/veritaschain/vcp-spec/blob/083f90c32d4b6575f3c7e1f4f9651f90d2c5916d/proposals/integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md","https://www.rfc-editor.org/rfc/rfc4998.html"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VAP","item":"https://veritaschain.org/vap/ja/"},{"@type":"ListItem","position":2,"name":"長期証拠保全（LTEP）","item":"https://veritaschain.org/vap/ltep/ja/"}]}]}</script>
+</head>
+<body class="ltep-page">
+<a class="skip" href="#main">本文へ移動</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<header class="vso-context-bar"><a href="/vap/ja/">VAPの概要</a><nav aria-label="言語"><a href="/vap/ltep/" lang="en" hreflang="en">English</a><a href="/vap/ltep/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vap/ltep/zh/" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
+<main id="main" tabindex="-1">
+<header class="ltep-hero"><div class="ltep-wrap">
+<p class="ltep-kicker">VAP Shared Assurance Core · 未採択の研究提案</p>
+<h1>長期証拠保全（LTEP）</h1>
+<p class="ltep-lead">署名鍵を入れ替えた数年後、監査人から「あの注文は、当時の記録に含まれていましたか」と聞かれたら、何を渡せばよいでしょうか。長期証拠保全（Long-Term Evidence Preservation、LTEP）は、当時のルールに照らして署名済みの記録を再び検証するための提案です。</p>
+<div class="ltep-actions"><a href="#evidence" class="ltep-primary">保存する証拠を見る</a> <a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md">GitHubで設計案を読む</a></div>
+</div></header>
+<section id="lifecycle" class="ltep-section" aria-labelledby="lifecycle-heading"><div class="ltep-wrap">
+<h2 id="lifecycle-heading">注文を記録した日から、数年後の監査まで</h2>
+<p>LTEPは、VAPの各分野別プロファイルで共用する仕組みの仮称です。たとえば取引の記録では、注文を作った人、後から証拠を更新した保管者、その証拠を受け取る監査人を区別します。</p><ol class="ltep-flow">
+<li><h3>注文を記録する</h3><p>署名対象になった正確なバイト列、その注文がどの一括記録（バッチ）に含まれるかを示す証明、当時の署名鍵と役割を結び付ける資料を残します。</p></li>
+<li><h3>保護が弱まる前に更新する</h3><p>権限を持つ保管者が、どの鍵・ハッシュ関数・検証方針が変わるかを確認します。従来の証拠をまだ信頼できるうちに、影響を受ける部分を新しい証明で保護します。</p></li>
+<li><h3>監査時に照合する</h3><p>元の証拠は当時の方針に、最後の証明は現在信頼できる情報に照らして評価します。内容の一致、存在した時刻、署名者との対応、対象範囲をそれぞれ判定します。</p></li>
+</ol>
+</div></section>
+<section id="evidence" class="ltep-section ltep-tint" aria-labelledby="evidence-heading"><div class="ltep-wrap">
+<h2 id="evidence-heading">何を保存するか</h2>
+<p>注文1件についても、後日答えたい問いによって必要な資料は変わります。設計案では、保管物の一覧と相互の対応関係も新しい証明に結び付けます。</p><dl class="ltep-definitions">
+<div><dt>記録そのもの</dt><dd>署名対象の元のバイト列、別添データ、当時の符号化方式を保存します。暗号文を使って記録を確定した場合は、保有が認められる範囲で、その暗号文を元の形で残します。</dd></div>
+<div><dt>署名者と権限</dt><dd>元の署名と保護対象のヘッダー、署名鍵と当時の役割を結び付ける資料、適用された方針を保存します。保管者が更新を行う権限も別に確かめます。</dd></div>
+<div><dt>バッチと時刻</dt><dd>バッチを特定する記録、注文が含まれたことを示す経路、外部の証明、当時の証明書や失効情報を残します。信頼できるタイムスタンプからは「遅くともその時点で存在した」と判断できます。収録の受領証だけでは時刻まで確かめられない場合があります。</dd></div>
+<div><dt>対象範囲と欠落</dt><dd>元のバッチ、実際に保管できた注文、対象外・取得不能の項目を明記します。注文の一部だけを更新した場合、確認できるのはその部分までです。</dd></div>
+</dl>
+</div></section>
+<section id="renewal" class="ltep-section" aria-labelledby="renewal-heading"><div class="ltep-wrap">
+<h2 id="renewal-heading">証拠を更新する二つの方法</h2>
+<div class="ltep-grid">
+<article><h3>証明を更新する</h3><p>元のハッシュ関数で内容の一致をまだ確かめられる場合は、従来の保護が弱まる前に、以前の証明の正確なバイト列と対象範囲を、新たな信頼できる証明で保護します。</p></article>
+<article><h3>ハッシュ木を更新する</h3><p>ハッシュ関数が退役する場合は、保管している元の入力バイト列と必要な過去の証拠を、新しいハッシュ関数で再計算します。古いルート値だけを再計算すると、元の内容との対応は古いハッシュに依存したままです。</p></article>
+</div><p class="ltep-note">保管者の新しい署名から分かるのは、誰が更新したかです。元の注文を誰に帰属させられるかは、当時の証拠で確かめます。後から取得したタイムスタンプで、過去の証明が途切れた期間を埋めることはできません。</p>
+</div></section>
+<section id="assessment" class="ltep-section ltep-tint" aria-labelledby="assessment-heading"><div class="ltep-wrap">
+<h2 id="assessment-heading">監査人は何を判定できるか</h2>
+<p>「提出された注文データは、指定したバッチ内の1件と一致する」という主張を例に、設計案の三つの判定を示します。注文内容の正しさや取引の適法性は別の問いです。</p><dl class="ltep-definitions">
+<div><dt>確認できた（VALID）</dt><dd>元の注文のバイト列と収録証明が一致し、必要な信頼の根拠もそろっています。指定した範囲で、その注文が含まれていたと判断できます。</dd></div>
+<div><dt>矛盾を確認した（INVALID）</dt><dd>当時の符号化方式と今なお信頼できるハッシュ関数で注文データを計算すると、真正性を確認した収録証明が示す値と一致しません。この食い違いから、提出データの不一致を判断できます。</dd></div>
+<div><dt>根拠が足りない（INDETERMINATE）</dt><dd>保管者には古いハッシュ値だけが残っています。そのハッシュ関数は元の内容を確認する根拠として信頼できず、代わりになる証拠もありません。新たにタイムスタンプを取得しても、当時の内容との一致は判断できません。</dd></div>
+</dl><p class="ltep-note">暗号文が当時の記録と一致しても、復号鍵のコピーがすべて破棄されたかを確かめるには別の証拠が要ります。また、この検証から、現実の操作が最初からすべて記録されたかは判断できません。</p>
+</div></section>
+<section id="research-status" class="ltep-section" aria-labelledby="research-status-heading"><div class="ltep-wrap">
+<h2 id="research-status-heading">GitHubで確認できる設計と実験</h2>
+<p>2026年12月5日時点の現行フレームワークはVAP v1.2.0 Draft 3です。mainには設計上の論点R7と、PR #98で取り込まれたP13改訂0.1の討議文書があります。別のDraft PR #100（確認版 36dc65d）には、P13改訂0.2、LTEPライフサイクル設計ノート改訂0.1と、次のVSO内部実験が収録されています。</p><dl class="ltep-definitions">
+<div><dt>E系列 · 合成試験22件</dt><dd>小さな研究用パッケージで、署名するバイト列、署名、証拠を結び付ける値を照合。</dd></div>
+<div><dt>T系列 · 時刻証明18件</dt><dd>研究用の二つの信頼系統を使い、ローカルのRFC 3161タイムスタンプを3世代にわたって検証。</dd></div>
+<div><dt>P系列 · 署名・受領証32件</dt><dd>従来型と耐量子の署名、入れ子のCOSE署名、ローカルで発行した収録の受領証を検証。</dd></div>
+<div><dt>G系列 · 世代間の更新16件</dt><dd>第4世代の証明が、それまでの3世代分のパッケージにある元データと証明のバイト列を保護することを確認。</dd></div>
+<div><dt>H系列 · モデル28件／X系列 · 観測・検査12件</dt><dd>条件を限定した過去の方針判定と、ローカル環境でのX.509証明書・失効リストの検査を区別して記録。</dd></div>
+</dl><p class="ltep-note">設計レビュー用の18例（L01〜L18）は、適合試験として実行した件数には含まれません。確認版のVSO専用CIは3ジョブが成功し、第三者による独立再現は未成立です。LTEPは未採択で、正式識別子、データ形式、更新方針、適用するリリースは未決定です。</p>
+</div></section>
+<section id="sources" class="ltep-section ltep-tint" aria-labelledby="sources-heading"><div class="ltep-wrap">
+<h2 id="sources-heading">仕様・設計案・実行記録</h2>
+<ul class="ltep-sources">
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/spec/v1.2/VAP_Framework_Specification.md">VAP v1.2.0 Draft 3（現行のフレームワーク本文）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/CHANGE-002-CANDIDATES.md#r7-renewal-of-existing-evidence-and-historical-verification-ltep">R7（mainに記録された証拠更新と過去の検証の論点）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/22fa03a2b3a8ac99ac2f2b305ecd1b7faebc7551/proposals/anchor-statement-candidates/README.md">P13改訂0.1（mainに取り込まれた討議文書）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/pull/100">Draft PR #100（最新の討議状況）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/proposals/ltep/README.md">LTEPライフサイクル設計ノート（確認版）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/36dc65d4c5cbb066bb328001e3e36c58406b9147/experiments/ltep/README.md">研究実験の報告・サンプル証拠（確認版）</a></li>
+<li><a href="https://github.com/veritaschain/vap-spec/actions/runs/47502569796">確認コミットに対するVSOのCI実行記録</a></li>
+<li><a href="https://github.com/veritaschain/vcp-spec/blob/083f90c32d4b6575f3c7e1f4f9651f90d2c5916d/proposals/integrity-2026-10-24/long-term-evidence-renewal-inputs-2026-12-05.md">VCPへの適用を検討するための資料</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4998.html">RFC 4998（Evidence Record Syntax）</a></li>
+<li><a href="/vso/announcements/2026-12-05-vap-ltep-proposal/ja/">12月5日のVSOのお知らせを読む</a></li>
+</ul>
+</div></section>
+</main>
+<vcp-footer theme="light" lang="ja"></vcp-footer>
+</body>
+</html>
