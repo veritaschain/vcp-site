@@ -226,6 +226,43 @@ async function checkEditorialHeader(browser, viewport) {
   } finally { await context.close(); }
 }
 
+// These historical templates carried article-local styles and links into the shared header.
+const historicalPosts = [
+  '2026-01-19-eu-ai-act-vcp-v1-1-cryptographic-audit-trails',
+  '2026-01-20-five-incidents-algorithmic-trading-flight-recorder',
+  '2026-01-20-vericapture-cpp-vcp-contribution',
+  '2026-01-22-cap-srp-cryptographic-proof-ai-refused',
+  '2026-01-22-vcp-v1-1-eu-ai-act-compliance-guide'
+];
+
+async function checkHistoricalHeader(browser, slug, viewport) {
+  const route = '/blog/posts/' + slug + '/';
+  const file = route.slice(1) + 'index.html';
+  const { context, page } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const brand = page.locator('vcp-header .nav-logo .logo-text');
+    await brand.waitFor({ state: 'visible' });
+    const paint = await brand.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { color: style.color, fill: style.webkitTextFillColor, background: style.backgroundImage };
+    });
+    assert.equal(paint.background, 'none', file + ': wordmark has an article background image');
+    assert.equal(paint.fill, paint.color, file + ': wordmark text fill must use the navigation ink');
+    assert.doesNotMatch(paint.fill, /transparent|rgba\([^)]*, 0\)/, file + ': wordmark text is transparent');
+
+    const expected = [['Back to Blog', '/blog/', null]];
+    if (slug.startsWith('2026-01-22-')) {
+      expected.push(['VCP specification', 'https://github.com/veritaschain/vcp-spec', null],
+        ['English', route, 'page']);
+    }
+    const links = page.locator('header.vso-context-bar a');
+    const actual = await links.evaluateAll(items => items.map(a => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]));
+    assert.deepEqual(actual, expected, file + ': local navigation must match this article');
+    for (const link of await links.all()) assert.ok(await link.isVisible(), file + ': local link hidden');
+    return { file, viewport, paint, links: actual, failures: [] };
+  } finally { await context.close(); }
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -236,7 +273,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice at 1440 and 390 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice and five historical English posts at 1440 and 390 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -251,6 +288,12 @@ async function main() {
     for (const viewport of widths.slice(0, 2)) {
       report.cases.push(await checkEditorialHeader(browser, viewport));
       console.log('PASS editorial header ' + viewport.width + 'px');
+    }
+    for (const slug of historicalPosts) {
+      for (const viewport of widths.slice(0, 2)) {
+        report.cases.push(await checkHistoricalHeader(browser, slug, viewport));
+        console.log('PASS historical header ' + slug + ' ' + viewport.width + 'px');
+      }
     }
     fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   } finally { await browser.close(); }
