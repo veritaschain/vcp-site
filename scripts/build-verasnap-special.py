@@ -67,7 +67,7 @@ def build(lang, d):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(d['title'], quote=True)}"><meta name="twitter:description" content="{e(d['description'], quote=True)}"><meta name="twitter:image" content="{ORIGIN}/assets/OGP.png">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/css/verasnap-special.css?v=20261120b">
 <script defer src="/assets/js/vcp-header.js?v=20261120"></script><script defer src="/assets/js/vcp-footer.js"></script><script defer src="/assets/js/analytics.js?v=20261103"></script>
-<script type="application/ld+json">{json.dumps(structured, ensure_ascii=False)}</script></head>
+<script type="application/ld+json">{json.dumps(structured, ensure_ascii=False)}</script><link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/feature-intros.css"></head>
 <body><a class="vs-skip" href="#main">{e(d['skip'])}</a><vcp-header theme="dark" lang="{lang}" available-langs="en,ja,zh"></vcp-header>
 <main id="main" class="vs-wrap"><nav class="vs-breadcrumb" aria-label="{e(d['breadcrumbLabel'])}"><ol><li><a href="{home}">VSO</a></li><li aria-current="page">{e(d['breadcrumb'])}</li></ol></nav>
 <section class="vs-hero" aria-labelledby="hero-title"><div><p class="vs-eyebrow">{e(d['eyebrow'])}</p><p class="vs-product">Vera<span>Snap</span></p><h1 id="hero-title">{headline}</h1><p class="vs-lead">{e(d['lead'])}</p><div class="vs-actions"><a class="vs-button" href="#contact">{e(d['cta'])}</a><a class="vs-button secondary" href="#links">{e(d['linksCta'])}</a></div><p class="vs-fine">{e(d['heroNote'])}</p></div>

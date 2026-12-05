@@ -45,21 +45,21 @@ SIGNATURE_NOTES = ('signature-nonprofit', 'signature-title')
 LOCALES = {'en': 'en_US', 'ja': 'ja_JP'}
 ANALYTICS = '<script defer src="/assets/js/analytics.js?v=20261103"></script>'
 
-STYLE = ('*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0b1220;color:#cbd5e1;'
-         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#7dd3fc;overflow-wrap:anywhere}'
-         'a:hover{color:white}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
-         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #334155}nav{display:flex;'
-         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2,h3{color:#f8fafc;line-height:1.45}'
-         'h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.2rem;'
-         'margin:0 0 8px}h3{font-size:1rem;margin:6px 0 4px}p{margin:10px 0}.eyebrow{color:#6ee7b7;font-size:.9rem;'
-         'letter-spacing:.06em}.intro{font-size:1.05rem;color:#e2e8f0}section.box{margin:28px 0;padding:20px 22px;'
-         'border:1px solid #334155;border-radius:14px;background:#0f1a2b}ol.records{list-style:none;padding:0;margin:24px 0 0}'
-         'li.entry{margin:0 0 18px;padding:20px 22px;border:1px solid #334155;border-radius:14px;background:#111f33}'
-         '.meta{color:#fcd34d;font-size:.85rem}.badge{display:inline-block;margin:4px 8px 4px 0;padding:1px 10px;'
-         'border:1px solid #475569;border-radius:999px;font-size:.78rem;color:#e2e8f0;text-decoration:none}'
-         '.badge.sig{border-color:#f59e0b;color:#fcd34d}.note{margin:10px 0 0;padding:10px 14px;border-left:3px solid #7dd3fc;'
-         'background:#0f1a2b;font-size:.92rem}.resp{margin:10px 0 0;font-size:.92rem}.small{font-size:.9rem;color:#94a3b8}'
-         'ul.plain{margin:6px 0;padding-left:20px}footer{border-top:1px solid #334155;font-size:.9rem}')
+STYLE = ('*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#ffffff;color:#303033;'
+         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#005db3;overflow-wrap:anywhere}'
+         'a:hover{color:#003e76}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
+         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #d8d8de}nav{display:flex;'
+         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2,h3{color:#1d1d1f;line-height:1.45}'
+         'h1{font-size:clamp(2.1rem,5vw,3.75rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.2rem;'
+         'margin:0 0 8px}h3{font-size:1rem;margin:6px 0 4px}p{margin:10px 0}.eyebrow{color:#0064be;font-size:.9rem;'
+         'letter-spacing:.06em}.intro{font-size:1.05rem;color:#3a3a3e}section.box{margin:28px 0;padding:20px 22px;'
+         'border:1px solid #d8d8de;border-radius:14px;background:#f5f5f7}ol.records{list-style:none;padding:0;margin:24px 0 0}'
+         'li.entry{margin:0 0 18px;padding:20px 22px;border:1px solid #d8d8de;border-radius:14px;background:#fafafa}'
+         '.meta{color:#754b10;font-size:.85rem}.badge{display:inline-block;margin:4px 8px 4px 0;padding:1px 10px;'
+         'border:1px solid #acacb4;border-radius:999px;font-size:.78rem;color:#3a3a3e;text-decoration:none}'
+         '.badge.sig{border-color:#f59e0b;color:#754b10}.note{margin:10px 0 0;padding:10px 14px;border-left:3px solid #005db3;'
+         'background:#f5f5f7;font-size:.92rem}.resp{margin:10px 0 0;font-size:.92rem}.small{font-size:.9rem;color:#545459}'
+         'ul.plain{margin:6px 0;padding-left:20px}footer{border-top:1px solid #d8d8de;font-size:.9rem}')
 
 T = {
     'en': {
@@ -332,7 +332,7 @@ def page(lang, data):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{SITE}{t["url"]}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}</style>\n'
-        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{ANALYTICS}</head>\n')
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>{ANALYTICS}<link rel="stylesheet" href="/assets/css/interior.css"></head>\n')
     nav = ''.join(f'<a href="{alt[c]}" lang="{c}"' + (' aria-current="page"' if c == lang else '') +
                   f'>{T[c]["langname"]}</a>' for c in ('en', 'ja'))
     top = f'<body><header>{a(*t["back"])}<nav aria-label="Language">{nav}</nav></header>\n'
