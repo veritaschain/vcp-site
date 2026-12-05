@@ -366,7 +366,7 @@ def render_article(item, release, preview=False):
 <meta property="og:title" content="{e(title, quote=True)}"><meta property="og:description" content="{e(a['description'], quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{ORIGIN}/{cover}"><meta property="og:image:alt" content="{e(a['cover_alt'], quote=True)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title, quote=True)}"><meta name="twitter:description" content="{e(a['description'], quote=True)}"><meta name="twitter:image" content="{ORIGIN}/{cover}"><meta name="twitter:image:alt" content="{e(a['cover_alt'], quote=True)}">
 <meta property="article:published_time" content="{release.isoformat()}"><link rel="icon" href="/favicon.ico"><style>{STYLE}</style><script type="application/ld+json">{structured}</script>
-{'' if preview else '<script defer src="/assets/js/analytics.js?v=20261103"></script>'}</head><body>
+{'' if preview else '<script defer src="/assets/js/analytics.js?v=20261103"></script>'}<link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/journal.css"></head><body>
 {'<div class="preview">非公開プレビュー — 公開日・検索登録・公開確認を示すものではありません</div>' if preview else ''}
 <a class="skip" href="#main">本文へ</a><header><a class="brand" href="/ja/">VeritasChain / VSO</a><nav aria-label="主なメニュー"><a href="/blog/ja/">ブログ</a><a href="/guides/ja/">実務ガイド</a><a href="/research/ja/">研究資料</a></nav></header>
 <main id="main"><article><p class="eyebrow">VSO PRACTICAL NOTES · {e(a['cluster'])}</p><h1>{e(a['title'])}</h1><p class="lead">{e(a['description'])}</p>

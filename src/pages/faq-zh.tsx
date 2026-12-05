@@ -117,6 +117,7 @@ export const faqPageZh = () => html`
             background-color: #f3f4f6;
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/interior.css">
     <link rel="stylesheet" href="/assets/css/site-tailwind.css">
 </head>
 <body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">

@@ -36,25 +36,26 @@ VERDICTS = ('CONFIRMED', 'UNCONFIRMED', 'CONTRADICTED', 'UNVERIFIABLE')
 PUBLICATION_VERDICTS = ('VERIFIED', 'PARTIALLY VERIFIED', 'PUBLISH WITH CAVEATS', 'PUBLISH WITH HEAVY CAVEATS',
                         'PUBLISH WITH CORRECTIONS', 'PUBLISH AS NEW', 'PROCEDURAL FACTS ONLY')
 
-STYLE = ('*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0b1220;color:#cbd5e1;'
-         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#7dd3fc;overflow-wrap:anywhere}'
-         'a:hover{color:white}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
-         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #334155}nav{display:flex;'
-         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2,h3{color:#f8fafc;line-height:1.45}'
-         'h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.2rem;'
-         'margin:0 0 8px}h3{font-size:1rem;margin:18px 0 4px}p{margin:10px 0}.eyebrow{color:#6ee7b7;font-size:.9rem;'
-         'letter-spacing:.06em}.intro{font-size:1.05rem;color:#e2e8f0}section.box{margin:28px 0;padding:20px 22px;'
-         'border:1px solid #334155;border-radius:14px;background:#0f1a2b}blockquote{margin:12px 0;padding:4px 0 4px 16px;'
-         'border-left:3px solid #6ee7b7;color:#e2e8f0}ol.records,ol.patterns{list-style:none;padding:0;margin:32px 0 0}'
-         'li.entry{margin:0 0 22px;padding:22px 24px;border:1px solid #334155;border-radius:14px;background:#111f33}'
-         '.meta{color:#fcd34d;font-size:.85rem}.badges{margin:6px 0 4px}.badge{display:inline-block;margin:0 8px 6px 0;'
-         'padding:1px 10px;border:1px solid #475569;border-radius:999px;font-size:.78rem;color:#e2e8f0}'
-         '.badge.alleg{border-color:#f59e0b;color:#fcd34d}.badge.note{border-color:#7dd3fc;color:#bae6fd}'
-         'table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}td{border-top:1px solid #334155;'
-         'padding:6px 8px;vertical-align:top}td.v{white-space:nowrap;font-size:.78rem;letter-spacing:.04em;color:#e2e8f0}'
-         '.small{font-size:.9rem;color:#94a3b8}ul.src{margin:4px 0;padding-left:20px;font-size:.9rem}'
+STYLE = ('*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#ffffff;color:#303033;'
+         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#005db3;overflow-wrap:anywhere}'
+         'a:hover{color:#003e76}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
+         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #d8d8de}nav{display:flex;'
+         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2,h3{color:#1d1d1f;line-height:1.45}'
+         'h1{font-size:clamp(2.1rem,5vw,3.75rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.2rem;'
+         'margin:0 0 8px}h3{font-size:1rem;margin:18px 0 4px}p{margin:10px 0}.eyebrow{color:#0064be;font-size:.9rem;'
+         'letter-spacing:.06em}.intro{font-size:1.05rem;color:#3a3a3e}section.box{margin:28px 0;padding:20px 22px;'
+         'border:1px solid #d8d8de;border-radius:14px;background:#f5f5f7}blockquote{margin:12px 0;padding:4px 0 4px 16px;'
+         'border-left:3px solid #0064be;color:#3a3a3e}ol.records,ol.patterns{list-style:none;padding:0;margin:32px 0 0}'
+         'li.entry{overflow-wrap:anywhere;margin:0 0 22px;padding:22px 24px;border:1px solid #d8d8de;border-radius:14px;background:#fafafa}'
+         '.meta{color:#754b10;font-size:.85rem}.badges{margin:6px 0 4px}.badge{display:inline-block;margin:0 8px 6px 0;'
+         'padding:1px 10px;border:1px solid #acacb4;border-radius:999px;font-size:.78rem;color:#3a3a3e}'
+         '.badge.alleg{border-color:#f59e0b;color:#754b10}.badge.note{border-color:#005db3;color:#174f85}'
+         'table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}td{border-top:1px solid #d8d8de;'
+         'padding:6px 8px;vertical-align:top}td.v{white-space:nowrap;font-size:.78rem;letter-spacing:.04em;color:#3a3a3e}'
+         '@media(max-width:600px){li.entry{padding:18px 16px}td.v{white-space:normal}}'
+         '.small{font-size:.9rem;color:#545459}ul.src{margin:4px 0;padding-left:20px;font-size:.9rem}'
          'ul.toc{columns:2;column-gap:28px;padding-left:18px;font-size:.92rem}@media(max-width:640px){ul.toc{columns:1}}'
-         'footer{border-top:1px solid #334155;font-size:.9rem}')
+         'footer{border-top:1px solid #d8d8de;font-size:.9rem}')
 
 SECTION_16 = ('VAP and its domain profiles define mechanisms for producing cryptographically verifiable evidence of AI system '
               'decisions. Conformance to VAP or any profile: (a) does not constitute compliance with the EU AI Act, GDPR, '
@@ -141,7 +142,7 @@ def head(lang, title, desc, url, alt_urls, ld, extra_style='', extra_assets=''):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{SITE}{url}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}{extra_style}</style>\n{extra_assets}'
-        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script defer src="/assets/js/analytics.js?v=20261103"></script></head>\n')
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"></head>\n')
 
 
 def top(lang, alt_urls, body_class=''):
@@ -379,18 +380,18 @@ def incidents_page(lang, data):
 # ---------------------------------------------------------------- library
 
 LIB_STYLE = ('ol.questions{list-style:none;padding:0;margin:20px 0 0}ul.lib{list-style:none;padding:0;margin:12px 0 0}'
-             'ul.lib>li{margin:0 0 10px;border:1px solid #334155;border-radius:12px;background:#111f33}'
+             'ul.lib>li{margin:0 0 10px;border:1px solid #d8d8de;border-radius:12px;background:#fafafa}'
              'ul.lib details>summary{cursor:pointer;padding:12px 16px 10px 40px;list-style:none;position:relative}'
              'ul.lib details>summary::-webkit-details-marker{display:none}'
-             'ul.lib details>summary:before{content:"+";position:absolute;left:18px;top:12px;color:#6ee7b7}'
+             'ul.lib details>summary:before{content:"+";position:absolute;left:18px;top:12px;color:#0064be}'
              'ul.lib details[open]>summary:before{content:"−"}ul.lib .body{padding:0 18px 14px 40px}'
              'ul.lib .meta{display:block}ul.lib .chips{display:block}'
-             'ul.lib .t{display:block;color:#f8fafc;font-weight:600;line-height:1.5;margin:2px 0 4px}'
-             '.chip{display:inline-block;margin:0 6px 4px 0;padding:0 8px;border:1px solid #475569;border-radius:6px;'
-             'font-size:.75rem;color:#bae6fd;text-decoration:none}a.chip:hover{border-color:#7dd3fc;color:white}'
+             'ul.lib .t{display:block;color:#1d1d1f;font-weight:600;line-height:1.5;margin:2px 0 4px}'
+             '.chip{display:inline-block;margin:0 6px 4px 0;padding:0 8px;border:1px solid #acacb4;border-radius:6px;'
+             'font-size:.75rem;color:#174f85;text-decoration:none}a.chip:hover{border-color:#005db3;color:#003e76}'
              'section.area{margin:36px 0 0}section.area>h2{font-size:1.1rem}'
-             'table.qtab td,table.qtab th{border-top:1px solid #334155;padding:6px 8px;vertical-align:top;text-align:left}'
-             'table.qtab th{color:#94a3b8;font-weight:500;font-size:.85rem}table.qtab td.n{text-align:right;white-space:nowrap}')
+             'table.qtab td,table.qtab th{border-top:1px solid #d8d8de;padding:6px 8px;vertical-align:top;text-align:left}'
+             'table.qtab th{color:#545459;font-weight:500;font-size:.85rem}table.qtab td.n{text-align:right;white-space:nowrap}')
 
 LIB = {
     'en': {

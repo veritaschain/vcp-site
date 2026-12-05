@@ -15,17 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'vso' / 'corrections' / 'corrections.json'
 BASE = 'https://veritaschain.org/vso/corrections/'
 
-STYLE = ('*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0b1220;color:#cbd5e1;'
-         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#7dd3fc;overflow-wrap:anywhere}'
-         'a:hover{color:white}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
-         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #334155}nav{display:flex;'
-         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2{color:#f8fafc;line-height:1.45}'
-         'h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.15rem;'
-         'margin:0 0 6px}p{margin:10px 0}.eyebrow{color:#6ee7b7;font-size:.9rem;letter-spacing:.06em}'
-         '.intro{font-size:1.05rem;color:#e2e8f0}ol{list-style:none;padding:0;margin:32px 0 0}'
-         'li.entry{margin:0 0 18px;padding:20px 22px;border:1px solid #334155;border-radius:14px;background:#111f33}'
-         '.date{color:#fcd34d;font-size:.85rem}.records{font-size:.9rem;color:#94a3b8}.records a{margin-right:14px}'
-         'footer{border-top:1px solid #334155;font-size:.9rem}')
+STYLE = ('*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#ffffff;color:#303033;'
+         'font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#005db3;overflow-wrap:anywhere}'
+         'a:hover{color:#003e76}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;'
+         'flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #d8d8de}nav{display:flex;'
+         'gap:18px;flex-wrap:wrap}main{padding-top:48px;padding-bottom:56px}h1,h2{color:#1d1d1f;line-height:1.45}'
+         'h1{font-size:clamp(2.1rem,5vw,3.75rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.15rem;'
+         'margin:0 0 6px}p{margin:10px 0}.eyebrow{color:#0064be;font-size:.9rem;letter-spacing:.06em}'
+         '.intro{font-size:1.05rem;color:#3a3a3e}ol{list-style:none;padding:0;margin:32px 0 0}'
+         'li.entry{margin:0 0 18px;padding:20px 22px;border:1px solid #d8d8de;border-radius:14px;background:#fafafa}'
+         '.date{color:#754b10;font-size:.85rem}.records{font-size:.9rem;color:#545459}.records a{margin-right:14px}'
+         'footer{border-top:1px solid #d8d8de;font-size:.9rem}')
 
 TEXT = {
     'en': {
@@ -123,7 +123,7 @@ def page(lang, data):
         '<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">\n'
         f'<link rel="canonical" href="{t["url"]}">\n{alternates}\n'
         f'<link rel="icon" href="/favicon.ico"><style>{STYLE}</style>\n'
-        f'<script type="application/ld+json">{ld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script></head>\n'
+        f'<script type="application/ld+json">{ld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"></head>\n'
         f'<body><header><a href="{t["home"]}">{t["back"]}</a><nav aria-label="Language">{nav}</nav></header>\n'
         f'<main><div class="eyebrow">{t["eyebrow"]} · {t["updated"]} <time datetime="{data["updated"]}">{data["updated"]}</time></div>'
         f'<h1>{t["h1"]}</h1><p class="intro">{esc(t["intro"])}</p>\n'

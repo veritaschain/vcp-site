@@ -205,6 +205,8 @@ export const brokersPageJa = () => html`
             background-color: #f8fafc;
         }
     </style>
+    <link rel="stylesheet" href="/assets/css/interior.css">
+    <link rel="stylesheet" href="/assets/css/feature-intros.css">
     <link rel="stylesheet" href="/assets/css/site-tailwind.css">
 </head>
 <body class="bg-slate-50">
