@@ -226,6 +226,77 @@ async function checkEditorialHeader(browser, viewport) {
   } finally { await context.close(); }
 }
 
+// These historical templates carried article-local styles and links into the shared header.
+const historicalPosts = [
+  '2026-01-19-eu-ai-act-vcp-v1-1-cryptographic-audit-trails',
+  '2026-01-20-five-incidents-algorithmic-trading-flight-recorder',
+  '2026-01-20-vericapture-cpp-vcp-contribution',
+  '2026-01-22-cap-srp-cryptographic-proof-ai-refused',
+  '2026-01-22-vcp-v1-1-eu-ai-act-compliance-guide'
+];
+
+async function checkHistoricalHeader(browser, slug, viewport) {
+  const route = '/blog/posts/' + slug + '/';
+  const file = route.slice(1) + 'index.html';
+  const { context, page } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const brand = page.locator('vcp-header .nav-logo .logo-text');
+    await brand.waitFor({ state: 'visible' });
+    const paint = await brand.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { color: style.color, fill: style.webkitTextFillColor, background: style.backgroundImage };
+    });
+    assert.equal(paint.background, 'none', file + ': wordmark has an article background image');
+    assert.equal(paint.fill, paint.color, file + ': wordmark text fill must use the navigation ink');
+    assert.doesNotMatch(paint.fill, /transparent|rgba\([^)]*, 0\)/, file + ': wordmark text is transparent');
+
+    const expected = [['Back to Blog', '/blog/', null]];
+    if (slug.startsWith('2026-01-22-')) {
+      expected.push(['VCP specification', 'https://github.com/veritaschain/vcp-spec', null],
+        ['English', route, 'page']);
+    }
+    const links = page.locator('header.vso-context-bar a');
+    const actual = await links.evaluateAll(items => items.map(a => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]));
+    assert.deepEqual(actual, expected, file + ': local navigation must match this article');
+    for (const link of await links.all()) assert.ok(await link.isVisible(), file + ': local link hidden');
+    return { file, viewport, paint, links: actual, failures: [] };
+  } finally { await context.close(); }
+}
+
+// Narrow cards must keep long addresses readable even when a site's web font is wider.
+async function checkNarrowText(browser, file, selector, expectedEmail) {
+  const viewport = { width: 320, height: 800 };
+  const { context, page } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const target = page.locator(selector);
+    assert.equal(await target.count(), 1, file + ': expected contact or source note');
+    assert.ok(await target.isVisible(), file + ': text must stay visible');
+    if (expectedEmail) {
+      assert.equal(await target.getAttribute('href'), 'mailto:' + expectedEmail);
+      assert.equal((await target.innerText()).trim(), expectedEmail);
+    } else {
+      assert.match(await target.innerText(), /^https:\/\/www\.marigold\.cz\/tech-news\//);
+    }
+    const bounds = await target.evaluate(el => {
+      const container = el.parentElement.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const lines = [...range.getClientRects()].filter(r => r.width > 0);
+      return {
+        lines: lines.length,
+        fits: lines.length > 0 && lines.every(r => r.left >= Math.max(0, container.left) - 1 &&
+          r.right <= Math.min(innerWidth, container.right) + 1),
+        wrap: getComputedStyle(el).overflowWrap
+      };
+    });
+    assert.ok(bounds.fits, file + ': text fragments must fit inside their container and viewport');
+    assert.equal(bounds.wrap, 'anywhere', file + ': long unbroken text can wrap');
+    if (!expectedEmail) assert.ok(bounds.lines > 1, file + ': the source URL wraps across lines');
+    await assertNoHorizontalOverflow(page, file + ' at 320px');
+    return { file, viewport, bounds, failures: [] };
+  } finally { await context.close(); }
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -236,7 +307,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice at 1440 and 390 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice and five historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -251,6 +322,21 @@ async function main() {
     for (const viewport of widths.slice(0, 2)) {
       report.cases.push(await checkEditorialHeader(browser, viewport));
       console.log('PASS editorial header ' + viewport.width + 'px');
+    }
+    for (const slug of historicalPosts) {
+      for (const viewport of widths.slice(0, 2)) {
+        report.cases.push(await checkHistoricalHeader(browser, slug, viewport));
+        console.log('PASS historical header ' + slug + ' ' + viewport.width + 'px');
+      }
+    }
+    const narrowCases = [
+      ...['', 'ja/', 'zh/'].map(prefix => [prefix + 'certified/thanks.html', 'a.receipt-contact', 'certified@veritaschain.org']),
+      ['clarification/index.html', 'a.clarification-email-address', 'support@veritaschain.org'],
+      ...['', 'ja/', 'zh/'].map(prefix => ['media/' + prefix + 'index.html', '.media-source-note > p > code'])
+    ];
+    for (const [file, selector, email] of narrowCases) {
+      report.cases.push(await checkNarrowText(browser, file, selector, email));
+      console.log('PASS narrow text ' + file + ' 320px');
     }
     fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   } finally { await browser.close(); }
