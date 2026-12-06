@@ -68,7 +68,7 @@ tests also verify rejection status and successful canonical IPv6 pin matching.
 
 The Python verifier rejects the eight small-order Ed25519 public keys, their two
 invalid zero-x sign aliases, and encodings with y outside the field before it
-calls the signature backend. With the pinned `cryptography==46.0.4`, the previous
+calls the signature backend. With `cryptography==46.0.4`, the release pinned at the time, the previous
 implementation accepted an identity-key pack with signatures constructed without
 a private key. Recomputing the hashes, Merkle root and a matching supplied
 checkpoint did not fix this weakness. A pre-existing checkpoint for an ordinary
@@ -89,7 +89,7 @@ checkpoints. These checks run normally and with Python assertions disabled.
 
 ## Dependency and scope
 
-The only runtime dependency is `cryptography==46.0.4`; pinned for reproducible CI. This is a separate reference verifier, not a replacement for the browser extension. It does not change previously signed evidence, the manifest schema, or any Browser Recorder distribution ZIP. CI exercises the shipped fixed sample, negative controls and shared text vectors on Python 3.12 with both Node 22.23.4 and Node 24.22.1, and reruns when either verifier or the browser's core modules change.
+The only runtime dependency is `cryptography==50.0.2`; pinned for reproducible CI. The pin was `46.0.4` until 7 December 2026 and was moved because [PyPI lists seven advisories for that release](https://pypi.org/pypi/cryptography/46.0.4/json) and none for 50.0.2 (retrieved 6 December 2026 UTC); whether any of them is reachable through this verifier was not analysed. The fixed-pack check and the 27 unit tests pass with 50.0.2. This is a separate reference verifier, not a replacement for the browser extension. It does not change previously signed evidence, the manifest schema, or any Browser Recorder distribution ZIP. CI exercises the shipped fixed sample, negative controls and shared text vectors on Python 3.12 with both Node 22.23.4 and Node 24.22.1, and reruns when either verifier or the browser's core modules change.
 
 The existing Browser Recorder regression workflow also runs for changes to this
 verifier. Its full Chrome lifecycle suite saves an actual synthetic extension
