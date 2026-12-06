@@ -36,7 +36,7 @@ What VSO checked on 6 December (Japan time):
 
 What the brief got wrong: the 22 October to 25 November window is the probing period in DoorDash's notification, not a confirmed period of access; "attackers exploited a vulnerability with automated AI tools" is DoorDash's assessment ("Our investigation indicates"), with no tool or technical basis published; GDPR has no stated basis, since the users reported affected are in the United States, Canada, Australia and New Zealand; and a class action is the brief's speculation, since none has been reported.
 
-Some secondary sites published after 5 December cite VSO's own posts about these items. VSO does not treat them as corroboration of its records.
+At least one secondary site published on 5 December cites VSO's own post about the EU item as its only source. VSO does not treat such pages as corroboration of its records.
 
 ### The brief's statements about VAP
 
@@ -76,7 +76,7 @@ Specification references are to vap-spec `f6b98d0`, spec v1.2 text SHA-256 `a35d
 
 ブリーフの誤り：10月22日〜11月25日は、DoorDashの通知上の脆弱性を探っていた期間で、アクセスの期間として確認されたものではありません。「攻撃者が自動化AIツールで脆弱性を悪用」は DoorDash の評価（「調査で示されている」）で、ツールや技術的な根拠は公表されていません。影響を受けたと報じられた利用者は米国、カナダ、オーストラリア、ニュージーランドにおり、GDPRを当てはめる根拠は示されていません。集団訴訟は提起が報じられておらず、ブリーフの推測です。
 
-12月5日以後に出た二次サイトの一部は、これらの件についてのVSO自身の投稿を出典にしています。VSOはそれらを自らの記録の裏付けとして扱いません。
+12月5日に出た二次サイトの少なくとも1つは、EUの件についてのVSO自身の投稿を唯一の出典にしています。VSOはそうしたページを自らの記録の裏付けとして扱いません。
 
 ### ブリーフのVAPに関する記述
 
