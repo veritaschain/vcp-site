@@ -1,8 +1,58 @@
 # 7 December 2026: VAP draft revision -04 on vap.veritaschain.org
 
-**Status: prepared, not applied.** Nothing in this package has been placed on
-the XServer host. The package was built from the live pages and generator
-sources fetched on 6 December 2026 at 15:22 UTC (7 December, 00:22 JST).
+**Status: not applied; overtaken by a host update.** Nothing in this package
+was placed on the XServer host. On 6 December 2026 between 15:47 and 15:48 UTC
+(7 December, 00:47–00:48 JST) the host was updated by other means. Every file
+this package would have changed now differs from both its `before_sha256` and
+its `after_sha256`, so the patches no longer apply and should not be used.
+
+## Host state observed on 7 December 2026
+
+Recorded from the public site on 7 December 2026 at 04:28 UTC (13:28 JST), by
+HTTPS retrieval only. Digests, sizes and `Last-Modified` times are in
+[`host-observation-2026-12-07.json`](host-observation-2026-12-07.json).
+
+- The eight files of this package (`/`, `/ja/`, `/specification/`,
+  `/ja/specification/`, `sitemap.xml` and the three generator sources) carry
+  `Last-Modified` times from 15:47:24 to 15:48:26 UTC on 6 December. None
+  equals `before_sha256` or `after_sha256`.
+- `/profiles/` and `/ja/profiles/` were modified in the same minute. This
+  package had no change for them.
+- The label this package was written to correct is corrected. The four pages
+  show `draft-kamimura-vap-framework-04`. None of the 30 sitemap pages, and
+  not `/llms.txt`, contains `draft-kamimura-vap-framework-03` or a superseded
+  revision label of the other four drafts. All 30 sitemap URLs returned
+  HTTP 200.
+- The wording is not this package's. The sentence above the list now says
+  that the 24 November check recorded `-03`, that `-04` was posted on
+  5 December, and that the 6 December check confirmed the other four
+  revisions. The list item reads "The VAP framework event and anchoring
+  model. §4.3.2 Long-Term Evidence Preservation (LTEP)".
+- The generator sources changed with the pages. `tools/content_en.py` lists
+  `-04`, and its `ietf_list()` builds the framework list item with the
+  revision-specific link. As read, this removes the list-item difference
+  described under "A difference the patch does not remove" below. The other
+  half of that section still holds: the 5 December news entry on `/` and
+  `/ja/` (`id="vap-ietf-ltep-20261205"`) has no counterpart in the three
+  generator sources as now served. The generator was not run for this record.
+- The five revision labels on the pages equal the IETF Datatracker as checked
+  on 7 December 2026 at 04:29 UTC (framework `-04`, posted
+  2026-12-05T12:03:25Z).
+
+Not established: who made the host update and from which source files;
+whether the previous files were backed up; whether the two profile pages
+changed for the same reason; how the pages render in a browser. No record of
+the update was found on this repository's `main` or on its branches on
+7 December 2026.
+
+The sections below are the preparation record and keep their original
+wording. Where they say what the host "shows" or "still" reads, they describe
+6 December 2026 at 15:22 UTC.
+
+## Preparation record
+
+The package was built from the live pages and generator sources fetched on
+6 December 2026 at 15:22 UTC (7 December, 00:22 JST).
 
 It follows `maintenance/xserver-vap-ietf-revisions-2026-11-24/`. It does not
 replace that record; the host has changed since then, and every
@@ -112,4 +162,7 @@ Chinese) is handled separately in pull request #351.
 
 ## Deployment record
 
-Not deployed. To be completed when the files are placed on the host.
+Not deployed, and not to be deployed. The host was updated by other means
+before this package was placed; see "Host state observed on 7 December 2026"
+at the top. That section is an observation of the public site. It is not a
+record of who placed the files or how.
