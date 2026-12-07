@@ -429,9 +429,9 @@ class VCPHeader extends HTMLElement {
         } else if (showLangSwitcher) {
             const urls = this.generateLangUrls();
             const available = (this.getAttribute('available-langs') || 'en,ja,zh').split(',').map(code => code.trim());
-            languageLinks = Object.keys(languageNames).filter(code => available.includes(code)).map(code => ({
-                tag: code, name: languageNames[code], href: urls[code]
-            }));
+            for (const [tag, name] of Object.entries(languageNames)) {
+                if (available.includes(tag)) languageLinks.push({ tag, name, href: urls[tag] });
+            }
         }
 
         this.innerHTML = `
