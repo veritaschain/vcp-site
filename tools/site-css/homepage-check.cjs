@@ -226,6 +226,29 @@ async function checkEditorialHeader(browser, viewport) {
   } finally { await context.close(); }
 }
 
+// Legacy offsets can leave a blank strip on either side of the language row.
+async function checkHeaderSpacing(browser, route, viewport) {
+  const file = route + 'index.html';
+  const { context, page } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const nav = page.locator('vcp-header .main-nav');
+    const row = page.locator('vcp-header .language-switcher, body > header.vso-context-bar');
+    const content = page.locator('body > vcp-header + div, body > header.vso-context-bar + section');
+    await row.waitFor({ state: 'visible' });
+    const navBounds = await nav.boundingBox();
+    const rowBounds = await row.boundingBox();
+    const contentBounds = await content.boundingBox();
+    const gapAbove = rowBounds.y - (navBounds.y + navBounds.height);
+    const gapBelow = contentBounds.y - (rowBounds.y + rowBounds.height);
+    assert.ok(Math.abs(gapAbove) <= 1, file + ': language row must meet the fixed menu; gap ' + gapAbove);
+    assert.ok(Math.abs(gapBelow) <= 1, file + ': content must follow the language row; gap ' + gapBelow);
+    const active = row.locator('.lang-link.active, a[aria-current="page"]');
+    assert.equal(await active.getAttribute('href'), '/' + route);
+    await assertNoHorizontalOverflow(page, file + ' ' + viewport.width);
+    return { file, viewport, gapAbove, gapBelow, failures: [] };
+  } finally { await context.close(); }
+}
+
 // These historical templates carried article-local styles and links into the shared header.
 const historicalPosts = [
   '2026-01-19-eu-ai-act-vcp-v1-1-cryptographic-audit-trails',
@@ -307,7 +330,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice and five historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -322,6 +345,13 @@ async function main() {
     for (const viewport of widths.slice(0, 2)) {
       report.cases.push(await checkEditorialHeader(browser, viewport));
       console.log('PASS editorial header ' + viewport.width + 'px');
+      for (const route of [
+        'explorer/', 'explorer/ja/', 'explorer/zh/', 'vap/eip/ja/', 'vap/pap/ja/',
+        'blog/posts/2026-01-27-verification-imperative-eu-regulatory-convergence/'
+      ]) {
+        report.cases.push(await checkHeaderSpacing(browser, route, viewport));
+        console.log('PASS header spacing ' + route + ' ' + viewport.width + 'px');
+      }
     }
     for (const slug of historicalPosts) {
       for (const viewport of widths.slice(0, 2)) {

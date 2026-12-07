@@ -96,6 +96,7 @@ async function geometry(page) {
     }
     return { left: box.left, right: box.right, top: box.top, height: box.height,
       viewport: innerWidth, sidebarVisible, sidebarRight: sb.right, headerBottom: hb.bottom,
+      appContentGap: document.querySelector('#root main p').getBoundingClientRect().top - box.bottom,
       overlap, visibleTextRectangles: hits.length, totalTextRectangles: total,
       textClear: hits.length >= 3 && hits.every(h => h.clear) };
   });
@@ -152,6 +153,27 @@ async function geometry(page) {
 
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 900 });
+    await page.goto(url + '#/search');
+    const results = page.getByTestId('search-results');
+    await results.getByRole('link').first().waitFor();
+    const searchLayout = await results.evaluate(list => {
+      const field = document.querySelector('input[aria-label="Search query"]');
+      const form = field.form;
+      const inputBox = field.getBoundingClientRect();
+      const buttons = [...form.querySelectorAll('button')].map(button => button.getBoundingClientRect());
+      const formBox = form.getBoundingClientRect();
+      return {
+        pageWidth: document.documentElement.scrollWidth,
+        controlsFit: buttons.every(box => box.top >= inputBox.bottom && box.left >= formBox.left - 1 && box.right <= formBox.right + 1),
+        resultTextFits: [...list.querySelectorAll('a')].every(link => {
+          const row = link.getBoundingClientRect();
+          return [...link.querySelectorAll('span')].every(span => span.getBoundingClientRect().right <= row.right + 1);
+        }),
+      };
+    });
+    assert.ok(searchLayout.pageWidth <= width && searchLayout.controlsFit && searchLayout.resultTextFits, JSON.stringify(searchLayout));
+    report.checks.push({ name: 'mobile-search-controls-and-results', width, passed: true, searchLayout });
+
     await page.goto(url + '#/events/' + eventId + '/proof');
     const leafCopy = page.getByRole('button', { name: 'Copy event hash', exact: true });
     await leafCopy.waitFor();
@@ -256,6 +278,7 @@ async function geometry(page) {
     await page.evaluate(() => window.scrollTo(0, 0));
     const g = await geometry(page);
     assert.ok(!g.overlap && g.left >= 0 && g.right <= width + 1 && g.top >= g.headerBottom && g.textClear, JSON.stringify(g));
+    assert.ok(g.appContentGap >= 0 && g.appContentGap < g.headerBottom, 'App header clearance must be reserved only once');
     const link = page.locator('#integrity-review-2026-10-24 a');
     assert.equal(await link.getAttribute('href'), 'https://github.com/veritaschain/vap-spec/blob/9fa5fbc68075079b4599e16940e9078db976cd59/experiments/vcp-v1.2-integrity-alignment/README.md');
     // The retained notice link is the first keyboard target before React's root.
