@@ -103,6 +103,7 @@ class VCPHeader extends HTMLElement {
                 corrections: "Corrections log",
                 policies: "Policies & disclosures",
                 evidect: "EVIDECT (Japanese)",
+                language: "Language",
                 mainNavigation: "Main navigation",
                 toggleNavigation: "Toggle navigation",
                 vcp: 'VCP',
@@ -211,6 +212,7 @@ class VCPHeader extends HTMLElement {
                 corrections: "訂正ログ",
                 policies: "方針・開示",
                 evidect: "EVIDECTのサービス",
+                language: "言語",
                 mainNavigation: "メインナビゲーション",
                 toggleNavigation: "メニューを開閉",
                 vcp: 'VCP',
@@ -319,6 +321,7 @@ class VCPHeader extends HTMLElement {
                 corrections: "更正日志",
                 policies: "政策与披露",
                 evidect: "EVIDECT服务（日文）",
+                language: "语言",
                 mainNavigation: "主导航",
                 toggleNavigation: "展开或收起菜单",
                 vcp: 'VCP',
@@ -411,14 +414,25 @@ class VCPHeader extends HTMLElement {
         // Get translations for current language
         const t = this.translations[lang] || this.translations.en;
 
-        // Generate language-specific URLs for current page
-        const langUrls = this.generateLangUrls();
-
-        // Get available languages (default: all three)
-        const availableLangsAttr = this.getAttribute('available-langs');
-        const availableLangs = availableLangsAttr
-            ? availableLangsAttr.split(',').map(l => l.trim())
-            : ['en', 'ja', 'zh'];
+        const languageNames = { zh: '中文', ja: '日本語', en: 'English' };
+        const editorialNav = this.classList.contains('vso-editorial-header')
+            ? document.querySelector('header.vso-context-bar nav') : null;
+        const editorialLinks = editorialNav ? [...editorialNav.querySelectorAll('a')] : [];
+        // Some article bars also contain documentation links. Only enhance a translations-only bar.
+        const useEditorialLinks = editorialLinks.length > 1 && editorialLinks.every(link =>
+            Object.hasOwn(languageNames, (link.hreflang || link.lang).split('-')[0]));
+        let languageLinks = [];
+        if (useEditorialLinks) {
+            languageLinks = editorialLinks.map(link => ({
+                tag: link.hreflang || link.lang, name: link.textContent.trim(), href: link.getAttribute('href')
+            }));
+        } else if (showLangSwitcher) {
+            const urls = this.generateLangUrls();
+            const available = (this.getAttribute('available-langs') || 'en,ja,zh').split(',').map(code => code.trim());
+            languageLinks = Object.keys(languageNames).filter(code => available.includes(code)).map(code => ({
+                tag: code, name: languageNames[code], href: urls[code]
+            }));
+        }
 
         this.innerHTML = `
         <nav class="main-nav ${themeClass}" aria-label="${t.mainNavigation}">
@@ -530,27 +544,44 @@ class VCPHeader extends HTMLElement {
                             </div>
                         </div>
                     </div>
+                    ${languageLinks.length > 1 ? `
+                    <div class="nav-item dropdown language-menu">
+                        <button type="button" class="nav-link dropdown-toggle" id="vcp-language-toggle" aria-label="${t.language} (${languageNames[lang] || t.language})" aria-expanded="false" aria-controls="vcp-language-panel">
+                            <span class="language-name"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>${languageNames[lang] || t.language}</span>
+                            <span class="nav-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown-menu" id="vcp-language-panel" aria-labelledby="vcp-language-toggle"></div>
+                    </div>` : ''}
                 </div>
             </div>
         </nav>
-
-        ${showLangSwitcher ? `
-        <!-- Language Switcher - Below header, right aligned -->
-        <div class="language-switcher ${themeClass}">
-            ${this.generateLangSwitcherLinks(availableLangs, langUrls, lang)}
-        </div>
-        ` : ''}
         `;
 
+        const panel = this.querySelector('#vcp-language-panel');
+        if (panel) {
+            languageLinks.forEach(({ tag, name, href }) => {
+                const link = document.createElement('a');
+                link.className = 'dropdown-item lang-link';
+                link.setAttribute('href', href);
+                link.hreflang = link.lang = tag;
+                link.textContent = name;
+                if (tag.split('-')[0] === lang) link.setAttribute('aria-current', 'page');
+                panel.appendChild(link);
+            });
+        }
         this.localizeNavigation(lang);
         this.initializeNavigation();
+        if (useEditorialLinks) {
+            this.editorialLanguageNav = editorialNav;
+            editorialNav.classList.add('vcp-languages-in-menu');
+        }
     }
 
     localizeNavigation(lang) {
         if (!['ja', 'zh'].includes(lang)) return;
         // Only route to translations that exist; English-only tools keep their working URL.
         const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/policies/", "/what-is-vcp/"]);
-        this.querySelectorAll('.dropdown-menu a[href^="/"]').forEach(link => {
+        this.querySelectorAll('.dropdown-menu a[href^="/"]:not([hreflang])').forEach(link => {
             const [path, fragment] = link.getAttribute('href').split('#');
             if (translatedRoutes.has(path) || (lang === 'ja' && ['/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);
         });
@@ -591,30 +622,6 @@ class VCPHeader extends HTMLElement {
             ja: this.getAttribute('ja-url') || basePath + 'ja/',
             zh: this.getAttribute('zh-url') || basePath + 'zh/'
         };
-    }
-
-    generateLangSwitcherLinks(availableLangs, langUrls, currentLang) {
-        // The compact homepage uses language names without national flags.
-        const showcase = this.getAttribute('design') === 'showcase';
-        // Language display configuration
-        const langConfig = {
-            zh: { flag: '🇨🇳', label: '中文' },
-            ja: { flag: '🇯🇵', label: '日本語' },
-            en: { flag: '🇬🇧', label: 'English' }
-        };
-
-        // Build links for available languages only
-        const links = [];
-        ['zh', 'ja', 'en'].forEach(langCode => {
-            if (availableLangs.includes(langCode)) {
-                const config = langConfig[langCode];
-                const isActive = currentLang === langCode ? 'active' : '';
-                links.push(`<a href="${langUrls[langCode]}" class="lang-link ${isActive}"${showcase && isActive ? ' aria-current="page"' : ''}>${showcase ? config.label : `${config.flag} ${config.label}`}</a>`);
-            }
-        });
-
-        // Join with separators
-        return links.join('<span class="lang-separator">|</span>');
     }
 
     initializeNavigation() {
@@ -710,6 +717,7 @@ class VCPHeader extends HTMLElement {
     }
 
     disconnectedCallback() {
+        this.editorialLanguageNav?.classList.remove('vcp-languages-in-menu');
         this.navigationController?.abort();
     }
 

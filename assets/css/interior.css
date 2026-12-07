@@ -13,7 +13,7 @@
   }
   body h1:lang(ja), body h1:lang(zh) { letter-spacing: -.025em; }
   body h2, body h3 { text-wrap: pretty; }
-  body vcp-header .main-nav, body vcp-header .language-switcher {
+  body vcp-header .main-nav {
     --vcp-nav-bg: #fafafc;
     --vcp-panel-bg: #fff;
     --vcp-nav-text: #1d1d1f;
@@ -87,35 +87,15 @@
   body:has(.hero-v11) .grid.grid-cols-2.gap-3 { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Give the language choices their own row. The fixed nav occupies the first 70px. */
+/* Reserve the fixed header once, including on pages with legacy inline offsets. */
 @media screen {
-  /* Older pages reserve the fixed nav inline; the header below already reserves it. */
-  body:has(> vcp-header .language-switcher) { padding-top: 0 !important; }
-  body > vcp-header:has(.language-switcher) {
+  body:has(> vcp-header:not([show-lang-switcher="false"]) .main-nav) { padding-top: 0 !important; }
+  body > vcp-header:not([show-lang-switcher="false"]):has(.main-nav) {
     display: block;
     padding-top: 70px;
-    background: #fafafc;
   }
-  body > vcp-header .language-switcher {
-    position: static;
-    width: min(1160px, calc(100% - 32px));
-    margin-inline: auto;
-    padding: 0;
-    min-height: 34px;
-    justify-content: flex-end;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-  }
-  body > vcp-header .language-switcher .lang-link {
-    font-size: .75rem;
-    color: #424247;
-    padding: .375rem;
-  }
-  body > vcp-header .language-switcher .lang-link.active {
-    color: #1d1d1f;
-    text-decoration: underline;
-    text-underline-offset: .22em;
+  body > vcp-header[design="showcase"]:not([show-lang-switcher="false"]):has(.main-nav) {
+    padding-top: 56px;
   }
 }
 
