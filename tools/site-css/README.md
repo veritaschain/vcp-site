@@ -18,6 +18,16 @@ GitHub Pages serves the committed CSS directly. It does not need npm or a browse
 compiler. `check` rebuilds the asset and rejects stale output, missing theme
 assignments/links, and Play CDN/config scripts reintroduced into HTML or TSX.
 
+On 7 December 2026 the pins for `postcss` and `postcss-selector-parser` moved
+from 8.5.6 to 8.5.34 and from 6.1.2 to 6.1.6. The npm advisory database listed
+advisories for the earlier releases (`npm audit`: GHSA-qx2v-qp2m-jg93,
+GHSA-6g55-p6wh-862q, GHSA-fxqj-rqcc-2cmp, GHSA-r28c-9q8g-f849,
+GHSA-w9m9-85wc-3x92, GHSA-rj75-hqrm-r3gf). The rebuilt asset is byte-identical
+to the committed one (1,332,320 bytes, SHA-256
+`34152cd1b5357120a6d49174c513e479fdb247ddbb36bd17a9e8f12f8e778f82`). Whether
+any of those advisories could be reached through this build, whose only CSS
+input is first-party, was not analysed.
+
 ## Why the theme scopes are necessary
 
 The original 49 configuration scripts contain 32 different configurations. For
