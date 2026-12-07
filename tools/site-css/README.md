@@ -169,7 +169,7 @@ for those gates.
 
 `node tools/site-css/homepage-check.cjs` checks the English, Japanese and Chinese
 homepages at 1440, 390 and 360 pixels. It verifies content and primary actions,
-available-language routes, keyboard navigation through all five menu groups,
+available-language routes, keyboard navigation through the five content groups and the language menu,
 mobile open/close state, FAQ operation, and horizontal overflow. Screenshots
 and a separate report are saved in the `homepage` evidence subdirectory.
 

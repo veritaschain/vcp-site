@@ -165,7 +165,7 @@ async function paintDocument(page, options = CAPTURE_PAINT_OPTIONS, trace) {
 async function paintTargetState(page) {
   return page.evaluate(() => {
     const targets = new Set(document.querySelectorAll(
-      '.code-block, .code-block pre, vcp-header .language-switcher, vcp-header .language-switcher .lang-link.active, a.btn.btn-secondary, .faq-answer.active'));
+      '.code-block, .code-block pre, vcp-header .language-menu .dropdown-toggle, vcp-header .language-menu .dropdown-menu, vcp-header .language-menu a[aria-current="page"], a.btn.btn-secondary, .faq-answer.active'));
     const firstFaq = document.querySelector('button[onclick="toggleFAQ(this)"]');
     if (firstFaq) targets.add(firstFaq);
     for (const element of [...targets]) if (element.parentElement) targets.add(element.parentElement);
@@ -237,6 +237,8 @@ async function languageCornerGeometry(page) {
     if (window.devicePixelRatio !== 1 || window.scrollX || window.scrollY) return { regions: [], targets: [] };
     const regions = [];
     const targets = [];
+    // Only the historical standalone switcher has a measured raster-noise allowance.
+    // The new navigation menu must satisfy the ordinary pixel threshold everywhere.
     for (const element of document.querySelectorAll('vcp-header .language-switcher, vcp-header .language-switcher .lang-link.active')) {
       const style = getComputedStyle(element), rect = element.getBoundingClientRect();
       if (style.visibility !== 'visible' || !rect.width || !rect.height) continue;
