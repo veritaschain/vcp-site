@@ -61,6 +61,9 @@ published values for V4 and V10 from `draft-jones-outerprise-composition-01`.
 It took place after [Section 7](https://www.ietf.org/archive/id/draft-jones-outerprise-composition-01.html#section-7)
 recorded the author's V10 result. The findings cover the synthetic comparisons.
 Signer authority, live handoffs and SCITT receipt conformance are outside the test.
+The draft is a third party's individual Internet-Draft. This review does not
+establish IETF adoption or endorsement, and it is not a validation of VSO
+systems or of VAP/VCP.
 
 We also compared the IETF files with [Zenodo record 25006894](https://doi.org/10.5281/zenodo.25006894)
 byte for byte. Each format matched its counterpart. These archive checks
@@ -70,3 +73,7 @@ were performed separately from the offline replay.
 | --- | ---: | --- |
 | [TXT](https://www.ietf.org/archive/id/draft-jones-outerprise-composition-01.txt) | 14,979 | `06c4a4d01a6d7f70055e1fdbf59eae90b8a6361e886326d0da15e14c811b7d19` |
 | [XML](https://www.ietf.org/archive/id/draft-jones-outerprise-composition-01.xml) | 12,429 | `a2aa41f3c747ed94790a29f5fb3b01cc9ddad92d954724c61b034bd60d4a23c7` |
+
+The Zenodo record's version field and both files are revision 01. Its
+description text, checked on 9 December 2026, still names revision 00 dated
+8 December 2026. The byte comparison above concerns the files only.

@@ -91,3 +91,7 @@ This note interprets the published example. The executable checks cover
 synthetic bytes and field comparisons only. Archive retrieval for Crypto Rap,
 signature verification, actor authority, wire encoding and SCITT receipt
 conformance are outside this run.
+
+The draft is a third party's individual Internet-Draft. This review does not
+establish IETF adoption or endorsement, and it is not a validation of VSO
+systems or of VAP/VCP.
