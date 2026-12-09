@@ -117,3 +117,12 @@ test('certification receipts link to the published file in each language', () =>
     }
   }
 });
+
+test('LTEP stays in each locale and the directory has a regular site map fallback', () => {
+  for (const language of ['en', 'ja', 'zh']) {
+    const paths = linksFor(language).map(link => link.path);
+    assert.ok(paths.includes(language === 'en' ? '/vap/ltep/' : '/vap/ltep/' + language + '/'));
+    assert.ok(paths.includes('/sitemap/'));
+    for (const path of ['/regtech/demo/', '/vcc/demo/']) assert.ok(paths.includes(path));
+  }
+});

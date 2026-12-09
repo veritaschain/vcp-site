@@ -137,6 +137,29 @@ async function checkNavigation(page, language, viewport, name) {
     await page.locator('.home-intro').click();
     assert.equal(await page.locator('vcp-header .dropdown.active').count(), 0, 'Clicking outside closes the desktop panel');
   }
+  const ltep = routeFor('/vap/ltep/', language);
+  assert.ok(hrefs.includes(ltep), 'A direct LTEP link follows the current language');
+  if (mobile) await toggle.click();
+  const launch = nav.locator('.vcp-directory-launch');
+  await launch.click();
+  const dialog = page.locator('.vcp-directory dialog[open]');
+  const links = dialog.locator('nav a');
+  await links.first().waitFor({state: 'attached'});
+  const xml = fs.readFileSync(path.join(__dirname, '../../sitemap.xml'), 'utf8');
+  const targets = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+  assert.ok(targets.includes(ltep));
+  const expected = [...new Set([...targets, '/regtech/demo/', '/vcc/demo/'])].sort();
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname).sort()), expected,
+    'The menu includes every sitemap entry and both public demos exactly once');
+  await dialog.locator('input').fill('LTEP');
+  await dialog.locator('select.language').selectOption(language);
+  await dialog.locator('a[href="' + ltep + '"]').waitFor({state: 'visible'});
+  assert.ok(await dialog.locator('nav a:not([hidden])').evaluateAll((rows, lang) =>
+    rows.every(a => a.hreflang === lang), language));
+  await dialog.locator('.close').click();
+  await dialog.waitFor({state: 'detached'});
+  assert.ok(await launch.evaluate(e => e === document.activeElement), 'Directory returns focus to the menu');
+  if (mobile) await toggle.click();
   return { groups: count, localizedLinks: hrefs.length, mobileMenu: mobile ? 'keyboard open, all groups and close passed' : 'all groups keyboard reachable' };
 }
 
