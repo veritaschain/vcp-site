@@ -145,7 +145,7 @@ class VCPHeader extends HTMLElement {
                 launchScorecard: 'Scorecard Explorer',
                 vcpProtocol: 'VCP Protocol',
                 standardizationRoadmap: 'Standardization Roadmap',
-                tamperEvidenceDemo: 'Tamper-Evidence Demo',
+                tamperEvidenceDemo: 'Tamper detection overview',
                 developersIntegration: 'Developers / Integration',
                 developers: 'Developers',
                 about: 'About',
@@ -173,7 +173,18 @@ class VCPHeader extends HTMLElement {
                 aiAgentGuide: 'AI Agent Audit Logs',
                 aiGovernanceGuide: 'AI Governance Guide',
                 aiAuditTrailGuide: 'AI Audit Trail Guide',
-                siteDirectory: 'All Pages',
+                siteDirectory: 'Site map',
+                allPages: 'All pages',
+                capSrp: 'CAP-SRP',
+                ltep: 'Long-Term Evidence Preservation (LTEP)',
+                ltepNote: 'Research proposal · Not adopted',
+                researchIndex: 'Research library',
+                templates: 'Practical templates',
+                securityGuide: 'AI agent security',
+                technicalStatus: 'Software status',
+                verifyGuide: 'Explorer verification guide',
+                founder: 'Tokachi Kamimura',
+                demoValidation: 'Run the validation demo',
                 support: 'Support'
             },
             ja: {
@@ -254,7 +265,7 @@ class VCPHeader extends HTMLElement {
                 launchScorecard: 'スコアカード',
                 vcpProtocol: 'VCPプロトコル',
                 standardizationRoadmap: '標準化ロードマップ',
-                tamperEvidenceDemo: '改ざん検知デモ',
+                tamperEvidenceDemo: '改ざん検出の概要',
                 developersIntegration: '開発者 / 統合',
                 developers: '開発者',
                 about: '概要',
@@ -263,7 +274,7 @@ class VCPHeader extends HTMLElement {
                 github: 'GitHub (vcp-explorer-api)',
                 vcpV11: 'VCP V1.1',
                 vcpV12: 'VCP v1.2 仕様（GitHub）',
-                vccDemo: 'VCC Demo',
+                vccDemo: 'VCCデモ（英語）',
                 overview: '概要',
                 aboutVso: 'VSOの概要',
                 distributedOrganization: '分散型組織',
@@ -283,6 +294,17 @@ class VCPHeader extends HTMLElement {
                 aiGovernanceGuide: 'AIガバナンスガイド',
                 aiAuditTrailGuide: 'AI監査ログガイド',
                 siteDirectory: 'サイトマップ',
+                allPages: '全ページ',
+                capSrp: 'CAP-SRP',
+                ltep: '長期証拠保全（LTEP）',
+                ltepNote: '研究提案・未採択',
+                researchIndex: '研究資料一覧',
+                templates: '実務テンプレート集',
+                securityGuide: 'AIエージェントのセキュリティ',
+                technicalStatus: 'ソフトウェアの公開状況',
+                verifyGuide: 'Explorerの検証ガイド',
+                founder: '上村十勝',
+                demoValidation: '改ざん検出デモを実行（英語）',
                 support: 'サポート'
             },
             zh: {
@@ -363,7 +385,7 @@ class VCPHeader extends HTMLElement {
                 launchScorecard: '评分卡浏览器',
                 vcpProtocol: 'VCP协议',
                 standardizationRoadmap: '标准化路线图',
-                tamperEvidenceDemo: '篡改检测演示',
+                tamperEvidenceDemo: '篡改检测概览',
                 developersIntegration: '开发者 / 集成',
                 developers: '开发者',
                 about: '关于',
@@ -372,7 +394,7 @@ class VCPHeader extends HTMLElement {
                 github: 'GitHub (vcp-explorer-api)',
                 vcpV11: 'VCP V1.1',
                 vcpV12: 'VCP v1.2 规范（GitHub）',
-                vccDemo: 'VCC Demo',
+                vccDemo: 'VCC 演示（英文）',
                 overview: '概述',
                 aboutVso: 'VSO概述',
                 distributedOrganization: '分布式组织',
@@ -392,6 +414,17 @@ class VCPHeader extends HTMLElement {
                 aiGovernanceGuide: 'AI治理指南（英文）',
                 aiAuditTrailGuide: 'AI审计日志指南（英文）',
                 siteDirectory: '网站地图',
+                allPages: '全部页面',
+                capSrp: 'CAP-SRP',
+                ltep: '长期证据保全（LTEP）',
+                ltepNote: '研究提案 · 尚未采纳',
+                researchIndex: '研究资料（英文）',
+                templates: '实用模板（英文）',
+                securityGuide: 'AI 智能体安全（英文）',
+                technicalStatus: '软件发布状态（英文）',
+                verifyGuide: 'Explorer 验证指南（英文）',
+                founder: '上村十胜（英文）',
+                demoValidation: '运行篡改检测演示（英文）',
                 support: '支持'
             }
         };
@@ -457,11 +490,14 @@ class VCPHeader extends HTMLElement {
                         <div class="dropdown-menu" id="vcp-nav-panel-0" aria-labelledby="vcp-nav-toggle-0">
                             <div class="nav-group"><p class="nav-group-label">${t.frameworkGroup}</p>
                                 <a href="/vap/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapOverview}</span><span class="nav-item-description">${t.vapDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vap/ltep/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.ltep}</span><span class="nav-item-description">${t.ltepNote}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/what-is-vcp/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.whatIsVcp}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/vap/limits/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapLimits}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vap/at/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapAt}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
                             <div class="nav-group"><p class="nav-group-label">${t.profilesGroup}</p>
                                 <a href="/vap/cap/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapCap}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vap/cap/srp/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.capSrp}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/vap/cpp/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapCpp}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/vap/lap/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapLap}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
@@ -480,6 +516,8 @@ class VCPHeader extends HTMLElement {
                             </div>
                             <div class="nav-group"><p class="nav-group-label">${t.integrateGroup}</p>
                                 <a href="/vcp/developers/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.developersIntegration}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/software/status/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.technicalStatus}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/explorer/verification-guide/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.verifyGuide}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="https://veritaschain.github.io/vcp-explorer-api/" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="nav-item-copy"><span class="nav-item-title">${t.explorerApi}</span></span><span class="nav-item-arrow" aria-hidden="true">↗</span></a>
                                 <a href="https://raw.githubusercontent.com/veritaschain/vcp-explorer-api/main/openapi.yaml" class="dropdown-item" target="_blank" rel="noopener noreferrer"><span class="nav-item-copy"><span class="nav-item-title">${t.openApiSpec}</span></span><span class="nav-item-arrow" aria-hidden="true">↗</span></a>
                             </div>
@@ -494,6 +532,8 @@ class VCPHeader extends HTMLElement {
                                 <a href="/explorer/app/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.launchExplorer}</span><span class="nav-item-description">${t.explorerDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/benchmark/app/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.launchScorecard}</span><span class="nav-item-description">${t.scorecardDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/regtech/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.tamperEvidenceDemo}</span><span class="nav-item-description">${t.tamperDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/regtech/demo/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.demoValidation}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vcc/demo/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vccDemo}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
                             <div class="nav-group"><p class="nav-group-label">${t.applyGroup}</p>
                                 <a href="/explorer/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.explorer}</span><span class="nav-item-description">${t.explorerAboutDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
@@ -514,9 +554,13 @@ class VCPHeader extends HTMLElement {
                                 <a href="/guides/ai-agent-audit-log/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.aiAgentGuide}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/guides/ai-governance/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.aiGovernanceGuide}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/guides/ai-audit-trail/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.aiAuditTrailGuide}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/guides/ai-agent-security/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.securityGuide}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/guides/templates/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.templates}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
                             <div class="nav-group"><p class="nav-group-label">${t.researchGroup}</p>
                                 <a href="/vso/announcements/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.announcements}</span><span class="nav-item-description">${t.announcementsDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/research/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.researchIndex}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/blog/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.blog}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/incidents/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapIncidents}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/incidents/library/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapIncidentLibrary}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/standardization/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.standardizationRoadmap}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
@@ -532,6 +576,7 @@ class VCPHeader extends HTMLElement {
                             <div class="nav-group"><p class="nav-group-label">${t.organizationGroup}</p>
                                 <a href="/about/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.aboutVso}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/company/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.company}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vso/tokachi-kamimura/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.founder}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/support/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.support}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/sitemap/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.siteDirectory}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
@@ -543,6 +588,12 @@ class VCPHeader extends HTMLElement {
                                 <a href="/terms/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.terms}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
                         </div>
+                    </div>
+                    <div class="nav-item">
+                        <a class="nav-link vcp-directory-launch" href="/sitemap/" aria-haspopup="dialog" aria-label="${t.allPages}" title="${t.allPages}">
+                            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+                            <span>${t.allPages}</span>
+                        </a>
                     </div>
                     ${languageLinks.length > 1 ? `
                     <div class="nav-item dropdown language-menu">
@@ -580,10 +631,10 @@ class VCPHeader extends HTMLElement {
     localizeNavigation(lang) {
         if (!['ja', 'zh'].includes(lang)) return;
         // Only route to translations that exist; English-only tools keep their working URL.
-        const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/policies/", "/what-is-vcp/"]);
+        const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cap/srp/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/ltep/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/policies/", "/what-is-vcp/"]);
         this.querySelectorAll('.dropdown-menu a[href^="/"]:not([hreflang])').forEach(link => {
             const [path, fragment] = link.getAttribute('href').split('#');
-            if (translatedRoutes.has(path) || (lang === 'ja' && ['/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);
+            if (translatedRoutes.has(path) || (lang === 'ja' && ['/research/', '/software/status/', '/vso/tokachi-kamimura/', '/explorer/verification-guide/', '/guides/templates/', '/guides/ai-agent-security/', '/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);
         });
     }
 
@@ -653,6 +704,19 @@ class VCPHeader extends HTMLElement {
             navToggle.setAttribute('aria-expanded', 'false');
             navMenu.inert = mobile();
         };
+        // Use the regular site map for modified clicks or if the enhancement cannot load.
+        const directory = this.querySelector('.vcp-directory-launch');
+        directory.addEventListener('click', async event => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+            event.preventDefault();
+            closeGroups();
+            try {
+                const { openDirectory } = await import('/assets/js/page-directory.js');
+                if (directory.isConnected) await openDirectory(directory);
+            } catch {
+                location.assign(directory.href);
+            }
+        }, options);
         navToggle.addEventListener('click', () => {
             const open = !navMenu.classList.contains('active');
             closeGroups();
@@ -706,7 +770,7 @@ class VCPHeader extends HTMLElement {
             }
         }, options);
         document.addEventListener('click', event => {
-            if (!this.contains(event.target)) closeNavigation();
+            if (!this.contains(event.target) && !event.target.closest?.('.vcp-directory')) closeNavigation();
         }, options);
         let wasMobile = mobile();
         window.addEventListener('resize', () => {

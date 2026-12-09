@@ -1,0 +1,203 @@
+// Shared by the full navigation and the reading-room headers. Load the same
+// canonical list that the publishing scripts regenerate for the HTML sitemap.
+const copy = {
+    en: {
+        title: 'All pages', search: 'Search by title or URL', topic: 'Topic', language: 'Language',
+        languages: 'All languages', close: 'Close', loading: 'Loading pages…',
+        empty: 'No pages found. Try another term or clear your filters.', reset: 'Clear filters',
+        error: 'The list could not be loaded.', map: 'Open the site map',
+        groups: ['All topics', 'Start here', 'VAP & profiles', 'VCP & development', 'Research',
+            'Practical guides', 'Tools & demos', 'Use cases', 'Certification', 'VSO & policies', 'News', 'Blog']
+    },
+    ja: {
+        title: '全ページ', search: 'タイトル・URLで検索', topic: '分野', language: '言語',
+        languages: 'すべての言語', close: '閉じる', loading: '読み込み中…',
+        empty: '一致するページがありません。キーワードや絞り込み条件を変更してください。', reset: '条件をクリア',
+        error: '一覧を読み込めませんでした。', map: 'サイトマップを開く',
+        groups: ['すべての分野', 'はじめに', 'VAP・プロファイル', 'VCP・開発', '研究資料',
+            '実務ガイド', 'ツール・デモ', '活用事例', '認証', 'VSO・運営方針', 'お知らせ', 'ブログ']
+    },
+    zh: {
+        title: '全部页面', search: '搜索标题或网址', topic: '主题', language: '语言',
+        languages: '全部语言', close: '关闭', loading: '加载中…',
+        empty: '没有匹配的页面。请尝试其他关键词或清除筛选条件。', reset: '清除筛选',
+        error: '无法加载列表。', map: '打开网站地图',
+        groups: ['全部主题', '快速入门', 'VAP 与领域配置', 'VCP 与开发', '研究资料',
+            '实用指南', '工具与演示', '应用案例', '认证', 'VSO 与政策', '公告', '博客']
+    }
+};
+
+function groupFor(path) {
+    if (/^\/(?:ja\/|zh\/)?$|^\/(overview|sitemap)\//.test(path)) return 1;
+    if (/^\/(explorer|benchmark|vcc|vap\/at\/vap-at-portal|vap\/cpp\/veracheck)\//.test(path)) return 6;
+    if (/^\/vap\/cpp\/verasnap\/(eula|docs\/android-privacy)\//.test(path)) return 9;
+    if (path.startsWith('/vap/')) return 2;
+    if (/^\/(vcp|what-is-vcp|software|v1-1)\//.test(path)) return 3;
+    if (/^\/(research|incidents|standardization)\//.test(path)) return 4;
+    if (path.startsWith('/guides/')) return 5;
+    if (/^\/(use-cases|solutions|docs|propfirms|regtech|sec|verasnap|services)\//.test(path)) return 7;
+    if (path.startsWith('/certified/')) return 8;
+    if (path.startsWith('/vso/announcements/')) return 10;
+    if (path.startsWith('/blog/')) return 11;
+    return 9;
+}
+
+const normalize = text => text.normalize('NFKC').toLowerCase();
+async function readPages() {
+    const response = await fetch('/sitemap/', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Site directory unavailable');
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const pages = [];
+    for (const link of doc.querySelectorAll('.page-list a[href][lang]')) {
+        const url = new URL(link.getAttribute('href'), location.origin);
+        if (url.origin !== location.origin || url.search || url.hash) continue;
+        const path = url.pathname;
+        const title = link.textContent.trim();
+        const lang = link.lang.split('-')[0];
+        const date = path.match(/\/(\d{4}-\d{2}-\d{2})-/)?.[1] || '';
+        pages.push({ path, title, lang, date, group: groupFor(path), search: normalize(title + ' ' + path) });
+    }
+    if (!pages.length) throw new Error('Empty site directory');
+    // Public interactive demos are intentionally outside the indexable sitemap.
+    for (const [path, title] of [['/regtech/demo/', 'VCP Tamper-Evidence Validation Demo'], ['/vcc/demo/', 'VCC Demo – VeritasChain Cloud']]) {
+        if (!pages.some(row => row.path === path)) {
+            pages.push({ path, title, lang: 'en', date: '', group: 6, search: normalize(title + ' ' + path) });
+        }
+    }
+    return pages;
+}
+
+let active;
+function createDirectory(lang, trigger) {
+    const t = copy[lang];
+    const host = document.createElement('div');
+    host.className = 'vcp-directory';
+    const root = host.attachShadow({ mode: 'open' });
+    // Keep article-specific nav, button and link styles outside this panel.
+    root.innerHTML = `
+        <dialog aria-labelledby="directory-title" lang="${lang}">
+            <div class="top">
+                <h2 id="directory-title">${t.title}</h2>
+                <span role="status"></span>
+                <button class="close" type="button" aria-label="${t.close}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+            </div>
+            <div class="filters">
+                <label class="search">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                    <input type="search" placeholder="${t.search}" aria-label="${t.search}" autocomplete="off" autofocus>
+                </label>
+                <select class="topic" aria-label="${t.topic}"></select>
+                <select class="language" aria-label="${t.language}">
+                    <option value="">${t.languages}</option>
+                    <option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+                </select>
+            </div>
+            <div class="body">
+                <div class="topics" role="group" aria-label="${t.topic}"></div>
+                <div class="results">
+                    <div class="notice">${t.loading}</div>
+                    <button class="reset" type="button" hidden>${t.reset}</button>
+                    <a href="/sitemap/" class="map" hidden>${t.map} →</a>
+                    <nav aria-label="${t.title}"></nav>
+                </div>
+            </div>
+        </dialog>`;
+    const $ = selector => root.querySelector(selector);
+    const dialog = $('dialog'), input = $('input'), language = $('.language'), topic = $('.topic');
+    const buttons = t.groups.map((label, index) => {
+        topic.add(new Option(label, String(index)));
+        const button = document.createElement('button');
+        button.textContent = label;
+        button.setAttribute('aria-pressed', String(index === 0));
+        button.onclick = () => { topic.value = String(index); filter(); };
+        $('.topics').append(button);
+        return button;
+    });
+    let entries = [];
+    function filter() {
+        const words = normalize(input.value).trim().split(/\s+/);
+        const group = Number(topic.value);
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === group)));
+        if (!entries.length) return;
+        let count = 0;
+        for (const row of entries) {
+            const show = (!group || row.group === group) && (!language.value || row.lang === language.value)
+                && words.every(word => row.search.includes(word));
+            row.link.hidden = !show;
+            if (show) count++;
+        }
+        $('.results').scrollTop = 0;
+        $('[role=status]').textContent = lang === 'ja' ? count + '件' : lang === 'zh' ? count + ' 个页面' : count + (count === 1 ? ' page' : ' pages');
+        $('.notice').hidden = $('.reset').hidden = count > 0;
+        $('.notice').textContent = t.empty;
+    }
+    input.oninput = language.onchange = topic.onchange = filter;
+    $('.reset').onclick = () => {
+        input.value = language.value = '';
+        topic.value = '0';
+        filter();
+        input.focus();
+    };
+    $('.close').onclick = () => dialog.close();
+    dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+    dialog.onclose = () => {
+        host.remove();
+        active = null;
+        trigger.focus({ preventScroll: true });
+    };
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/assets/css/page-directory.css';
+    const ready = new Promise((resolve, reject) => {
+        css.onload = resolve;
+        css.onerror = reject;
+    });
+    root.prepend(css);
+    document.body.append(host);
+    const load = readPages().then(pages => {
+        // Prefer the visitor's language. Within news and blog, keep the index
+        // first and show recent articles before older records.
+        entries = pages.sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang)
+            || a.group - b.group || (b.date || '9999').localeCompare(a.date || '9999'));
+        const links = document.createDocumentFragment();
+        for (const row of entries) {
+            const link = document.createElement('a');
+            link.href = row.path;
+            link.hreflang = row.lang;
+            if (row.path === location.pathname) link.setAttribute('aria-current', 'page');
+            const title = document.createElement('span');
+            title.lang = row.lang;
+            title.textContent = row.title.replace(/\s+[|｜]\s*(?:VCP|VAP|VSO|VeritasChain)\b.*$/i, '');
+            const badge = document.createElement('small');
+            badge.textContent = ({ en: 'EN', ja: '日本語', zh: '中文' })[row.lang] || row.lang;
+            link.append(title, badge);
+            links.append(link);
+            row.link = link;
+        }
+        $('nav').replaceChildren(links);
+        filter();
+    }).catch(() => {
+        $('.notice').textContent = t.error;
+        $('.map').hidden = false;
+    });
+    return ready.then(() => {
+        dialog.showModal();
+        input.focus();
+        return load;
+    }).catch(error => { host.remove(); active = null; throw error; });
+}
+
+export function openDirectory(trigger) {
+    const lang = (trigger.closest('[lang]')?.lang || 'en').split('-')[0];
+    active ??= createDirectory(Object.hasOwn(copy, lang) ? lang : 'en', trigger);
+    return active;
+}
+
+for (const trigger of document.querySelectorAll('.site-nav .vcp-directory-launch')) {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        openDirectory(trigger).catch(() => location.assign(trigger.href));
+    });
+}
