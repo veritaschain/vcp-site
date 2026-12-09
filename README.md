@@ -6,6 +6,8 @@ Source for the official VeritasChain Standards Organization (VSO) website. The h
 
 ## Outerprise composition review — 9 December 2026
 
+[Reproduce V10 with the published revision 01 inputs](docs/reviews/2026-12-09-outerprise-composition-01-v10/README.md). The package digest matches, while the five-field comparison catches the changed relationship scope. The review includes the V4 baseline and the recorded JSON results.
+
 [Reproduce the nine published comparisons and one additional control](docs/reviews/2026-12-09-outerprise-composition/README.md) for `draft-jones-outerprise-composition-00`. The control shows how a return can match the handoff ID and package digest while referring to a different relationship scope.
 
 ## Scoped external fixture review — 4 December 2026
