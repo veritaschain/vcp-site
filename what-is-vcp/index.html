@@ -297,7 +297,7 @@
                         <i class="fas fa-lock text-2xl text-white"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Tamper-Evident Records</h3>
-                    <p class="text-slate-300">Once recorded, events are <strong>append-only</strong>. Merkle trees and external anchoring make retroactive falsification of anchored events detectable.</p>
+                    <p class="text-slate-300">A verifier can detect changes to committed event data by checking a Merkle proof against a trusted, independently preserved root.</p>
                 </div>
                 
                 <div class="solution-card rounded-xl p-8 text-center">
@@ -363,7 +363,7 @@
                             <h4 class="font-bold text-white">Collection Integrity</h4>
                             <span class="ml-auto text-blue-400 text-sm"><i class="fas fa-check-circle mr-1"></i>REQUIRED</span>
                         </div>
-                        <p class="text-slate-300 text-sm mb-2">Make completeness of event batches verifiable (omissions detectable)</p>
+                        <p class="text-slate-300 text-sm mb-2">Compare the submitted batch with a trusted commitment to the expected records</p>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded">Merkle Tree (RFC 6962)</span>
                             <span class="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded">Merkle Root</span>
@@ -376,7 +376,7 @@
                             <span class="px-2 py-1 bg-emerald-600 text-white text-xs font-bold rounded">LAYER 1</span>
                             <h4 class="font-bold text-white">Event Integrity</h4>
                         </div>
-                        <p class="text-slate-300 text-sm mb-2">Individual event completeness</p>
+                        <p class="text-slate-300 text-sm mb-2">Individual event integrity</p>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-2 py-1 bg-slate-700 text-slate-300 text-xs rounded"><i class="fas fa-check text-emerald-400 mr-1"></i>EventHash (REQUIRED)</span>
                             <span class="px-2 py-1 bg-slate-700 text-slate-400 text-xs rounded"><i class="fas fa-minus text-gray-400 mr-1"></i>PrevHash (OPTIONAL)</span>
@@ -947,12 +947,12 @@
                 
                 <div class="faq-item bg-slate-900/50 rounded-xl p-6">
                     <h3 class="text-lg font-bold text-white mb-3">What is Dual Logging (VCP-XREF)?</h3>
-                    <p class="text-slate-400"><strong class="text-white">VCP-XREF</strong> enables independent VCP event streams from multiple parties (e.g., trader + broker) that can be cross-referenced to detect discrepancies. Unless both parties collude, manipulation by one party is detectable by the other.</p>
+                    <p class="text-slate-400"><strong class="text-white">VCP-XREF</strong> enables independent VCP event streams from multiple parties (e.g., trader + broker) that can be cross-referenced to detect discrepancies. Detection depends on each party retaining comparable, independently authenticated records.</p>
                 </div>
                 
-                <div class="faq-item bg-slate-900/50 rounded-xl p-6">
-                    <h3 class="text-lg font-bold text-white mb-3">What is completeness verification?</h3>
-                    <p class="text-slate-400">v1.1 introduces <strong class="text-white">completeness verification</strong> (termed "Completeness Guarantees" in the specification)—third parties can cryptographically verify, at anchor (batch) granularity, not only that events were not altered, but that <strong class="text-white">no events were removed from a batch after it was anchored</strong> (omission after anchoring and split-view presentation are detectable). This is achieved through mandatory Merkle Tree construction and external anchoring.</p>
+                <div class="faq-item bg-slate-900/50 rounded-xl p-6" id="batch-verification">
+                    <h3 class="text-lg font-bold text-white mb-3">What can a completeness check show?</h3>
+                    <p class="text-slate-400">A reviewer can check a submitted batch against a trusted Merkle root when the scope, batch size and ordering are authenticated. A mismatch alone does not identify the cause. The check cannot recover events that were never recorded. An RFC 3161 time stamp alone cannot show whether someone else received a different history for the same period. <a class="text-blue-400 underline" href="https://github.com/veritaschain/vap-spec/blob/2f5f15d3bb6ebb5e793dc4addd95bf2719f9483f/spec/v1.2/README.md#L141-L150">Read the VAP review on conflicting histories</a></p>
                 </div>
             </div>
         </div>
