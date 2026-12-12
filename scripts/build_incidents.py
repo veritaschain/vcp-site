@@ -69,13 +69,13 @@ SECTION_16_JA = ('VAP とその領域プロファイルは、AI システムの�
                  'VAP またはいずれかのプロファイルへの適合は、(a) EU AI Act、GDPR、MiFID II/III、CAT Rule 613、NIS2、FDA の SaMD '
                  'ガイダンスその他の法令への準拠を意味しません。(b) いかなる技術的仕組み（crypto-shredding を含む）が特定の法的義務を'
                  '満たすという法的判断を意味しません。(c) 基になる AI の判断が正しい、公正である、または安全であることを保証しません。'
-                 'VAP が扱うのは、その記録の完全性（integrity）、アンカー粒度での完全性（completeness）、帰属可能性だけです。'
+                 'VAP が扱うのは、その記録の完全性（integrity）、アンカー粒度での網羅性（completeness）、帰属可能性だけです。'
                  'VAP は証拠を作り、その評価は権限のある当局と裁判所が行います。')
 DECLARATION = ('VAP makes AI decision records auditable, attributable, and — at anchor granularity — completeness-verifiable '
                'after the fact. It does not prevent, block, or intercept any AI behaviour, and it does not warrant that any '
                'recorded decision was correct, fair, or safe (§1.6). Events that were never measured are permanently outside '
                'its reach by construction, and no revision of this framework will change that.')
-DECLARATION_JA = ('VAP は、AI の判断記録を事後に監査可能・帰属可能にし、アンカー粒度で完全性を検証できるようにします。'
+DECLARATION_JA = ('VAP は、AI の判断記録を事後に監査可能・帰属可能にし、アンカー粒度で網羅性を検証できるようにします。'
                   'AI の挙動を防止・遮断・傍受することはなく、記録された判断が正しい、公正である、または安全であることを保証しません'
                   '（§1.6）。計測されなかった事象は構造上、恒久的に射程の外にあり、本フレームワークをどう改訂してもそれは変わりません。')
 
