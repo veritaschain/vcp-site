@@ -400,9 +400,18 @@ def insert_card(index, item, release):
 def add_sitemap(source, item, release):
     page, _ = target_paths(item); url = ORIGIN + '/' + page.removesuffix('index.html')
     tree = ET.fromstring(source)
-    require(url not in [x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')], 'URL already in sitemap')
+    locations = [x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    require(url not in locations, 'URL already in sitemap')
     require(source.count('</urlset>') == 1, 'Unexpected sitemap serialization')
-    entry = f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{release.date().isoformat()}</lastmod>\n  </url>\n'
+    # The new card also changes the Japanese listing. Preserve unrelated dates,
+    # alternate links and the rest of the sitemap byte for byte.
+    listing = ORIGIN + '/blog/ja/'
+    require(locations.count(listing) == 1, 'Expected one Japanese blog listing in sitemap')
+    day = release.astimezone(JST).date().isoformat()
+    pattern = rf'(<url>\s*<loc>{re.escape(listing)}</loc>\s*<lastmod>)\d{{4}}-\d{{2}}-\d{{2}}(</lastmod>)'
+    source, changed = re.subn(pattern, lambda match: match[1] + day + match[2], source)
+    require(changed == 1, 'Expected one Japanese blog listing lastmod in sitemap')
+    entry = f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{day}</lastmod>\n  </url>\n'
     return source.replace('</urlset>', entry + '</urlset>')
 
 
