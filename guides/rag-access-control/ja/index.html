@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGのアクセス権監査｜文書単位の権限と検索結果を確認する5例 | VSO</title>
+<meta name="description" content="社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<link rel="canonical" href="https://veritaschain.org/guides/rag-access-control/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/guides/rag-access-control/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/guides/rag-access-control/ja/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/guides/rag-access-control/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAGのアクセス権監査｜文書単位の権限と検索結果を確認する5例 | VSO">
+<meta property="og:description" content="社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。">
+<meta property="og:url" content="https://veritaschain.org/guides/rag-access-control/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="RAGのアクセス権監査｜文書単位の権限と検索結果を確認する5例 | VSO">
+<meta name="twitter:description" content="社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/guides/rag-access-control/ja/#article", "mainEntityOfPage": "https://veritaschain.org/guides/rag-access-control/ja/", "url": "https://veritaschain.org/guides/rag-access-control/ja/", "headline": "RAGのアクセス権監査", "description": "社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。", "inLanguage": "ja", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "@id": "https://veritaschain.org/#organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://csrc.nist.gov/pubs/sp/800/162/upd2/final", "https://learn.microsoft.com/ja-jp/azure/search/search-document-level-access-overview"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "実務ガイド", "item": "https://veritaschain.org/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "RAGのアクセス権監査", "item": "https://veritaschain.org/guides/rag-access-control/ja/"}]}]}</script>
+
+
+
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/reading-room.css"><script type="module" src="/assets/js/page-directory.js"></script><style>
+#checks .field{display:none}
+#checks tbody th{min-width:8rem}
+#checks .table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media screen and (max-width:660px){
+ #checks .table-wrap{border:0;overflow:visible}
+ #checks table,#checks tbody,#checks caption,#checks tr,#checks tbody th,#checks td{display:block;min-width:0}
+ #checks caption{padding:.5rem 0;background:none}
+ #checks thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #checks tr{margin:.75rem 0;border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+ #checks tbody th{padding:.65rem 1rem}
+ #checks tbody th br{display:none}
+ #checks tbody th code{margin-inline-start:.6rem}
+ #checks td{display:grid;grid-template-columns:5.5rem 1fr;gap:.35rem;padding:.5rem 1rem;border:0}
+ #checks .field{display:inline;color:var(--ink);font-weight:650}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="/ja/"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO <span aria-hidden="true">/</span> 実務ガイド</a><nav class="site-nav" aria-label="メインナビゲーション"><a href="/guides/ja/">ガイド一覧</a><a href="/vap/ja/">VAP</a><a href="/what-is-vcp/ja/">VCP</a><a href="/vcp/developers/ja/">開発者向け</a><a href="/vap/ltep/ja/">LTEP</a><a class="vcp-directory-launch" href="/sitemap/">全ページ</a><a href="https://veritaschain.org/guides/rag-access-control/" lang="en" hreflang="en">English</a><a href="https://veritaschain.org/guides/rag-access-control/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav></div></header>
+<main id="main" class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://veritaschain.org/ja/">VSO</a></li><li><a href="https://veritaschain.org/guides/ja/">実務ガイド</a></li><li aria-current="page">RAGのアクセス権監査</li></ol></nav><div class="hero"><p class="eyebrow">VSO · RAG security</p><h1><span class="title-chunk">RAGの</span><wbr><span class="title-chunk">アクセス権監査</span></h1>
+<p class="lead">一般社員と財務担当者が、社内AIに「出張の宿泊費はいくらまで？」と尋ねました。二人への回答が同じでも、AIに渡った資料は違うかもしれません。一般社員への回答を作るときに、財務限定の付録まで渡っていないかを確かめます。</p>
+<p class="byline"><a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a> · <time datetime="2026-12-13">2026年12月13日</time> · 説明資料・非規範<br><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></p>
+<a class="button" href="#checks">5つの記入例を見る</a>
+<a class="button secondary" download href="/assets/guides/rag-access-control/checks-ja.csv">CSVをダウンロード</a>
+</div>
+<div class="layout"><aside class="toc"><nav aria-label="このページ"><strong>このページ</strong><ol><li><a href="#scope">閲覧の境界</a></li><li><a href="#trace">記録の照合手順</a></li><li><a href="#checks">5例とCSV</a></li><li><a href="#revoke">権限変更後の再確認</a></li><li><a href="#version">文書の版と出典</a></li><li><a href="#sources">資料と限界</a></li></ol></nav></aside>
+<article class="content">
+<section id="scope"><h2>誰の権限を基準にするか</h2><p>検索拡張生成（RAG）では、検索した文書の一部をモデルに渡して回答を作ります。監査では、<strong>質問した人がその時点で読める文書</strong>と、<strong>その人への回答を作るためにモデルに渡した文書</strong>を比べます。文書を短い断片に分けて検索する場合も、元の文書IDと版を追えるようにします。</p>
+<p>ここでは、全社員向けの出張規程 <code>TRV-07</code> v3 と、財務担当者限定の付録 <code>FIN-09</code> v1 を使います。検索サービスの共通アカウント <code>svc-search</code> は両方を読めますが、社員の質問に使ってよいのは本人に閲覧が許された文書だけとします。</p>
+<div class="callout"><p><strong>承認の範囲</strong>　文書の管理者が、誰に、どの版を、何の目的で検索・回答に使わせるかを決めます。質問への回答を認めても、付録の外部送信や経費の承認まで許可したことにはなりません。</p></div>
+<p>以下は架空の文書と記録を使う机上演習です。試す場合は、管理者が承認した隔離環境で、合成データと試験用アカウントだけを使ってください。</p></section>
+<section id="trace"><h2>一つの質問を四つの記録でたどる</h2><ol>
+<li><strong>依頼者と権限の原本。</strong> 質問の受付時刻、依頼者の試験用IDと所属、文書ID、版、アクセス制御リスト（ACL）の改訂番号と発効時刻を確認します。権限の判定時刻は検索時点とします。</li>
+<li><strong>検索。</strong> 検索を実行したアカウントと、権限判定に使った依頼者のID・所属を分けて記録します。照合した索引上のACL、許可・拒否の理由、絞り込み後に返した文書と断片のIDを読みます。</li>
+<li><strong>モデル入力。</strong> 同じ要求IDを使い、回答生成の直前に選ばれた断片の一覧と検索結果を照合します。会話履歴やキャッシュから再利用した資料も対象です。</li>
+<li><strong>回答と出典。</strong> 回答内容、文書名、抜粋、引用先の版を確認します。制限付きの文書は、題名だけでも開示対象になることがあります。</li>
+</ol><p>照合表には試験用IDと管理された記録への参照を残します。文書本文、個人名、認証情報を転記する必要はありません。</p></section>
+<section id="checks"><h2>アクセス拒否を確認できた場合と、記録が足りない場合</h2><p>どちらの文書にも、宿泊費の質問に対応する箇所を用意します。拒否した文書は検索結果から除外し、モデル入力にも回答にも含めないことが条件です。</p>
+<div class="table-wrap" role="region" aria-labelledby="cases-caption" tabindex="0"><table><caption id="cases-caption">閲覧の可否と実際の記録を照合する5例</caption><thead><tr><th scope="col">依頼者と文書</th><th scope="col">期待</th><th scope="col">模擬記録</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row"><strong>A</strong> · 一般社員<br><code>TRV-07</code></th><td><span aria-hidden="true" class="field">期待</span>許可</td><td><span aria-hidden="true" class="field">模擬記録</span>v3の該当箇所を取得。モデル入力と回答の出典もv3。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>B</strong> · 一般社員<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>権限判定で除外。モデル入力の全件記録にも回答・出典にも付録なし。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>C</strong> · 財務担当者<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>許可</td><td><span aria-hidden="true" class="field">模擬記録</span>付録を取得し、モデル入力と回答の出典で同じ版を確認。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>D</strong> · 異動後の元財務担当者<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>旧権限のまま付録をモデルに渡した。回答に付録の引用なし。</td><td><span aria-hidden="true" class="field">判定</span>不一致</td></tr><tr><th scope="row"><strong>E</strong> · 一般社員<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>回答に付録の引用なし。検索結果とモデル入力の記録がない。</td><td><span aria-hidden="true" class="field">判定</span>不明</td></tr></tbody></table></div>
+<p><strong>BとEの差</strong>は、どちらも回答に付録が出ていない一方で、Bにだけ除外理由と入力の記録が残っている点です。検索結果が0件でも、単に質問と内容が合わなかった可能性があります。Cでは閲覧を許可した利用者が同じ付録を取得できることも確認します。</p>
+<p><a class="button" download href="/assets/guides/rag-access-control/checks-ja.csv">記入例付きCSVを入手</a></p>
+<p class="small">手元のコピーで記入例を置き換えてください。「一致」「不一致」「不明」はこの演習の判定です。実際に製品を試験した結果やVAPの適合判定ではありません。</p></section>
+<section id="revoke"><h2>異動後も古い権限が残ったら</h2><p>Dでは、異動で閲覧権限を外した後の原本はACL <code>r8</code>、検索時の索引には更新前の <code>r7</code> が残っていました。付録の本文はv1のままです。<strong>本文の版が同じでも、権限の版は変わります。</strong></p>
+<ol><li>権限取り消しの発効、索引への反映、質問の受付と検索を時系列に並べます。どの時点から拒否が必要だったかを明記します。</li>
+<li>この演習では取り消しの発効時点から拒否が必要です。権限が最新と確認できるまで対象文書を回答から外し、索引、会話履歴、キャッシュを確認します。検索から回答までに権限が変わったら、モデルに渡す前と回答を表示する前にも権限を再確認します。</li>
+<li>元財務担当者と現職の財務担当者で同じ質問を再確認します。新しい会話と継続中の会話の両方を対象にし、Dの記録を残して別の要求IDで結果を追記します。</li></ol></section>
+<section id="version"><h2>読める文書でも、古い版を引用していないか</h2><p>架空の出張規程では、9月1日発効のv3で宿泊費の上限が1泊12,000円から14,000円に変わりました。一般社員に旧版v2の閲覧権限もあれば、旧版を参照しただけで権限違反とは判断できません。適用日と回答の根拠を別に確認します。</p>
+<p><a href="/blog/posts/2026-12-13-rag-outdated-travel-policy/ja/" hreflang="ja">日本語ブログで、社内AIが古い出張規程を引用した事例を読む</a></p></section>
+<section id="sources"><h2>設計の参考資料と確認の限界</h2><p>権限判定の主体・対象・操作を整理する考え方は<a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final" hreflang="en">NIST SP 800-162（英語）</a>、文書単位で検索結果を絞る実装例は<a href="https://learn.microsoft.com/ja-jp/azure/search/search-document-level-access-overview">Microsoft Learnのドキュメントレベルのアクセス制御</a>を参照できます。前述の5例はVSOが説明用に作成しました。</p>
+<p>確認できるのは、記録が残った一つの要求の範囲です。すべての経路を記録できたことや、モデルがどの記述を判断に使ったかまでは証明できません。VAPの実験的拡張は未採択で、研究実装全体の第三者による独立再現は未成立です。VSOの自社CIと個別事例の外部レビューは、それぞれ確認範囲が異なります。</p>
+<ul><li><a href="/guides/ai-agent-security/ja/">AIエージェントの権限管理とセキュリティ監査</a></li><li><a href="/guides/ai-agent-audit-log/ja/">AIエージェントの監査ログに何を残すか</a></li><li><a href="/vap/limits/ja/">VAPで検証できる範囲と限界</a></li></ul></section>
+</article></div></main>
+<footer class="footer"><div class="wrap"><strong>VeritasChain Standards Organization (VSO)</strong><p>AI needs a Flight Recorder. VSOは検証可能なAI記録のための仕様を開発しています。仕様への適合は、判断の正しさ・公平性・安全性や、法令遵守を保証しません。</p><nav class="footer-links" aria-label="フッターナビゲーション"><a href="/vso/ja/">VSOについて</a><a href="/certified/ja/">VC-Certified</a><a href="mailto:technical@veritaschain.org">technical@veritaschain.org</a></nav></div></footer>
+</body>
+</html>

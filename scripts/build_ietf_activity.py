@@ -10,6 +10,9 @@ Nothing is selected or left out. When a message is sent to the list, add its
 record in the same change (archive id, URL, UTC date and subject exactly as
 archived), set "checked", and add any notes it needs.
 
+The related document review is separate from the SCITT message list.
+Its date does not change the last archive check or the number of messages.
+
 Archived messages cannot be edited. Wording that VSO no longer uses, or that
 needs context, is explained by a note in "notes" and referenced from the record.
 
@@ -186,10 +189,17 @@ def check_links(links, where):
 
 
 def validate(data):
-    for key in ('checked', 'scope', 'method', 'notes', 'records'):
+    for key in ('checked', 'scope', 'method', 'notes', 'records', 'related_review'):
         if key not in data:
             fail(f'missing "{key}"')
     datetime.strptime(data['checked'], '%Y-%m-%d')
+    review = data['related_review']
+    datetime.strptime(review['date'], '%Y-%m-%d')
+    for lang in LOCALES:
+        for field in ('title', 'text', 'scope'):
+            if not review.get(lang, {}).get(field, '').strip():
+                fail(f'related review has no {lang} {field}')
+    check_links(review['links'], 'related review')
     notes = data['notes']
     for nid, note in notes.items():
         if not re.fullmatch(r'[a-z0-9-]+', nid):
@@ -275,6 +285,11 @@ def page(lang, data):
               f'<p>{esc(t["scope_rule"].format(sender=scope["sender"], list=scope["list"]))} '
               f'{esc(t["out_scope"].format(items=out_scope))}</p>'
               f'<p class="small">{esc(t["ai"])} {esc(t["checked"].format(date=data["checked"]))}</p></section>\n')
+    review = data['related_review']
+    details = review[lang]
+    related = (f'<section class="box" id="outerprise-public-pair-key"><time class="meta" datetime="{esc(review["date"])}">'
+               f'{esc(review["date"])}</time><h2>{esc(details["title"])}</h2><p>{esc(details["text"])}</p>'
+               f'<p class="small">{esc(details["scope"])}</p><p>{links_html(review["links"], lang)}</p></section>\n')
     sig = []
     for nid in SIGNATURE_NOTES:
         if nid not in data['notes']:
@@ -310,7 +325,7 @@ def page(lang, data):
             body += f'<p>{badges}</p>'
         items.append(body + '</li>')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': t['h1'], 'url': SITE + t['url'],
-          'inLanguage': lang, 'description': t['desc'], 'dateModified': data['checked'],
+          'inLanguage': lang, 'description': t['desc'], 'dateModified': max(data['checked'], review['date']),
           'isPartOf': {'@type': 'WebSite', 'name': 'VeritasChain Standards Organization (VSO)', 'url': SITE + '/'}}
     alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{SITE}{alt[code]}">' for code in ('en', 'ja'))
     alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alt["en"]}">'
@@ -341,7 +356,7 @@ def page(lang, data):
             f'<p class="intro">{esc(intro)}</p>\n'
             f'<p class="small">{a(t["links"], DATA_URL)} · {a(t["std"], t["std_url"])} · {a(t["corr"], t["corr_url"])}</p>\n'
             f'<section class="box"><h2>{esc(t["status_h"])}</h2><ul class="plain">{status}</ul></section>\n'
-            + method + notes_sec +
+            + related + method + notes_sec +
             f'<h2 id="messages">{esc(t["list_h"])}</h2><ol class="records">{"".join(items)}</ol></main>\n')
     foot = ('<footer>VeritasChain Standards Organization (VSO)<br>'
             '<a href="mailto:standards@veritaschain.org">standards@veritaschain.org</a></footer></body></html>\n')

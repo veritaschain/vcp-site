@@ -122,6 +122,26 @@ def render(document, lang, documents):
     modified = page.get('modified', reviewed)
     path = page_url(page['path'], lang)
     absolute = ORIGIN + path
+    author_path = page_url('vso', lang)
+    organization = {'@type': 'Organization', '@id': ORIGIN + '/#organization',
+                    'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + author_path}
+    credits = f'<a rel="author" href="{author_path}">{organization["name"]}</a>'
+    editorial = f'<a href="{page_url("vso/editorial", lang)}">{"編集方針" if ja else "Editorial policy"}</a>'
+    published_label = '初出' if ja else 'Published'
+    if reviewed == published:
+        published_label = '初出・資料確認' if ja else 'Published and sources checked'
+    dates = [f'{published_label} <time datetime="{published}">{published}</time>']
+    if reviewed != published:
+        dates.append(f'{"資料確認" if ja else "Sources checked"} <time datetime="{reviewed}">{reviewed}</time>')
+    # An existing dated change note already explains some editorial updates.
+    if modified != reviewed and 'update_note' not in d:
+        dates.append(f'{"更新" if ja else "Updated"} <time datetime="{modified}">{modified}</time>')
+    date_line = ' · '.join(f'<span class="title-chunk">{stamp}</span>' for stamp in dates)
+    corrections = ('<a href="/vso/corrections/ja/">訂正記録</a>にない誤りは、該当箇所と参照資料を添えて'
+                   '<a href="mailto:standards@veritaschain.org">VSOにお知らせください</a>。'
+                   if ja else 'See the <a href="/vso/corrections/">corrections log</a>. '
+                   'To <a href="mailto:standards@veritaschain.org">report an error to VSO</a>, '
+                   'include the passage and a supporting source.')
     title = d.get('seo_title', d['title']) + ' | VCP / VSO'
     headline = d.get('headline', d['title'])
     description = d.get('description', d['lead'])
@@ -156,14 +176,13 @@ def render(document, lang, documents):
         source_rows.append('<li><a href="' + esc(source['url'], quote=True) + '">' + esc(source['title']) + '</a>' + (' · <code>' + esc(revision) + '</code>' if revision else '') + '</li>')
     default_note = ('参照した資料と版を示します。実行結果がある場合は、対象版・環境・条件を該当箇所に記載しています。過去の試験記録と固定配布物は保持します。' if ja else 'These references identify the reviewed materials and revisions. Where execution results are reported, their source, environment and conditions are stated in the relevant section. Historical test records and fixed distributions are retained.')
     sources_note = d.get('sources_note', default_note)
-    sections.append('<section id="sources"><h2>' + ('参照資料と確認した版' if ja else 'Sources and reviewed revisions') + '</h2><p>' + esc(sources_note) + '</p><ul>' + ''.join(source_rows) + '</ul></section>')
+    sections.append('<section id="sources"><h2>' + ('参照資料と確認した版' if ja else 'Sources and reviewed revisions') + '</h2><p>' + esc(sources_note) + '</p><ul>' + ''.join(source_rows) + '</ul>' + '<p class="small">' + corrections + '</p></section>')
     toc = ''.join('<li><a href="#' + section['id'] + '">' + esc(section['title']) + '</a></li>' for section in d['sections'])
     if related:
         toc += '<li><a href="#related-guides">' + related_title + '</a></li>'
     toc += '<li><a href="#sources">' + ('参照資料' if ja else 'Sources') + '</a></li>'
-    organization = {'@type': 'Organization', '@id': ORIGIN + '/#organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + '/'}
     schema = {'@context': 'https://schema.org', '@graph': [
-        {'@type': page.get('schema_type', 'TechArticle'), '@id': absolute + '#page', 'url': absolute, 'name': title, 'headline': headline, 'description': description, 'inLanguage': lang, 'datePublished': published, 'dateModified': modified, 'author': organization, 'publisher': {'@id': ORIGIN + '/#organization'}, 'image': ORIGIN + '/assets/OGP.png', 'mainEntityOfPage': absolute, 'citation': [source['url'] for source in sources]},
+        {'@type': page.get('schema_type', 'TechArticle'), '@id': absolute + '#page', 'url': absolute, 'name': title, 'headline': headline, 'description': description, 'inLanguage': lang, 'datePublished': published, 'dateModified': modified, 'author': organization, 'publisher': {'@id': organization['@id']}, 'image': ORIGIN + '/assets/OGP.png', 'mainEntityOfPage': absolute, 'citation': [source['url'] for source in sources]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'VSO', 'item': ORIGIN + home}, {'@type': 'ListItem', 'position': 2, 'name': label, 'item': ORIGIN + guides}, {'@type': 'ListItem', 'position': 3, 'name': headline, 'item': absolute}]}
     ]}
     alternates = ''.join('<link rel="alternate" hreflang="' + language + '" href="' + ORIGIN + page_url(page['path'], 'en' if language == 'x-default' else language) + '">' for language in ['en', 'ja', 'x-default'])
@@ -178,10 +197,10 @@ def render(document, lang, documents):
 <meta property="article:published_time" content="{published}T00:00:00+09:00"><meta property="article:modified_time" content="{modified}T00:00:00+09:00">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title, quote=True)}"><meta name="twitter:description" content="{esc(description, quote=True)}"><meta name="twitter:image" content="{ORIGIN}/assets/OGP.png">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/css/guides.css"><link rel="stylesheet" href="/assets/css/practical-pages.css">
-<script type="application/ld+json">{jsonld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/reading-room.css"></head>
-<body class="practical-page"><a class="skip" href="#main">{'本文へ' if ja else 'Skip to content'}</a><header class="site-header"><div class="nav-wrap"><a class="brand" href="{home}"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO / {label}</a><nav class="site-nav" aria-label="{'主なナビゲーション' if ja else 'Main navigation'}"><a href="{guides}">{label}</a><a href="/verasnap/{'ja/' if ja else ''}">VeraSnap</a><a href="/research/{'ja/' if ja else ''}">{'研究資料' if ja else 'Research'}</a>{langlinks}</nav></div></header>
+<script type="application/ld+json">{jsonld}</script><script defer src="/assets/js/analytics.js?v=20261103"></script><link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/reading-room.css"><script type="module" src="/assets/js/page-directory.js"></script></head>
+<body class="practical-page"><a class="skip" href="#main">{'本文へ' if ja else 'Skip to content'}</a><header class="site-header"><div class="nav-wrap"><a class="brand" href="{home}"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO / {label}</a><nav class="site-nav" aria-label="{'主なナビゲーション' if ja else 'Main navigation'}"><a href="{guides}">{label}</a><a href="/verasnap/{'ja/' if ja else ''}">VeraSnap</a><a href="/research/{'ja/' if ja else ''}">{'研究資料' if ja else 'Research'}</a><a href="/vap/ltep/{'ja/' if ja else ''}">LTEP</a><a class="vcp-directory-launch" href="/sitemap/">{'全ページ' if ja else 'All pages'}</a>{langlinks}</nav></div></header>
 <main class="wrap" id="main"><nav class="breadcrumb" aria-label="{'パンくず' if ja else 'Breadcrumb'}"><ol><li><a href="{home}">VSO</a></li><li><a href="{guides}">{label}</a></li><li aria-current="page">{esc(headline)}</li></ol></nav>
-<div class="hero"><p class="eyebrow">VSO · {'検証の実務ガイド' if ja else 'Practical verification guides'}</p><h1>{heading}</h1><p class="lead">{esc(d['lead'])}</p><p class="byline">{'確認・更新日' if ja else 'Reviewed and updated'}: <time datetime="{reviewed}">{reviewed}</time> · {'解説・非規範' if ja else 'Informative, non-normative'}</p>{update_note}</div>
+<div class="hero"><p class="eyebrow">VSO · {'検証の実務ガイド' if ja else 'Practical verification guides'}</p><h1>{heading}</h1><p class="lead">{esc(d['lead'])}</p><p class="byline">{"執筆・公開" if ja else "By"} {credits}<br>{date_line}<br><a href="#sources">{"参照資料" if ja else "Sources"}</a> · {editorial} · {"解説・非規範" if ja else "Informative, non-normative"}</p>{update_note}</div>
 <aside class="callout" aria-label="{'状態と検証の限界' if ja else 'Status and verification limits'}"><p>{status}</p></aside>
 <div class="layout"><aside class="toc"><nav aria-label="{'目次' if ja else 'On this page'}"><strong>{'このページの内容' if ja else 'On this page'}</strong><ol>{toc}</ol></nav></aside><article class="content">{''.join(sections)}</article></div></main>
 <footer class="footer"><div class="wrap"><strong>VeritasChain Standards Organization (VSO)</strong><p>{'記録の検証は、実世界の事実・判断の正しさ・本番安全性・法令適合・保険での受理を保証しません。' if ja else 'Verification of records does not guarantee real-world facts, correct decisions, production safety, legal compliance or insurance acceptance.'}</p><nav class="footer-links"><a href="{guides}">{label}</a><a href="/verasnap/{'ja/' if ja else ''}">VeraSnap</a><a href="/software/status/{'ja/' if ja else ''}">{'公開版・既知問題' if ja else 'Releases and known issues'}</a><a href="/vap/limits/{'ja/' if ja else ''}">{'検証の限界' if ja else 'Verification limits'}</a><a href="/support/{'ja/' if ja else ''}">{'相談・問い合わせ' if ja else 'Contact'}</a><a href="/sitemap/">{'サイト内の全資料' if ja else 'Site directory'}</a></nav></div></footer></body></html>

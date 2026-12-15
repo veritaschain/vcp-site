@@ -134,16 +134,30 @@ class ScheduledBlogTests(unittest.TestCase):
             blog.prepare(self.root, self.items, self.when, self.base / 'backup', self.stage_checks)
         self.assertEqual(blog.read_state(self.root)['records'][0]['release_started_at'], actual.isoformat())
 
-    def test_publishes_only_one_and_retains_old_index_and_sitemap_date(self):
+    def test_publishes_only_one_and_updates_only_the_changed_listing_and_post_dates(self):
+        path = self.root / 'sitemap.xml'
+        other = '<url><loc>https://veritaschain.org/blog/</loc><lastmod>2025-12-01</lastmod></url>'
+        path.write_text(path.read_text().replace('</urlset>', other + '</urlset>'))
         result = self.prepare(self.when + timedelta(days=2))
         self.assertEqual(result['id'], 'post-001')
         self.assertFalse((self.root / blog.target_paths(self.items[1])[0]).exists())
         self.assertIn('OLD RECORD', (self.root / 'blog/ja/index.html').read_text())
-        self.assertIn('<lastmod>2025-12-01</lastmod>', (self.root / 'sitemap.xml').read_text())
+        sitemap = path.read_text()
+        self.assertIn(other, sitemap)
+        self.assertIn('<loc>https://veritaschain.org/blog/ja/</loc><lastmod>2026-12-07</lastmod>', sitemap)
+        self.assertEqual(sitemap.count('<lastmod>2026-12-07</lastmod>'), 2)
         state = blog.read_state(self.root)['records'][0]
         self.assertEqual(state['scheduled_at'], self.when.isoformat())
         self.assertEqual(state['release_started_at'], (self.when + timedelta(days=2)).isoformat())
         self.assertIsNone(state['public_verified_at'])
+
+    def test_sitemap_requires_an_unambiguous_japanese_listing_date(self):
+        source = (self.root / 'sitemap.xml').read_text()
+        for invalid in (source.replace('/blog/ja/', '/blog/zh/'),
+                        source.replace('<lastmod>2025-12-01</lastmod>', ''),
+                        source.replace('<url>', '<url><loc>https://veritaschain.org/blog/ja/</loc></url><url>')):
+            with self.subTest(sitemap=invalid), self.assertRaisesRegex(ValueError, 'Japanese blog listing'):
+                blog.add_sitemap(invalid, self.items[0], self.when)
 
     def test_rerun_waits_for_public_verification(self):
         self.prepare()

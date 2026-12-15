@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VCPとは？アルゴリズム取引の監査記録プロトコル | VSO</title>
-    <meta name="description" content="VeritasChain Protocol（VCP）はアルゴリズム取引・AI取引の監査記録を扱うプロトコルです。記録と暗号学的検証の考え方、公開仕様・参照実装の状態、適合性の限界を説明します。">
+    <title>VCP（VeritasChain Protocol）とは？取引の監査証跡と検証例 | VSO</title>
+    <meta name="description" content="VCP（VeritasChain Protocol）は、アルゴリズム取引やAI取引の判断・注文・約定を結び付けて記録する公開仕様です。100株の注文が60株と40株に分かれて約定した例で、監査証跡のたどり方と電子署名で確認できる範囲を解説します。">
     <meta name="keywords" content="VCP, VeritasChain Protocol, アルゴリズム取引, 暗号監査, コンプライアンス, MiFID II, EU AI Act">
 
     <!-- Google Analytics -->
@@ -13,8 +13,8 @@
 
 
     <!-- Open Graph -->
-    <meta property="og:title" content="VCPとは？アルゴリズム取引の監査記録プロトコル | VSO">
-    <meta property="og:description" content="VeritasChain Protocol（VCP）はアルゴリズム取引・AI取引の監査記録を扱うプロトコルです。記録と暗号学的検証の考え方、公開仕様・参照実装の状態、適合性の限界を説明します。">
+    <meta property="og:title" content="VCP（VeritasChain Protocol）とは？取引の監査証跡と検証例 | VSO">
+    <meta property="og:description" content="VCP（VeritasChain Protocol）は、アルゴリズム取引やAI取引の判断・注文・約定を結び付けて記録する公開仕様です。100株の注文が60株と40株に分かれて約定した例で、監査証跡のたどり方と電子署名で確認できる範囲を解説します。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://veritaschain.org/what-is-vcp/ja/">
     <meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
@@ -22,8 +22,8 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Veritas_chain">
-    <meta name="twitter:title" content="VCPとは？アルゴリズム取引の監査記録プロトコル | VSO">
-    <meta name="twitter:description" content="VeritasChain Protocol（VCP）はアルゴリズム取引・AI取引の監査記録を扱うプロトコルです。記録と暗号学的検証の考え方、公開仕様・参照実装の状態、適合性の限界を説明します。">
+    <meta name="twitter:title" content="VCP（VeritasChain Protocol）とは？取引の監査証跡と検証例 | VSO">
+    <meta name="twitter:description" content="VCP（VeritasChain Protocol）は、アルゴリズム取引やAI取引の判断・注文・約定を結び付けて記録する公開仕様です。100株の注文が60株と40株に分かれて約定した例で、監査証跡のたどり方と電子署名で確認できる範囲を解説します。">
     <meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
 
     <!-- Language Alternates -->
@@ -81,27 +81,39 @@
             50% { opacity: 0.8; }
         }
 
-        .hash-chain-visual {
+        #trade-example {
+            margin-top: 2rem;
+            scroll-margin-top: 6rem;
+        }
+
+        .trade-steps {
             display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 0.5rem;
             flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: decimal inside;
         }
 
-        .hash-block {
-            background: linear-gradient(135deg, #1e40af, #7c3aed);
-            padding: 0.75rem 1.5rem;
+        .trade-steps li {
+            background: #172033;
+            color: #f1f5f9;
+            border: 1px solid #475569;
             border-radius: 0.5rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: #e2e8f0;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.65rem 1rem;
+            font-variant-numeric: tabular-nums;
         }
 
-        .hash-link {
-            color: #60a5fa;
-            font-size: 1.25rem;
+        .trade-steps li::marker {
+            color: #80beff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 48rem) {
+            .trade-steps {
+                display: grid;
+                text-align: start;
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
         .problem-card {
@@ -164,7 +176,7 @@
     <link rel="canonical" href="https://veritaschain.org/what-is-vcp/ja/" />
     <meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/what-is-vcp/ja/#webpage", "url": "https://veritaschain.org/what-is-vcp/ja/", "name": "VCPとは？ - VeritasChain Protocol", "description": "VeritasChain Protocol (VCP) について学ぶ - AIおよびアルゴリズム取引における暗号学的監査可能性のためのオープン標準。", "inLanguage": "ja", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}}</script>
+    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/what-is-vcp/ja/#webpage", "url": "https://veritaschain.org/what-is-vcp/ja/", "name": "VCP（VeritasChain Protocol）とは？取引の監査証跡と検証例 | VSO", "description": "VCP（VeritasChain Protocol）は、アルゴリズム取引やAI取引の判断・注文・約定を結び付けて記録する公開仕様です。100株の注文が60株と40株に分かれて約定した例で、監査証跡のたどり方と電子署名で確認できる範囲を解説します。", "inLanguage": "ja", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "mainEntity": {"@type": "DefinedTerm", "@id": "https://veritaschain.org/what-is-vcp/#vcp", "name": "VeritasChain Protocol", "alternateName": "VCP", "description": "VCPはVeritasChain Protocolの略です。アルゴリズム取引やAI取引で、売買の判断、注文、約定を結び付けて記録するための公開仕様です。", "url": "https://veritaschain.org/what-is-vcp/", "subjectOf": {"@id": "https://veritaschain.org/vcp/specification/#article", "@type": "TechArticle", "url": "https://veritaschain.org/vcp/specification/"}}}</script>
     <link rel="stylesheet" href="/assets/css/seo-resources.css">
 
 <script defer src="/assets/js/analytics.js?v=20261103"></script>
@@ -175,51 +187,44 @@
 
     
     <!-- 1. Hero / First View -->
-    <section data-vso-intro="ink" class="hero-what-is min-h-screen flex items-center justify-center px-4 py-20" style="padding-top: 100px;">
+    <section data-vso-intro="ink" class="hero-what-is min-h-screen flex items-center justify-center px-4 py-20" style="padding-top: clamp(2.5rem, 5vw, 5rem);">
         <div class="relative z-10 max-w-5xl mx-auto text-center">
-            <!-- VCP Logo / Visual -->
-            <div class="mb-8">
-                <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 mb-6 shadow-2xl">
-                    <i class="fas fa-link text-4xl text-white"></i>
-                </div>
+            <div class="mb-6">
                 <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold">
                     <i class="fas fa-tag mr-1"></i>v1.2 仕様公開済み（GA）
                 </span>
             </div>
             
             <!-- Title -->
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
-                <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">VeritasChain Protocol (VCP)</span><br>
-                とは？
+            <h1 id="vcp" class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                VCPとは？<br>
+                <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">VeritasChain Protocol</span>
             </h1>
+            <p class="text-xl md:text-2xl text-blue-200 mb-8 max-w-3xl mx-auto leading-relaxed">
+                VCPは<strong class="text-white">VeritasChain Protocol</strong>の略です。アルゴリズム取引やAI取引で、売買の判断、注文、約定を結び付けて記録するための公開仕様です。監査担当者は約定から元の注文をたどり、署名後に記録が変わっていないかを検証できます。
+            </p>
+            <p class="text-sm text-slate-400 mt-4">仕様の管理・公開<br><a style="color:var(--intro-link);text-decoration:underline" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></p>
 <aside id="integrity-review-2026-10-24" aria-label="整合性レビューに関する追記 — 2026年10月24日" style="background:#172033;color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:1rem;max-width:1100px;margin:1rem auto;text-align:left;overflow-wrap:anywhere;scroll-margin-top:8rem;font:15px/1.7 system-ui,sans-serif;"><strong>整合性レビューに関する追記 — 2026年10月24日</strong><p>VCP v1.2 §6.2.1はRFC 6962の構成を要求していますが、公開された木の構築・証明の例には既知の不整合があります。根だけへの署名は付随するバッチ情報を認証せず、正確なナノ秒値の直列化も検討対象です。以下のRFCへの言及は要件または過去の説明であり、個別実装の適合確認を意味しません。VAPへの完全適合は未確認です。修正案と実験的拡張は未採択、独立再現は未成立です。 <a style="color:#93c5fd" href="https://github.com/veritaschain/vap-spec/blob/9fa5fbc68075079b4599e16940e9078db976cd59/experiments/vcp-v1.2-integrity-alignment/README.md">観察記録と適用限界</a>.</p></aside>
 
             
-            <!-- Subtitle -->
-            <p class="text-xl md:text-2xl text-blue-200 mb-8 max-w-3xl mx-auto leading-relaxed">
-                AI駆動型およびアルゴリズム取引システム全体にわたる<strong class="text-white">暗号学的監査可能性</strong>のためのオープン標準
-            </p>
-            
-            <!-- Hash Chain Visual -->
-            <div class="mb-10">
-                <div class="hash-chain-visual">
-                    <div class="hash-block">Hash₀</div>
-                    <i class="fas fa-arrow-right hash-link"></i>
-                    <div class="hash-block">Hash₁</div>
-                    <i class="fas fa-arrow-right hash-link"></i>
-                    <div class="hash-block">Hash₂</div>
-                    <i class="fas fa-arrow-right hash-link"></i>
-                    <div class="hash-block">...</div>
-                </div>
-                <p class="text-sm text-slate-400 mt-4">取引イベントの暗号学的リンクチェーン</p>
-            </div>
-            
+
+            <section id="trade-example" aria-labelledby="trade-example-title" class="mb-10">
+                <h2 id="trade-example-title" class="text-xl font-bold text-white mb-4" style="text-wrap:balance">100株が2回に分かれて約定した例</h2>
+                <ol class="trade-steps">
+                    <li>売買の判断</li>
+                    <li>100株を注文</li>
+                    <li>60株が約定</li>
+                    <li>40株が約定</li>
+                </ol>
+                <p class="text-slate-300 mt-4 max-w-3xl mx-auto leading-relaxed" style="text-align:start">まず、2件の約定が同じ注文に対応するかを確かめます。60株と40株を足すと、注文した100株と一致します。電子署名の検証だけでは、実際に取引が成立したかまでは分かりません。そこで、取引所から届いた約定通知と各記録を照合します。</p>
+            </section>
+
             <!-- CTA Buttons -->
             <div class="flex flex-wrap justify-center gap-4 mb-12">
                 <a data-intro-action="primary" href="/vcp/specification/" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
                     <i class="fas fa-book"></i> 技術仕様書を読む
                 </a>
-                <a data-intro-action="secondary" href="/certified/" class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                <a data-intro-action="secondary" href="/certified/ja/" class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
                     <i class="fas fa-certificate"></i> VC-Certifiedについて
                 </a>
             </div>
@@ -854,7 +859,7 @@
             </div>
             
             <div class="text-center mt-8">
-                <a href="/certified/" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium">
+                <a href="/certified/ja/" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium">
                     認証ティアの詳細を見る <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -901,6 +906,10 @@
                     <h3 class="text-lg font-bold text-white mb-3">VCPはブロックチェーンですか？</h3>
                     <p class="text-slate-400">いいえ。VCPは<strong class="text-white">軽量な暗号学的監査レイヤー</strong>であり、分散型台帳ではありません。完全性のためにマークルツリーと外部アンカリングを使用しますが、コンセンサスやマイニングを必要としません。これによりHFTに十分な速度を実現します。</p>
                 </div>
+                <div class="faq-item bg-slate-900/50 rounded-xl p-6" id="batch-verification">
+                    <h3 class="text-lg font-bold text-white mb-3">提出された記録の欠落はどこまで分かりますか？</h3>
+                    <p class="text-slate-400">対象範囲・件数・順序の真正性を確認できれば、提出されたバッチを信頼できるマークルルートと照合できます。不一致だけでは原因を特定できず、最初から記録されなかった操作も復元できません。RFC 3161の時刻証明だけでは、同じ期間について別の相手に異なる履歴が示されたかどうかは分かりません。 <a class="text-blue-400 underline" href="https://github.com/veritaschain/vap-spec/blob/2f5f15d3bb6ebb5e793dc4addd95bf2719f9483f/spec/v1.2/README.md#L141-L150">VAPのレビューで検証の限界を読む</a></p>
+                </div>
             </div>
         </div>
     </section>
@@ -919,10 +928,10 @@
                     <a href="/vcp/specification/" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
                         <i class="fas fa-book"></i> 完全仕様書を読む
                     </a>
-                    <a href="/certified/" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
-                        <i class="fas fa-certificate"></i> VC-Certifiedを取得
+                    <a href="/certified/ja/" class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                        <i class="fas fa-certificate"></i> VC-Certifiedの現状
                     </a>
-                    <a href="/vcp/developers/" class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+                    <a href="/vcp/developers/ja/" class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
                         <i class="fas fa-code"></i> 開発者向けリソース
                     </a>
                 </div>
@@ -933,7 +942,7 @@
     <!-- Footer -->
     <nav class="seo-resources" aria-label="関連ガイド・資料">
         <h2>関連ガイド・資料</h2>
-        <ul><li><a href="/guides/ai-governance/ja/">AIガバナンスの証拠設計</a></li><li><a href="/guides/ai-audit-trail/ja/">AIエージェントの監査ログ</a></li><li><a href="/sitemap/">サイトマップ</a></li></ul>
+        <ul><li><a href="/docs/brokers/ja/">ブローカー向け監査証跡ガイド</a></li><li><a href="/solutions/exchanges/ja/">取引所・ブローカーでの活用例</a></li><li><a href="/regtech/ja/">改ざん検知デモを試す</a></li><li><a href="/guides/ai-governance/ja/">AIガバナンスの証拠設計</a></li><li><a href="/guides/ai-audit-trail/ja/">AIエージェントの監査ログ</a></li><li><a href="/sec/ja/">SEC執行優先事項の分析（2025年）</a></li><li><a href="/sitemap/">サイトマップ</a></li></ul>
     </nav>
     <vcp-footer theme="dark" lang="ja"></vcp-footer>
     

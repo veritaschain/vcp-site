@@ -18,3 +18,34 @@ updates:
       - "ci"
     commit-message:
       prefix: "ci(deps)"
+
+  # npm toolchains that CI installs (compiled CSS, CSP inventory, recorder tests).
+  # Versions are pinned exactly. The compiled-CSS and site-security checks decide
+  # whether an update is acceptable. Major updates are not proposed.
+  - package-ecosystem: "npm"
+    directories:
+      - "/tools/site-css"
+      - "/tools/site-security"
+      - "/tools/browser-recorder"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+    groups:
+      site-tools:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

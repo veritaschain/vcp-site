@@ -69,13 +69,13 @@ SECTION_16_JA = ('VAP とその領域プロファイルは、AI システムの�
                  'VAP またはいずれかのプロファイルへの適合は、(a) EU AI Act、GDPR、MiFID II/III、CAT Rule 613、NIS2、FDA の SaMD '
                  'ガイダンスその他の法令への準拠を意味しません。(b) いかなる技術的仕組み（crypto-shredding を含む）が特定の法的義務を'
                  '満たすという法的判断を意味しません。(c) 基になる AI の判断が正しい、公正である、または安全であることを保証しません。'
-                 'VAP が扱うのは、その記録の完全性（integrity）、アンカー粒度での完全性（completeness）、帰属可能性だけです。'
+                 'VAP が扱うのは、その記録の完全性（integrity）、アンカー粒度での網羅性（completeness）、帰属可能性だけです。'
                  'VAP は証拠を作り、その評価は権限のある当局と裁判所が行います。')
 DECLARATION = ('VAP makes AI decision records auditable, attributable, and — at anchor granularity — completeness-verifiable '
                'after the fact. It does not prevent, block, or intercept any AI behaviour, and it does not warrant that any '
                'recorded decision was correct, fair, or safe (§1.6). Events that were never measured are permanently outside '
                'its reach by construction, and no revision of this framework will change that.')
-DECLARATION_JA = ('VAP は、AI の判断記録を事後に監査可能・帰属可能にし、アンカー粒度で完全性を検証できるようにします。'
+DECLARATION_JA = ('VAP は、AI の判断記録を事後に監査可能・帰属可能にし、アンカー粒度で網羅性を検証できるようにします。'
                   'AI の挙動を防止・遮断・傍受することはなく、記録された判断が正しい、公正である、または安全であることを保証しません'
                   '（§1.6）。計測されなかった事象は構造上、恒久的に射程の外にあり、本フレームワークをどう改訂してもそれは変わりません。')
 
@@ -179,17 +179,22 @@ def status(lang):
 INC = {
     'en': {
         'url': '/incidents/',
-        'title': 'AI incident verification records | VSO — VeritasChain',
+        'title': 'AI Incident Reports and Source Checks | VSO — VeritasChain',
         'h1': 'AI incident verification records',
         'eyebrow': 'VSO · INCIDENT VERIFICATION',
-        'desc': ('AI incidents VSO checked against primary sources or reliable reporting: what was confirmed, what was not, '
-                 'the jurisdiction, and what VAP would not have done.'),
-        'intro': ('Before VSO writes about a reported AI incident, it checks the report against primary sources where it '
-                  'can obtain them — court filings, regulators’ releases and the parties’ own statements — and otherwise '
-                  'against the most reliable reporting, and each record says which. This page publishes the records of '
-                  'those checks. Each record states what VSO verified on the date shown and is not updated as a live case '
-                  'tracker. These source reviews do not establish VAP implementation or effectiveness in the reported '
-                  'incidents. Each record states the limits of the proposed VAP relevance.'),
+        'desc': ('Browse AI incident reports by review date. Check claims against cited sources, distinguish allegations '
+                 'from confirmed facts and see what evidence is missing.'),
+        'intro': ('Which claims about an AI incident can you verify? Each record shows what VSO could confirm on the '
+                  'review date, which sources it used and what remains uncertain.'),
+        'jump': 'Browse records by review date',
+        'compare': 'Compare cases by topic and evidence question in the incident library',
+        'guide': ('AI agent security evaluation checklist', '/guides/ai-agent-security/#checklist'),
+        'find': ('Records appear in order of initial review, newest first. Use your browser’s Find command to locate an '
+                 'organization or record ID. Select a title to see the event date, jurisdiction, claims and sources.'),
+        'scope': ('VSO checks reports against court filings, regulators’ releases and statements from the parties where '
+                  'available. Otherwise it uses the most reliable reporting it can obtain. Each record identifies the '
+                  'source type and the limits of any proposed use of VAP. These dated checks do not track live case status '
+                  'or establish that VAP was used or effective in any incident.'),
         'rules_h': 'How to read a record',
         'rules': [
             'Litigation: every claim made in a case is an untested allegation unless a court has decided it.',
@@ -237,15 +242,21 @@ INC = {
     },
     'ja': {
         'url': '/incidents/ja/',
-        'title': 'AI事件の検証記録 | VSO — VeritasChain',
+        'title': 'AIインシデント事例一覧と出典の検証記録 | VSO — VeritasChain',
         'h1': 'AI事件の検証記録',
         'eyebrow': 'VSO · 事件検証',
-        'desc': ('報じられたAI事件を VSO が一次情報（取得できない場合は信頼できる報道）と照合した記録です。確認できたこと・できなかったこと、法域、'
-                 'VAP にできないことを示します。各記録は表示した日付時点で VSO が検証した内容です。'),
-        'intro': ('VSO は、報じられた AI 事件について書く前に、その内容を裁判書類、規制当局の発表、当事者自身の声明などの一次情報と照合し、'
-                  '一次情報を取得できない場合は最も信頼できる報道と照合して、その別を各記録に示しています。'
-                  'このページはその照合の記録を公開します。各記録は表示した日付時点で VSO が検証した内容であり、事件の進行を随時追うものではありません。'
-                  'これらの出典確認は、各事件における VAP の実装や有効性を立証するものではありません。各記録に、提案する VAP との関連性の限界を記しています。'),
+        'desc': ('AIインシデントの事例を検証日順に掲載。裁判書類、当局発表、当事者の声明や報道をもとに、'
+                 'VSOが確認できた事実と未確認の主張を、出典・法域・検証日とともに示します。'),
+        'intro': ('AIインシデントについて、どこまで裏付けが取れているのでしょうか。事例ごとに、VSOが検証日に確認できた内容と、'
+                  'その根拠となる資料、未確認の点をまとめました。'),
+        'jump': '検証日順に事例を見る',
+        'compare': '事件ライブラリで分野別・証拠の論点別に比較する',
+        'guide': ('AIエージェントのセキュリティ評価チェックリスト', '/guides/ai-agent-security/ja/#checklist'),
+        'find': ('初回の検証日が新しい順に掲載しています。ブラウザーのページ内検索で組織名や記録IDを検索し、'
+                 '見出しを選ぶと、発生日、法域、検証した主張と出典を確認できます。'),
+        'scope': ('VSOは報告内容を裁判書類、規制当局の発表、当事者の声明などの一次情報と照合します。入手できない場合は、'
+                  '入手可能な範囲で最も信頼できる報道を使います。各記録には資料の種類とVAPの適用を考える際の限界を明記しています。'
+                  '検証日以降の進展を随時追うものではなく、各事件でのVAPの実装や有効性を立証するものでもありません。'),
         'rules_h': '記録の読み方',
         'rules': [
             '訴訟：裁判所が判断していない限り、事件で主張されている内容はすべて未検証の主張です。',
@@ -358,7 +369,8 @@ def incidents_page(lang, data):
                            'contentUrl': SITE + '/incidents/incidents.json'},
           'creator': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)'}}
     records = sorted(data['records'], key=lambda r: (r['verified'], r['id']), reverse=True)
-    toc = ''.join(f'<li><a href="#{esc(r["id"])}">{esc(r["id"])}</a> {esc(r["title"][lang])}</li>' for r in records)
+    toc = ''.join(f'<li><time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time> · '
+                  f'{esc(r["id"])}<br>{a(r["title"][lang], "#" + r["id"])}</li>' for r in records)
     fmt = '{r}（{n}件）' if lang == 'ja' else '{r} ({n})'
     items = ('、' if lang == 'ja' else ', ').join(
         fmt.format(r=t['reasons'].get(x['reason'], x['reason']), n=x['count'])
@@ -367,15 +379,17 @@ def incidents_page(lang, data):
     c = COMMON[lang]
     body = (f'<main><div class="eyebrow">{t["eyebrow"]} · {data["as_of"]}</div><h1>{t["h1"]}</h1>'
             f'<p class="intro">{esc(t["intro"])}</p>'
-            f'<p class="small">{a(*c["library_page"])} · {a(t["data"], "/incidents/incidents.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n'
-            f'<section class="box"><h3>{t["rules_h"]}</h3><ul>{rules}</ul>'
+            f'<p>{a(t["jump"], "#records")} · {a(t["compare"], c["library_page"][1])}</p>'
+            f'<p class="small">{a(t["data"], "/incidents/incidents.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n'
+            f'<section class="box"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p><ul>{rules}</ul>'
             f'<h3 id="registration-criteria">{t["registration_h"]}</h3><p>{esc(t["registration"])}</p>'
-            f'<h3>{t["method_h"]}</h3><p>{esc(t["method"])}</p>'
+            f'<h3>{t["method_h"]}</h3><p>{esc(t["method"])}</p><p>{a(*t["guide"])}</p>'
             + (f'<p class="small">{esc(t["excluded"].format(items=items))}</p>' if items else '') +
             '</section>\n' + section_16(lang) + status(lang) +
-            f'<h2>{t["index"]} ({len(records)})</h2><ul class="toc">{toc}</ul>\n'
+            f'<h2 id="records">{t["index"]} ({len(records)})</h2><p>{esc(t["find"])}</p><ul class="toc">{toc}</ul>\n'
             f'<ol class="records">{"".join(record_html(lang, r) for r in records)}</ol></main>\n')
-    return head(lang, t['title'], t['desc'], t['url'], alt, ld) + top(lang, alt) + body + footer()
+    extra = 'main [id]{scroll-margin-top:80px}ul.toc li{break-inside:avoid;overflow-wrap:anywhere;margin-bottom:12px}'
+    return head(lang, t['title'], t['desc'], t['url'], alt, ld, extra) + top(lang, alt) + body + footer()
 
 
 # ---------------------------------------------------------------- library

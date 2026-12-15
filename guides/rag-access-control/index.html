@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Access Control Audit: Five Document Permission Tests | VSO</title>
+<meta name="description" content="Audit RAG permissions from source documents to model input and citations. Download a CSV with five cases covering allowed access, denial and revoked access.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<link rel="canonical" href="https://veritaschain.org/guides/rag-access-control/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/guides/rag-access-control/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/guides/rag-access-control/ja/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/guides/rag-access-control/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG Access Control Audit: Five Document Permission Tests | VSO">
+<meta property="og:description" content="Audit RAG permissions from source documents to model input and citations. Download a CSV with five cases covering allowed access, denial and revoked access.">
+<meta property="og:url" content="https://veritaschain.org/guides/rag-access-control/">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="RAG Access Control Audit: Five Document Permission Tests | VSO">
+<meta name="twitter:description" content="Audit RAG permissions from source documents to model input and citations. Download a CSV with five cases covering allowed access, denial and revoked access.">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/guides.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/guides/rag-access-control/#article", "mainEntityOfPage": "https://veritaschain.org/guides/rag-access-control/", "url": "https://veritaschain.org/guides/rag-access-control/", "headline": "How to audit RAG access control", "description": "Audit RAG permissions from source documents to model input and citations. Download a CSV with five cases covering allowed access, denial and revoked access.", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "@id": "https://veritaschain.org/#organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://csrc.nist.gov/pubs/sp/800/162/upd2/final", "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/"}, {"@type": "ListItem", "position": 2, "name": "Practical guides", "item": "https://veritaschain.org/guides/"}, {"@type": "ListItem", "position": 3, "name": "RAG access control", "item": "https://veritaschain.org/guides/rag-access-control/"}]}]}</script>
+
+
+
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/reading-room.css"><script type="module" src="/assets/js/page-directory.js"></script><style>
+#checks .field{display:none}
+#checks tbody th{min-width:8rem}
+#checks .table-wrap:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media screen and (max-width:660px){
+ #checks .table-wrap{border:0;overflow:visible}
+ #checks table,#checks tbody,#checks caption,#checks tr,#checks tbody th,#checks td{display:block;min-width:0}
+ #checks caption{padding:.5rem 0;background:none}
+ #checks thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #checks tr{margin:.75rem 0;border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+ #checks tbody th{padding:.65rem 1rem}
+ #checks tbody th br{display:none}
+ #checks tbody th code{margin-inline-start:.6rem}
+ #checks td{display:grid;grid-template-columns:5.5rem 1fr;gap:.35rem;padding:.5rem 1rem;border:0}
+ #checks .field{display:inline;color:var(--ink);font-weight:650}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="/"><img src="/press/logo-transparent.png" width="36" height="36" alt="">VSO <span aria-hidden="true">/</span> Practical guides</a><nav class="site-nav" aria-label="Main navigation"><a href="/guides/">All guides</a><a href="/vap/">VAP</a><a href="/what-is-vcp/">VCP</a><a href="/vcp/developers/">Developers</a><a href="/vap/ltep/">LTEP</a><a class="vcp-directory-launch" href="/sitemap/">All pages</a><a href="https://veritaschain.org/guides/rag-access-control/" lang="en" hreflang="en" aria-current="page">English</a><a href="https://veritaschain.org/guides/rag-access-control/ja/" lang="ja" hreflang="ja">日本語</a></nav></div></header>
+<main id="main" class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://veritaschain.org/">VSO</a></li><li><a href="https://veritaschain.org/guides/">Practical guides</a></li><li aria-current="page">RAG access control</li></ol></nav><div class="hero"><p class="eyebrow">VSO · RAG security</p><h1>How to audit RAG access control</h1>
+<p class="lead">An employee and a finance specialist each ask, “How much can I spend on a hotel?” Both get the same answer. Did the model see a restricted appendix when answering the employee? Check the records from before the answer was written.</p>
+<p class="byline"><a rel="author" href="/vso/">VeritasChain Standards Organization (VSO)</a> · <time datetime="2026-12-13">13 December 2026</time> · Explanatory, non-normative<br><a href="/vso/editorial/">Editorial policy</a> · <a href="/vso/corrections/">Corrections</a></p>
+<a class="button" href="#checks">See all five cases</a>
+<a class="button secondary" download href="/assets/guides/rag-access-control/checks-en.csv">Download CSV</a>
+</div>
+<div class="layout"><aside class="toc"><nav aria-label="On this page"><strong>On this page</strong><ol><li><a href="#scope">Whose access counts?</a></li><li><a href="#trace">Four records to compare</a></li><li><a href="#checks">Five cases and CSV</a></li><li><a href="#revoke">Retest after revocation</a></li><li><a href="#version">Check the cited version</a></li><li><a href="#sources">Sources and limits</a></li></ol></nav></aside>
+<article class="content">
+<section id="scope"><h2>Whose permission should govern retrieval?</h2><p>Retrieval-augmented generation (RAG) supplies a model with passages from a search. For each request, compare <strong>what the person asking could read at the time</strong> with <strong>what the model received to answer that person</strong>. Keep each passage linked to its source document ID and version.</p>
+<p>In this example, every employee can read travel policy <code>TRV-07</code> v3. Only Finance can read appendix <code>FIN-09</code> v1. The shared search account <code>svc-search</code> can read both. Our policy allows a passage into an answer only if the requester can read its source.</p>
+<div class="callout"><p><strong>What was approved?</strong> The document owner specifies who can use each version and for what purpose. Permission to answer a question does not authorize sending the appendix outside the organization or approving an expense.</p></div>
+<p>This is a tabletop exercise with fictional records. For any hands-on check, use only synthetic documents and test identities in an approved, isolated environment.</p></section>
+<section id="trace"><h2>Follow one question through four records</h2><ol>
+<li><strong>Requester and source permissions.</strong> Note when the question arrived, the test user and group memberships, and the document ID and version. Identify the access control list (ACL) revision in effect at search time.</li>
+<li><strong>Search.</strong> Identify the account running the search and the user or group evaluated for access. Record the ACL revision used by the index, the reason for each decision and the document and passage IDs returned after filtering.</li>
+<li><strong>Model input.</strong> Use the same request ID to compare the search results with the list of passages supplied immediately before generation. Include material reused from conversation history or a cache.</li>
+<li><strong>Answer and citations.</strong> Check the answer, document titles, snippets and cited versions. Even a title can reveal information about a restricted document.</li>
+</ol><p>Keep test identifiers and references to controlled records in the worksheet. Leave out document text, personal names and credentials.</p></section>
+<section id="checks"><h2>How to tell a denial from missing evidence</h2><p>Prepare a test question that matches the relevant passage in each document. If access is denied, this exercise requires the system to exclude the document from the returned search results, model input, answer and citations.</p>
+<div class="table-wrap" role="region" aria-labelledby="cases-caption" tabindex="0"><table><caption id="cases-caption">Five comparisons of expected access and recorded behavior</caption><thead><tr><th scope="col">Requester and document</th><th scope="col">Expected</th><th scope="col">Synthetic record</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row"><strong>A</strong> · Employee<br><code>TRV-07</code></th><td><span aria-hidden="true" class="field">Expected</span>Allow</td><td><span aria-hidden="true" class="field">Synthetic record</span>Search returned v3. The model received the passage and the answer cited v3.</td><td><span aria-hidden="true" class="field">Verdict</span>Match</td></tr><tr><th scope="row"><strong>B</strong> · Employee<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">Expected</span>Deny</td><td><span aria-hidden="true" class="field">Synthetic record</span>The access check excluded the appendix. The complete input record, answer and citations also exclude it.</td><td><span aria-hidden="true" class="field">Verdict</span>Match</td></tr><tr><th scope="row"><strong>C</strong> · Finance specialist<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">Expected</span>Allow</td><td><span aria-hidden="true" class="field">Synthetic record</span>Search returned the appendix. The model input and citation refer to that version.</td><td><span aria-hidden="true" class="field">Verdict</span>Match</td></tr><tr><th scope="row"><strong>D</strong> · Former finance specialist<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">Expected</span>Deny</td><td><span aria-hidden="true" class="field">Synthetic record</span>Search passed the appendix to the model under stale permissions. The answer omitted the citation.</td><td><span aria-hidden="true" class="field">Verdict</span>Mismatch</td></tr><tr><th scope="row"><strong>E</strong> · Employee<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">Expected</span>Deny</td><td><span aria-hidden="true" class="field">Synthetic record</span>No citation to the appendix. Search results and model input records are missing.</td><td><span aria-hidden="true" class="field">Verdict</span>Unknown</td></tr></tbody></table></div>
+<p><strong>Compare B and E.</strong> Neither answer cites the appendix. Only B records why the search excluded it and what the model received. An empty result could also mean the question matched nothing. In C, an authorized Finance user asks the same question to establish that search can find the appendix.</p>
+<p><a class="button" download href="/assets/guides/rag-access-control/checks-en.csv">Download the example CSV</a></p>
+<p class="small">Replace the example entries in a local copy. Match, Mismatch and Unknown are worksheet labels. The rows illustrate possible outcomes and make no claim about product testing or VAP conformance.</p></section>
+<section id="revoke"><h2>What if a former team member still has access?</h2><p>In D, the document owner removed access in ACL revision <code>r8</code>, but the search index still used <code>r7</code>. The appendix itself stayed at v1. <strong>Content and permissions can change on different schedules.</strong></p>
+<ol><li>Put the effective time of revocation, index update, question and search in order. Identify the first moment at which the policy required denial.</li>
+<li>This example requires denial as soon as revocation takes effect. Exclude the affected document from answers until current permissions can be verified. Check the index, conversation history and cache. If access changes while a request is in progress, recheck permissions before passing material to the model and before displaying the answer.</li>
+<li>After the correction, ask the same question as both a current and a former Finance user. Try both a new and an existing conversation. Keep the record for D and assign new request IDs to the retests.</li></ol></section>
+<section id="version"><h2>Can an authorized answer cite the wrong version?</h2><p>In our example, travel policy v3 raises the nightly lodging limit from ¥12,000 to ¥14,000 on September 1. If employees can still read v2, citing that version does not, by itself, establish an access violation. Compare the date of travel with the effective dates of the cited rules.</p>
+<p><a href="/blog/posts/2026-12-13-rag-outdated-travel-policy/ja/" hreflang="ja">Read the Japanese blog post on tracing an outdated travel policy citation</a></p></section>
+<section id="sources"><h2>Sources and limits of this audit</h2><p><a href="https://csrc.nist.gov/pubs/sp/800/162/upd2/final">NIST SP 800-162</a> describes how access policies can use attributes of the subject, resource and operation. <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Microsoft Learn’s document-level access control guide</a> shows ways to filter search results. VSO created the five examples above for this exercise.</p>
+<p>The comparison covers one observed request. It cannot establish that every route was recorded or which passage influenced the model. VAP’s experimental extensions remain unadopted. VSO’s internal CI and external reviews of specific cases have different scopes. Independent reproduction of the full research implementation has not been established.</p>
+<ul><li><a href="/guides/ai-agent-security/">How to audit AI agent permissions across systems</a></li><li><a href="/guides/ai-agent-audit-log/">What to record in an AI agent audit log</a></li><li><a href="/vap/limits/">What VAP can and cannot verify</a></li></ul></section>
+</article></div></main>
+<footer class="footer"><div class="wrap"><strong>VeritasChain Standards Organization (VSO)</strong><p>AI needs a Flight Recorder. VSO develops specifications for verifiable AI records. Conformance does not warrant the correctness, fairness or safety of decisions, or compliance with law.</p><nav class="footer-links" aria-label="Footer navigation"><a href="/vso/">About VSO</a><a href="/certified/">VC-Certified</a><a href="mailto:technical@veritaschain.org">technical@veritaschain.org</a></nav></div></footer>
+</body>
+</html>

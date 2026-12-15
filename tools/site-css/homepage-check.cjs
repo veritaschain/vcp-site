@@ -48,8 +48,11 @@ async function checkNavigation(page, language, viewport, name) {
     await consent.locator('button').first().click();
     await consent.waitFor({ state: 'hidden' });
   }
-  const dropdowns = page.locator('vcp-header .nav-item.dropdown');
-  assert.equal(await dropdowns.count(), 5, 'Five navigation groups');
+  const dropdowns = page.locator('vcp-header .nav-menu > .nav-item.dropdown');
+  const count = await dropdowns.count();
+  assert.equal(count, 6, 'Five navigation groups and one language menu');
+  const languages = dropdowns.last();
+  assert.ok(await languages.evaluate(element => element.classList.contains('language-menu')), 'Language menu follows the primary groups');
   const mobile = viewport.width <= 1024;
   const toggle = page.locator('vcp-header .nav-toggle');
   const nav = page.locator('vcp-header .nav-menu');
@@ -68,7 +71,7 @@ async function checkNavigation(page, language, viewport, name) {
     assert.ok(opened && opened.x >= 0 && opened.x + opened.width <= viewport.width, 'Open menu fits the viewport');
   }
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < count; i++) {
     const group = dropdowns.nth(i);
     const button = group.locator('.dropdown-toggle');
     await button.scrollIntoViewIfNeeded();
@@ -89,6 +92,15 @@ async function checkNavigation(page, language, viewport, name) {
     assert.equal(await button.getAttribute('aria-expanded'), 'true');
     assert.equal(await firstLink.evaluate(element => element === document.activeElement), true, 'ArrowDown reopens and focuses the first link');
   }
+  const entries = languages.locator('a[hreflang]');
+  assert.deepEqual(await entries.evaluateAll(links => Object.fromEntries(links.map(a => [a.hreflang, a.getAttribute('href')]))),
+    { en: '/', ja: '/ja/', zh: '/zh/' }, 'All options lead to the same page in the selected language');
+  assert.equal(await entries.count(), 3);
+  for (const link of await entries.all()) assert.ok(await link.isVisible(), 'Every language is visible in the open menu');
+  const current = languages.locator('a[aria-current="page"]');
+  assert.equal(await current.count(), 1);
+  assert.equal(await current.getAttribute('hreflang'), language, 'The menu identifies the current language');
+  assert.equal(await page.locator('vcp-header > .language-switcher').count(), 0, 'No second strip under the header');
 
   const hrefs = await page.locator('vcp-header .dropdown-menu a').evaluateAll(links => links.map(link => link.getAttribute('href')));
   for (const route of ['/vap/', '/vcp/developers/', '/vso/announcements/', '/vso/corrections/', '/vso/policies/', '/certified/']) {
@@ -105,7 +117,7 @@ async function checkNavigation(page, language, viewport, name) {
     await page.screenshot({ path: path.join(output, name + '-menu.png'), animations: 'disabled' });
     // A single pointer click must switch groups even when the previous panel
     // collapses and changes the next button's vertical position.
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < count; i++) {
       const button = dropdowns.nth(i).locator('.dropdown-toggle');
       await button.click();
       assert.equal(await button.getAttribute('aria-expanded'), 'true', 'One click opens mobile group ' + (i + 1));
@@ -121,13 +133,51 @@ async function checkNavigation(page, language, viewport, name) {
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Escape closes mobile navigation');
     assert.equal(await toggle.evaluate(element => element === document.activeElement), true, 'Closing returns focus to the mobile toggle');
   } else {
-    // The expanded panel can cover the heading; use visible text below it.
-    await page.locator('.home-intro').click();
+    // The introduction now links to the protocol. Click non-interactive text below the menu.
+    const homeURL = page.url();
+    await page.locator('.home-steps h3').first().click();
+    assert.equal(page.url(), homeURL, 'Dismissing the menu keeps the current page');
     assert.equal(await page.locator('vcp-header .dropdown.active').count(), 0, 'Clicking outside closes the desktop panel');
   }
-  const languageLinks = await page.locator('vcp-header .lang-link').evaluateAll(links => links.map(link => link.getAttribute('href')));
-  assert.deepEqual([...languageLinks].sort(), ['/', '/ja/', '/zh/'].sort());
-  return { groups: 5, localizedLinks: hrefs.length, mobileMenu: mobile ? 'keyboard open, all groups and close passed' : 'all groups keyboard reachable' };
+  const ltep = routeFor('/vap/ltep/', language);
+  assert.ok(hrefs.includes(ltep), 'A direct LTEP link follows the current language');
+  if (mobile) await toggle.click();
+  const launch = nav.locator('.vcp-directory-launch');
+  await launch.click();
+  const dialog = page.locator('.vcp-directory dialog[open]');
+  const links = dialog.locator('nav a');
+  await links.first().waitFor({state: 'attached'});
+  const xml = fs.readFileSync(path.join(__dirname, '../../sitemap.xml'), 'utf8');
+  const targets = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+  assert.ok(targets.includes(ltep));
+  const expected = [...new Set([...targets, '/regtech/demo/', '/vcc/demo/'])].sort();
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname).sort()), expected,
+    'The menu includes every sitemap entry and both public demos exactly once');
+  const originalOrder = await links.evaluateAll(nodes => nodes.map(a => a.pathname));
+  const search = dialog.locator('input');
+  const firstMatch = dialog.locator('nav a:not([hidden])').first();
+  for (const query of ['VCP', ' ｖＣｐ ', 'VeritasChainProtocol', 'VeritasChain Protocol']) {
+    await search.fill(query);
+    assert.equal(await firstMatch.getAttribute('href'), routeFor('/what-is-vcp/', language), query);
+    assert.match(await firstMatch.innerText(), /VeritasChain Protocol/);
+  }
+  const alternate = language === 'ja' ? 'en' : 'ja';
+  await dialog.locator('select.language').selectOption(alternate);
+  assert.equal(await firstMatch.getAttribute('href'), routeFor('/what-is-vcp/', alternate));
+  await dialog.locator('select.language').selectOption('');
+  await search.fill('');
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname)), originalOrder,
+    'Clearing a VCP search restores the whole directory in its original order');
+  await dialog.locator('input').fill('LTEP');
+  await dialog.locator('select.language').selectOption(language);
+  await dialog.locator('a[href="' + ltep + '"]').waitFor({state: 'visible'});
+  assert.ok(await dialog.locator('nav a:not([hidden])').evaluateAll((rows, lang) =>
+    rows.every(a => a.hreflang === lang), language));
+  await dialog.locator('.close').click();
+  await dialog.waitFor({state: 'detached'});
+  assert.ok(await launch.evaluate(e => e === document.activeElement), 'Directory returns focus to the menu');
+  if (mobile) await toggle.click();
+  return { groups: count, localizedLinks: hrefs.length, mobileMenu: mobile ? 'keyboard open, all groups and close passed' : 'all groups keyboard reachable' };
 }
 
 async function checkPage(browser, language, viewport) {
@@ -147,6 +197,9 @@ async function checkPage(browser, language, viewport) {
     assert.equal(await page.locator('main > section').count(), 8, 'Eight homepage sections');
     result.dimensions = await assertNoHorizontalOverflow(page, language + ' ' + viewport.width + ' initial');
 
+    const protocol = page.locator('.home-intro a[href="' + routeFor('/what-is-vcp/', language) + '"]');
+    assert.equal(await protocol.isVisible(), true, 'The introduction links to the local VCP explanation');
+    assert.match(await protocol.innerText(), /VeritasChain Protocol\s*[(（]VCP[)）]/, 'The link names the protocol and its abbreviation');
     const heroLinks = await page.locator('.home-actions a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(heroLinks, ['/explorer/app/', routeFor('/vcp/developers/', language)], 'Primary actions are demo and localized implementation resources');
     assert.equal(await page.locator('.section-news .news-row').count(), 3, 'Latest three announcements');
@@ -181,7 +234,7 @@ async function checkPage(browser, language, viewport) {
   return result;
 }
 
-// The dated article has its own flex rules for nav and a separate language bar.
+// The dated article supplies its own translation destinations in a static context bar.
 // Exercise the real document so those rules cannot silently shrink the global bar.
 async function checkEditorialHeader(browser, viewport) {
   const file = 'vso/announcements/2026-12-05-vap-ltep-proposal/ja/index.html';
@@ -195,8 +248,19 @@ async function checkEditorialHeader(browser, viewport) {
     const shellBounds = await shell.boundingBox();
     assert.equal(shellBounds.width, Math.min(viewport.width, 1184), 'Header uses the full available track');
     assert.ok((await section.boundingBox()).y >= 56, 'The local links start below the fixed bar');
+    const localLanguages = section.locator('nav a[hreflang]');
+    const languageMenu = nav.locator('.nav-menu .language-menu');
+    const menuLanguages = languageMenu.locator('a[hreflang]');
+    const destinations = links => links.evaluateAll(items => items.map(a => a.getAttribute('href')).sort());
+    assert.equal(await localLanguages.count(), 3, 'Static article keeps all three language links');
+    assert.deepEqual(await destinations(menuLanguages), await destinations(localLanguages), 'Menu preserves the article’s own translation URLs');
+    assert.equal(await languageMenu.locator('a[aria-current="page"]').getAttribute('href'), '/' + file.replace(/index\.html$/, ''));
     assert.equal(await section.locator('a[aria-current="page"]').textContent(), '日本語');
-    assert.equal(await page.locator('vcp-header .language-switcher').count(), 0, 'Language links appear only in the local bar');
+    for (const link of await localLanguages.all()) assert.equal(await link.isVisible(), false, 'Enhanced page does not repeat language links');
+    assert.ok(await section.locator('a[href="/vso/announcements/ja/"]').isVisible(), 'Local archive navigation remains available');
+    await page.emulateMedia({ media: 'print' });
+    for (const link of await localLanguages.all()) assert.ok(await link.isVisible(), 'Static language links remain in print');
+    await page.emulateMedia({ media: 'screen' });
     const logo = nav.locator('.nav-logo img');
     assert.ok(await logo.evaluate(image => image.complete && image.naturalWidth > 0), 'Official logo has loaded');
     const mobile = viewport.width <= 1024;
@@ -220,9 +284,44 @@ async function checkEditorialHeader(browser, viewport) {
     assert.ok(await nav.locator('.dropdown-menu a').first().evaluate(a => a === document.activeElement));
     await page.keyboard.press('Escape');
     assert.equal(await group.getAttribute('aria-expanded'), 'false');
+    await languageMenu.locator('.dropdown-toggle').focus();
+    await page.keyboard.press('ArrowDown');
+    for (const link of await menuLanguages.all()) assert.ok(await link.isVisible(), 'Article language is reachable in navigation');
+    await page.keyboard.press('Escape');
     await assertNoHorizontalOverflow(page, 'Editorial header ' + viewport.width);
     assert.deepEqual(errors, []);
     return { file, viewport, failures: [], shellWidth: shellBounds.width };
+  } finally { await context.close(); }
+}
+
+// Main content must meet the fixed header, or the local context row on an editorial page.
+async function checkHeaderSpacing(browser, route, viewport) {
+  const file = route + 'index.html';
+  const { context, page } = await openPage(browser, file, 'default', false, viewport, '');
+  try {
+    const nav = page.locator('vcp-header .main-nav');
+    await nav.waitFor({ state: 'visible' });
+    const editorial = route.startsWith('blog/');
+    const section = page.locator('body > header.vso-context-bar');
+    const content = page.locator(editorial ? 'body > header.vso-context-bar + section' : 'body > vcp-header + div');
+    const languageMenu = nav.locator('.nav-menu .language-menu');
+    const active = languageMenu.locator('a[aria-current="page"]');
+    assert.equal(await active.getAttribute('href'), '/' + route);
+    const base = '/' + route.replace(/(?:ja|zh)\/$/, '');
+    const destinations = await languageMenu.locator('a[hreflang]').evaluateAll(items => items.map(a => a.getAttribute('href')).sort());
+    assert.deepEqual(destinations, [base, base + 'ja/', base + 'zh/'].sort(), 'Switching language keeps the same translated page');
+    const navBounds = await nav.boundingBox();
+    const contentBounds = await content.boundingBox();
+    let headerBottom = navBounds.y + navBounds.height;
+    if (editorial) {
+      const sectionBounds = await section.boundingBox();
+      assert.ok(Math.abs(sectionBounds.y - headerBottom) <= 1, file + ': context row must meet the fixed menu');
+      headerBottom = sectionBounds.y + sectionBounds.height;
+    }
+    const contentGap = contentBounds.y - headerBottom;
+    assert.ok(Math.abs(contentGap) <= 1, file + ': content must follow the header; gap ' + contentGap);
+    await assertNoHorizontalOverflow(page, file + ' ' + viewport.width);
+    return { file, viewport, contentGap, failures: [] };
   } finally { await context.close(); }
 }
 
@@ -259,6 +358,7 @@ async function checkHistoricalHeader(browser, slug, viewport) {
     const actual = await links.evaluateAll(items => items.map(a => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]));
     assert.deepEqual(actual, expected, file + ': local navigation must match this article');
     for (const link of await links.all()) assert.ok(await link.isVisible(), file + ': local link hidden');
+    assert.equal(await page.locator('vcp-header .language-menu').count(), 0, file + ': no language menu without an alternate translation');
     return { file, viewport, paint, links: actual, failures: [] };
   } finally { await context.close(); }
 }
@@ -307,7 +407,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the dated Japanese notice and five historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -322,6 +422,13 @@ async function main() {
     for (const viewport of widths.slice(0, 2)) {
       report.cases.push(await checkEditorialHeader(browser, viewport));
       console.log('PASS editorial header ' + viewport.width + 'px');
+      for (const route of [
+        'explorer/', 'explorer/ja/', 'explorer/zh/', 'vap/eip/ja/', 'vap/pap/ja/',
+        'blog/posts/2026-01-27-verification-imperative-eu-regulatory-convergence/'
+      ]) {
+        report.cases.push(await checkHeaderSpacing(browser, route, viewport));
+        console.log('PASS header spacing ' + route + ' ' + viewport.width + 'px');
+      }
     }
     for (const slug of historicalPosts) {
       for (const viewport of widths.slice(0, 2)) {

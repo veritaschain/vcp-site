@@ -350,9 +350,9 @@ def render_article(item, release, preview=False):
     data = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['title'], 'name': title,
             'description': a['description'], 'url': url, 'mainEntityOfPage': url, 'inLanguage': 'ja',
             'datePublished': release.isoformat(), 'dateModified': release.isoformat(),
-            'author': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + '/vso/'},
+            'author': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + '/vso/ja/'},
             'publisher': {'@id': ORIGIN + '/#organization', '@type': 'Organization',
-                          'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + '/vso/'},
+                          'name': 'VeritasChain Standards Organization (VSO)', 'url': ORIGIN + '/vso/ja/'},
             'image': ORIGIN + '/' + cover,
             'citation': [x['url'] for x in a['sources']]}
     structured = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
@@ -370,13 +370,13 @@ def render_article(item, release, preview=False):
 {'<div class="preview">非公開プレビュー — 公開日・検索登録・公開確認を示すものではありません</div>' if preview else ''}
 <a class="skip" href="#main">本文へ</a><header><a class="brand" href="/ja/">VeritasChain / VSO</a><nav aria-label="主なメニュー"><a href="/blog/ja/">ブログ</a><a href="/guides/ja/">実務ガイド</a><a href="/research/ja/">研究資料</a></nav></header>
 <main id="main"><article><p class="eyebrow">VSO PRACTICAL NOTES · {e(a['cluster'])}</p><h1>{e(a['title'])}</h1><p class="lead">{e(a['description'])}</p>
-<p class="meta"><time datetime="{release.isoformat()}">{release.date().isoformat()}</time> · VeritasChain Standards Organization (VSO)<br>資料確認日: {e(a['reviewed_at'])} · この記事の説明は確認時点の情報に基づきます。<br>制作にAIを使用。本文の合成例・VSOの提案と、参照資料の記載を区別しています。</p>
+<p class="meta"><time datetime="{release.isoformat()}">{release.date().isoformat()}</time> · <a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a><br>資料確認日: {e(a['reviewed_at'])} · この記事の説明は確認時点の情報に基づきます。<br>制作にAIを使用。本文の合成例・VSOの提案と、参照資料の記載を区別しています。</p>
 <img class="cover" src="/{cover}" alt="{e(a['cover_alt'], quote=True)}" width="1200" height="630" fetchpriority="high" decoding="async">
 <div class="article-body">{a['body_html']}</div>
 <aside class="status" id="status"><strong>公開状態と検証の限界</strong><p>{STATUS}</p>{'<p>' + e(a['status_note']) + '</p>' if a.get('status_note') else ''}<a href="/vap/limits/ja/">検証できること・できないこと</a> · <a href="/software/status/ja/">公開版と既知問題</a></aside>
 <section class="sources" id="sources"><h2>参照資料</h2><p>各資料の内容と、本文中のVSOの考察を区別して参照してください。</p><ul>{links}</ul></section>
 <section class="related" id="related"><h2>関連する実務資料</h2><ul>{related}</ul></section></article></main>
-<footer><p>VeritasChain Standards Organization (VSO) / VeritasChain Protocol (VCP)</p><nav><a href="/blog/ja/">過去の記事</a><a href="/support/ja/">お問い合わせ</a><a href="/sitemap/">サイトマップ</a></nav></footer></body></html>
+<footer><p>VeritasChain Standards Organization (VSO) / VeritasChain Protocol (VCP)</p><nav><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正ログ</a><a href="/blog/ja/">過去の記事</a><a href="/support/ja/">お問い合わせ</a><a href="/sitemap/">サイトマップ</a></nav></footer></body></html>
 '''
     return apply_csp(result, page).encode()
 
@@ -400,9 +400,18 @@ def insert_card(index, item, release):
 def add_sitemap(source, item, release):
     page, _ = target_paths(item); url = ORIGIN + '/' + page.removesuffix('index.html')
     tree = ET.fromstring(source)
-    require(url not in [x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')], 'URL already in sitemap')
+    locations = [x.text for x in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+    require(url not in locations, 'URL already in sitemap')
     require(source.count('</urlset>') == 1, 'Unexpected sitemap serialization')
-    entry = f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{release.date().isoformat()}</lastmod>\n  </url>\n'
+    # The new card also changes the Japanese listing. Preserve unrelated dates,
+    # alternate links and the rest of the sitemap byte for byte.
+    listing = ORIGIN + '/blog/ja/'
+    require(locations.count(listing) == 1, 'Expected one Japanese blog listing in sitemap')
+    day = release.astimezone(JST).date().isoformat()
+    pattern = rf'(<url>\s*<loc>{re.escape(listing)}</loc>\s*<lastmod>)\d{{4}}-\d{{2}}-\d{{2}}(</lastmod>)'
+    source, changed = re.subn(pattern, lambda match: match[1] + day + match[2], source)
+    require(changed == 1, 'Expected one Japanese blog listing lastmod in sitemap')
+    entry = f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{day}</lastmod>\n  </url>\n'
     return source.replace('</urlset>', entry + '</urlset>')
 
 
