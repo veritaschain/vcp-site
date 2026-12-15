@@ -102,6 +102,7 @@ class VCPHeader extends HTMLElement {
                 announcements: "Latest announcements",
                 corrections: "Corrections log",
                 policies: "Policies & disclosures",
+                editorial: "Editorial policy",
                 evidect: "EVIDECT (Japanese)",
                 language: "Language",
                 mainNavigation: "Main navigation",
@@ -222,6 +223,7 @@ class VCPHeader extends HTMLElement {
                 announcements: "最新のお知らせ",
                 corrections: "訂正ログ",
                 policies: "方針・開示",
+                editorial: "編集方針",
                 evidect: "EVIDECTのサービス",
                 language: "言語",
                 mainNavigation: "メインナビゲーション",
@@ -342,6 +344,7 @@ class VCPHeader extends HTMLElement {
                 announcements: "最新公告",
                 corrections: "更正日志",
                 policies: "政策与披露",
+                editorial: "编辑方针",
                 evidect: "EVIDECT服务（日文）",
                 language: "语言",
                 mainNavigation: "主导航",
@@ -582,6 +585,7 @@ class VCPHeader extends HTMLElement {
                             </div>
                             <div class="nav-group"><p class="nav-group-label">${t.governanceGroup}</p>
                                 <a href="/vso/policies/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.policies}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/vso/editorial/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.editorial}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/certified/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.applyCertification}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/certified/cab/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.certifiedCabs}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/privacy/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.privacy}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
@@ -631,7 +635,7 @@ class VCPHeader extends HTMLElement {
     localizeNavigation(lang) {
         if (!['ja', 'zh'].includes(lang)) return;
         // Only route to translations that exist; English-only tools keep their working URL.
-        const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cap/srp/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/ltep/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/policies/", "/what-is-vcp/"]);
+        const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cap/srp/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/ltep/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/editorial/", "/vso/policies/", "/what-is-vcp/"]);
         this.querySelectorAll('.dropdown-menu a[href^="/"]:not([hreflang])').forEach(link => {
             const [path, fragment] = link.getAttribute('href').split('#');
             if (translatedRoutes.has(path) || (lang === 'ja' && ['/research/', '/software/status/', '/vso/tokachi-kamimura/', '/explorer/verification-guide/', '/guides/templates/', '/guides/ai-agent-security/', '/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);

@@ -67,6 +67,10 @@ class VCPFooter extends HTMLElement {
         // Translation data for all supported languages
         this.translations = {
             en: {
+                publishing: 'Publishing and governance',
+                editorial: 'Editorial policy',
+                corrections: 'Corrections log',
+                company: 'Company',
                 copyright: '© 2025 - 2026 VeritasChain Co., Ltd. All rights reserved.',
                 independence: 'Neutrality rests on public procedures, conflict-of-interest management, and a non-endorsement policy. VSO does not provide trading services.',
                 disclaimer1: 'VSO does not endorse or certify any financial performance claims.',
@@ -77,6 +81,10 @@ class VCPFooter extends HTMLElement {
                 revision: 'VCP Specification v1.2.0 GA (tag v1.2.0, b23acb266f88df81d960d36d58fb64ceaa0dd5ed; GA merged 2026-10-08 JST; fix merged 2026-10-09 JST)'
             },
             ja: {
+                publishing: '編集・運営情報',
+                editorial: '編集方針',
+                corrections: '訂正ログ',
+                company: '運営会社',
                 copyright: '© 2025 - 2026 VeritasChain Co., Ltd. All rights reserved.',
                 independence: '中立性は、公開された手続、利益相反の管理、および非推奨方針によって説明されます。VSOは取引サービスを提供しません。',
                 disclaimer1: 'VSOは金融パフォーマンスに関する主張を保証または認証しません。',
@@ -87,6 +95,10 @@ class VCPFooter extends HTMLElement {
                 revision: 'VCP仕様 v1.2.0 GA（タグ v1.2.0、b23acb266f88df81d960d36d58fb64ceaa0dd5ed。GAマージ 2026-10-08 JST、修正マージ 2026-10-09 JST）'
             },
             zh: {
+                publishing: '编辑与运营信息',
+                editorial: '编辑方针',
+                corrections: '更正日志',
+                company: '运营公司',
                 copyright: '© 2025 - 2026 VeritasChain Co., Ltd. 保留所有权利。',
                 independence: '中立性由其公开程序、利益冲突管理和非背书政策说明。VSO不提供交易服务。',
                 disclaimer1: 'VSO不认可或证明任何财务绩效声明。',
@@ -112,7 +124,7 @@ class VCPFooter extends HTMLElement {
     }
 
     detectLanguage() {
-        const path = window.location.pathname;
+        const path = window.location.pathname.replace(/\/index\.html$/, '/');
         if (path.endsWith('/ja') || path.endsWith('/ja/')) {
             return 'ja';
         } else if (path.endsWith('/zh') || path.endsWith('/zh/')) {
@@ -126,6 +138,7 @@ class VCPFooter extends HTMLElement {
         const themeClass = theme === 'light' ? 'theme-light' : '';
         const lang = this.getAttribute('lang') || this.detectLanguage();
         const t = this.translations[lang] || this.translations.en;
+        const suffix = lang === 'ja' || lang === 'zh' ? lang + '/' : '';
 
         // Generate social links HTML
         const socialLinksHTML = this.socialLinks.map(link => {
@@ -140,6 +153,11 @@ class VCPFooter extends HTMLElement {
                 <div class="vcp-footer-social">
                     ${socialLinksHTML}
                 </div>
+                <nav class="vcp-footer-publishing" aria-label="${t.publishing}">
+                    <a href="/vso/editorial/${suffix}">${t.editorial}</a>
+                    <a href="/vso/corrections/${suffix}">${t.corrections}</a>
+                    <a href="/company/${suffix}">${t.company}</a>
+                </nav>
                 <p class="vcp-footer-copyright">${t.copyright}</p>
                 <p class="vcp-footer-independence">${t.independence}</p>
                 <p class="vcp-footer-disclaimer">${t.disclaimer1}</p>

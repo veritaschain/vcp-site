@@ -51,7 +51,10 @@ def page(lang,rows):
  out+='<form class="archive-controls" hidden><label>'+t['month']+'<select name="month"><option value="">'+t['any']+'</option>'+''.join(f'<option value="{m}">{m}</option>' for m in months)+'</select></label><label>'+t['category']+'<select name="category"><option value="">'+t['any']+'</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in t['cats'].items() if any(r['category']==k for r in rows))+'</select></label><label class="archive-search">'+t['search']+'<input name="search" type="search" autocomplete="off"></label><button type="reset">'+t['reset']+'</button></form>'
  out+=f'<p class="archive-count" id="archive-count" role="status" aria-live="polite" data-template="{e(t["count"])}">{t["count"].replace("{shown}",str(len(rows))).replace("{total}",str(len(rows)))}</p><p id="archive-empty" class="archive-empty" hidden>{t["empty"]}</p>'
  for m in months:out+=f'<section class="archive-month" id="month-{m}"><h2>{m}</h2><ul class="news-list">'+''.join(row_html(r,lang,archive=True) for r in rows if r['date'].startswith(m))+'</ul></section>'
- return out+'</main><footer class="archive-footer"><p>VeritasChain Standards Organization (VSO)</p><nav><a href="'+homepage(lang)+'">'+t['home']+'</a><a href="/sitemap/">'+t['directory']+'</a><a href="https://vap.veritaschain.org/'+('ja/' if lang=='ja' else '')+'">VAP</a></nav></footer></div></body></html>\n'
+ section = '' if lang == 'en' else lang + '/'
+ policy = {'en':'Editorial policy','ja':'編集方針','zh':'编辑方针'}[lang]
+ log = {'en':'Corrections','ja':'訂正ログ','zh':'更正记录'}[lang]
+ return out+'</main><footer class="archive-footer"><p>VeritasChain Standards Organization (VSO)</p><nav><a href="/vso/editorial/'+section+'">'+policy+'</a><a href="/vso/corrections/'+section+'">'+log+'</a><a href="'+homepage(lang)+'">'+t['home']+'</a><a href="/sitemap/">'+t['directory']+'</a><a href="https://vap.veritaschain.org/'+('ja/' if lang=='ja' else '')+'">VAP</a></nav></footer></div></body></html>\n'
 def build():
  for lang in TEXT:
   rows=json.loads((ROOT/'data/announcements'/f'{lang}.json').read_text());assert rows==sorted(rows,key=lambda x:x['date'],reverse=True)

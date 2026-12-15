@@ -87,6 +87,8 @@ def esc(value):
 
 def page(lang, data):
     t = TEXT[lang]
+    policy = {'en': 'Editorial policy', 'ja': '編集方針', 'zh': '编辑方针'}[lang]
+    policy_url = '/vso/editorial/' + ('' if lang == 'en' else lang + '/')
     html_lang = t.get('html_lang', lang)
     alternates = ''.join(
         f'<link rel="alternate" hreflang="{TEXT[code].get("html_lang", code)}" href="{TEXT[code]["url"]}">'
@@ -129,7 +131,7 @@ def page(lang, data):
         f'<main><div class="eyebrow">{t["eyebrow"]} · {t["updated"]} <time datetime="{data["updated"]}">{data["updated"]}</time></div>'
         f'<h1>{t["h1"]}</h1><p class="intro">{esc(t["intro"])}</p>\n'
         f'<ol>{"".join(items)}</ol></main>\n'
-        '<footer>VeritasChain Standards Organization (VSO)<br><a href="mailto:standards@veritaschain.org">standards@veritaschain.org</a></footer>'
+        f'<footer>VeritasChain Standards Organization (VSO) · <a href="{policy_url}">{policy}</a><br><a href="mailto:standards@veritaschain.org">standards@veritaschain.org</a></footer>'
         '</body></html>\n')
 
 
