@@ -68,6 +68,7 @@ class VCPFooter extends HTMLElement {
         this.translations = {
             en: {
                 publishing: 'Publishing and governance',
+                mission: 'What VSO develops',
                 editorial: 'Editorial policy',
                 corrections: 'Corrections log',
                 company: 'Company',
@@ -82,6 +83,7 @@ class VCPFooter extends HTMLElement {
             },
             ja: {
                 publishing: '編集・運営情報',
+                mission: 'VSOとは',
                 editorial: '編集方針',
                 corrections: '訂正ログ',
                 company: '運営会社',
@@ -96,6 +98,7 @@ class VCPFooter extends HTMLElement {
             },
             zh: {
                 publishing: '编辑与运营信息',
+                mission: 'VSO 的工作',
                 editorial: '编辑方针',
                 corrections: '更正日志',
                 company: '运营公司',
@@ -154,6 +157,7 @@ class VCPFooter extends HTMLElement {
                     ${socialLinksHTML}
                 </div>
                 <nav class="vcp-footer-publishing" aria-label="${t.publishing}">
+                    <a href="/vso/${suffix}">${t.mission}</a>
                     <a href="/vso/editorial/${suffix}">${t.editorial}</a>
                     <a href="/vso/corrections/${suffix}">${t.corrections}</a>
                     <a href="/company/${suffix}">${t.company}</a>

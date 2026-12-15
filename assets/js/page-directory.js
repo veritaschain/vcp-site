@@ -117,11 +117,14 @@ function createDirectory(lang, trigger) {
     let promoted = null;
     function filter() {
         const query = normalize(input.value).trim().replace(/\s+/g, ' ')
-            .replace(/^veritaschainprotocol$/, 'veritaschain protocol');
+            .replace(/^veritaschainprotocol$/, 'veritaschain protocol')
+            .replace(/^veritaschainstandardsorganization$/, 'veritaschain standards organization');
         const words = query.split(' ');
-        const protocolQuery = query === 'vcp' || query === 'veritaschain protocol';
         const preferred = language.value || lang;
-        const overview = '/what-is-vcp/' + (preferred === 'en' ? '' : preferred + '/');
+        const suffix = preferred === 'en' ? '' : preferred + '/';
+        let overview = null;
+        if (query === 'vcp' || query === 'veritaschain protocol') overview = '/what-is-vcp/' + suffix;
+        if (query === 'vso' || query === 'veritaschain standards organization') overview = '/vso/' + suffix;
         const group = Number(topic.value);
         buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === group)));
         if (!entries.length) return;
@@ -132,7 +135,7 @@ function createDirectory(lang, trigger) {
                 && words.every(word => row.search.includes(word));
             row.link.hidden = !show;
             if (show) count++;
-            if (show && protocolQuery && row.path === overview) first = row.link;
+            if (show && row.path === overview) first = row.link;
         }
         // Keep keyboard order in sync with the displayed results. Restore the original
         // position when the search is cleared or the selected language changes.

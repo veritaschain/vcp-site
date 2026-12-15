@@ -157,7 +157,8 @@ class VCPHeader extends HTMLElement {
                 vcpV12: 'VCP v1.2 Spec (GitHub)',
                 vccDemo: 'VCC Demo',
                 overview: 'Overview',
-                aboutVso: 'About VSO',
+                vsoMission: 'What VSO does',
+                aboutVso: 'Governance and certification',
                 distributedOrganization: 'Distributed Organization',
                 vso: 'VSO',
                 company: 'Company',
@@ -278,7 +279,8 @@ class VCPHeader extends HTMLElement {
                 vcpV12: 'VCP v1.2 仕様（GitHub）',
                 vccDemo: 'VCCデモ（英語）',
                 overview: '概要',
-                aboutVso: 'VSOの概要',
+                vsoMission: 'VSOとは・活動内容',
+                aboutVso: '運営体制と認証の現状',
                 distributedOrganization: '分散型組織',
                 vso: 'VSO',
                 company: '会社情報',
@@ -399,7 +401,8 @@ class VCPHeader extends HTMLElement {
                 vcpV12: 'VCP v1.2 规范（GitHub）',
                 vccDemo: 'VCC 演示（英文）',
                 overview: '概述',
-                aboutVso: 'VSO概述',
+                vsoMission: 'VSO 与技术规范',
+                aboutVso: '治理与认证现状',
                 distributedOrganization: '分布式组织',
                 vso: 'VSO',
                 company: '公司信息',
@@ -577,6 +580,7 @@ class VCPHeader extends HTMLElement {
                         </button>
                         <div class="dropdown-menu" id="vcp-nav-panel-4" aria-labelledby="vcp-nav-toggle-4">
                             <div class="nav-group"><p class="nav-group-label">${t.organizationGroup}</p>
+                                <a href="/vso/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vsoMission}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/about/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.aboutVso}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/company/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.company}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/vso/tokachi-kamimura/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.founder}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
