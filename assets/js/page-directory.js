@@ -114,17 +114,33 @@ function createDirectory(lang, trigger) {
         return button;
     });
     let entries = [];
+    let promoted = null;
     function filter() {
-        const words = normalize(input.value).trim().split(/\s+/);
+        const query = normalize(input.value).trim().replace(/\s+/g, ' ')
+            .replace(/^veritaschainprotocol$/, 'veritaschain protocol');
+        const words = query.split(' ');
+        const protocolQuery = query === 'vcp' || query === 'veritaschain protocol';
+        const preferred = language.value || lang;
+        const overview = '/what-is-vcp/' + (preferred === 'en' ? '' : preferred + '/');
         const group = Number(topic.value);
         buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === group)));
         if (!entries.length) return;
         let count = 0;
+        let first = null;
         for (const row of entries) {
             const show = (!group || row.group === group) && (!language.value || row.lang === language.value)
                 && words.every(word => row.search.includes(word));
             row.link.hidden = !show;
             if (show) count++;
+            if (show && protocolQuery && row.path === overview) first = row.link;
+        }
+        // Keep keyboard order in sync with the displayed results. Restore the original
+        // position when the search is cleared or the selected language changes.
+        if (first !== (promoted?.link ?? null)) {
+            const nav = $('nav');
+            if (promoted) nav.insertBefore(promoted.link, promoted.next);
+            promoted = first ? { link: first, next: first.nextSibling } : null;
+            if (first) nav.prepend(first);
         }
         $('.results').scrollTop = 0;
         $('[role=status]').textContent = lang === 'ja' ? count + '件' : lang === 'zh' ? count + ' 个页面' : count + (count === 1 ? ' page' : ' pages');
