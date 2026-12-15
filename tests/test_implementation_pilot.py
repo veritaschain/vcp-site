@@ -49,6 +49,8 @@ class ImplementationPilot(unittest.TestCase):
                 page = (BASE / directory / 'index.html').read_text(encoding='utf-8')
                 self.assertIn(budget, page)
                 links = Links(page).links
+                self.assertIn('pilot-brief.pdf', [link['href'] for link in links])
+                self.assertTrue((BASE / directory / 'pilot-brief.pdf').read_bytes().startswith(b'%PDF-'))
                 downloads = [link['href'] for link in links if 'download' in link]
                 self.assertEqual(downloads, ['/services/vap-implementation/sample-report.json'])
                 routes = [urlsplit(link['href']) for link in links if link['href'].startswith('mailto:')]
