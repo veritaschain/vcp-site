@@ -133,8 +133,10 @@ async function checkNavigation(page, language, viewport, name) {
     assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Escape closes mobile navigation');
     assert.equal(await toggle.evaluate(element => element === document.activeElement), true, 'Closing returns focus to the mobile toggle');
   } else {
-    // The expanded panel can cover the heading; use visible text below it.
-    await page.locator('.home-intro').click();
+    // The introduction now links to the protocol. Click non-interactive text below the menu.
+    const homeURL = page.url();
+    await page.locator('.home-steps h3').first().click();
+    assert.equal(page.url(), homeURL, 'Dismissing the menu keeps the current page');
     assert.equal(await page.locator('vcp-header .dropdown.active').count(), 0, 'Clicking outside closes the desktop panel');
   }
   const ltep = routeFor('/vap/ltep/', language);
@@ -180,6 +182,9 @@ async function checkPage(browser, language, viewport) {
     assert.equal(await page.locator('main > section').count(), 8, 'Eight homepage sections');
     result.dimensions = await assertNoHorizontalOverflow(page, language + ' ' + viewport.width + ' initial');
 
+    const protocol = page.locator('.home-intro a[href="' + routeFor('/what-is-vcp/', language) + '"]');
+    assert.equal(await protocol.isVisible(), true, 'The introduction links to the local VCP explanation');
+    assert.match(await protocol.innerText(), /VeritasChain Protocol\s*[(（]VCP[)）]/, 'The link names the protocol and its abbreviation');
     const heroLinks = await page.locator('.home-actions a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(heroLinks, ['/explorer/app/', routeFor('/vcp/developers/', language)], 'Primary actions are demo and localized implementation resources');
     assert.equal(await page.locator('.section-news .news-row').count(), 3, 'Latest three announcements');
