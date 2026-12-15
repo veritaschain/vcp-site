@@ -153,6 +153,21 @@ async function checkNavigation(page, language, viewport, name) {
   const expected = [...new Set([...targets, '/regtech/demo/', '/vcc/demo/'])].sort();
   assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname).sort()), expected,
     'The menu includes every sitemap entry and both public demos exactly once');
+  const originalOrder = await links.evaluateAll(nodes => nodes.map(a => a.pathname));
+  const search = dialog.locator('input');
+  const firstMatch = dialog.locator('nav a:not([hidden])').first();
+  for (const query of ['VCP', ' ｖＣｐ ', 'VeritasChainProtocol', 'VeritasChain Protocol']) {
+    await search.fill(query);
+    assert.equal(await firstMatch.getAttribute('href'), routeFor('/what-is-vcp/', language), query);
+    assert.match(await firstMatch.innerText(), /VeritasChain Protocol/);
+  }
+  const alternate = language === 'ja' ? 'en' : 'ja';
+  await dialog.locator('select.language').selectOption(alternate);
+  assert.equal(await firstMatch.getAttribute('href'), routeFor('/what-is-vcp/', alternate));
+  await dialog.locator('select.language').selectOption('');
+  await search.fill('');
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname)), originalOrder,
+    'Clearing a VCP search restores the whole directory in its original order');
   await dialog.locator('input').fill('LTEP');
   await dialog.locator('select.language').selectOption(language);
   await dialog.locator('a[href="' + ltep + '"]').waitFor({state: 'visible'});
