@@ -4,6 +4,12 @@
 
 Source for the official VeritasChain Standards Organization (VSO) website. The homepage introduces VAP (Verifiable AI Provenance Framework) for AI evidence and domain specifications including VeritasChain Protocol (VCP) for algorithmic and AI-driven trading. It connects visitors to public demos, specifications, SDK resources and current implementation and certification disclosures.
 
+## Outerprise composition review — 9 December 2026
+
+[Reproduce V10 with the published revision 01 inputs](docs/reviews/2026-12-09-outerprise-composition-01-v10/README.md). The package digest matches, while the five-field comparison catches the changed relationship scope. The review includes the V4 baseline and the recorded JSON results.
+
+[Reproduce the nine published comparisons and one additional control](docs/reviews/2026-12-09-outerprise-composition/README.md) for `draft-jones-outerprise-composition-00`. The control shows how a return can match the handoff ID and package digest while referring to a different relationship scope.
+
 ## Scoped external fixture review — 4 December 2026
 
 [Ed25519 / ML-DSA-87 review, original JSON and reproduction steps](docs/reviews/2026-12-04-pqc-frozen-fixture/README.md): VSO reviewed an externally supplied synthetic fixture within the OpenSSL implementation family. This is not external validation or certification of VSO systems.
