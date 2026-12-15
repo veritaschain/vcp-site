@@ -1,0 +1,37 @@
+{
+  "kind": "Illustrative pilot handoff",
+  "synthetic": true,
+  "status": "Illustrative records and expected findings only. No customer system was tested. This file is unsigned and is not a VAP wire format.",
+  "question": "Which document version did a simulated publishing agent send for publication, and what can we establish about approval and completion?",
+  "review_rule": "Join the attempt ID, document, revision and target to the approval reference, the decision and the publisher's own record. A request alone cannot establish completion.",
+  "limits": "Signatures, identity, complete capture, causal enforcement and real publication are outside this example.",
+  "examples": [
+    {
+      "attempt": "T-01",
+      "approval": {"id": "A-01", "document": "Guide", "revision": 4, "target": "demo"},
+      "request": {"attempt": "T-01", "document": "Guide", "revision": 4, "target": "demo"},
+      "gate": {"attempt": "T-01", "approval": "A-01", "decision": "allow"},
+      "publisher": {"attempt": "T-01", "document": "Guide", "revision": 4, "target": "demo", "status": "published"},
+      "expected": {"scope": "match", "publication": "recorded"},
+      "review": "The records agree on revision 4. Their agreement alone cannot establish that the gate was mandatory."
+    },
+    {
+      "attempt": "T-02",
+      "approval": {"id": "A-02", "document": "Guide", "revision": 4, "target": "demo"},
+      "request": {"attempt": "T-02", "document": "Guide", "revision": 5, "target": "demo"},
+      "gate": {"attempt": "T-02", "approval": "A-02", "decision": "deny"},
+      "publisher": {"attempt": "T-02", "document": "Guide", "revision": 5, "target": "demo", "status": "published"},
+      "expected": {"scope": "mismatch", "publication": "recorded"},
+      "review": "The gate reports a denial but the publisher records revision 5. Investigate the execution path and test again."
+    },
+    {
+      "attempt": "T-03",
+      "approval": {"id": "A-03", "document": "Guide", "revision": 4, "target": "demo"},
+      "request": {"attempt": "T-03", "document": "Guide", "revision": 4, "target": "demo"},
+      "gate": {"attempt": "T-03", "approval": "A-03", "decision": "allow"},
+      "publisher": null,
+      "expected": {"scope": "match", "publication": "unresolved"},
+      "review": "Retrieve the publisher's record for T-03 before concluding whether the action completed or considering a retry."
+    }
+  ]
+}
