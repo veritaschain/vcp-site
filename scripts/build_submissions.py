@@ -1,0 +1,246 @@
+"""Render the VSO country index from its public, recipient-free CSV.
+
+Run python3 scripts/build_submissions.py after editing the CSV or page copy.
+No mailbox, private ledger or external API is used by the build.
+"""
+import csv
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+import re
+
+from build_submission_map import dot_map
+from editorial_header import HEADER_ASSETS, editorial_header
+from site_security import apply_csp
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://veritaschain.org'
+BASE = '/standardization/submissions/'
+DIRECTORY = ROOT / BASE.strip('/')
+PUBLISHED = '2026-12-16'
+VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
+              'fff7cd27624bac921c22910944f2218d9a934e94/disclosures/2026-12-14-vap-outreach.md')
+REGIONS = ['asia', 'europe', 'africa', 'north', 'south', 'oceania']
+LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'), 'zh': ('简体中文', 'zh-CN', 'zh_CN')}
+
+TEXT = {
+    'ja': dict(
+        title='VAP・VCPの提出国・地域一覧 | VSO — VeritasChain',
+        heading='提出国・地域一覧', section='標準化', language='言語', skip='一覧へ移動',
+        description='VeritasChain Standards Organization（VSO）がVAPの技術提案やVCPの技術資料を送付した国・地域を、規格別・地域別に確認できます。対象は2026年10月26日と12月14日・15日の送付記録です。',
+        asof='2026年12月16日公開', intro='VSOが2026年10月と12月に技術提案や資料を送った国・地域です。送付の記録だけでは、相手先の受領、審査、採択や承認は確認できません。',
+        stats=['国・地域（重複除外）', 'VAP · 12月14–15日', 'VCP · 10月26日'],
+        map='VAPとVCPの送付先の分布。小さな島や地域は下の一覧で確認できます。', legend=['VAPのみ','VCPのみ','両方'],
+        list='国・地域から探す', download='CSVをダウンロード', info='集計方法と出典', search='国名・地域名・2文字コード',
+        region='地域で絞り込む', anywhere='全地域', project='規格で絞り込む', all='すべて', both='両方',
+        regions=['アジア','ヨーロッパ','アフリカ','北米・中米・カリブ海','南米','オセアニア'],
+        count='{count}件を表示', clear='条件をクリア', empty='該当する国・地域がありません。国名や絞り込み条件を変えてください。',
+        note='両方に含まれる{overlap}か国・地域は1回ずつ数えています。',
+        method='対象は次の送付記録です。過去の全提出先を網羅した累計ではありません。日付は日本時間です。',
+        vap='2026年12月14日・15日の技術提案と照会。主台帳の188件から140か国・地域を確認し、別途送付した88通から重複を除いた21か国・地域を加えました。12月14日分の公開資料は初日の117件だけを扱っています。',
+        vcp='2026年10月26日に技術資料を送付した26か国。メール25件と受付確認済みの公式フォーム1件を、同日の3件のお知らせと照合しました。',
+        rules='同じ国・地域に複数回送付した場合も各規格で1件と数えました。EU・広域機関への送付から加盟国を加算していません。不達、窓口停止、配信遅延、一部不達の記録しかない先は除外しました。VAPには金融以外の分野への技術照会も含みます。',
+        privacy='VSOが自らの送信記録を基に作成しました。この一覧には個別の宛先や通信内容を掲載していません。地図は分布の概略です。正確な掲載範囲は一覧とCSVで確認できます。',
+        vaplink='12月14日の照会記録', rounds=['第1回・10か国','第2回・8か国','第3回・8か国'], corrections='訂正履歴', top='一覧の先頭へ'),
+    'en': dict(
+        title='VAP and VCP outreach by country and territory | VSO — VeritasChain',
+        heading='Countries and territories', section='Standardization', language='Language', skip='Skip to the list',
+        description='Explore where VeritasChain Standards Organization (VSO) sent VAP technical enquiries and VCP materials on 26 October and 14–15 December 2026. Search by country, territory, region or specification.',
+        asof='Published 16 December 2026', intro='This list covers VSO’s technical outreach in October and December 2026. Sending alone does not establish receipt, review, adoption or endorsement.',
+        stats=['Distinct destinations', 'VAP · 14–15 Dec', 'VCP · 26 Oct'],
+        map='Overview of VAP and VCP destinations. See the list for small islands and territories.', legend=['VAP only','VCP only','Both'],
+        list='Find a destination', download='Download CSV', info='Method and sources', search='Country, territory or two-letter code',
+        region='Filter by region', anywhere='All regions', project='Filter by specification', all='All', both='Both',
+        regions=['Asia','Europe','Africa','North America, Central America and the Caribbean','South America','Oceania'],
+        count='Showing {count} destinations', clear='Clear filters', empty='No matching destinations. Try a different name or change the filters.',
+        note='The total counts the {overlap} destinations common to both records once.',
+        method='This index covers the two periods below. Earlier submissions fall outside its scope. Dates use Japan Standard Time.',
+        vap='Technical proposals and enquiries sent on 14 and 15 December 2026. VSO identified 140 countries and territories in its main register of 188 enquiries. A separate set of 88 messages added 21 distinct destinations. The published account for 14 December covers only the first 117 enquiries.',
+        vcp='On 26 October 2026, VSO sent technical materials to 26 countries by 25 emails and one official form with a receipt. Three notices published that day document those contacts.',
+        rules='Each destination counts once per specification, even when VSO contacted several offices. Contacting an EU or regional body adds no member countries. We exclude destinations where all routes failed, were closed, experienced delays or reported partial delivery failures. VAP enquiries also cover fields outside finance.',
+        privacy='VSO compiled this list from its own records. Recipient details and correspondence remain private. The map is an overview. The list and CSV provide the complete set for these dates.',
+        vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
+    'zh': dict(
+        title='VAP 与 VCP 提交所涉国家和地区一览 | VSO — VeritasChain',
+        heading='提交所涉国家和地区', section='标准化', language='语言', skip='跳至列表',
+        description='按国家、地区和规范查询 VeritasChain Standards Organization（VSO）于 2026 年 10 月 26 日及 12 月 14 日至 15 日发送 VAP 技术提案和 VCP 技术资料的记录。',
+        asof='发布于 2026 年 12 月 16 日', intro='这里列出 VSO 在 2026 年 10 月和 12 月发送技术提案和资料所涉及的国家和地区。发送记录本身不能证明对方已收悉、审查、采纳或认可。',
+        stats=['国家和地区（去重）', 'VAP · 12 月 14–15 日', 'VCP · 10 月 26 日'],
+        map='VAP 与 VCP 发送目的地分布概览。较小的岛屿和地区请参阅下方列表。', legend=['仅 VAP','仅 VCP','两者均有'],
+        list='查找国家和地区', download='下载 CSV', info='统计方法与来源', search='国家、地区名称或两字母代码',
+        region='按地区筛选', anywhere='全部地区', project='按规范筛选', all='全部', both='两者均有',
+        regions=['亚洲','欧洲','非洲','北美洲、中美洲和加勒比地区','南美洲','大洋洲'],
+        count='显示 {count} 项', clear='清除筛选', empty='未找到相符的国家或地区，请更改名称或筛选条件。',
+        note='两份记录中共有 {overlap} 个国家和地区重合，合计时各计一次。',
+        method='本页仅统计以下两个时段的发送记录。日期均为日本标准时间，未涵盖此前的全部提交。',
+        vap='2026 年 12 月 14 日至 15 日发送的技术提案和咨询。主台账的 188 项咨询涉及 140 个计入统计的国家和地区。另有 88 封邮件，去重后新增 21 个国家和地区。12 月 14 日的公开记录仅涵盖首日的 117 项咨询。',
+        vcp='2026 年 10 月 26 日，VSO 通过 25 封邮件及一份已确认收悉的官方表单，向 26 个国家发送了技术资料。当天发布的三则公告记录了这些联系。',
+        rules='多次向同一国家或地区发送资料时，每项规范只计一次。向欧盟或区域机构发送资料时，不计入其成员国。如果所有渠道都出现投递失败、渠道关闭、延迟或部分投递失败，则该目的地不计入统计。VAP 技术咨询也涉及金融以外的领域。',
+        privacy='VSO 根据自身的发送记录编制本页。具体收件人和通信内容不公开。地图仅展示大致分布，完整范围请参阅列表和 CSV。',
+        vaplink='12 月 14 日咨询记录', rounds=['第一批 10 国','第二批 8 国','第三批 8 国'], corrections='更正记录', top='返回列表顶部')
+}
+
+
+def suffix(lang):
+    return '' if lang == 'en' else lang + '/'
+
+
+def page(lang, rows, groups):
+    t = TEXT[lang]
+    langtag = LOCALES[lang][1]
+    url = SITE + BASE + suffix(lang)
+    sec = '/standardization/' + suffix(lang)
+    title, description = escape(t['title']), escape(t['description'])
+    schema = json.dumps({
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        'name': t['title'], 'description': t['description'], 'url': url,
+        'inLanguage': langtag, 'datePublished': PUBLISHED,
+        'publisher': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': SITE + '/'},
+        'isPartOf': {'@type': 'WebSite', 'url': SITE + '/'},
+    }, ensure_ascii=False)
+    alternates, nav = [], []
+    for key, (name, tag, _) in LOCALES.items():
+        path = BASE + suffix(key)
+        current = ' aria-current="page"' if key == lang else ''
+        alternates.append(f'<link rel="alternate" hreflang="{tag}" href="{SITE + path}">')
+        nav.append(f'<a href="{path}" lang="{tag}" hreflang="{tag}"{current}>{name}</a>')
+    alternates.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + BASE}">')
+    sizes = [len(rows), sum(bool(r['vap_dates_jst']) for r in rows), sum(bool(r['vcp_dates_jst']) for r in rows)]
+    overlap = sum(v == 'both' for v in groups.values())
+    stats = ''.join(f'<div><dt>{label}</dt><dd>{n}</dd></div>' for n, label in zip(sizes, t['stats']))
+    legend = ''.join(f'<span class="{kind}">{v}</span>' for kind, v in zip(('vap', 'vcp', 'both'), t['legend']))
+    choices = [('all', t['all']), ('vap', 'VAP'), ('vcp', 'VCP'), ('both', t['both'])]
+    buttons = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k == "all").lower()}">{v}</button>'
+                      for k, v in choices)
+    parts, options = [], []
+    for region, heading in zip(REGIONS, t['regions']):
+        items = []
+        for row in sorted((r for r in rows if r['region'] == region), key=lambda r: r[lang]):
+            code = row['code']
+            keys = escape(' '.join(row[l] for l in LOCALES))
+            marks = []
+            for spec in ('vap', 'vcp'):
+                dates = row[spec + '_dates_jst']
+                if dates:
+                    label = dates.replace('|', ' · ') + ' JST'
+                    marks.append(f'<span class="mark {spec}" title="{label}">{spec.upper()}<span class="sr"> {label}</span></span>')
+            items.append(f'<li data-code="{code}" data-record="{groups[code]}" data-names="{keys}">'
+                         f'<span class="code">{code}</span><span class="name">{escape(row[lang])}</span>'
+                         f'<span class="tags">{"".join(marks)}</span></li>')
+        options.append(f'<option value="{region}">{heading}</option>')
+        parts.append(f'<section class="region" data-area="{region}" aria-labelledby="{region}">'
+                     f'<h3 id="{region}">{heading} <span>{len(items)}</span></h3>\n<ul>\n' +
+                     '\n'.join(items) + '\n</ul></section>')
+    announcements = '/vso/announcements/' + suffix(lang) + '#regulatory-outreach'
+    refs = ' · '.join(f'<a href="{announcements}{n}-2026-10-26">{label}</a>'
+                      for n, label in zip(('', '-additional', '-round3'), t['rounds']))
+    vap_note = VAP_RECORD + ('#日本語' if lang == 'ja' else '')
+    newlines = '\n'
+    return f'''<!doctype html>
+<!-- Generated by scripts/build_submissions.py from countries.csv -->
+<html lang="{langtag}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{LOCALES[lang][2]}">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="{SITE}/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{SITE}/assets/OGP.png">
+<link rel="canonical" href="{url}">
+{newlines.join(alternates)}
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="{BASE}directory.css">
+{HEADER_ASSETS}
+<script type="application/ld+json">{schema}</script>
+<script defer src="{BASE}directory.js"></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+</head>
+<body>
+<a class="skip" href="#directory">{t['skip']}</a>
+{editorial_header(lang)}
+<header class="vso-context-bar"><a href="{sec}">← {t['section']}</a><nav aria-label="{t['language']}">{"".join(nav)}</nav></header>
+<main>
+<div class="mast">
+    <div class="intro">
+        <p class="kicker">VSO <span>/</span> VAP + VCP <span>/</span> 2026</p>
+        <h1>{t['heading']}</h1>
+        <p class="lead">{t['intro']}</p>
+        <dl>{stats}</dl>
+        <p class="summary">{t['note'].format(overlap=overlap)}</p>
+    </div>
+    <figure><img src="{BASE}world.svg" width="720" height="360" alt="{t['map']}">
+        <figcaption>{legend}</figcaption>
+    </figure>
+</div>
+<section id="directory" aria-labelledby="list-heading">
+    <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
+        <div class="tools"><a href="#method">{t['info']}</a>
+        <a class="download" href="{BASE}countries.csv" download="VSO-submissions-2026-12-16.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
+    </div>
+    <div id="controls" hidden>
+        <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12.1 12.1 5.4 5.4"/></svg>
+        <input id="query" type="search" autocomplete="off" aria-label="{t['search']}" placeholder="{t['search']}"></label>
+        <select id="area" aria-label="{t['region']}"><option value="">{t['anywhere']}</option>{"".join(options)}</select>
+        <div class="specs" role="group" aria-label="{t['project']}">{buttons}</div>
+    </div>
+    <div class="results"><span role="status" aria-live="polite" id="count" data-format="{t['count']}">{t['count'].format(count=len(rows))}</span>
+        <button type="button" id="reset" hidden>{t['clear']}</button>
+    </div>
+    <p id="empty" hidden>{t['empty']}</p>
+    {newlines.join(parts)}
+</section>
+<section id="method" aria-labelledby="method-title">
+    <time datetime="{PUBLISHED}">{t['asof']}</time>
+    <h2 id="method-title">{t['info']}</h2>
+    <p>{t['method']}</p>
+    <div class="sources">
+        <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a></div>
+        <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
+    </div>
+    <p>{t['rules']}</p><p>{t['privacy']}</p>
+    <a href="/vap/{suffix(lang)}">Verifiable AI Provenance Framework (VAP)</a> · <a href="/what-is-vcp/{suffix(lang)}">VeritasChain Protocol (VCP)</a> · <a href="/vso/corrections/{suffix(lang)}">{t['corrections']}</a>
+</section>
+</main>
+<footer><a href="/vso/{suffix(lang)}">VeritasChain Standards Organization (VSO)</a><a href="#directory">{t['top']} ↑</a></footer>
+</body>
+</html>
+'''
+
+
+def main():
+    with (DIRECTORY / 'countries.csv').open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    groups = {}
+    for row in rows:
+        code = row['code']
+        if not re.fullmatch('[A-Z]{2}', code) or code in groups or row['region'] not in REGIONS:
+            raise ValueError(code)
+        for lang in LOCALES:
+            if not row[lang].strip():
+                raise ValueError((code, lang))
+        vap, vcp = row['vap_dates_jst'], row['vcp_dates_jst']
+        if not (vap or vcp):
+            raise ValueError(f'No record for {code}')
+        for dates in (vap, vcp):
+            for day in dates.split('|') if dates else []:
+                date.fromisoformat(day)
+        groups[code] = 'both' if vap and vcp else 'vap' if vap else 'vcp'
+    (DIRECTORY / 'world.svg').write_text(dot_map(groups), encoding='utf-8')
+    for lang in LOCALES:
+        target = DIRECTORY / suffix(lang) / 'index.html'
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(apply_csp(page(lang, rows, groups), target), encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
