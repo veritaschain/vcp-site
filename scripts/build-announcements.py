@@ -32,7 +32,9 @@ def row_html(row,lang,archive=False,new=False,limit=180):
  if new:out+='<span class="news-new">NEW</span>'
  if row['updated']:out+=f'<span>{t["updated"]} {row["updated"]}</span>'
  out+='</div><div class="news-content">'
- out+=f'<h3><a href="{e(url)}">{e(row["title"])}</a></h3><p class="news-summary">{e(compact_summary(row,lang,limit))}</p>'
+ # Preserve a separately edited archive excerpt when one is supplied.
+ summary=row['archive_summary'] if archive and 'archive_summary' in row else compact_summary(row,lang,limit)
+ out+=f'<h3><a href="{e(url)}">{e(row["title"])}</a></h3><p class="news-summary">{e(summary)}</p>'
  if archive:out+=f'<details class="archive-record" id="{e(ident)}-record"><summary>{t["original"]}</summary><p class="archive-history-label">{t["label"]}</p><div class="archive-original">{raw_record(row)}</div></details>'
  return out+'</div></li>\n'
 def page(lang,rows):

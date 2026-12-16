@@ -202,6 +202,7 @@ async function checkPage(browser, language, viewport) {
     assert.match(await protocol.innerText(), /VeritasChain Protocol\s*[(（]VCP[)）]/, 'The link names the protocol and its abbreviation');
     const heroLinks = await page.locator('.home-actions a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(heroLinks, ['/explorer/app/', routeFor('/vcp/developers/', language)], 'Primary actions are demo and localized implementation resources');
+    assert.equal(await page.locator('main > .home-hero + .section-news').count(), 1, 'Announcements immediately follow the hero');
     assert.equal(await page.locator('.section-news .news-row').count(), 3, 'Latest three announcements');
     assert.equal(await page.locator('.home-profile-table tbody tr').count(), 3, 'Three principal domain profile entries');
     assert.equal(await page.locator('.home-profile-table a[href*="/vap/lap/"]').count(), 0, 'External LAP proposal is outside the profile table');
