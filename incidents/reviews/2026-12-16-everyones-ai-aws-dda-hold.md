@@ -4,6 +4,8 @@
 - Scope / 対象: **A 16 December 2026 monitoring brief that reported first-day faults and unclear accountability in South Korea's "Everyone's AI" (모두의 AI) services, and three vulnerabilities with a missing audit trail in the AWS Defect Detection Application, together with a verification report on that brief**
 - Record decision / 登録判断: **no new record.** **HOLD** (registration undecided) for both.
 
+**Update, 16 December 2026 (same day) / 追記（同日）:** the maintainer decided that a publicly disclosed defect in how a system writes its own audit record is within scope without reported exploitation. The AWS case is now registered as **V1214AWSDDA**; see the [second review](2026-12-16-aws-dda-record-defect-scope.md). "Everyone's AI" stays on HOLD. The text below is kept as first published. ／ メンテナーは、公表済みの、システムが自らの監査記録を書く仕組みの欠陥を、悪用の報告がなくても対象とすることを決めました。AWSの事例は **V1214AWSDDA** として登録しました（[2回目の確認](2026-12-16-aws-dda-record-defect-scope.md)）。「みんなのAI」はHOLDのままです。以下は最初に公開したままの内容です。
+
 Disclosure: this review was prepared with Claude, a model made by Anthropic. SK Telecom, which runs one of the three Korean services, invested in Anthropic in 2023, and Amazon has invested in Anthropic as a minority investor. The brief's outlook names a case published by Anthropic. VSO found no source saying that an Anthropic model is used in the services or the application reviewed here. None of these facts changes the verdicts below.
 
 ## English
