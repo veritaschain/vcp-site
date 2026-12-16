@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "license": "CC BY 4.0",
  "excluded_counts": [
   {
@@ -20916,6 +20916,178 @@
     "The maintainer's comment of 11 December on issue #955 of 54yyyu/zotero-mcp; VSO read only a copy of the issue from 10 December and relies on Socket and Corgea for the statement",
     "Coverage in Japan on 15 December, which the brief mentions without naming an outlet; none found by VSO"
    ],
+   "corrections": []
+  },
+  {
+   "id": "V1214AWSDDA",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "AWS discloses a defect that makes a portal in its open-source Defect Detection Application log a user's request to start model jobs as the system's: one value in the request decides both whether the user's role is checked and whose name goes into the audit entry; no exploitation is reported",
+    "ja": "AWS、オープンソースのDefect Detection Applicationのポータルが、利用者によるモデルのジョブの起動をシステムによるものと記録する欠陥を公表。リクエスト内の1つの値が、権限を確認するかどうかと、監査記録に書く名前の両方を決める。悪用の報告はない"
+   },
+   "event_date": "disclosed 2026-12-14 20:00 UTC (AWS Security Bulletin 2026-216-AWS); the code concerned dates from 2026-05-29 and was corrected on the public main branch 2026-10-20 02:24 UTC; the portal AWS itself operates was remediated on 2026-10-18 (per the CVE record)",
+   "verified": "2026-12-16",
+   "jurisdiction": {
+    "en": "United States — the vendor is a US company; customers deploy the software in their own AWS accounts and their locations are not stated. No regulator or court is involved in any source VSO read. The EU AI Act and the GDPR are not applied",
+    "ja": "米国 — 提供元は米国企業。顧客が自分のAWSアカウントに配備するソフトウェアで、その所在は示されていない。VSOが読んだ資料に、規制当局や裁判所の関与はない。EU AI法とGDPRは当てはめない"
+   },
+   "category": "disclosed defect in an application's own audit record (vendor advisory and source code; no exploitation reported)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "No exploitation of this flaw has been reported; the record concerns what the software wrote about its own use. The AWS Defect Detection Application is an open-source computer-vision solution for manufacturing inspection that customers deploy in their own AWS accounts. On 14 December 2026 AWS published three vulnerabilities in its Edge CV Portal. This record is about one of them, CVE-2026-150290 (CVSS 3.1: 6.4): a signed-in user who was not a member of a use case could start model compilation and training jobs in that use case's AWS account. The project's GitHub advisory says that the portal's audit log records these actions as “system-initiated” and not under the caller's identity. VSO read the source code just before and after the correction. One value supplied in the request, meant to mark jobs that the portal starts by itself, decided both whether the caller's role was checked and which actor was written in the audit entry. When it was set, the check was skipped and the entry named the system, although the code had already read the caller's identity from the sign-in. In the same version the compilation job was created without tags, the session name for calls into the use-case account was a time-stamped label, and the entry's other identity fields were left as unknown. VSO did not examine API Gateway, Lambda or Cognito logs and does not say whether a given deployment could recover the name from them. The corrected code takes both decisions from the source of the event and records which internal function made an internal call. The other two vulnerabilities are separate: CVE-2026-150291 (9.9) let a signed-in user become portal administrator where enforcement of the role registry was not switched on, which is the default, and CVE-2026-150126 (9.6) let a signed-in user read and write S3 objects outside their use case. CISA's assessments in the three CVE records give exploitation as none (15 December), and none of the three is in CISA's Known Exploited Vulnerabilities catalogue of 15 December. Disclosure: this record was prepared with Claude, a model made by Anthropic; Amazon is an investor in Anthropic.",
+    "ja": "この欠陥が悪用されたという報告はありません。この記録が扱うのは、ソフトウェアが自らの利用について何を書いていたかです。AWS Defect Detection Applicationは、顧客が自分のAWSアカウントに配備する、製造業の検査向けのオープンソースの画像認識ソリューションです。AWSは2026年12月14日、そのEdge CV Portalの脆弱性3件を公表しました。この記録の対象はそのうちの1件、CVE-2026-150290（CVSS 3.1：6.4）です。ユースケースのメンバーではないサインイン済みの利用者が、そのユースケースのAWSアカウントでモデルのコンパイルと学習のジョブを起動できました。プロジェクトのGitHubの勧告は、ポータルの監査ログがこの操作を、呼び出し元の識別子ではなく「system-initiated」と記録するとしています。VSOは、修正の直前と直後のソースコードを読みました。リクエストに含まれる1つの値は、本来はポータルが自ら起動するジョブの目印でしたが、これが、呼び出し元のロールを確認するかどうかと、監査記録にどの行為者を書くかの両方を決めていました。値が設定されていると確認は省かれ、記録はシステムの名前になります。コードはその時点で、サインイン情報から呼び出し元の識別子を読み取っていました。同じ版では、コンパイルのジョブはタグなしで作られ、ユースケースのアカウントを呼び出すセッションの名前は時刻つきのラベルで、監査記録のほかの識別欄は「unknown」のままでした。VSOはAPI Gateway、Lambda、Cognitoのログを調べておらず、個々の配備でそこから名前を復元できるかどうかは述べません。修正後のコードは、どちらの判断もイベントの発生元から行い、内部の呼び出しにはどの内部機能によるものかを記録します。ほかの2件は別の脆弱性です。CVE-2026-150291（9.9）は、ロール登録簿の強制を有効にしていない配備（既定の状態）で、サインイン済みの利用者がポータル管理者になれるもの、CVE-2026-150126（9.6）は、自分のユースケースの外にあるS3のオブジェクトを読み書きできるものです。3件のCVEレコードにあるCISAの評価はいずれも悪用なし（12月15日）で、CISAのKnown Exploited Vulnerabilitiesカタログ（12月15日版）にも3件とも載っていません。開示：この記録は、Anthropicのモデル、Claudeを使って作成しました。AmazonはAnthropicの出資者です。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "On 14–15 December 2026, AWS disclosed three vulnerabilities in the Edge CV Portal of its open-source AI defect detection application.",
+      "ja": "2026年12月14〜15日、AWSがオープンソースAI欠陥検出アプリ（Edge CV Portal）の3脆弱性を開示。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "aws-bulletin",
+      "cve-150290"
+     ],
+     "claim_as_of": "2026-12-16",
+     "evidence_note": {
+      "en": "The bulletin was published at 12:00 PST on 14 December (05:00 JST on 15 December). Customers deploy the software themselves; it is not a managed AWS service.",
+      "ja": "勧告の公表は12月14日12:00 PST（12月15日05:00 JST）。顧客が自分で配備するソフトウェアで、AWSのマネージドサービスではない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The audit log records the action as “system-initiated”, which makes the actual user hard to identify.",
+      "ja": "監査ログが「system-initiated」と記録され、実際のユーザー特定が困難。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "ghsa-c5j3",
+      "fix-commit"
+     ],
+     "claim_as_of": "2026-12-16",
+     "evidence_note": {
+      "en": "Confirmed for CVE-2026-150290 only, from the advisory and the source code. Neither the AWS bulletin nor the CVE record mentions the audit log. It concerns the portal's own audit entry, not every log in an AWS account.",
+      "ja": "CVE-2026-150290についてだけ、勧告とソースコードで確認した。AWSの勧告にもCVEレコードにも監査ログの記述はない。対象はポータル自身の監査記録で、AWSアカウントのすべてのログではない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "CVE-2026-150291 (CVSS 9.9) allows privilege escalation, unauthorised S3 access and starting AI jobs in projects the user does not belong to.",
+      "ja": "CVE-2026-150291（CVSS 9.9）で権限昇格、S3不正アクセス、未所属プロジェクトでのAIジョブ起動が可能。"
+     },
+     "verdict": "CONTRADICTED",
+     "source_refs": [
+      "aws-bulletin",
+      "cve-150291",
+      "cve-150126",
+      "cve-150290"
+     ],
+     "claim_as_of": "2026-12-16",
+     "evidence_note": {
+      "en": "These are three separate CVEs. Privilege escalation is CVE-2026-150291, S3 access is CVE-2026-150126, and starting jobs, with the audit entry, is CVE-2026-150290.",
+      "ja": "別々の3件のCVEである。権限昇格はCVE-2026-150291、S3へのアクセスはCVE-2026-150126、ジョブの起動と監査記録はCVE-2026-150290。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The audit trail is incomplete, so tracking and attributing the acts is impossible.",
+      "ja": "監査証跡が不完全で、権限逸脱行為の追跡・帰属が不可能。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "ghsa-c5j3",
+      "fix-commit"
+     ],
+     "claim_as_of": "2026-12-16",
+     "evidence_note": {
+      "en": "No source says that it is impossible. The entry exists and names the wrong actor; whether other logs of a deployment show the user was not examined.",
+      "ja": "不可能だと述べた出典はない。記録は存在し、行為者の名前が誤っている。配備のほかのログに利用者が残るかどうかは調べていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "It creates a risk that cloud AI operations are suspended and of litigation over a data leak.",
+      "ja": "クラウドAI運用停止やデータ漏洩訴訟リスク。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "aws-bulletin"
+     ],
+     "claim_as_of": "2026-12-16",
+     "evidence_note": {
+      "en": "No source reports exploitation, a data leak, a suspension or a lawsuit. This is the brief's speculation.",
+      "ja": "悪用、データ漏洩、運用停止、訴訟を報告した出典はない。ブリーフの推測である。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: AWS is not reported to implement VAP, and a portal for building inspection models falls outside every registered domain profile (question T9; candidate F10, not adopted). The case shows a limit of integrity mechanisms. The entry is written, nothing has to be altered afterwards, and it names the wrong actor. Hashing or anchoring it (INT-006) would keep that name exactly as written. The Completeness Invariant (INT-008) concerns entries omitted after anchoring, and none is missing here. A signature (INT-005) would bind the entry to the portal's key, not to the person. VAP v1.2 does not require the recorded actor to come from an authenticated source and not from the request, and it does not define “attributable” beyond verification under the key presented. Two candidates in the CHANGE-002 preparation register come close, neither adopted: F7 (distinguishing evidence origins, question T1) and F11 (the meaning of attributable, question T5). A signed-in user is not thereby an authorised one (T5). Cross-party provenance (XREF, TRC-005) is optional and applies between parties that arranged it; no source reports such an arrangement. The brief's statement that hash-chaining every job start with a user ID would prove unauthorised execution afterwards does not follow: the chain would hold whatever name the application wrote.",
+    "ja": "設計上の推論：AWSがVAPを実装しているとは報告されておらず、検査用モデルを作るためのポータルは、登録済みのどの領域プロファイルにも当たりません（問いT9、候補F10、未採択）。この事例は、完全性の仕組みの限界を示しています。記録は書かれ、後から改変されるわけでもなく、行為者の名前だけが誤っています。ハッシュやアンカリング（INT-006）は、その名前を書かれたとおりに残します。Completeness Invariant（INT-008）が扱うのはアンカー後に省かれた記録で、この事例で欠けている記録はありません。署名（INT-005）が記録を結び付ける先はポータルの鍵であって、その人ではありません。VAP v1.2は、記録する行為者を、リクエストではなく認証済みの情報源から取ることを求めておらず、「attributable」を、提示された鍵での検証を超えて定義していません。CHANGE-002準備用登録簿の2つの候補が近い論点を扱いますが、どちらも未採択です。F7（記録の出所の区別、問いT1）とF11（attributableの意味、問いT5）です。サインインしていることは、その操作を認可されていることを意味しません（T5）。当事者間の相互参照（XREF、TRC-005）は任意で、取り決めた当事者の間で働くものです。そうした取り決めを報告した出典はありません。ジョブの開始をすべて利用者ID付きでハッシュ連鎖にすれば不正実行を事後に証明できるというブリーフの記述は成り立ちません。連鎖が保持するのは、アプリケーションが書いた名前だからです。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not check a role, close a vulnerability or stop a job. It does not correct a name that was wrong when it was written, and it does not show that a signed-in user was authorised. It does not reveal whether anyone used the flaw, and it does not identify who started a job recorded as the system's.",
+    "ja": "VAPは、ロールを確認せず、脆弱性をふさがず、ジョブを止めません。書かれた時点で誤っていた名前を直さず、サインインした利用者が認可されていたことも示しません。欠陥が使われたかどうかを明らかにせず、システムによるものと記録されたジョブを誰が起動したかも特定しません。"
+   },
+   "sources": [
+    {
+     "id": "aws-bulletin",
+     "label": "AWS Security Bulletin 2026-216-AWS — issues in the AWS Defect Detection Application (14 December 2026)",
+     "url": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/",
+     "kind": "primary"
+    },
+    {
+     "id": "ghsa-c5j3",
+     "label": "GitHub advisory GHSA-c5j3-v9p6-23g2 — model compilation authorization in the Edge CV Portal (CVE-2026-150290; 14 December 2026)",
+     "url": "https://github.com/awslabs/DefectDetectionApplication/security/advisories/GHSA-c5j3-v9p6-23g2",
+     "kind": "primary"
+    },
+    {
+     "id": "fix-commit",
+     "label": "awslabs/DefectDetectionApplication, commit b5b47e92 — permission gates and audit actors derived from the event source (15 October 2026)",
+     "url": "https://github.com/awslabs/DefectDetectionApplication/commit/b5b47e92f8c4ffdb1f45aa859fea67e20df57d8d",
+     "kind": "primary"
+    },
+    {
+     "id": "merge-commit",
+     "label": "awslabs/DefectDetectionApplication, commit 69b8cb32 — merge to main, named as the fix for CVE-2026-150290 (20 October 2026 UTC)",
+     "url": "https://github.com/awslabs/DefectDetectionApplication/commit/69b8cb32802aa92fdb6f27a6620bf2c6ae705a46",
+     "kind": "primary"
+    },
+    {
+     "id": "cve-150290",
+     "label": "CVE record — CVE-2026-150290, with CISA's assessment of 15 December 2026",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-150290",
+     "kind": "primary"
+    },
+    {
+     "id": "cve-150126",
+     "label": "CVE record — CVE-2026-150126",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-150126",
+     "kind": "primary"
+    },
+    {
+     "id": "cve-150291",
+     "label": "CVE record — CVE-2026-150291",
+     "url": "https://www.cve.org/CVERecord?id=CVE-2026-150291",
+     "kind": "primary"
+    },
+    {
+     "id": "kev",
+     "label": "CISA — Known Exploited Vulnerabilities Catalog (version 2026.12.15; none of the three is listed)",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "kind": "primary"
+    },
+    {
+     "id": "csn",
+     "label": "Cyber Security News (Abinaya) — Critical AWS AI Application Flaws Could Let Hackers Gain Admin Access and Steal Cloud Data (15 December 2026)",
+     "url": "https://cybersecuritynews.com/aws-ai-application-flaws/",
+     "kind": "secondary"
+    }
+   ],
+   "references_without_url": [],
    "corrections": []
   }
  ]
