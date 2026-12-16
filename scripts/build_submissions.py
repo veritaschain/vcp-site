@@ -26,6 +26,8 @@ LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'),
 
 TEXT = {
     'ja': dict(
+        enquiry_update='12月14〜17日の技術照会は534機関。国・地域一覧は従来の地理的な集計範囲を維持しています。',
+        enquiry_label='技術照会の続報（12月17日）',
         title='VAP・VCPの提出国・地域一覧 | VSO — VeritasChain',
         heading='提出国・地域一覧', section='標準化', language='言語', skip='一覧へ移動',
         description='VeritasChain Standards Organization（VSO）がVAPの技術提案やVCPの技術資料を送付した国・地域を、規格別・地域別に確認できます。対象は2026年10月26日と12月14日・15日の送付記録です。',
@@ -44,6 +46,8 @@ TEXT = {
         privacy='VSOが自らの送信記録を基に作成しました。この一覧には個別の宛先や通信内容を掲載していません。地図は分布の概略です。正確な掲載範囲は一覧とCSVで確認できます。',
         vaplink='12月14日の照会記録', rounds=['第1回・10か国','第2回・8か国','第3回・8か国'], corrections='訂正履歴', top='一覧の先頭へ'),
     'en': dict(
+        enquiry_update='The 14–17 December enquiry series covered 534 institutions. The country list retains its original geographic scope.',
+        enquiry_label='17 December enquiry update',
         title='VAP and VCP outreach by country and territory | VSO — VeritasChain',
         heading='Countries and territories', section='Standardization', language='Language', skip='Skip to the list',
         description='Explore where VeritasChain Standards Organization (VSO) sent VAP technical enquiries and VCP materials on 26 October and 14–15 December 2026. Search by country, territory, region or specification.',
@@ -62,6 +66,8 @@ TEXT = {
         privacy='VSO compiled this list from its own records. Recipient details and correspondence remain private. The map is an overview. The list and CSV provide the complete set for these dates.',
         vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
     'zh': dict(
+        enquiry_update='12 月 14 日至 17 日的技术咨询涉及 534 家机构。本页国家和地区名单仍沿用原统计范围。',
+        enquiry_label='12 月 17 日技术咨询进展',
         title='VAP 与 VCP 提交所涉国家和地区一览 | VSO — VeritasChain',
         heading='提交所涉国家和地区', section='标准化', language='语言', skip='跳至列表',
         description='按国家、地区和规范查询 VeritasChain Standards Organization（VSO）于 2026 年 10 月 26 日及 12 月 14 日至 15 日发送 VAP 技术提案和 VCP 技术资料的记录。',
@@ -204,7 +210,7 @@ def page(lang, rows, groups):
     <h2 id="method-title">{t['info']}</h2>
     <p>{t['method']}</p>
     <div class="sources">
-        <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a></div>
+        <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p></div>
         <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
     </div>
     <p>{t['rules']}</p><p>{t['privacy']}</p>

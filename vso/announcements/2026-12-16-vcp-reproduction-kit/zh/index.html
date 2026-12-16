@@ -37,6 +37,7 @@
 <h1>VCP 复现工具包发布：入门工具包与独立验证器</h1>
 <div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
 <p class="intro">项目之外的人能否复现 VCP 的验证结果？VSO 发布了复现工具包，使这一问题可以在约十五分钟内通过实际运行来检验，而不是靠信任。</p>
+<p><a href="#dec17-update">12 月 17 日更新 · 运行工具包、提交报告及查看研究进展 ↓</a></p>
 <p>工具包位于 <a href="https://github.com/veritaschain/vcp-reproduction-kit">github.com/veritaschain/vcp-reproduction-kit</a>，由两部分组成。</p>
 <h2>入门工具包：一条命令，之后离线运行</h2>
 <p>入门工具包先获取固定提交的 vcp-sdk 与 vap-spec 源码及依赖 wheel，之后完全离线运行：vcp-sdk 测试套件（VSO 第一方运行中 <strong>357 项测试通过</strong>）和 LTEP-CA01 合成案例检查（核对 8 个 Ed25519 签名和 9 个 SHA-256 摘要引用；58 项对照测试通过）。其中还包含记录环境、命令和结果的报告模板。</p>
@@ -47,9 +48,23 @@
 <p>工具包中还注明了两点限制：验证器遵循 SDK 的 INTERPRETATIONS.md 中声明的解释选择，因此在规范文本与 SDK 不一致之处，仅依据规范编写的实现将与测试向量不一致；验证结果为三值（VALID／INVALID／INDETERMINATE），在提供外部锚定证明之前，格式正确的记录只会得到 INDETERMINATE。</p>
 <h2>征集复现报告</h2>
 <p>如果您运行了该工具包，尤其是编写了自己的实现，请使用仓库中的报告模板在该仓库提交 issue，报告结果，包括失败和不一致。不一致的报告与一致的报告同样有价值：它指出的是缺陷，或是规范含糊之处。</p>
-<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vcp-reproduction-kit">在 GitHub 打开复现工具包</a></p>
+<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vcp-reproduction-kit">在 GitHub 打开复现工具包</a> <a class="button" href="https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml">提交复现报告</a></p>
 <aside class="status"><strong>验证范围</strong><p>工具包和验证器是为促成独立复现而发布的第一方材料。它们本身不是独立复现，也不构成一致性认证。外部实现仍为零。VSO 不公布独立验证或复现的数量。截至 2026 年 12 月 17 日，尚未收到针对本工具包的复现报告。</p></aside>
 <p><small>2026 年 12 月 17 日更正：本页原写“外部复现和外部实现仍为零”。VSO 在<a href="https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md">2026 年 12 月 15 日的说明</a>中表示，不公布独立验证或复现的数量。该说明还记录了针对合成案例 LTEP-CA01 的四项外部贡献，但未将其计数；入门工具包同样会检查该案例。因此本页不再使用数量表述，仅说明尚未收到针对本工具包的复现报告。外部实现的数量没有变化。标题中的“独立验证器”指独立于 vcp-sdk 源代码；该验证器由第一方（VSO 方面）制作。<a href="/vso/corrections/zh/">更正记录</a></small></p>
+<h2 id="dec17-update">12 月 17 日更新 · 运行工具包并报告结果</h2>
+<p>我们已<a href="https://github.com/veritaschain/vcp-reproduction-kit/pull/1">修复首次下载后无法直接运行脚本的权限问题</a>，并锁定依赖包的版本和哈希值。<a href="https://github.com/veritaschain/vcp-reproduction-kit/actions/runs/49909160126">VSO 自有 CI</a> 在 Python 3.10、3.12 和 3.13 上均通过测试。本工具包与<a href="/vso/announcements/2026-10-24-reproduction-kit/zh/">10 月 24 日的 VAP 固定版研究工具包</a>分别发布。</p>
+<p>请在<a href="https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml">复现报告表单</a>中记录环境、提交版本、失败和不一致之处。<a href="https://github.com/veritaschain/vcp-reproduction-kit/blob/main/conformance-checklist.md">61 项自查清单</a>供生成方和验证方自评，完成自查不代表获得认证。</p>
+<h2>暂停发布后，读者看到了什么？</h2>
+<p>两次记录都显示暂停发布，但一次页面显示每周导出三次，另一次显示五次。<a href="https://github.com/veritaschain/vap-spec/tree/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/publication-review">九个合成案例</a>分别核对当时的规则、决策、发布方回执及实际页面。缺少页面记录时，读者所见可能无法确定。</p>
+<p>另外五次 SQLite 试验检查写入是否在模拟超时之前提交。如果两件事都发生在两次观测之间，先后顺序可能无法确定。<a href="https://github.com/veritaschain/vap-spec/actions/runs/49835379563">VSO 自有 CI 最初通过的 18 项测试</a>与 LTEP-CA01 的 58 项测试分别统计。</p>
+<p>评审者可使用<a href="https://github.com/veritaschain/vap-spec/blob/7ac27d1ecdcebb5ab270916aa6aa441bcc19e464/experiments/publication-review/for-review/README.md">日英双语工作表</a>先判断证据，再阅读参考分析。新增两项材料核对后，VSO 在本地通过 20 项测试。阅读材料与实际运行程序应分别记录。</p>
+<h2>回执和登记规则能验证到哪一步？</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/ltep/ca01/first-party-results.md#recheck-on-17-december-2026">复核 CA01</a> 时，VSO 验证了八个签名和九个哈希字段，重新运行原有 58 项测试，并重算两处回执链接的哈希。批准签名与部署的先后顺序仍未确定。技术提案尚未采纳，外部评审和自有 CI 均不能证明第三方已经独立复现。</p>
+<p>在<a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/maintenance/2026-12-16/scitt-registration-replay.md">SCITT 公开示例</a>中，PDF 和 COSE 声明的 SHA-256 均与引用值一致。VSO 未验证签名、日志包含关系或登记决定。<a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/maintenance/2026-12-17/registration-check-reporting.md">假设性报告示例</a>区分了检查发现历史策略缺失与跳过检查两种情况。</p>
+<h2 id="enquiries-20261217">12 月 14 日至 17 日发起的技术咨询</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/disclosures/2026-12-16-vap-enquiries.md">截至 12 月 17 日日本时间 06:37:19</a>，咨询涉及 483 家机构，含首日 117 项。新增一封结案确认邮件后，发信量从 518 封增至 519 封。25 家机构的工作人员共回复 30 封，另有 71 封自动通知。没有回复表示已完成对 VAP 的技术验证。这些咨询不计入正式监管提交或采纳数量。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/18382d69aa5db73a61759a43f1313c4e794f70b3/disclosures/2026-12-16-vap-enquiries.md">截至 12 月 17 日日本时间 07:02</a>，又向 51 家机构发出咨询，四天累计联系 534 家机构，发送 572 封邮件（含两封重发）。工作人员回复数不变。498 项等待首次回复，10 项等待后续回复。</p>
+<p><a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/zh/#incident-update-20261217">查看事件名录更新及分析样本的区别</a></p>
 </article></main>
 <footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
 </body></html>

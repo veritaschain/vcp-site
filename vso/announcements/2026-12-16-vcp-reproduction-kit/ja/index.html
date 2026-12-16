@@ -37,6 +37,7 @@
 <h1>VCP再現キットを公開：スターターキットと独立検証器</h1>
 <div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
 <p class="intro">プロジェクトの外の人が、VCPの検証結果を再現できるか。その問いを、信頼ではなく実行で確かめられるよう、VSOは再現キットを公開しました。所要は約15分です。</p>
+<p><a href="#dec17-update">12月17日追記　再現の手順・報告先と研究の続報 ↓</a></p>
 <p>キットは <a href="https://github.com/veritaschain/vcp-reproduction-kit">github.com/veritaschain/vcp-reproduction-kit</a> にあり、2部構成です。</p>
 <h2>スターターキット：1コマンド、以後はオフライン</h2>
 <p>スターターキットは、固定コミットのvcp-sdkとvap-specのソースおよび依存wheelを取得した後、完全にオフラインで実行します。内容はvcp-sdkのテストスイート（VSOのfirst-party実行で<strong>357件合格</strong>）と、LTEP-CA01合成事例の検証（Ed25519署名8件とSHA-256参照9件を確認、対照テスト58件合格）です。環境・コマンド・結果を記録する報告様式も同梱しています。</p>
@@ -47,9 +48,23 @@
 <p>キットには限界も2点明記しています。検証器はSDKのINTERPRETATIONS.mdに宣言された解釈選択に従うため、仕様本文とSDKが食い違う箇所では仕様だけから書いた実装はベクターと一致しません。また検証は三値（VALID／INVALID／INDETERMINATE）であり、外部アンカー証明が供給されるまで、整形式の記録はINDETERMINATEとなります。</p>
 <h2>再現報告を募集しています</h2>
 <p>キットを実行したら、特に自前の実装を書いた場合は、失敗や不一致を含めて結果を報告してください。リポジトリ同梱の報告様式で、同リポジトリにissueを開いてください。不一致の報告は一致の報告と同じ価値があります。欠陥か、仕様の曖昧な箇所を示すからです。</p>
-<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vcp-reproduction-kit">GitHubで再現キットを開く</a></p>
+<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vcp-reproduction-kit">GitHubで再現キットを開く</a> <a class="button" href="https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml">再現結果を報告する</a></p>
 <aside class="status"><strong>検証の範囲</strong><p>キットと検証器は、独立再現を可能にするために公開したfirst-party資料です。それ自体は独立再現ではなく、適合を認証するものでもありません。外部実装はゼロのままです。独立した検証・再現の件数は、VSOは公表していません。このキットへの再現報告は、2026年12月17日時点で受け取っていません。</p></aside>
 <p><small>2026年12月17日の訂正：当初は「外部再現と外部実装はゼロのまま」と書いていました。VSOは<a href="https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-12-15-ca01-external-reviews.md">2026年12月15日のメモ</a>で、独立した検証・再現の件数を公表しないとしています。同じメモは、スターターキットも確認する合成事例LTEP-CA01について、外部からの寄与4件を件数に数えずに記録しています。そのため件数の表現をやめ、このキットへの再現報告を受け取っていないという事実だけを書く形に改めました。外部実装の件数は変わりません。題名の「独立検証器」は、vcp-sdkのソースコードから独立しているという意味で、作成したのは第一者（VSO側）です。<a href="/vso/corrections/ja/">訂正ログ</a></small></p>
+<h2 id="dec17-update">12月17日追記　キットを実行して結果を報告する</h2>
+<p>初回取得後にスクリプトを起動できない問題を<a href="https://github.com/veritaschain/vcp-reproduction-kit/pull/1">修正</a>し、依存パッケージのバージョンとハッシュを固定しました。<a href="https://github.com/veritaschain/vcp-reproduction-kit/actions/runs/49909160126">VSOの自社CI</a>ではPython 3.10、3.12、3.13で確認しました。10月24日の<a href="/vso/announcements/2026-10-24-reproduction-kit/ja/">VAP研究用固定キット</a>とは別の配布物です。</p>
+<p>実行環境、使ったコミット、失敗や不一致を<a href="https://github.com/veritaschain/vcp-reproduction-kit/issues/new?template=reproduction-report.yml">再現報告フォーム</a>に記録できます。<a href="https://github.com/veritaschain/vcp-reproduction-kit/blob/main/conformance-checklist.md">61項目の自己点検表</a>には検証器と生成側の確認方法を掲載しています。点検結果は自己申告で、適合認証にはなりません。</p>
+<h2>「公開保留」の後、読者には何が見えたか</h2>
+<p>同じ保留の記録があっても、ページには変更前の「週3回」と変更後の「週5回」のどちらが表示されたのでしょうか。<a href="https://github.com/veritaschain/vap-spec/tree/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/publication-review#日本語">9つの合成例</a>では、ルール、判定、配信側の受領証、実際の表示を別々に照合します。画面の記録がなければ、表示内容は確定できません。</p>
+<p>さらにSQLiteを使った5回の試行で、タイムアウトと書き込みの確定順を調べました。観測の間に両方が起きると順序が分からない場合があります。<a href="https://github.com/veritaschain/vap-spec/actions/runs/49835379563">当初の自社CIで成功した18件</a>は、LTEP-CA01の58件とは別の試験です。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/7ac27d1ecdcebb5ab270916aa6aa441bcc19e464/experiments/publication-review/for-review/README.md">解答を伏せた日英のワークシート</a>で、証拠を読んでから判定例と比べられます。資料照合の2件を加えた計20件がVSOの試験で成功しました。資料を読む作業とプログラムを実行する作業は区別します。</p>
+<h2>受領証と登録時の規則をどこまで確認できたか</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/ltep/ca01/first-party-results.md#recheck-on-17-december-2026">LTEP-CA01の再確認</a>では、署名8件、ハッシュ欄9件、既存の58試験を確認し、受領証を結ぶ2つのハッシュも再計算しました。承認の署名と配備の前後関係は未確定です。技術提案は未採択で、外部レビューや自社CIとは別に、第三者による独立再現は未成立です。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/maintenance/2026-12-16/scitt-registration-replay.md#日本語">SCITTの公開例</a>では、PDFとCOSEステートメントそれぞれのSHA-256が参照値と一致しました。署名、ログへの包含、登録時の判断は検証していません。<a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/maintenance/2026-12-17/registration-check-reporting.md#日本語">報告の仮想例</a>では、当時のポリシーがなく判定できなかった場合と、検査を行わなかった場合を分けています。</p>
+<h2 id="enquiries-20261217">12月14〜17日に始めた技術照会</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/disclosures/2026-12-16-vap-enquiries.md#日本語">12月17日6時37分19秒（日本時間）の集計</a>では、初日の117件を含む483機関に、終了の連絡1通を足して計519通を送りました。直前の518通時点と同じく、担当者からの返信は25機関から30通です。自動通知71通は別集計です。VAPの技術的妥当性を確認したという報告はなく、照会は規制当局への正式提出や採択の件数に含めていません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/18382d69aa5db73a61759a43f1313c4e794f70b3/disclosures/2026-12-16-vap-enquiries.md#日本語">12月17日7時2分（日本時間）の続報</a>では、新たに51機関へ照会し、再送2通を含む4日間の累計は534機関・572通になりました。担当者からの返信数は変わらず、初回返信待ちが498件、続報待ちが10件です。</p>
+<p><a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/ja/#incident-update-20261217">インシデント一覧の更新と分析対象の違いを見る</a></p>
 </article></main>
 <footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
 </body></html>
