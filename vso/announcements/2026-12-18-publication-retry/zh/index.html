@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重试回执先到，实际写入了几次？｜VSO</title>
+<meta name="description" content="发布请求超时后，重试带来两份成功回执。数据库究竟写入了一次还是两次？VSO 通过四组合成实验和英日双语练习，说明如何核对尝试标识与提交历史。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="重试回执先到，实际写入了几次？｜VSO">
+<meta property="og:description" content="发布请求超时后，重试带来两份成功回执。数据库究竟写入了一次还是两次？VSO 通过四组合成实验和英日双语练习，说明如何核对尝试标识与提交历史。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="重试回执先到，实际写入了几次？｜VSO">
+<meta name="twitter:description" content="发布请求超时后，重试带来两份成功回执。数据库究竟写入了一次还是两次？VSO 通过四组合成实验和英日双语练习，说明如何核对尝试标识与提交历史。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/">
+<link rel="icon" href="/favicon.ico">
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0b1220;color:#cbd5e1;font-family:system-ui,-apple-system,sans-serif;line-height:1.85}a{color:#7dd3fc;overflow-wrap:anywhere;text-underline-offset:.2em}a:hover{color:white}a:focus-visible{outline:2px solid #7dd3fc;outline-offset:4px}header,main,footer{max-width:960px;margin:auto;padding:28px 24px}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;border-bottom:1px solid #334155}nav{display:flex;gap:18px;flex-wrap:wrap}nav [aria-current]{color:white;font-weight:700}main{padding-top:48px;padding-bottom:56px}h1,h2{color:#f8fafc;line-height:1.45;text-wrap:balance}h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin:18px 0 24px}h2{font-size:1.3rem;margin-top:38px}p{margin:14px 0;overflow-wrap:anywhere}.eyebrow{color:#6ee7b7;font-size:.9rem;letter-spacing:.06em}.intro{font-size:1.1rem;color:#e2e8f0}.status,.evidence{margin:30px 0;padding:24px;border:1px solid #334155;border-radius:16px;background:#111f33}.status{border-color:#b98d35;background:#211e19}.status h2,.evidence h2{margin-top:0}.status p{margin-bottom:0}.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.button{display:inline-block;padding:10px 18px;border:1px solid #7dd3fc;border-radius:9px;text-decoration:none;font-weight:600}.button-primary{background:#7dd3fc;color:#0b1220}.button-primary:hover{background:#bae6fd;color:#0b1220}table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.95rem}caption{text-align:left;color:#94a3b8;font-size:.85rem;padding-bottom:10px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #334155;padding:13px 10px;overflow-wrap:anywhere}thead th{color:#f8fafc;background:#111f33}tbody th{font-weight:500;width:40%}li{margin:12px 0}ol,ul{padding-left:1.5rem}footer{border-top:1px solid #334155;font-size:.9rem}code{overflow-wrap:anywhere}@media(max-width:480px){header,main,footer{padding-left:20px;padding-right:20px}.status,.evidence{padding:18px}th,td{padding:11px 6px}}.skip{position:absolute;left:16px;top:-80px}.skip:focus{top:8px;background:#0b1220;padding:12px;z-index:10}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.result-card{min-width:0;border:1px solid #334155;border-radius:16px;padding:22px;background:#101e31}.result-card h3{margin-top:0;color:#f8fafc}.result-card dl{margin:0}.result-card dt{color:#94a3b8;font-size:.9rem;margin-top:15px}.result-card dd{margin:4px 0 0;font-weight:650;color:#d1fae5}code{overflow-wrap:anywhere;word-break:break-word}.actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}@media(max-width:600px){.result-grid{grid-template-columns:1fr}.result-card{padding:20px}.actions a{max-width:100%}}article details.evidence{padding-block:1rem}article details summary{cursor:pointer;font-weight:650;line-height:1.5}article details[open] summary{margin-bottom:1rem}article details .trial{margin:1rem 0 0;padding-top:.85rem;border-top:1px solid var(--line,#64748b)}article h2[id]{scroll-margin-top:7rem}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "重试回执先到，实际写入了几次？", "description": "发布请求超时后，重试带来两份成功回执。数据库究竟写入了一次还是两次？VSO 通过四组合成实验和英日双语练习，说明如何核对尝试标识与提交历史。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-18-publication-retry/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/6e837e6cf90c4b36157bc6f63d60d8fc9393d79f/experiments/publication-review/for-review/README.md#retry", "https://github.com/veritaschain/vap-spec/blob/6e837e6cf90c4b36157bc6f63d60d8fc9393d79f/experiments/publication-review/for-review/retry.json", "https://github.com/veritaschain/vap-spec/pull/147", "https://github.com/veritaschain/vap-spec/actions/runs/50098781797", "https://github.com/veritaschain/vap-spec/actions/runs/49918642253", "https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md", "https://github.com/veritaschain/vap-spec/pull/141", "https://github.com/veritaschain/vcp-site/pull/430"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-18-publication-retry/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-18-publication-retry/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-18-publication-retry/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-18">2026-12-18</time></p>
+<h1>重试回执先到，实际写入了几次？</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">发布者想把每周导出次数上限改为五次。请求超时后，发布者重试了一次，随后收到两份成功回执。页面显示“每周五次”。数据库究竟写入了一次还是两次？</p>
+<p><strong>两种情况都有可能。</strong>同一份回执可能送达两次，最先提交的写入也可能最后才收到回执。VSO 发布了<a href="https://github.com/veritaschain/vap-spec/pull/147">四组合成实验</a>，每组都是重试回执先到。</p>
+<h2 id="retry">先读记录，再看解析</h2>
+<p>对同一次编辑，首次尝试和重试各有一个标识。每次尝试最多提交一次。请先核对回执上的标识。如果有完整的修订历史，再核对提交顺序。到最后一次读取时，能确认几次写入？哪次尝试最后提交？请保留最初的判断，另行记录后续修订。</p>
+<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vap-spec/blob/6e837e6cf90c4b36157bc6f63d60d8fc9393d79f/experiments/publication-review/for-review/README.md#retry">打开英日双语练习表</a> <a href="https://github.com/veritaschain/vap-spec/blob/6e837e6cf90c4b36157bc6f63d60d8fc9393d79f/experiments/publication-review/for-review/retry.json">查看原始记录（JSON）</a></p>
+<details class="evidence">
+<summary>对照 VSO 对四组记录的解析</summary>
+<p class="trial"><strong>R1　写入一次。</strong>两份回执都指向重试。完整历史只记录了重试的一次提交。</p>
+<p class="trial"><strong>R2　写入两次，重试最后提交。</strong>首次尝试先提交，但它的回执晚于重试回执送达。</p>
+<p class="trial"><strong>R3　写入两次，首次尝试最后提交。</strong>回执到达顺序与 R2 完全一致。只有修订历史能说明两组的提交顺序正好相反。</p>
+<p class="trial"><strong>R4　可能写入一次，也可能两次。</strong>与 R1 一样，收到的两份回执都指向重试，但缺少历史记录。只能确认重试已提交，无法确定写入总次数和最后一次提交来自哪次尝试。</p>
+</details>
+<h2 id="checks">VSO 验证了什么</h2>
+<p>实验在本地 SQLite 数据库中实际写入数据，模拟了超时、回执送达和历史记录缺失。<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#dec17-update">原有的九个发布决策案例和五次超时实验</a>均保持不变。测试从最初的 18 项增加到 <a href="https://github.com/veritaschain/vap-spec/actions/runs/49918642253">20 项</a>，本次<a href="https://github.com/veritaschain/vap-spec/actions/runs/50098781797">在 VSO 自有 CI 中全部 28 项通过</a>。LTEP-CA01 的 58 项测试单独统计。</p>
+<aside class="status"><strong>如何理解这些结果</strong><p>这些未经签名的合成记录由 VSO 在 AI 辅助下制作。阅读材料、外部人员评审单个案例和第三方自行运行代码是三种不同的活动。技术提案尚未采纳，第三方独立复现尚未得到证实。本实验无法保证生产环境中重试的安全性，也不提供合规认证。</p></aside>
+<h2 id="enquiries">技术咨询累计涉及 1,026 家机构</h2>
+<p>从 12 月 14 日到 <a href="https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md">17 日 13:37（日本时间）</a>，VSO 向 1,026 家机构发出 1,079 封邮件。这一累计数字已包含<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#enquiries-20261217">当天 07:02 统计的 534 家机构和 572 封邮件</a>。29 家机构的工作人员回复了 34 封邮件，143 封自动通知单独统计。没有回复报告已对 VAP 进行技术验证。仅凭发送数量无法确认邮件送达或收件方的认可。</p>
+<h2 id="hosting">如果保存记录的主机遭到入侵</h2>
+<p>谁能使用签名密钥？谁来判定操作人的身份？服务停止期间还能取得记录吗？如何检查从备份恢复的记录？<a href="/vap/hosting-compromise/zh/">托管环境入侵指南</a>梳理了 VAP 草案 -04 中<a href="https://github.com/veritaschain/vap-spec/pull/141">这四个有待研究的问题（G1–G4）</a>。</p>
+<h2 id="incidents">事件库增至 127 条记录</h2>
+<p>12 月 17 日，VSO 在<a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/zh/#incident-update-20261217">此前的 126 条记录</a>基础上<a href="https://github.com/veritaschain/vcp-site/pull/430">新增一条</a>。<a href="/incidents/#V1216RIAG">V1216RIAG（英文）</a>记录了美国四个州起诉 OpenAI 等公司的情况。公开文件可证实起诉这一事实，诉状中的指控尚未得到证实。<a href="/incidents/library/">事件库（英文）</a>列出每个案例涉及的证据问题。</p>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>
