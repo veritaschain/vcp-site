@@ -19,6 +19,8 @@ SITE = 'https://veritaschain.org'
 BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
+ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
+                  '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
               'fff7cd27624bac921c22910944f2218d9a934e94/disclosures/2026-12-14-vap-outreach.md')
 REGIONS = ['asia', 'europe', 'africa', 'north', 'south', 'oceania']
@@ -26,7 +28,9 @@ LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'),
 
 TEXT = {
     'ja': dict(
-        enquiry_update='12月14〜17日の技術照会は534機関。国・地域一覧は従来の地理的な集計範囲を維持しています。',
+        enquiry_update='12月17日7時02分時点で、14日からの技術照会先は534機関でした。',
+        enquiry_followup='12月17日13時37分（日本時間）までに、VSOは1,026機関に再送や追加連絡を含めて計1,079通を送りました。29機関の担当者からの返信34通と自動通知143通は別集計です。VAPの技術検証を報告した返信はありません。地図とCSVのVAP欄は引き続き14・15日分です。',
+        enquiry_source='照会の集計表', followup_label='12月18日の続報',
         enquiry_label='技術照会の続報（12月17日）',
         title='VAP・VCPの提出国・地域一覧 | VSO — VeritasChain',
         heading='提出国・地域一覧', section='標準化', language='言語', skip='一覧へ移動',
@@ -46,7 +50,9 @@ TEXT = {
         privacy='VSOが自らの送信記録を基に作成しました。この一覧には個別の宛先や通信内容を掲載していません。地図は分布の概略です。正確な掲載範囲は一覧とCSVで確認できます。',
         vaplink='12月14日の照会記録', rounds=['第1回・10か国','第2回・8か国','第3回・8か国'], corrections='訂正履歴', top='一覧の先頭へ'),
     'en': dict(
-        enquiry_update='The 14–17 December enquiry series covered 534 institutions. The country list retains its original geographic scope.',
+        enquiry_update='As of 07:02 JST on 17 December, VSO had contacted 534 institutions since 14 December.',
+        enquiry_followup='By 13:37 JST on 17 December, VSO had sent 1,079 emails to 1,026 institutions, including resends and follow-ups. Staff at 29 institutions sent 34 replies. VSO counted 143 automated notices separately. No reply reported technical validation of VAP. The map and CSV still cover only 14–15 December for VAP.',
+        enquiry_source='Enquiry totals', followup_label='18 December update',
         enquiry_label='17 December enquiry update',
         title='VAP and VCP outreach by country and territory | VSO — VeritasChain',
         heading='Countries and territories', section='Standardization', language='Language', skip='Skip to the list',
@@ -66,7 +72,9 @@ TEXT = {
         privacy='VSO compiled this list from its own records. Recipient details and correspondence remain private. The map is an overview. The list and CSV provide the complete set for these dates.',
         vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
     'zh': dict(
-        enquiry_update='12 月 14 日至 17 日的技术咨询涉及 534 家机构。本页国家和地区名单仍沿用原统计范围。',
+        enquiry_update='截至 12 月 17 日 07:02（日本时间），VSO 自 14 日起已向 534 家机构发出技术咨询。',
+        enquiry_followup='截至 12 月 17 日 13:37（日本时间），VSO 已向 1,026 家机构发送共 1,079 封邮件，含重发及后续联络。29 家机构的工作人员回复了 34 封，另有 143 封自动通知。没有回信报告对 VAP 进行了技术验证。地图和 CSV 中的 VAP 数据仍仅涵盖 14 日和 15 日。',
+        enquiry_source='咨询统计表', followup_label='12 月 18 日进展',
         enquiry_label='12 月 17 日技术咨询进展',
         title='VAP 与 VCP 提交所涉国家和地区一览 | VSO — VeritasChain',
         heading='提交所涉国家和地区', section='标准化', language='语言', skip='跳至列表',
@@ -101,7 +109,7 @@ def page(lang, rows, groups):
     schema = json.dumps({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         'name': t['title'], 'description': t['description'], 'url': url,
-        'inLanguage': langtag, 'datePublished': PUBLISHED,
+        'inLanguage': langtag, 'datePublished': PUBLISHED, 'dateModified': '2026-12-18',
         'publisher': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': SITE + '/'},
         'isPartOf': {'@type': 'WebSite', 'url': SITE + '/'},
     }, ensure_ascii=False)
@@ -210,7 +218,8 @@ def page(lang, rows, groups):
     <h2 id="method-title">{t['info']}</h2>
     <p>{t['method']}</p>
     <div class="sources">
-        <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p></div>
+        <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
+        <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p></div>
         <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
     </div>
     <p>{t['rules']}</p><p>{t['privacy']}</p>
