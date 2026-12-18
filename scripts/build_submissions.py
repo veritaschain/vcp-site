@@ -29,9 +29,11 @@ LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'),
 TEXT = {
     'ja': dict(
         enquiry_update='12月17日7時02分時点で、14日からの技術照会先は534機関でした。',
-        enquiry_followup='12月17日13時37分（日本時間）までに、VSOは1,026機関に再送や追加連絡を含めて計1,079通を送りました。29機関の担当者からの返信34通と自動通知143通は別集計です。VAPの技術検証を報告した返信はありません。地図とCSVのVAP欄は引き続き14・15日分です。',
+        enquiry_followup='12月17日13時37分（日本時間）までに、VSOは1,026機関に再送や追加連絡を含めて計1,079通を送りました。29機関の担当者からの返信34通と自動通知が届いた照会143件は別集計です。VAPの技術検証を報告した返信はありません。地図とCSVのVAP欄は引き続き14・15日分です。',
         enquiry_source='照会の集計表', followup_label='12月18日の続報',
         enquiry_label='技術照会の続報（12月17日）',
+        enquiry_latest='12月18日8時50分（日本時間）までに同じ1,026機関へ計1,104通を送り、56機関の担当者から63通の返信がありました。自動通知や定型の事務連絡が届いた照会は別集計で148件です。VAPの技術検証を報告した機関はありません。',
+        latest_label='12月18日の集計と数え方',
         title='VAP・VCPの提出国・地域一覧 | VSO — VeritasChain',
         heading='提出国・地域一覧', section='標準化', language='言語', skip='一覧へ移動',
         description='VeritasChain Standards Organization（VSO）がVAPの技術提案やVCPの技術資料を送付した国・地域を、規格別・地域別に確認できます。対象は2026年10月26日と12月14日・15日の送付記録です。',
@@ -54,6 +56,8 @@ TEXT = {
         enquiry_followup='By 13:37 JST on 17 December, VSO had sent 1,079 emails to 1,026 institutions, including resends and follow-ups. Staff at 29 institutions sent 34 replies. VSO counted 143 automated notices separately. No reply reported technical validation of VAP. The map and CSV still cover only 14–15 December for VAP.',
         enquiry_source='Enquiry totals', followup_label='18 December update',
         enquiry_label='17 December enquiry update',
+        enquiry_latest='By 08:50 JST on 18 December, VSO had sent 1,104 emails to the same 1,026 institutions. Staff at 56 institutions sent 63 replies. Automated or routine notices covered 148 enquiries, counted separately. No institution reported validating VAP.',
+        latest_label='18 December totals and counting method',
         title='VAP and VCP outreach by country and territory | VSO — VeritasChain',
         heading='Countries and territories', section='Standardization', language='Language', skip='Skip to the list',
         description='Explore where VeritasChain Standards Organization (VSO) sent VAP technical enquiries and VCP materials on 26 October and 14–15 December 2026. Search by country, territory, region or specification.',
@@ -73,9 +77,11 @@ TEXT = {
         vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
     'zh': dict(
         enquiry_update='截至 12 月 17 日 07:02（日本时间），VSO 自 14 日起已向 534 家机构发出技术咨询。',
-        enquiry_followup='截至 12 月 17 日 13:37（日本时间），VSO 已向 1,026 家机构发送共 1,079 封邮件，含重发及后续联络。29 家机构的工作人员回复了 34 封，另有 143 封自动通知。没有回信报告对 VAP 进行了技术验证。地图和 CSV 中的 VAP 数据仍仅涵盖 14 日和 15 日。',
+        enquiry_followup='截至 12 月 17 日 13:37（日本时间），VSO 已向 1,026 家机构发送共 1,079 封邮件，含重发及后续联络。29 家机构的工作人员回复了 34 封，另有 143 项咨询的自动通知。没有回信报告对 VAP 进行了技术验证。地图和 CSV 中的 VAP 数据仍仅涵盖 14 日和 15 日。',
         enquiry_source='咨询统计表', followup_label='12 月 18 日进展',
         enquiry_label='12 月 17 日技术咨询进展',
+        enquiry_latest='截至 12 月 18 日 08:50（日本时间），VSO 向同一批 1,026 家机构共发送 1,104 封邮件，收到 56 家机构工作人员的 63 封回复。另有 148 项咨询收到自动通知或例行行政通知，单独统计。没有机构报告已对 VAP 进行技术验证。',
+        latest_label='12 月 18 日的统计结果与口径',
         title='VAP 与 VCP 提交所涉国家和地区一览 | VSO — VeritasChain',
         heading='提交所涉国家和地区', section='标准化', language='语言', skip='跳至列表',
         description='按国家、地区和规范查询 VeritasChain Standards Organization（VSO）于 2026 年 10 月 26 日及 12 月 14 日至 15 日发送 VAP 技术提案和 VCP 技术资料的记录。',
@@ -219,7 +225,8 @@ def page(lang, rows, groups):
     <p>{t['method']}</p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
-        <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p></div>
+        <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>
+        <p id="enquiry-count-20261218">{t['enquiry_latest']} <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}#enquiries">{t['latest_label']} →</a></p></div>
         <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
     </div>
     <p>{t['rules']}</p><p>{t['privacy']}</p>
