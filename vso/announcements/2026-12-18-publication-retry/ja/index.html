@@ -51,11 +51,20 @@
 <h2 id="checks">VSOが試験で確認した範囲</h2>
 <p>ローカルのSQLiteに実際に書き込み、タイムアウト、受領証の配信、履歴の欠落を模擬しました。<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/ja/#dec17-update">従来の公開判断9事例とタイムアウト5試行</a>は変更していません。試験数は当初の18件から<a href="https://github.com/veritaschain/vap-spec/actions/runs/49918642253">20件</a>に増え、今回は<a href="https://github.com/veritaschain/vap-spec/actions/runs/50098781797">VSOの自社CIで全28件が成功</a>しました。LTEP-CA01の58件は別の試験です。</p>
 <aside class="status"><strong>結果の読み方</strong><p>VSOがAIの補助を受けて作成した署名のない合成記録です。資料の閲覧、個別事例の外部レビュー、第三者自身によるコードの再実行は区別しています。技術提案は未採択で、第三者による独立再現は未成立です。この実験では、本番環境での再試行の安全性や仕様適合性を保証できません。</p></aside>
+<h2 id="payment-response">決済の応答が届かないとき、送金は済んでいるか</h2>
+<p>決済事業者が残高を変更した後、アプリに応答が届きませんでした。送金指示は承認済み（<code>AUTHORIZED</code>）ですが、アプリから見た結果は不明（<code>UNKNOWN</code>）です。タイムアウトだけでは失敗と断定できず、再送してよいかも判断できません。</p>
+<p>その後、同じ指示に承認の取消記録が添えられて届きました。アプリは初回の承認記録を保ち、再承認も再送もせずに事業者へ照会しました。同じ指示に対応する署名付き受領証を検証して初めて、結果を決済済み（<code>SETTLED</code>）に更新しました。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-18-vap-review-questions.md#日本語">VSOのローカル環境での模擬決済</a>で、決済要求の送信、受領証の照会、残高変更は各1回でした。実際の資金移動はありません。上記の自社CIの28件とは別の実験で、第三者による独立再現は未成立です。</p>
 <h2 id="enquiries">技術照会先は累計1,026機関に</h2>
-<p>12月14日から<a href="https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md">17日13時37分（日本時間）</a>までに、VSOは1,026機関に計1,079通を送信しました。<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/ja/#enquiries-20261217">同日7時02分時点の534機関・572通</a>を含む累計です。29機関の担当者から34通の返信があり、自動通知143通は別に集計しました。VAPを技術的に検証したとの報告はありません。送信数だけでは、相手への到達や賛同は確認できません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-16-vap-enquiries.md#日本語">12月18日8時50分（日本時間）時点</a>で、VSOが同じ1,026機関に送ったメールは計1,104通です。内訳は初回1,026通、再送・宛先変更27通、追加連絡51通です。56機関の担当者から63通の返信がありました。自動通知や定型の事務連絡は、届いた照会の数で別に集計し、148件でした。</p>
+<p>回答待ちの972件のうち、954件は初回の返信待ち、18件は続報待ちです。VAPを技術的に検証したと報告した機関はありません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-18-vap-follow-ups.md#日本語">照会後のやり取り</a>では、同じバージョン番号を持つ2つのモデルファイルをどう区別するかも取り上げました。VSOは、証券会社が注文に実際に使ったファイルのハッシュ値と承認IDを一緒に記録する案を示しました。</p>
+<h3>12月17日時点の記録</h3>
+<p>12月14日から<a href="https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md">17日13時37分（日本時間）</a>までに、VSOは1,026機関に計1,079通を送信しました。<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/ja/#enquiries-20261217">同日7時02分時点の534機関・572通</a>を含む累計です。29機関の担当者から34通の返信があり、自動通知は照会ごとに1件として143件を別に集計しました。VAPを技術的に検証したとの報告はありません。送信数だけでは、相手への到達や賛同は確認できません。</p>
 <h2 id="hosting">記録を保管するホストが侵害されたら</h2>
 <p>署名鍵を使えたのは誰か。操作の主体を誰が判断したか。サービス停止中も記録を取り出せるか。バックアップから復元した記録をどう確かめるか。<a href="/vap/hosting-compromise/ja/">ホスティング環境の侵害に関するガイド</a>では、VAPドラフト-04に残る<a href="https://github.com/veritaschain/vap-spec/pull/141">4つの検討課題（G1〜G4）</a>を整理しました。</p>
-<h2 id="incidents">事件ライブラリは127事例に</h2>
+<h2 id="incidents">事件ライブラリは128事例に</h2>
+<p>12月18日、前日の127件に<a href="/incidents/ja/#V1202PRINCIPAL">Principal Financial Groupの事例</a>を加えました。AIの関与は未確認です。<a href="https://github.com/veritaschain/vcp-site/pull/435">今回の更新</a>のうち、<a href="/incidents/ja/#V1216RIAG">米国4州の訴訟</a>と<a href="/incidents/ja/#V1209NEMESIIS">V1209NEMESIIS</a>は既存事例への続報で、件数には加えていません。</p>
 <p>12月17日、<a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/ja/#incident-update-20261217">前回の126事例</a>に<a href="https://github.com/veritaschain/vcp-site/pull/430">1件を追加</a>しました。<a href="/incidents/ja/#V1216RIAG">V1216RIAG</a>は、米国の4州がOpenAIなどを提訴した記録です。提訴の事実は公開資料で確認できますが、訴状の主張は未立証です。<a href="/incidents/library/ja/">事件ライブラリ</a>では、各事例で何を証拠から確かめられるかを整理しています。</p>
 </article></main>
 <footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>

@@ -51,11 +51,20 @@
 <h2 id="checks">VSO 验证了什么</h2>
 <p>实验在本地 SQLite 数据库中实际写入数据，模拟了超时、回执送达和历史记录缺失。<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#dec17-update">原有的九个发布决策案例和五次超时实验</a>均保持不变。测试从最初的 18 项增加到 <a href="https://github.com/veritaschain/vap-spec/actions/runs/49918642253">20 项</a>，本次<a href="https://github.com/veritaschain/vap-spec/actions/runs/50098781797">在 VSO 自有 CI 中全部 28 项通过</a>。LTEP-CA01 的 58 项测试单独统计。</p>
 <aside class="status"><strong>如何理解这些结果</strong><p>这些未经签名的合成记录由 VSO 在 AI 辅助下制作。阅读材料、外部人员评审单个案例和第三方自行运行代码是三种不同的活动。技术提案尚未采纳，第三方独立复现尚未得到证实。本实验无法保证生产环境中重试的安全性，也不提供合规认证。</p></aside>
+<h2 id="payment-response">支付响应丢失，转账完成了吗？</h2>
+<p>支付服务商已更改余额，但应用没有收到响应。转账指令已经获得授权（<code>AUTHORIZED</code>），应用看到的结果仍然未知（<code>UNKNOWN</code>）。仅凭超时无法断定支付失败，也无法判断是否可以安全重发。</p>
+<p>同一指令随后附带了一条事后撤销授权的记录。应用保留了最初的授权决定，没有重新授权或再次提交支付。应用向服务商查询了一次，验证与该指令对应的签名回执后，才将结果更新为已结算（<code>SETTLED</code>）。</p>
+<p>在 <a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-18-vap-review-questions.md">VSO 的本地模拟支付</a>中，提交支付请求、查询回执和更改余额各发生一次。没有真实资金转移。该实验与上述 28 项内部 CI 测试分开记录，独立第三方复现尚未得到确认。</p>
 <h2 id="enquiries">技术咨询累计涉及 1,026 家机构</h2>
-<p>从 12 月 14 日到 <a href="https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md">17 日 13:37（日本时间）</a>，VSO 向 1,026 家机构发出 1,079 封邮件。这一累计数字已包含<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#enquiries-20261217">当天 07:02 统计的 534 家机构和 572 封邮件</a>。29 家机构的工作人员回复了 34 封邮件，143 封自动通知单独统计。没有回复报告已对 VAP 进行技术验证。仅凭发送数量无法确认邮件送达或收件方的认可。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-16-vap-enquiries.md">截至 12 月 18 日 08:50（日本时间）</a>，VSO 向同一批 1,026 家机构共发送 1,104 封邮件，包括首次联系 1,026 封、重发或更换收件地址 27 封、后续联系 51 封。56 家机构的工作人员回复了 63 封邮件。另有 148 项咨询收到自动通知或例行行政通知，按咨询事项单独统计。</p>
+<p>仍在等待回复的 972 项咨询中，954 项在等首次回复，18 项在等进一步答复。没有机构报告已对 VAP 进行技术验证。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/707902f69edaf27cd597c53a396696e77ce02ed9/disclosures/2026-12-18-vap-follow-ups.md">后续交流</a>也涉及如何区分版本号相同的两个模型文件。VSO 建议将批准记录的 ID 与券商处理订单时实际使用的模型文件的哈希值一同记录。</p>
+<h3>12 月 17 日的记录</h3>
+<p>从 12 月 14 日到 <a href="https://github.com/veritaschain/vap-spec/blob/95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md">17 日 13:37（日本时间）</a>，VSO 向 1,026 家机构发出 1,079 封邮件。这一累计数字已包含<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#enquiries-20261217">当天 07:02 统计的 534 家机构和 572 封邮件</a>。29 家机构的工作人员回复了 34 封邮件，自动通知按咨询事项单独统计，共 143 项。没有回复报告已对 VAP 进行技术验证。仅凭发送数量无法确认邮件送达或收件方的认可。</p>
 <h2 id="hosting">如果保存记录的主机遭到入侵</h2>
 <p>谁能使用签名密钥？谁来判定操作人的身份？服务停止期间还能取得记录吗？如何检查从备份恢复的记录？<a href="/vap/hosting-compromise/zh/">托管环境入侵指南</a>梳理了 VAP 草案 -04 中<a href="https://github.com/veritaschain/vap-spec/pull/141">这四个有待研究的问题（G1–G4）</a>。</p>
-<h2 id="incidents">事件库增至 127 条记录</h2>
+<h2 id="incidents">事件库增至 128 条记录</h2>
+<p>12 月 18 日，VSO 在前一天的 127 条记录中新增了 <a href="/incidents/#V1202PRINCIPAL">Principal Financial Group 事件</a>。AI 是否参与仍未得到确认。<a href="https://github.com/veritaschain/vcp-site/pull/435">此次更新</a>还补充了<a href="/incidents/#V1216RIAG">美国四州诉讼</a>和 <a href="/incidents/#V1209NEMESIIS">V1209NEMESIIS</a> 的后续信息，两者均未重复计数。</p>
 <p>12 月 17 日，VSO 在<a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/zh/#incident-update-20261217">此前的 126 条记录</a>基础上<a href="https://github.com/veritaschain/vcp-site/pull/430">新增一条</a>。<a href="/incidents/#V1216RIAG">V1216RIAG（英文）</a>记录了美国四个州起诉 OpenAI 等公司的情况。公开文件可证实起诉这一事实，诉状中的指控尚未得到证实。<a href="/incidents/library/">事件库（英文）</a>列出每个案例涉及的证据问题。</p>
 </article></main>
 <footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
