@@ -82,7 +82,39 @@
   }
   .journal-table-wrap:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
   .journal-table-wrap > table { margin-block: 0; }
+  /* Leave enough room for a phrase per cell, including at enlarged text sizes. */
+  .journal-table-wrap :is(th, td) { min-width: 9em; }
   @media (max-width: 600px) {
-    body .impact-stats { grid-template-columns: minmax(0, 1fr) !important; }
+    body :is(.impact-stats, .key-stat-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+    body :is(article, .prose) :is(.toc, .key-stat, .key-point, .warning-box, .highlight-box, .cta-box, .incident-card) {
+      padding-inline: min(1.25rem, 5vw);
+    }
+    body .toc > :is(ol, ul):not([style]) { padding-inline-start: min(1.5rem, 8vw); }
+    body .cta-buttons { flex-wrap: wrap; }
+  }
+
+  /* Some early articles specify fixed minimum tracks and an offset prose column. */
+  main > article.prose { margin-inline: auto; }
+  body .lang-switcher,
+  body section [style*="display: flex"]:has(> a[href*="/blog/posts/"] + a[href*="/blog/posts/"]) {
+    flex-wrap: wrap;
+  }
+  body .stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  @media (max-width: 600px) {
+    body [style*="repeat(auto-fit, minmax(200px,"],
+    body [style*="repeat(3, 1fr)"] {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    body main [style*="min-width: 250px"] {
+      min-width: min(100%, 250px) !important;
+      overflow-wrap: anywhere;
+    }
+    body main [style*="min-width: 250px"] > div { flex-wrap: wrap; }
+    body > article.article-content,
+    body main.main-content,
+    body main[style*="padding:"],
+    body main :is(div, section)[style*="padding: 2rem"] {
+      padding-inline: min(1.5rem, 6vw) !important;
+    }
   }
 }

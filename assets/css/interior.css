@@ -71,6 +71,15 @@
 @media screen and (max-width: 640px) {
   body:has(.hero-v11) section p { overflow-wrap: anywhere; }
   .layer-diagram .layer-box > .flex { flex-wrap: wrap; }
+  .layer-diagram .layer-box .flex > span { max-width: 100%; }
+  body .architecture-diagram .flex:has(> .w-32 + .flex-1),
+  body .flex:has(> .w-24 + .card-pap) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .5rem;
+  }
+  body .architecture-diagram .flex > .w-32:has(+ .flex-1),
+  body .flex > .w-24:has(+ .card-pap) { width: auto; text-align: start; }
   body:has(.hero-v11) .code-block:has(pre.inline-block) {
     max-width: 100%;
     text-align: start;
@@ -120,4 +129,101 @@
     overflow-wrap: anywhere;
   }
   .media-source-note { flex-wrap: wrap; }
+}
+
+@media screen {
+  /* Long identifiers, URLs and translated labels must fit inside their own card. */
+  body :where(header, main, article, section, aside, footer, .container, .grid, .flex, .btn, .info-box, .prose) {
+    overflow-wrap: anywhere;
+  }
+  body :is(.grid, .flex) > :where(div, p, span, li, a):not([class*="min-w-"]) { min-width: 0; }
+  body :is(.flex, .inline-flex) > :is(i, .fas, .fab, .far, .w-8.h-8, .w-12.h-12),
+  body .flex > span.w-4,
+  body .flex > :is(div, span):is(.text-2xl, .text-3xl, .text-4xl):not(:has(> :not(i))),
+  body .flex > :is(.inline-block, .p-3, .p-4, .hidden):has(> i:only-child),
+  body .flex > .flex-col:has(> .w-10.h-10 + .flex-1),
+  body .flex > span:is(.mt-1, .mt-0\.5):first-child { flex-shrink: 0; }
+  body :is(a, button).inline-flex,
+  body :is(a, span, button).whitespace-nowrap:not(.overflow-x-auto *) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body :where(.code-block, .json-block, .json-highlight) pre { max-width: 100%; overflow-x: auto; }
+
+  /* Some legacy templates also reserved the fixed header's 70px below it. */
+  body > vcp-header:has(.main-nav) + [style*="padding-top: 70px"] { padding-top: 0 !important; }
+
+  /* Keep the full width of horizontal diagrams inside their own scroll area. */
+  body .overflow-x-auto > .min-w-max { min-width: max-content; }
+  body .overflow-x-auto > .min-w-\[800px\] { min-width: 800px; }
+  body .overflow-x-auto > .min-w-max > * { flex-shrink: 0; }
+
+  /* Long incident links wrap independently, including in the corrections log. */
+  body .entry p.records { display: flex; flex-wrap: wrap; gap: .25rem .875rem; }
+  body .entry p.records > a { min-width: 0; margin-right: 0; }
+
+  /* The old fixed height cut off long translated answers on narrow screens. */
+  body .faq-answer.active { max-height: none; }
+  body h2.flex:has(> .category-badge) { flex-wrap: wrap; }
+  body h2.flex > .category-badge { max-width: 100%; }
+  body > .vso-status-note {
+    box-sizing: border-box;
+    width: min(64rem, 100% - min(2rem, 10vw));
+  }
+  body .flex.sm\:flex-row:has(> a.inline-block.px-8) { flex-wrap: wrap; }
+  .veracheck-action { width: min(100%, 22rem); }
+  body nav.flex.gap-2 { flex-wrap: wrap; }
+  .cab-registration { flex-wrap: wrap; gap: .75rem; }
+  .cab-registration > div { max-width: 100%; }
+
+  @media (max-width: 1023px) {
+    .map-scenario { flex-direction: column; text-align: center; }
+    .map-scenario .fa-arrow-right { transform: rotate(90deg); }
+    body :is(.cab-flow, .broker-flow) { flex-direction: column; }
+    .cab-flow > .text-center, .broker-flow > .flex-1 { width: min(100%, 24rem); }
+    .cab-flow > div > .fa-arrow-right, .broker-flow > .hidden { display: none; }
+    .cab-flow > div > .fa-arrow-down { display: block; }
+  }
+
+  @media (max-width: 600px) {
+    /* Preserve reading space on pages with several nested padded panels. */
+    body :is(main, section, article, aside, div):is(.p-6, .px-6, .p-8, .px-8) {
+      padding-inline: min(1.5rem, 6vw);
+    }
+    body .flex > .truncate:not(.sr-only) { white-space: normal; overflow-wrap: anywhere; }
+    body :is(button, a):is(.px-6, .px-8) { padding-inline: min(1.5rem, 6vw); }
+    body .media-logo-card { padding-inline: min(1rem, 4vw); }
+    body .change-card > .flex,
+    body .change-card .flex:has(> h3 + span),
+    body .flex:has(> .status-badge + span),
+    body .flex.justify-center.gap-6 { flex-wrap: wrap; }
+    body .btn { max-width: 100%; white-space: normal; }
+    body .change-card > .flex > div:not(.flex-shrink-0) { flex: 1 1 10rem; }
+  }
+}
+@media screen and (max-width: 767px) {
+  .eip-timeline > .absolute { left: .5rem; }
+  .eip-timeline .space-y-12 > .flex { gap: .75rem; }
+  .eip-timeline .w-4 { order: -1; flex: none; }
+  .eip-timeline .w-1\/2 { width: auto; flex: 1; text-align: start; padding-inline: 0; }
+  .eip-timeline .w-1\/2:empty { display: none; }
+  .eip-timeline .inline-block { display: block; }
+
+  .benchmark-score { flex-wrap: wrap; justify-content: space-between; }
+  .benchmark-score > .flex-1 { order: 1; flex-basis: 100%; }
+  .benchmark-score > .w-20 { width: auto; }
+  .tier-card.scale-105 { transform: none; }
+  body .flex:has(> .fa-plus + div + .fa-equals) { flex-direction: column; }
+}
+
+@media screen and (min-width: 768px) {
+  /* Allow fewer columns when the user's text size increases. */
+  body .grid.md\:grid-cols-3:has(> .p-8, > .p-6):not(:has(> [class*="col-span-"])) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(26%, 13rem)), 1fr));
+  }
+}
+@media screen and (min-width: 1024px) {
+  .broker-flow > .flex-1 > .p-6 { padding-inline: min(1.5rem, 2vw); }
+  body .flex > .lg\:max-w-sm.flex-shrink-0 { max-width: min(24rem, 40vw); }
 }
