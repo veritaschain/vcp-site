@@ -168,6 +168,32 @@ async function checkNavigation(page, language, viewport, name) {
   await search.fill('');
   assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname)), originalOrder,
     'Clearing a VCP search restores the whole directory in its original order');
+  const vap = routeFor('/vap/', language);
+  const question = {en: 'What is VAP?', ja: 'VAPとは？', zh: '什么是VAP？'}[language];
+  for (const query of ['VAP', '　ｖＡｐ　', question, 'Verifiable AI Provenance', 'VerifiableAIProvenanceFramework', 'Verifiable AI Provenance Framework']) {
+    await search.fill(query);
+    assert.equal(await firstMatch.getAttribute('href'), vap, query);
+    assert.match(await firstMatch.innerText(), /Verifiable AI Provenance Framework/);
+  }
+  await search.fill('vap');
+  await dialog.locator('select.language').selectOption(alternate);
+  assert.equal(await firstMatch.getAttribute('href'), routeFor('/vap/', alternate));
+  await dialog.locator('select.language').selectOption('');
+  const selectTopic = async index => {
+    const select = dialog.locator('select.topic');
+    if (await select.isVisible()) await select.selectOption(String(index));
+    else await dialog.locator('.topics button').nth(index).click();
+  };
+  await selectTopic(11); // Blog
+  assert.equal(await dialog.locator('a[href="' + vap + '"]').isVisible(), false);
+  await selectTopic(2); // VAP and profiles
+  assert.equal(await firstMatch.getAttribute('href'), vap);
+  await selectTopic(0);
+  await search.fill('VAP LTEP');
+  assert.equal(await dialog.locator('a[href="' + vap + '"]').isVisible(), false);
+  await search.fill('');
+  assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.pathname)), originalOrder,
+    'Clearing a VAP search restores the whole directory in its original order');
   await dialog.locator('input').fill('LTEP');
   await dialog.locator('select.language').selectOption(language);
   await dialog.locator('a[href="' + ltep + '"]').waitFor({state: 'visible'});
@@ -200,6 +226,9 @@ async function checkPage(browser, language, viewport) {
     const protocol = page.locator('.home-intro a[href="' + routeFor('/what-is-vcp/', language) + '"]');
     assert.equal(await protocol.isVisible(), true, 'The introduction links to the local VCP explanation');
     assert.match(await protocol.innerText(), /VeritasChain Protocol\s*[(（]VCP[)）]/, 'The link names the protocol and its abbreviation');
+    const framework = page.locator('.home-intro a[href="' + routeFor('/vap/', language) + '"]');
+    assert.equal(await framework.isVisible(), true, 'The introduction links to the local VAP explanation');
+    assert.match(await framework.innerText(), /VAP/);
     const heroLinks = await page.locator('.home-actions a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(heroLinks, ['/explorer/app/', routeFor('/vcp/developers/', language)], 'Primary actions are demo and localized implementation resources');
     assert.equal(await page.locator('main > .home-hero + .section-news').count(), 1, 'Announcements immediately follow the hero');
