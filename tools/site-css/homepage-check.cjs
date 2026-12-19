@@ -427,6 +427,55 @@ async function checkNarrowText(browser, file, selector, expectedEmail) {
   } finally { await context.close(); }
 }
 
+// A full-width summary can be far outside its column without causing page overflow.
+async function checkVapReferences(browser, language) {
+  const file = routeFor('vap/', language) + 'index.html';
+  const { context, page, errors } = await openPage(browser, file, 'default', false, widths[0], '');
+  const measurements = [];
+  try {
+    const summary = page.locator('.vap-references summary');
+    const history = page.locator('.vap-references details .note');
+    for (const width of [320, 390, 768, 1056, 1440, 2208]) {
+      const label = file + ' at ' + width + 'px';
+      await page.setViewportSize({ width, height: 844 });
+      await settle(page);
+      await summary.focus();
+      for (const open of [false, true]) {
+        if (open) await page.keyboard.press('Enter');
+        assert.equal(await history.isVisible(), open, label + ': disclosure state');
+        const result = await page.evaluate(() => {
+          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const card = box('.submission-index-link a');
+          const title = box('.vap-references > .note h2');
+          const toggle = box('.vap-references summary');
+          const cards = document.querySelectorAll('.vap-references > .note, .vap-references details, .seo-resources, .vap-research-update, .vap-research-resources');
+          const text = document.querySelectorAll('.vap-references h2, .vap-references p, .vap-contacts p');
+          return {
+            edgeError: Math.max(...[...cards].map(e => {
+              const r = e.getBoundingClientRect();
+              return Math.max(Math.abs(card.left - r.left), Math.abs(card.right - r.right));
+            })),
+            insetError: Math.abs(title.left - box('.vap-references summary h2').left),
+            historyError: document.querySelector('.vap-references details').open
+              ? Math.abs(title.left - box('.vap-references details p').left) : null,
+            height: toggle.height,
+            textFits: [...text].every(e => e.scrollWidth <= e.clientWidth + 1)
+          };
+        });
+        assert.ok(result.edgeError <= 1 && result.insetError <= 1, label + ': align card edges and summary text');
+        if (open) assert.ok(result.historyError <= 1, label + ': align expanded history text');
+        assert.ok(result.height >= 44 && result.textFits, label + ': readable disclosure and wrapped text');
+        await assertNoHorizontalOverflow(page, label);
+        measurements.push({ width, open, ...result });
+      }
+      await page.keyboard.press('Space');
+      assert.equal(await history.isVisible(), false, label + ': Space closes history');
+    }
+    assert.deepEqual(errors, [], file + ': unexpected browser errors');
+    return { file, measurements, failures: [] };
+  } finally { await context.close(); }
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -437,7 +486,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, and seven contact/media pages at 320 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, seven contact/media pages at 320 pixels and the VAP disclosures at six widths from 320 to 2208 pixels; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -448,6 +497,10 @@ async function main() {
         console.log((result.failures.length ? 'FAIL' : 'PASS') + ' homepage ' + language + ' ' + viewport.width + 'px' + (result.failures.length ? ': ' + result.failures.join('; ') : ''));
         fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
       }
+    }
+    for (const language of ['en', 'ja', 'zh']) {
+      report.cases.push(await checkVapReferences(browser, language));
+      console.log('PASS VAP reference layout and keyboard disclosure ' + language);
     }
     for (const viewport of widths.slice(0, 2)) {
       report.cases.push(await checkEditorialHeader(browser, viewport));
