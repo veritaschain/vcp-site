@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 模型部署前，审批已经完成了吗？ | VSO</title>
+<meta name="description" content="结合 VSO 的公开讨论和合成记录，比较审批时间、重试次数和确认截止时间。读者可以自行核对 LTEP-CA01 的五组时钟记录。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AI 模型部署前，审批已经完成了吗？ | VSO">
+<meta property="og:description" content="结合 VSO 的公开讨论和合成记录，比较审批时间、重试次数和确认截止时间。读者可以自行核对 LTEP-CA01 的五组时钟记录。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 模型部署前，审批已经完成了吗？ | VSO">
+<meta name="twitter:description" content="结合 VSO 的公开讨论和合成记录，比较审批时间、重试次数和确认截止时间。读者可以自行核对 LTEP-CA01 的五组时钟记录。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 模型部署前，审批已经完成了吗？", "description": "结合 VSO 的公开讨论和合成记录，比较审批时间、重试次数和确认截止时间。读者可以自行核对 LTEP-CA01 的五组时钟记录。", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-19-approval-and-execution/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/observation-order.md", "https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/LTEP-CA01-inputs.txt", "https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/first-party-results.md#observation-order", "https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/first-party-results.md#deployment-controls", "https://github.com/veritaschain/vap-spec/pull/158", "https://github.com/veritaschain/vap-spec/pull/151", "https://github.com/veritaschain/vap-spec/pull/155", "https://github.com/veritaschain/vap-spec/blob/cd455affb2cc99c6ba64e21227c201357aeaedf0/experiments/publication-review/for-review/README.md", "https://github.com/veritaschain/vap-spec/blob/cd455affb2cc99c6ba64e21227c201357aeaedf0/experiments/publication-review/README.md", "https://github.com/veritaschain/vap-spec/actions/runs/50448097301"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-19-approval-and-execution/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-19-approval-and-execution/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-19-approval-and-execution/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-19">2026-12-19</time></p>
+<h1>AI 模型部署前，审批已经完成了吗？</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">AI 模型上线后，审计人员收到一份已签名的审批文件。上面的时间比部署记录早两分钟。第三方如何判断签过名的文件在模型上线前是否已经存在？</p>
+<figure>
+<figcaption>合成案例 LTEP-CA01 · 2030 年 4 月 15 日 · UTC</figcaption>
+<dl class="timing">
+<div><dt>审批文件标注的时间</dt><dd>09:58:00</dd></div>
+<div><dt>观察到部署的时间</dt><dd>10:00:00</dd></div>
+<div><dt>归档方看到审批文件的时间</dt><dd>10:03:00</dd></div>
+</dl>
+</figure>
+<p>这是 VSO 在 <a href="/vap/zh/">VAP 框架</a>下开展<a href="/vap/ltep/zh/">长期证据保全（LTEP）</a>研究时编写的合成案例。下文回顾了 <a href="#discussion">LinkedIn 上的公开讨论</a>，探讨如何根据记录判断 AI 智能体是否暂停了发布、重试了几次，以及是否在期限内完成操作。</p>
+<p>如需自行复核，请先记下初步判断、依据的字段和仍不确定的事项，再阅读下文。练习提供英文和日文版本。</p>
+<p class="actions"><a class="button button-primary" href="https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/observation-order.md">比较五组时间记录</a><a href="https://github.com/veritaschain/vap-spec/blob/cd455affb2cc99c6ba64e21227c201357aeaedf0/experiments/publication-review/for-review/README.md">查看发布练习记录表</a></p>
+<h2 id="approval">签名能说明什么时间信息？</h2>
+<p>在<a href="https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/LTEP-CA01-inputs.txt">12 月 6 日版原始案例</a>中，VSO 用测试公钥验证了 8 个签名，并核对了 9 个哈希引用，均与对应字节相符。归档方在 10:03 看到已签名的审批文件。时钟误差最多为正负 1 秒，因此文件<strong>最迟在 10:03:01 已经存在</strong>。无论签名发生在 09:59 还是 10:01，都符合归档记录。</p>
+<p>假设另一名可信的观察者也看到了完全相同的已签名审批文件。如果读数比部署观察记录早两秒，能确定顺序吗？</p>
+<details id="clock-results">
+<summary>比较五组结果</summary>
+<p>两个时钟各自最多有正负 1 秒的误差。观察到部署的最早可能时间是 09:59:59。</p>
+<ul>
+<li><strong>只有原始记录。</strong>文件存在时间的上限为 10:03:01，先后顺序仍不确定。</li>
+<li><strong>09:59:57 看到审批文件。</strong>文件最迟在 09:59:58 已经存在，早于观察到部署的时间。</li>
+<li><strong>09:59:58 看到审批文件。</strong>两次观察可能都发生在 09:59:59。</li>
+<li><strong>09:59:59 看到审批文件。</strong>两个时间区间重叠。</li>
+<li><strong>09:59:57 看到签名的发布清单。</strong>这是另一个对象，无法缩小审批文件的时间范围。</li>
+</ul>
+<p>所有新增观察都是假设。签名发生的准确时刻，以及从实际部署到观察到部署之间的延迟，仍然未知。</p>
+</details>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/pull/158">PR #158</a> · <a href="https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/first-party-results.md#observation-order">VSO 的结果和复核方法</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/50448097301">自动测试记录</a></p>
+<h2 id="control">审批结果是否决定了部署能否执行？</h2>
+<p>有审批文件时，强制执行审批的系统和只记录决定的系统都能启动同一个工作负载。在 <a href="https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/first-party-results.md#deployment-controls">VSO 的模拟测试</a>中，移除审批文件后，两条路径都记录了拒绝。只有第一条路径阻止了启动。CA01 的原始记录没有显示部署程序对这次发布实际使用了哪个决定。</p>
+<h2 id="discussion">公开讨论中的四个问题</h2>
+<h3>发布系统记录了暂停，读者为什么仍能看到新内容？</h3>
+<p>假设某个套餐要把每周导出上限从 3 次改为 5 次。暂停回执描述了一次操作，页面快照显示了读者在某一时刻看到的内容。要判断哪个操作导致了变化，还需要能将这次操作与显示版本关联起来的修改历史。</p>
+<p class="references"><a href="https://www.linkedin.com/feed/update/urn:li:share:7539079503516512256/">VSO 的帖子</a> · <a href="https://github.com/veritaschain/vap-spec/pull/129">PR #129</a> · <a href="https://github.com/veritaschain/vap-spec/pull/134">空白记录表（#134）</a></p>
+<h3>超时后重试，到底写入了几次？</h3>
+<p>五组试验最后保存的文字都是“每周 5 次”。在 T2 和 T3 中，首次写入分别在超时前后提交，但可供复核的快照完全相同。另一次重试试验中，同一笔写入的回执送达了两次。要确定次数，需要将每次尝试的标识与目标系统的提交历史逐一核对。</p>
+<p class="references"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539079996997382144/">上村十胜的帖子</a> · <a href="https://github.com/veritaschain/vap-spec/pull/130">PR #130</a> · <a href="https://github.com/veritaschain/vap-spec/pull/147">PR #147</a> · <a href="/vso/announcements/2026-12-18-publication-retry/zh/">四个重试案例</a></p>
+<h3>确认迟到，写入也迟了吗？</h3>
+<p>上村十胜在 <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7532588702733283328/?dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287532590986057768960%2Curn%3Ali%3AugcPost%3A7532588702733283328%29&amp;dashReplyUrn=urn%3Ali%3Afsd_comment%3A%287539841745312968704%2Curn%3Ali%3AugcPost%3A7532588702733283328%29">LinkedIn 的公开回复</a>中比较了两份在模拟时刻 52 到达的确认。规则要求在时刻 50 之前提交。目标系统记录的提交时刻分别是 48（W1）和 51（W2）。<strong>只有 W2 的写入超时。</strong></p>
+<p>后续七个案例增加了两个期限。确认必须在 52 之前到达，下游处理必须在 53 之前完成。S1、S2 和 S3 都在 48 提交并在 52 收到确认。S1 在 49 完成下游处理，符合期限。S2 在 53 完成，已经超时。S3 缺少完成记录，无法判断。重试的完成记录也不能说明首次尝试何时完成。</p>
+<p class="references"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539736197263265793/">两次写入的比较</a> · <a href="https://www.linkedin.com/feed/update/urn:li:share:7539736488293580800/">VSO 的查询方法</a> · <a href="https://github.com/veritaschain/vap-spec/pull/151">PR #151</a> · <a href="https://www.linkedin.com/feed/update/urn:li:share:7539867577821618176/">VSO 的期限比较</a> · <a href="https://github.com/veritaschain/vap-spec/pull/155">PR #155</a></p>
+<h3>审计人员能否重建当时的判断条件？</h3>
+<p>保持发布许可、回执和页面快照不变。暂停供应清单发布后 4 小时仍在当时的 24 小时有效期内，30 小时则应暂停发布。如果没有发布时间，审计人员无法判断清单是否仍然有效。PR #155 修复了回放程序，即使时间缺失或无法读取，也能继续查看其他记录。</p>
+<p class="references"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539867430269992960/">清单核对示例</a> · <a href="https://github.com/veritaschain/vap-spec/blob/cd455affb2cc99c6ba64e21227c201357aeaedf0/experiments/publication-review/README.md">VSO 的结果和局限</a></p>
+<aside class="status"><strong>验证和公开范围</strong><p>以上是 VSO 在 AI 辅助下进行的合成测试。这五组时钟比较和发布练习的外部独立验证尚未确认。测试未评估生产系统或法律合规性。本文依据公开材料和 VSO 自身的说明撰写，未收录私信或个人提交的答复。</p></aside>
+<h2 id="review">参与复核</h2>
+<p>任选一题，写下支持判断的字段和一条可能改变判断的缺失记录。请区分阅读资料、重新运行程序和自行采集观察记录，并注明是否提前看过答案。</p>
+<p>请仅使用合成记录<a href="mailto:standards@veritaschain.org">私下向 VSO 反馈</a>，不要发送客户信息、真实日志或凭据。如需引用、匿名概述或将答复作为外部验证结果发表，我们会事先就措辞、署名和发布位置征得书面同意。</p>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>
