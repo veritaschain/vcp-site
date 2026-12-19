@@ -117,12 +117,16 @@ function createDirectory(lang, trigger) {
     let promoted = null;
     function filter() {
         const query = normalize(input.value).trim().replace(/\s+/g, ' ')
+            .replace(/^verifiableaiprovenanceframework$/, 'verifiable ai provenance framework')
+            .replace(/^verifiableaiprovenance$/, 'verifiable ai provenance')
+            .replace(/^(?:what is vap|vap ?とは|什么是 ?vap|vap ?是什么)\??$/, 'vap')
             .replace(/^veritaschainprotocol$/, 'veritaschain protocol')
             .replace(/^veritaschainstandardsorganization$/, 'veritaschain standards organization');
         const words = query.split(' ');
         const preferred = language.value || lang;
         const suffix = preferred === 'en' ? '' : preferred + '/';
         let overview = null;
+        if (['vap', 'verifiable ai provenance', 'verifiable ai provenance framework'].includes(query)) overview = '/vap/' + suffix;
         if (query === 'vcp' || query === 'veritaschain protocol') overview = '/what-is-vcp/' + suffix;
         if (query === 'vso' || query === 'veritaschain standards organization') overview = '/vso/' + suffix;
         const group = Number(topic.value);
