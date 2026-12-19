@@ -476,6 +476,62 @@ async function checkVapReferences(browser, language) {
   } finally { await context.close(); }
 }
 
+// Cover translated page types that can overflow even when the homepage fits.
+async function checkResponsiveContent(browser, language) {
+  const routes = ['certified/cab/', 'docs/brokers/', 'certified/faq/', 'standardization/'];
+  if (language !== 'en') routes.push('vap/eip/', 'blog/posts/2026-02-06-saaspocalypse-flight-recorder/');
+  const measurements = [];
+  for (const route of routes) {
+    const file = routeFor(route, language) + 'index.html';
+    const { context, page, errors } = await openPage(browser, file, 'default', false, { width: 320, height: 800 }, '');
+    try {
+      if (route === 'certified/faq/') {
+        const answers = page.locator('.faq-answer');
+        const longest = await answers.evaluateAll(items => {
+          const heights = items.map(a => a.scrollHeight);
+          return heights.indexOf(Math.max(...heights));
+        });
+        const answer = answers.nth(longest);
+        await answer.locator('..').locator('button').first().press('Enter');
+        await settle(page);
+        assert.ok(await answer.evaluate(a => a.classList.contains('active') && a.scrollHeight <= a.clientHeight + 1),
+          file + ': the entire expanded answer must be readable');
+      }
+      for (const width of [320, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await settle(page);
+        const label = file + ' at ' + width + 'px';
+        await assertNoHorizontalOverflow(page, label);
+        if (route === 'certified/cab/' || route === 'docs/brokers/') {
+          const flow = page.locator(route === 'certified/cab/' ? '.cab-flow' : '.broker-flow');
+          const data = await flow.evaluate(e => ({
+            layout: getComputedStyle(e).flexDirection,
+            fits: e.scrollWidth <= e.clientWidth + 1
+          }));
+          assert.ok(data.fits, label + ': diagram fits its column');
+          assert.equal(data.layout, width < 1024 ? 'column' : 'row', label + ': diagram orientation');
+        }
+        if (route === 'standardization/') {
+          const error = await page.evaluate(() => {
+            const link = document.querySelector('.submission-index-link a').getBoundingClientRect();
+            const archive = document.querySelector('#regulatory-outreach').getBoundingClientRect();
+            return Math.max(Math.abs(link.left - archive.left), Math.abs(link.right - archive.right));
+          });
+          assert.ok(error <= 1, label + ': match the archive and submission link edges');
+        }
+        if (route === 'vap/eip/' && width === 320) {
+          const cards = page.locator('.eip-timeline .inline-block');
+          assert.ok(await cards.evaluateAll(items => items.length > 1 && items.every(e => e.clientWidth >= 200)),
+            label + ': keep timeline cards readable');
+        }
+        measurements.push({ file, width });
+      }
+      assert.deepEqual(errors, [], file + ': unexpected browser errors');
+    } finally { await context.close(); }
+  }
+  return { language, measurements, failures: [] };
+}
+
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
@@ -486,7 +542,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, seven contact/media pages at 320 pixels and the VAP disclosures at six widths from 320 to 2208 pixels; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, seven contact/media pages at 320 pixels and the VAP disclosures at six widths from 320 to 2208 pixels, plus translated diagrams, FAQ answers, archive edges, timelines and historical statistics cards; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -499,6 +555,8 @@ async function main() {
       }
     }
     for (const language of ['en', 'ja', 'zh']) {
+      report.cases.push(await checkResponsiveContent(browser, language));
+      console.log('PASS translated responsive content ' + language);
       report.cases.push(await checkVapReferences(browser, language));
       console.log('PASS VAP reference layout and keyboard disclosure ' + language);
     }
