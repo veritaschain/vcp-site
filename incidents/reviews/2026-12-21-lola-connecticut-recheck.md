@@ -30,7 +30,7 @@ Read in the browser: the Department of Labor's four releases (14, 15, 16 and 19 
 
 - **What the department says.** The system was shut down on Sunday 13 December. The attack began with stolen names, passwords and other data used to enter claimant accounts. Personal data and banking information of 66,399 people, about 3% of 2.2 million past and present filers, were exposed. No unemployment funds were stolen. The system is to reopen on 22 December for existing claims only; new claims wait on a verification system that the Social Security Administration has shut down for the time being.
 - **What the department does not say.** None of the four releases, and nothing on the recovery page, mentions AI, an attacker, a tool or a model.
-- **"State senators said in an official statement on 17 December that it was an AI-assisted attack" (now CONFIRMED).** The review of 19 December rated this unconfirmed because VSO had not found the statement. It exists: three Senate leaders refer to "A.I.-assisted online hackers" in a statement of three short paragraphs that asks creditors for patience. It gives no basis.
+- **"State senators said in an official statement on 17 December that it was an AI-assisted attack" (now CONFIRMED).** The review of 19 December rated this unconfirmed because VSO had not found the statement. It exists: three state senators, two of them incoming leaders of the chamber and one a committee chair, refer to "A.I.-assisted online hackers" in a statement of three short paragraphs that asks creditors for patience. It gives no basis.
 - **Spoken remarks.** At the governor's news conference of 17 December the labor commissioner, as quoted by Connecticut Public Radio, began with a reference to advances in AI before saying that the system was hit in a string of attacks across the country. CT Mirror quotes the state's chief information officer on what AI tools let attackers do in general. VSO read no recording or transcript.
 - **"The Department of Labor describes the attack as AI-assisted" (UNCONFIRMED).** Not in writing. The spoken remark does not say what in this attack points to AI.
 
@@ -96,7 +96,7 @@ The VAP specification referenced is v1.2.0 Draft 3 (SHA-256 `a35d5e08…19998`, 
 
 - **労働局が述べていること。** システムは12月13日（日）に停止されました。攻撃は、盗まれた氏名、パスワードなどのデータで申請者のアカウントに入ることから始まりました。66,399人（過去と現在の申請者220万人の約3%）の個人データと銀行関連の情報が露出しました。失業保険の資金は盗まれていません。12月22日に、既存の請求に限って再開する予定です。新規の申請は、社会保障局が当面止めている本人確認の仕組みの代わりが整うまで後日になります。
 - **労働局が述べていないこと。** 4本の発表にも復旧ページにも、AI、攻撃者、ツール、モデルへの言及はありません。
-- **「州上院議員らが12月17日の公式声明でAI支援型攻撃と説明」（CONFIRMEDに変更）。** 12月19日の確認では、VSOが声明を見つけられなかったため未確認としていました。声明は存在します。上院の指導部3人が、債権者に猶予を求める3段落の短い声明の中で、「A.I.-assisted online hackers」に触れています。根拠は示されていません。
+- **「州上院議員らが12月17日の公式声明でAI支援型攻撃と説明」（CONFIRMEDに変更）。** 12月19日の確認では、VSOが声明を見つけられなかったため未確認としていました。声明は存在します。州上院議員3人（次期の議長と多数党院内総務、委員会の委員長）が、債権者に猶予を求める3段落の短い声明の中で、「A.I.-assisted online hackers」に触れています。根拠は示されていません。
 - **口頭の発言。** 12月17日の知事の記者会見で、労働局長は、Connecticut Public Radioの引用によれば、AIの進歩に触れて話を始め、システムは全米に及ぶ一連の攻撃で被害を受けたと述べました。CT Mirrorは、AIツールで攻撃者に何ができるようになったかについての、州の最高情報責任者の一般的な説明を引用しています。VSOは録画も書き起こしも読んでいません。
 - **「州労働局は、この攻撃をAI支援型と説明している」（UNCONFIRMED）。** 文書にはありません。口頭の発言は、この攻撃の何がAIを示すのかを述べていません。
 
