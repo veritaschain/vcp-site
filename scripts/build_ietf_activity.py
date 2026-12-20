@@ -78,7 +78,7 @@ T = {
                   'Each entry links to the message in the IETF archive and to its thread.'),
         'status_h': 'What this record does and does not show',
         'status': [
-            ('Posting to an IETF mailing list is open to anyone and is individual participation. None of the drafts '
+            ('Posting to an IETF mailing list is open to anyone and is individual participation. None of VSO’s individual drafts '
              'discussed here has been adopted by an IETF Working Group, and none has IETF standing.'),
             ('Replies from other participants are not endorsement. This page links to them but does not quote or '
              'summarize them.'),
@@ -127,7 +127,7 @@ T = {
                   'IETF のアーカイブにあるメッセージとそのスレッドにリンクしています。'),
         'status_h': 'この記録が示すこと、示さないこと',
         'status': [
-            ('IETF のメーリングリストには誰でも投稿でき、投稿は個人としての参加です。ここで扱うドラフトはどれも IETF の'
+            ('IETF のメーリングリストには誰でも投稿でき、投稿は個人としての参加です。ここで扱う VSO の個人ドラフトはどれも IETF の'
              'ワーキンググループに採択されておらず、IETF での公式な地位を持っていません。'),
             ('他の参加者からの返信は賛同を意味しません。このページは返信にリンクするだけで、引用も要約もしていません。'),
             ('VCP と VAP フレームワークの外部実装は VSO に報告されておらず、手続で受理された Evidence Pack はありません。'),

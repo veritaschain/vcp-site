@@ -34,6 +34,7 @@ TEXT = {
         enquiry_label='技術照会の続報（12月17日）',
         enquiry_latest='12月18日8時50分（日本時間）までに同じ1,026機関へ計1,104通を送り、56機関の担当者から63通の返信がありました。自動通知や定型の事務連絡が届いた照会は別集計で148件です。VAPの技術検証を報告した機関はありません。',
         latest_label='12月18日の集計と数え方',
+        enquiry_dec19='12月19日10時47分（日本時間）までに、同じ1,026機関へ計1,127通を送り、79機関の担当者から88通の返信を受けました。VAPの技術検証を報告した機関はありません。地図とCSVの対象期間は従来どおりです。', dec19_label='12月19日の内訳',
         title='VAP・VCPの提出国・地域一覧 | VSO — VeritasChain',
         heading='提出国・地域一覧', section='標準化', language='言語', skip='一覧へ移動',
         description='VeritasChain Standards Organization（VSO）がVAPの技術提案やVCPの技術資料を送付した国・地域を、規格別・地域別に確認できます。対象は2026年10月26日と12月14日・15日の送付記録です。',
@@ -58,6 +59,7 @@ TEXT = {
         enquiry_label='17 December enquiry update',
         enquiry_latest='By 08:50 JST on 18 December, VSO had sent 1,104 emails to the same 1,026 institutions. Staff at 56 institutions sent 63 replies. Automated or routine notices covered 148 enquiries, counted separately. No institution reported validating VAP.',
         latest_label='18 December totals and counting method',
+        enquiry_dec19='By 10:47 JST on 19 December, VSO had sent 1,127 emails to the same 1,026 institutions. Staff at 79 institutions sent 88 replies. None reported technical validation of VAP. The map and CSV retain their original date range.', dec19_label='19 December breakdown',
         title='VAP and VCP outreach by country and territory | VSO — VeritasChain',
         heading='Countries and territories', section='Standardization', language='Language', skip='Skip to the list',
         description='Explore where VeritasChain Standards Organization (VSO) sent VAP technical enquiries and VCP materials on 26 October and 14–15 December 2026. Search by country, territory, region or specification.',
@@ -82,6 +84,7 @@ TEXT = {
         enquiry_label='12 月 17 日技术咨询进展',
         enquiry_latest='截至 12 月 18 日 08:50（日本时间），VSO 向同一批 1,026 家机构共发送 1,104 封邮件，收到 56 家机构工作人员的 63 封回复。另有 148 项咨询收到自动通知或例行行政通知，单独统计。没有机构报告已对 VAP 进行技术验证。',
         latest_label='12 月 18 日的统计结果与口径',
+        enquiry_dec19='截至 12 月 19 日 10:47（日本时间），VSO 向同一批 1,026 家机构发送了 1,127 封邮件，收到 79 家机构工作人员的 88 封回复。没有机构报告已对 VAP 进行技术验证。地图和 CSV 的统计周期保持不变。', dec19_label='12 月 19 日统计明细',
         title='VAP 与 VCP 提交所涉国家和地区一览 | VSO — VeritasChain',
         heading='提交所涉国家和地区', section='标准化', language='语言', skip='跳至列表',
         description='按国家、地区和规范查询 VeritasChain Standards Organization（VSO）于 2026 年 10 月 26 日及 12 月 14 日至 15 日发送 VAP 技术提案和 VCP 技术资料的记录。',
@@ -115,7 +118,7 @@ def page(lang, rows, groups):
     schema = json.dumps({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         'name': t['title'], 'description': t['description'], 'url': url,
-        'inLanguage': langtag, 'datePublished': PUBLISHED, 'dateModified': '2026-12-18',
+        'inLanguage': langtag, 'datePublished': PUBLISHED, 'dateModified': '2026-12-20',
         'publisher': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': SITE + '/'},
         'isPartOf': {'@type': 'WebSite', 'url': SITE + '/'},
     }, ensure_ascii=False)
@@ -226,7 +229,8 @@ def page(lang, rows, groups):
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>
-        <p id="enquiry-count-20261218">{t['enquiry_latest']} <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}#enquiries">{t['latest_label']} →</a></p></div>
+        <p id="enquiry-count-20261218">{t['enquiry_latest']} <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}#enquiries">{t['latest_label']} →</a></p>
+        <p id="enquiry-count-20261219">{t['enquiry_dec19']} <a href="/vso/announcements/2026-12-20-policy-history/{suffix(lang)}#enquiries">{t['dec19_label']} →</a></p></div>
         <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
     </div>
     <p>{t['rules']}</p><p>{t['privacy']}</p>

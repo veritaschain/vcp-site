@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの判定後にルールが変わったら、何を残すか | VSO</title>
+<meta name="description" content="VAPの技術照会に寄せられた意見をもとに、VSOが判定時に適用した基準を後から確かめる方法を解説します。合成4例で、時刻の幅によって結論がどう変わるかを比較します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AIの判定後にルールが変わったら、何を残すか | VSO">
+<meta property="og:description" content="VAPの技術照会に寄せられた意見をもとに、VSOが判定時に適用した基準を後から確かめる方法を解説します。合成4例で、時刻の幅によって結論がどう変わるかを比較します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの判定後にルールが変わったら、何を残すか | VSO">
+<meta name="twitter:description" content="VAPの技術照会に寄せられた意見をもとに、VSOが判定時に適用した基準を後から確かめる方法を解説します。合成4例で、時刻の幅によって結論がどう変わるかを比較します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-20-policy-history/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの判定後にルールが変わったら、何を残すか", "description": "VAPの技術照会に寄せられた意見をもとに、VSOが判定時に適用した基準を後から確かめる方法を解説します。合成4例で、時刻の幅によって結論がどう変わるかを比較します。", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-20-policy-history/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-19-vap-policy-history.md#日本語", "https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/experiments/ltep/historical_expected.json", "https://github.com/veritaschain/vap-spec/pull/157", "https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-16-vap-enquiries.md#日本語", "https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-19-vap-receipt-inputs.md#日本語", "https://github.com/veritaschain/vap-spec/blob/08a867616a8e10a3843266ab8698d4ac99471ed0/experiments/ltep/ca01/release-history.md", "https://github.com/veritaschain/vap-spec/blob/08a867616a8e10a3843266ab8698d4ac99471ed0/experiments/ltep/ca01/first-party-results.md#release-history", "https://github.com/veritaschain/vap-spec/actions/runs/50567720575"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2026-12-20-policy-history/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-20-policy-history/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2026-12-20-policy-history/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-20">2026-12-20</time></p>
+<h1>AIの判定後にルールが変わったら、何を残すか</h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">AIの判定記録に「第2版を使用」とあります。基準が第2版に切り替わったのは100日目の午前0時。判定は101日目までに行われたと分かっています。この記録だけで、第2版が当時の基準だったと言えるでしょうか。</p>
+<figure><figcaption>VSOの合成例 H02 で分かっていること</figcaption>
+<dl class="timing"><div><dt>第1版の適用最終日</dt><dd>99日目</dd></div><div><dt>第2版の適用開始日</dt><dd>100日目</dd></div><div><dt>判定日の上限</dt><dd>101日目</dd></div></dl></figure>
+<p>99日目も100日目も「101日目まで」に含まれます。どちらの日に判定したかで適用すべき版が変わるため、結論は保留です。両方の版を保存していても、判定日の幅は狭まりません。</p>
+<h2 id="cases">日付を絞ると、判定はどう変わるか</h2>
+<p>次の4例では、基準が切り替わる日は同じです。判定日の範囲と、記録に書かれた版を変えます。</p>
+<details><summary>4例の判定と理由を見る</summary><ul>
+<li><strong>H02</strong>　101日目までに判定、第2版と記録。切り替え前も後もあり得るため不明です。</li>
+<li><strong>H04</strong>　99〜101日目に判定、第1版と記録。期間を3日間に絞っても切り替えをまたぐため不明です。</li>
+<li><strong>H03</strong>　100日目に判定、第2版と記録。適用期間と一致します。</li>
+<li><strong>H24</strong>　100日目に判定、第1版と記録。第1版の適用期間を過ぎています。</li>
+</ul></details>
+<p>VSOが<a href="https://github.com/veritaschain/vap-spec/pull/157">手元で再実行したH系列28件</a>は、すべて<a href="https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/experiments/ltep/historical_expected.json">事前の期待値</a>と一致しました。上の4例もこの中に含まれます。確認したのは与えられた期間と版の整合性です。実際のシステムがどの基準を読み込んだかは、この試験からは分かりません。</p>
+<h2 id="record">当時の判定と再判定を区別する</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-19-vap-policy-history.md#日本語">VAPの技術照会に対する1名の回答</a>では、取得と保護の方法から出所を確かめられる観測記録を証拠として扱い、判定結果に基準の識別子、版、要約値、判定時刻を結び付ける案が示されました。</p>
+<p>VSOは、証拠を評価した基準と、その評価を受けて処理を決めた基準を別々に記録することを提案しました。基準の原本、要約値の計算方法、再検証に必要な入力を保存し、新しい基準で判定し直した結果は別に残します。原本や入力を失った場合、過去の判定を引用できても、その判定を再現したとは言えません。</p>
+<p class="actions"><a class="button button-primary" href="/vap/ltep/ja/">長期証拠保全（LTEP）を読む</a><a href="/vso/announcements/2026-12-19-approval-and-execution/ja/">承認と配備の前後関係を確かめる5例</a></p>
+<h2 id="continuity">承認は途中で止まらなかったか</h2>
+<p>もう一つ、時間の幅が結論を変える例があります。ある承認が時点8と12で有効でした。間の記録がなければ、ずっと有効だった場合と、時点9で停止して11で復帰した場合を区別できません。</p>
+<p>実行回数も同じです。最初の指示を送った後、応答がなく、ゲートは再試行を拒否しました。この記録が同じでも、最初の指示が実行先に届かなければ起動は0回、1回届けば1回、二重に届けば2回です。実行先の記録が一部しかないときは、確認できた最小回数と、分からない総数を分けて報告します。</p>
+<p>12月20日に<a href="https://github.com/veritaschain/vap-spec/pull/160">承認履歴と起動回数の試験を各4件追加</a>しました。LTEP-CA01は12月19日の63件から71件となり、<a href="https://github.com/veritaschain/vap-spec/actions/runs/50567720575">VSOの自社CIで全件成功</a>しました。上記のH系列28件とは別集計です。状態履歴と実行先の記録は仮定で、元の承認が実際に使われたかは未確定です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/08a867616a8e10a3843266ab8698d4ac99471ed0/experiments/ltep/ca01/release-history.md">9行の演習シート</a> · <a href="https://github.com/veritaschain/vap-spec/blob/08a867616a8e10a3843266ab8698d4ac99471ed0/experiments/ltep/ca01/first-party-results.md#release-history">VSOの判定と根拠</a></p>
+<h2 id="enquiries">12月19日の照会集計</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-16-vap-enquiries.md#日本語">12月19日10時47分（日本時間）の集計</a>では、VSOは1,026機関に再送と追加連絡を含めて1,127通を送り、79機関の担当者から88通の返信を受けました。受付確認や窓口の案内も含みます。VAPの技術検証を報告した機関はありません。</p>
+<p>返信待ちの954件のうち、930件は初回の回答待ち、24件は追加の回答待ちです。自動通知や定型の事務連絡があった151件は照会単位で別に集計しました。上記の技術的な意見交換と、LTEPの比較資料をどこに提出できるか尋ねた別の照会は集計外です。比較資料は未提出です。</p>
+<p class="references"><a href="/standardization/submissions/ja/#enquiry-count-20261219">過去の集計と対象範囲</a> · <a href="https://github.com/veritaschain/vap-spec/blob/5b17b62f49abc5f35203030ab3a12767f738dcf6/disclosures/2026-12-19-vap-receipt-inputs.md#日本語">受領証の照合に必要な入力についての別の問い</a></p>
+<aside class="status"><p><strong>検討状況</strong>　技術的な回答は個人の見解です。VSOの技術提案は未採択で、第三者による独立再現は未成立です。今回の合成試験はVSOがAIの支援を受けて実施しました。</p></aside>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>
