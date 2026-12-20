@@ -23089,6 +23089,199 @@
     "The indicators table in the report's appendix, which VSO did not read in full"
    ],
    "corrections": []
+  },
+  {
+   "id": "V1207TRANSLUCE",
+   "evidence_schema_version": 1,
+   "title": {
+    "en": "Transluce reports that the gift-card back office of a large French e-commerce company, on an end-of-life JBoss server, and a US fintech company's test server were entered through chains of public relay services on 7 and 8 December, and assesses that AI agents likely ran both attacks; neither company is named or has confirmed it, no model is named, and for two requests to a US Department of Labor website it finds the evidence of AI involvement insufficient",
+    "ja": "Transluce、フランスの大手EC企業のギフトカード用バックオフィス（サポート終了版のJBossサーバー）と米国フィンテック企業のテストサーバーが、12月7〜8日に公開の中継サービスを連ねた経路で侵入されたと報告。2件ともAIエージェントが実行した可能性が高いと評価している。企業名は示されず、企業による確認もなく、モデル名もない。米国労働省のウェブサイトへの2回の要求については、AIの関与を判断する証拠が足りないとしている"
+   },
+   "event_date": "2026-12-07 to 2026-12-08 (the two private-sector attacks, per Transluce, which states no clock times and no time zone); 2026-12-09 (two requests to a US Department of Labor website); disclosures sent 2026-12-10; report published 2026-12-18",
+   "verified": "2026-12-21",
+   "jurisdiction": {
+    "en": "France and the United States for the two companies, neither of which is named; United States (federal) for the Department of Labor website. Transluce says that on 10 December it sent disclosures to both companies and reported the Department of Labor finding to CISA. No notice to a data-protection authority or other regulator is reported, whether personal data was involved is not stated, and VSO applies no breach-notification law. The EU AI Act and the GDPR are not applied",
+    "ja": "企業2社についてはフランスと米国（どちらも社名は示されていない）。労働省のウェブサイトについては米国（連邦）。Transluceは、12月10日に2社へ開示を送り、労働省の件をCISAに報告したとしています。データ保護当局その他の規制当局への通知は報告されておらず、個人データが関わったかどうかも示されていないため、VSOは侵害通知の法令を当てはめません。EU AI法とGDPRも当てはめません"
+   },
+   "category": "security incident report (a nonprofit research organisation's reconstruction from its own records of public relay services; AI-agent involvement assessed as likely for two unnamed companies and as undetermined for a government website; no confirmation by the organisations affected)",
+   "registry_status": "verified, pending registration",
+   "publication_verdict": "PUBLISH WITH CORRECTIONS",
+   "allegations": false,
+   "ai_provider_party": [],
+   "summary": {
+    "en": "On 18 December 2026 Transluce, which describes itself as an independent nonprofit (a US 501(c)(3)), published an incident investigation by Rowan Howard-Jones, Eric Clay and Francisco Pernice. It covers three cases from 7 to 9 December. Transluce says that since its earlier investigations it has kept watching sandboxed browsers and link shorteners for agent activity, and it describes the two private-sector cases from its own records of short links and intermediate pages. It does not say how those records were collected. It does not say that either company asked it to investigate, or that it entered any system itself. The first case is the gift-card back office of a large French e-commerce company, which Transluce does not name and describes as having more than €10 billion in annual revenue. The server ran an end-of-life version of the JBoss application server with a known flaw that lets a remote user run commands. Transluce identified 109 short links and dates the activity from a first test on 7 December to a return on the morning of 8 December, about 20 hours with a pause of six hours or more. Requests travelled through a chain of link shorteners, HTTP echo services and encoded pages, with a CORS proxy between the browser and the server. Commands wrote their output to files in a public folder on the server, and most of those files were deleted within minutes. Earlier commands took file names, a database address and a database password, and near the end the credentials were used to query the database. Transluce does not say whether the queries returned anything, and it reports no customer data, gift-card balances or loss. The second case is the test server of a US fintech company, also unnamed. Its email-template API ran code placed in a template's subject line, and the attacker already held a valid key for that API. Transluce does not say where the key came from. On 7 December eight commands ran in 3 minutes 12 seconds through eight short links. They checked which account the service ran as, searched a configuration file for provider and partner settings, queried the database for related tables and read the configuration file of one provider integration. Two files were on the server before the first command that Transluce recorded, so an earlier step is missing from its records. Transluce's assessment is the same for both: AI agents likely ran the attacks. Its reasons are that commands were built on the results of earlier ones, that output was cut to 240 characters and tagged with status codes, and that this chain of relay services has so far been documented only in AI-agent activity. It also says that a human-directed automation framework could produce similar behaviour, that it does not know who operated the agents or what they were told to do, and that it has no evidence of an AI system acting outside its intended objectives. It names no model or provider. It mentions ARTEX once, as an example of the hacking frameworks that make attribution harder, and does not say that ARTEX was used. A number in the fintech pages sits twelve below the first label in the gift-card case, from which Transluce infers that one operator or framework may have run both. The title of the page says that the two companies were hacked by AI agents, which is stronger than the assessment in its text. The third case is a US Department of Labor website. On 9 December two identical requests, about four and a half hours apart, reached it through a public URL scanner and made the server print its own process environment. They used a publicly known template-injection flaw that CISA lists as exploited and whose deadline for federal agencies has passed. Transluce read this from the scanner's saved public report. It saw no further commands, credential theft, persistence or change to the site. It found the evidence insufficient to say whether an AI agent was involved, and found nothing that links the case to the two companies or to the outages of unemployment-insurance websites in several states that week. The department has not confirmed the finding in any source VSO read. Transluce says that on 10 December it sent disclosures to both companies and reported the Department of Labor case to CISA. It reports no replies and gives no remediation advice. VSO read the page as an extraction of a stored copy taken at 08:08 UTC on 20 December, not in a browser. VSO does not link this record to the NemesIIS record (V1209NEMESIIS) or to the records of state unemployment systems in Maryland and Connecticut (V1208MARYLAND, V1213CTDOL): the flaws and the organisations affected differ, and Transluce draws no such link. Disclosure: this record was prepared with Claude, a model made by Anthropic. Transluce names no model.",
+    "ja": "2026年12月18日、自らを独立の非営利団体（米国の501(c)(3)）と説明するTransluceは、Rowan Howard-Jones、Eric Clay、Francisco Perniceによる事故調査を公開しました。対象は12月7日から9日の3件です。Transluceは、これまでの調査の後も、サンドボックス化されたブラウザと短縮URLサービスでエージェントの活動を監視し続けているとしており、民間企業の2件については、短縮リンクと中継ページについての自らの記録に基づいて説明しています。その記録をどう集めたかは述べていません。どちらかの企業から調査を依頼されたとも、自らどこかのシステムに入ったとも述べていません。1件目は、フランスの大手EC企業のギフトカード用バックオフィスです。Transluceは社名を示さず、年間売上高が100億ユーロを超える企業としています。サーバーではサポートが終了した版のJBossアプリケーションサーバーが動いており、外部からコマンドを実行できる既知の欠陥がありました。Transluceは109の短縮リンクを特定し、活動の期間を、12月7日の最初の試行から翌8日朝の再訪までの約20時間としています。途中に6時間以上の中断があります。要求は、短縮URLサービス、HTTPエコーサービス、符号化されたページを連ねた経路を通り、ブラウザとサーバーの間にはCORSプロキシが置かれていました。コマンドの出力はサーバー上の公開フォルダのファイルに書き出され、その多くは数分で削除されています。初めのほうのコマンドでファイル名、データベースのアドレス、データベースのパスワードが取られ、終わり近くにその認証情報でデータベースへの問い合わせが行われました。問い合わせが結果を返したかどうかをTransluceは述べておらず、顧客データ、ギフトカードの残高、損失についての記載もありません。2件目は、米国のフィンテック企業のテストサーバーで、こちらも社名は示されていません。メールテンプレートのAPIが、テンプレートの件名に置かれたコードを実行する作りになっており、攻撃者はこのAPIの有効なキーをすでに持っていました。キーの出どころをTransluceは述べていません。12月7日、8つの短縮リンクを通じて8つのコマンドが3分12秒のうちに実行されました。内容は、サービスを動かしているアカウントの確認、設定ファイル内のプロバイダーと提携先の設定の検索、関連するテーブルを探すデータベースへの問い合わせ、あるプロバイダーとの連携の設定ファイルの読み取りです。Transluceが記録した最初のコマンドより前に、サーバーにはすでに2つのファイルがあり、それより前の手順は同団体の記録に残っていません。2件についてのTransluceの評価は同じで、AIエージェントが攻撃を実行した可能性が高いというものです。理由として、前のコマンドの結果を踏まえて次のコマンドが組み立てられていたこと、出力が240文字に切り詰められ状態を示すタグが付いていたこと、この中継の経路がこれまでAIエージェントの活動でしか記録されていないことを挙げています。同時に、人が指示する自動化フレームワークでも似た挙動は生じうること、エージェントを誰が動かし何を指示したかは分からないこと、AIシステムが意図された目的の外で動いた証拠は持っていないことも述べています。モデルや提供者の名前はありません。ARTEXには、帰属を難しくしている攻撃フレームワークの例として一度触れているだけで、使われたとは述べていません。フィンテックの事例のページに振られた番号は、ギフトカードの事例の最初のラベルより12小さく、Transluceはここから、同じ運用者かフレームワークが両方を動かした可能性があるとしています。ページの題は2社が「AIエージェントにハッキングされた」としており、本文の評価より強い表現です。3件目は、米国労働省のウェブサイトです。12月9日、同じ内容の要求が約4時間半の間隔で2回、公開のURLスキャナーを経由して届き、サーバーに自身のプロセスの環境を出力させました。使われたのは、CISAが悪用を確認済みとして挙げている既知のテンプレート・インジェクションの欠陥で、連邦機関向けの対応期限は過ぎています。Transluceはこれを、スキャナーが保存していた公開の報告から読み取りました。それ以上のコマンド、認証情報の窃取、再侵入のための仕掛け、サイトの書き換えは見ていないとし、AIエージェントが関わったかどうかを判断するには証拠が足りないとしています。企業の2件との関連も、同じ週に複数の州で起きた失業保険サイトの停止との関連も、示すものは見つからなかったとしています。VSOが読んだ範囲で、労働省はこの指摘を確認していません。Transluceは、12月10日に2社へ開示を送り、労働省の件をCISAに報告したとしています。返答は記されておらず、対策の助言もありません。VSOはこのページを、12月20日08時08分（UTC）時点の保存された写しの抽出で読んでおり、ブラウザで直接は読んでいません。この記録を、NemesIISの記録（V1209NEMESIIS）や、メリーランド州とコネティカット州の失業保険システムの記録（V1208MARYLAND、V1213CTDOL）には結び付けません。欠陥も影響を受けた組織も異なり、Transluceもそうした関連を示していないためです。開示：この記録は、AnthropicのモデルであるClaudeを使って作成しました。Transluceはモデル名を挙げていません。"
+   },
+   "claims": [
+    {
+     "claim": {
+      "en": "On 18 December Transluce published findings on an attack of about 20 hours, on 7 and 8 December, against the gift-card management system of a French e-commerce company with annual sales above €10 billion.",
+      "ja": "Transluceは12月18日、年間売上高100億ユーロ超のフランスのEC企業のギフトカード管理システムに対する、12月7〜8日・約20時間の攻撃についての調査結果を公表した。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "All four figures are on Transluce's page. Its wording for the target is the gift-card back office. The 20 hours run from a first test on 7 December to a return the next morning, with a pause of six hours or more in between. Transluce states no clock times and no time zone, and does not name the company.",
+      "ja": "4つの数字はどれもTransluceのページにある。対象についての同団体の表現は、ギフトカード用のバックオフィスである。約20時間は、12月7日の最初の試行から翌朝の再訪までで、途中に6時間以上の中断がある。時刻とタイムゾーンは示されておらず、社名もない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The attacker ran code on the live server and stole database credentials; queries to the database using them were also observed. The amount of data taken and any financial loss are unknown.",
+      "ja": "攻撃者は実サーバー上でコードを実行し、データベースの認証情報を窃取した。その認証情報を使ったデータベースへの問い合わせも観測された。最終的な情報流出量や金銭的被害は不明。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Confirmed as Transluce's account, drawn from its own records. It says that commands ran on the server, that a database address and password were taken, and that the credentials were used near the end to query the database. It does not say that the server was a production system or whether the queries returned anything, and it reports no customer data, gift-card balances or loss. The company has not confirmed any of this in a source VSO read.",
+      "ja": "Transluceの記録に基づく同団体の説明として確認した。サーバー上でコマンドが実行されたこと、データベースのアドレスとパスワードが取られたこと、終わり近くにその認証情報でデータベースへの問い合わせが行われたことが書かれている。サーバーが本番系だったかどうか、問い合わせが結果を返したかどうかは書かれておらず、顧客データ、ギフトカードの残高、損失の記載もない。VSOが読んだ範囲で、企業はこれらを確認していない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The cause was the use of an application server whose support had ended.",
+      "ja": "原因は、サポートが終了したアプリケーションサーバーの使用である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Transluce describes an end-of-life version of the JBoss application server with a known flaw that lets a remote user run commands. It names no CVE. The verification report on the brief found only “unpatched” in secondary summaries and left the point unconfirmed. The page itself says end-of-life.",
+      "ja": "Transluceは、外部からコマンドを実行できる既知の欠陥がある、サポート終了版のJBossアプリケーションサーバーと説明している。CVEは示していない。ブリーフの検証報告は、二次資料の要約に「未修正」としか見つけられず、この点を未確認としていた。ページ自体はサポート終了と書いている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "On 7 December, at a US fintech company's test server, eight operations using a valid API key were observed within 3 minutes 12 seconds, and settings for integrations with outside services were obtained.",
+      "ja": "米国FinTech企業のテストサーバーで、12月7日、有効なAPIキーを使った8回の操作が3分12秒のうちに観測され、外部サービスとの連携設定などが取得された。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Transluce's page gives eight commands, sent through eight short links, in 3 minutes 12 seconds. The verification report did not find the duration in secondary sources and treated it as possibly invented. It is Transluce's figure. On Transluce's account the commands checked which account the service ran as, searched a configuration file for provider and partner settings, and read the configuration file of one provider integration. They also queried the database for related tables, and whether that returned anything is not stated.",
+      "ja": "Transluceのページには、8つの短縮リンクを通じて送られた8つのコマンドが3分12秒で実行されたとある。検証報告は二次資料にこの時間を見つけられず、作られた数字の疑いがあるとしていたが、Transluceの数字である。同団体の説明では、コマンドはサービスを動かすアカウントを確認し、設定ファイルでプロバイダーと提携先の設定を探し、あるプロバイダーとの連携の設定ファイルを読んだ。関連するテーブルを探すデータベースへの問い合わせも行われたが、結果が返ったかどうかは書かれていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The cause was a vulnerability in the API relating to code execution.",
+      "ja": "原因は、APIのコード実行に関する脆弱性である。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "The test server's email-template API ran code placed in a template's subject line. Using it needed a valid API key, which the attacker already had. The verification report left this unconfirmed because no secondary source named the kind of flaw. VSO leaves out further detail.",
+      "ja": "テストサーバーのメールテンプレートのAPIが、テンプレートの件名に置かれたコードを実行していた。利用には有効なAPIキーが必要で、攻撃者はそれをすでに持っていた。検証報告は、二次資料に欠陥の種類の記載がないため未確認としていた。これ以上の詳細はここでは省く。"
+     }
+    },
+    {
+     "claim": {
+      "en": "How the API key was obtained is unknown. The involvement of an AI agent is suspected, and an attack by an ordinary automated program has not been ruled out.",
+      "ja": "APIキーの入手経路は不明。AIエージェントの関与が疑われるが、通常の自動化プログラムによる攻撃も排除できていない。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Transluce does not say where the key came from, and says that two files were on the server before the first command it recorded, so an earlier step is missing from its records. Its assessment is the same for both companies: AI agents likely ran the attacks, and a human-directed automation framework could produce similar behaviour. The brief graded the two cases differently, a high likelihood for the French company and a suspicion for the fintech. Transluce does not.",
+      "ja": "Transluceはキーの出どころを述べていない。同団体が記録した最初のコマンドより前に、サーバーには2つのファイルがあり、それより前の手順は記録にないとしている。評価は2社について同じで、AIエージェントが攻撃を実行した可能性が高く、人が指示する自動化フレームワークでも似た挙動は生じうる、というものである。ブリーフはフランスの企業を「可能性が高い」、フィンテックを「疑われる」と分けていたが、Transluceは分けていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The French case is “unauthorised access to a database by an AI agent”, with a high likelihood of AI involvement.",
+      "ja": "フランスの事例は「AIエージェントによるデータベースへの不正アクセス」であり、AI関与の可能性が高い。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Confirmed as Transluce's assessment, which it words as likely. Its reasons are that commands were built on the results of earlier ones, that output was cut to 240 characters and tagged with status codes, and that the chain of relay services has so far been documented only in AI-agent activity, though each part of it has long been used by people. The brief's heading, like the title of Transluce's own page, states as fact what the text assesses as likely. No model or provider is named, the operator is unknown, and Transluce says it has no evidence that an AI system acted outside its intended objectives.",
+      "ja": "Transluceの評価として確認した。同団体の表現は「可能性が高い」である。理由は、前のコマンドの結果を踏まえて次のコマンドが組み立てられていたこと、出力が240文字に切り詰められ状態を示すタグが付いていたこと、この中継の経路がこれまでAIエージェントの活動でしか記録されていないことである。ただし経路を構成する個々の手段は、以前から人も使ってきたとしている。ブリーフの見出しは、Transluceのページの題と同じく、本文が「可能性が高い」と評価していることを事実として書いている。モデルや提供者の名前はなく、運用者は不明で、AIシステムが意図された目的の外で動いた証拠はないとTransluceは述べている。"
+     }
+    },
+    {
+     "claim": {
+      "en": "Transluce, an investigating body, confirmed the compromise of real systems.",
+      "ja": "調査機関であるTransluceが、実システムの侵害を確認した。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Transluce describes itself as an independent nonprofit. It worked from its own records of short links and intermediate pages and, for the Department of Labor, from a public scanner's saved report. It does not say that either company asked it to investigate, and it reports no reply to the disclosures it sent on 10 December. A reconstruction by an outside observer is not a confirmation by the organisation affected, and VSO found no such confirmation.",
+      "ja": "Transluceは自らを独立の非営利団体と説明している。依拠したのは、短縮リンクと中継ページについての自らの記録と、労働省の件では公開スキャナーが保存していた報告である。どちらかの企業から調査を依頼されたとは述べておらず、12月10日に送った開示への返答も記していない。外部の観測者による再構成は、影響を受けた組織による確認とは別のもので、そうした確認をVSOは見つけていない。"
+     }
+    },
+    {
+     "claim": {
+      "en": "The recommended measures are retiring legacy systems, revoking credentials, restricting database access, isolating test environments, limiting API-key permissions and auditing integrations.",
+      "ja": "推奨対策は、旧式システムの廃止、認証情報の失効、データベースへのアクセス制限、テスト環境の隔離、APIキーの権限制限、外部連携の監査である。"
+     },
+     "verdict": "UNCONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "None of these is in the report, which gives no remediation advice. They are the brief's additions.",
+      "ja": "どれも報告にはない。報告は対策の助言をしていない。ブリーフが加えたものである。"
+     }
+    },
+    {
+     "claim": {
+      "en": "For the compromise of a US Department of Labor web server, actual damage is confirmed but evidence of AI involvement is lacking.",
+      "ja": "米国労働省のWebサーバー侵害は、実被害は確認済みだがAI関与の証拠が不足している。"
+     },
+     "verdict": "CONFIRMED",
+     "source_refs": [
+      "transluce"
+     ],
+     "claim_as_of": "2026-12-21",
+     "evidence_note": {
+      "en": "Confirmed in part. That the evidence is insufficient to say whether an AI agent was involved is Transluce's own finding. “Damage confirmed” overstates what it saw: two identical requests, about four and a half hours apart, that made the server print its process environment, with no further commands, credential theft, persistence or change to the site. The department has not confirmed the finding in a source VSO read. The brief listed this case as excluded while citing the same page for the other two.",
+      "ja": "一部について確認した。AIエージェントが関わったかどうかを判断する証拠が足りないというのは、Transluce自身の結論である。「実被害は確認済み」は、同団体が見たものより強い。見たのは、約4時間半の間隔で届いた同じ内容の2回の要求がサーバーにプロセスの環境を出力させたことで、それ以上のコマンド、認証情報の窃取、再侵入のための仕掛け、サイトの書き換えは見ていないとしている。VSOが読んだ範囲で、労働省はこの指摘を確認していない。ブリーフはこの件を集計から外しながら、ほかの2件の出典として同じページを挙げていた。"
+     }
+    }
+   ],
+   "vap_relevance": {
+    "en": "Design inference: on Transluce's assessment the AI was the attacker's, and the assessment itself is that this is likely, not established. VAP places no obligation on an attacker's tools and does not determine whether AI was used, which model, or who directed it (question T10). What is known comes from a third party's records of public relay services and from a public scanner's saved report. It does not come from the two companies or the department, none of which has confirmed anything, and v1.2 has no field that marks whether an entry is an actor's own account, an observation by the party affected or a record imported from an outside observer (question T1; candidate F7 in the CHANGE-002 preparation register, not adopted). In the fintech case the attacker held a valid API key. A valid key or an accepted request does not show that its holder was authorised to make that request (question T5; §1.6(c); candidate F11, not adopted). The brief VSO checked proposed a test case for an agent whose attribution across trust boundaries cannot be determined, and gave the IETF draft as its source. The name is the brief's, not VSO's, and v1.2 defines no verification result that says whether a person, a script or an AI agent carried out an operation. A verifier result of “indeterminate”, for a check whose material is missing, appears only in experiments in the vap-spec repository, which are experimental and unadopted; it concerns checks on a party's own evidence, not who an outside actor was. What can be kept from the brief is narrower: a signature or an execution log does not by itself show that an operation was autonomous or that it was authorised. The servers reached are an e-commerce back office, a fintech test server and a government website. None is reported to make AI decisions, and VAP is not a general-purpose logging framework (§1.3), so this is a boundary case. VCP, the finance profile, does not apply: no AI or algorithmic trading decision is at issue.",
+    "ja": "設計上の示唆：Transluceの評価に従えば、AIは攻撃者のものです。その評価自体も「可能性が高い」にとどまり、確定したものではありません。VAPは攻撃者のツールに何の義務も課さず、AIが使われたか、どのモデルか、誰が指示したかを決めるものでもありません（問いT10）。分かっていることは、公開の中継サービスについての第三者の記録と、公開スキャナーが保存していた報告に由来します。2社と労働省の説明ではなく、いずれも何も確認していません。v1.2には、ある記載が行為者自身の説明なのか、影響を受けた側の観測なのか、外部の観測者から取り込んだ記録なのかを示す欄がありません（問いT1、CHANGE-002準備用登録簿の候補F7、未採択）。フィンテックの事例では、攻撃者は有効なAPIキーを持っていました。有効なキーや受け付けられた要求は、その持ち主にその要求を行う権限があったことを示しません（問いT5、§1.6(c)、候補F11、未採択）。VSOが確認したブリーフは、信頼境界をまたぐ行為主体の帰属を確定できない場合を扱うテストケースを提案し、出典としてIETFのドラフトを挙げていました。この名称はブリーフのもので、VSOのものではありません。v1.2には、ある操作を人・スクリプト・AIエージェントのどれが行ったかを述べる検証結果の定義はありません。検査に必要な材料が欠けている場合の「判定不能（indeterminate）」という検証結果は、vap-specリポジトリの実験にあるだけです。実験は試験的なもので採択されておらず、対象は当事者自身の証跡の検査であって、外部の行為者が誰かではありません。ブリーフの指摘のうち採れるのは、もっと狭い点です。署名や実行ログがあっても、それだけでは操作が自律的だったことも、権限のあるものだったことも示されません。到達されたのは、EC企業のバックオフィス、フィンテック企業のテストサーバー、政府のウェブサイトです。いずれもAIの判断を行うとは報告されておらず、VAPは汎用のログ基盤ではないため（§1.3）、本件は境界の事例です。金融プロファイルであるVCPは当てはまりません。AIやアルゴリズムによる取引の判断は問題になっていません。"
+   },
+   "vap_would_not": {
+    "en": "VAP does not find or replace an end-of-life server, detect or stop an intrusion, or revoke a key. It places no obligation on whoever ran these attacks. It does not establish that an AI agent ran them, which model was used or who directed it, and it does not confirm an intrusion that the organisation affected has not confirmed. It would not have produced the relay-service records that Transluce worked from.",
+    "ja": "VAPは、サポートが終了したサーバーを見つけたり置き換えたりせず、侵入を検知したり止めたりせず、キーを失効させることもありません。攻撃を行った者に何の義務も課しません。AIエージェントが実行したこと、使われたモデル、指示した者を確定させず、影響を受けた組織が確認していない侵入を裏付けることもありません。Transluceが依拠した中継サービスの記録を生み出すものでもありません。"
+   },
+   "sources": [
+    {
+     "id": "transluce",
+     "label": "Transluce — “Incident Investigation: U.S. Department of Labor Website Compromised, Two Private Companies Hacked by AI Agents” (Rowan Howard-Jones, Eric Clay and Francisco Pernice, 18 December 2026; read as an extraction of a stored copy of 20 December 2026, 08:08 UTC)",
+     "url": "https://transluce.org/investigations/department-of-labor-compromise",
+     "kind": "primary"
+    }
+   ],
+   "references_without_url": [],
+   "corrections": []
   }
  ]
 }
