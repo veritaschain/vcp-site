@@ -206,6 +206,46 @@ async function checkNavigation(page, language, viewport, name) {
   return { groups: count, localizedLinks: hrefs.length, mobileMenu: mobile ? 'keyboard open, all groups and close passed' : 'all groups keyboard reachable' };
 }
 
+// A system interruption may leave a touch with no matching end event.
+// Exercise the actual canvas and animation loop with reduced motion initially on.
+async function checkTouchGlobe(page) {
+  const globe = page.locator('.outreach-earth');
+  const control = page.locator('.outreach-gesture button');
+  await control.waitFor({ state: 'visible' });
+  await globe.scrollIntoViewIfNeeded();
+  assert.equal(await control.getAttribute('data-spinning'), 'false');
+  const box = await globe.boundingBox();
+  const touch = (type, id, shift) => globe.dispatchEvent(type, {
+    pointerType: 'touch', pointerId: id, isPrimary: true, bubbles: true, button: 0,
+    clientX: box.x + box.width / 2 + shift, clientY: box.y + box.height / 2
+  });
+  const snapshot = () => globe.evaluate(el => el.toDataURL());
+  const paint = () => page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await paint();
+  const initial = await snapshot();
+  await touch('pointerdown', 41, 0); // Deliberately omit the end of this gesture.
+  await touch('pointerdown', 42, 40);
+  await touch('pointermove', 42, -45);
+  await touch('pointerup', 42, -45);
+  await paint();
+  assert.ok(await snapshot() !== initial, 'A fresh touch recovers from a missing pointerup');
+  assert.equal(await control.getAttribute('data-spinning'), 'false', 'A swipe respects pause');
+
+  await control.click();
+  await touch('pointerdown', 43, -40);
+  await touch('pointermove', 43, 45);
+  await touch('pointerup', 43, 45);
+  await paint();
+  assert.equal(await control.getAttribute('data-spinning'), 'true', 'Swiping preserves playback');
+  // With reduced motion, the only change after release is resumed autoplay.
+  await page.waitForFunction(before => document.querySelector('.outreach-earth').toDataURL() !== before,
+    await snapshot(), { polling: 180, timeout: 6000 });
+  await control.click();
+  assert.equal(await control.getAttribute('data-spinning'), 'false');
+  return 'interrupted touch, next swipe, pause and resume passed';
+}
+
 async function checkPage(browser, language, viewport) {
   const file = language === 'en' ? 'index.html' : language + '/index.html';
   const name = language + '-' + viewport.width;
@@ -239,6 +279,7 @@ async function checkPage(browser, language, viewport) {
 
     result.skipLink = await checkSkipLink(page);
     result.navigation = await checkNavigation(page, language, viewport, name);
+    if (viewport.width === 390) result.globe = await checkTouchGlobe(page);
     const status = page.locator('#current-status');
     await status.scrollIntoViewIfNeeded();
     assert.equal(await status.isVisible(), true, 'Current status is visible');

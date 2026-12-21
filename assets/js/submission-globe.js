@@ -22,7 +22,7 @@ function mount({world, markers, records}) {
   let [lon, lat] = origin;
   let size, radius, center, ratio;
   let drag, hit, speed = 0, spinning = !reduce.matches;
-  let visible = false, frame = 0, previous = 0;
+  let visible = false, frame = 0, previous = 0, resumeTimer = 0;
 
   function draw() {
     projection.rotate([-lon, -lat]);
@@ -106,7 +106,10 @@ function mount({world, markers, records}) {
     // The menu can temporarily collapse the hero during a layout change.
     const width = canvas.getBoundingClientRect().width;
     size = width >= 4 ? width : 0;
-    if (!size) return;
+    if (!size) {
+      clearGesture();
+      return;
+    }
     canvas.width = canvas.height = Math.round(size * Math.min(devicePixelRatio || 1, 2));
     center = size / 2;
     radius = center - 1;
@@ -115,6 +118,7 @@ function mount({world, markers, records}) {
     projection.scale(radius).translate([center, center]);
     hit = null;
     draw();
+    requestFrame();
   }
 
   function requestFrame() {
@@ -125,7 +129,8 @@ function mount({world, markers, records}) {
     frame = 0;
     if (!visible || document.hidden || !size) return;
     const dt = Math.min(50, now - previous);
-    const auto = spinning && !drag && !hit;
+    const canSpin = spinning && !drag && !hit && !resumeTimer;
+    const auto = canSpin && !speed;
     // Idle rotation needs fewer repaints than direct manipulation.
     if (auto && dt < 32) return requestFrame();
     previous = now;
@@ -136,13 +141,19 @@ function mount({world, markers, records}) {
       if (Math.abs(speed) < .003) speed = 0;
     }
     draw();
-    if (auto || speed) requestFrame();
+    if (canSpin || speed) requestFrame();
+  }
+
+  function clearGesture() {
+    clearTimeout(resumeTimer);
+    resumeTimer = 0;
+    drag = hit = null;
+    speed = 0;
   }
 
   function setSpin(enabled) {
+    clearGesture();
     spinning = enabled;
-    speed = 0;
-    hit = null;
     toggle.dataset.spinning = String(enabled);
     const title = enabled ? toggle.dataset.pause : toggle.dataset.play;
     toggle.setAttribute('aria-label', title);
@@ -156,43 +167,60 @@ function mount({world, markers, records}) {
   }
 
   canvas.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || drag) return;
-    canvas.setPointerCapture(e.pointerId);
-    setSpin(false);
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, lon, lat, t:e.timeStamp, last:e.clientX, moved:false, velocity:0};
+    if (!e.isPrimary || e.button !== 0 || !size) return;
+    // A new primary touch supersedes any drag whose end was lost during a system gesture.
+    clearGesture();
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // The window listeners below also handle a pointer without capture.
+    }
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, lon, t:e.timeStamp, last:e.clientX, moved:false, velocity:0};
+    requestFrame();
   });
   canvas.addEventListener('pointermove', e => {
-    if (!drag) {
-      if (e.pointerType === 'mouse') {
-        hit = position(e);
-        speed = 0;
-        requestFrame();
-      }
-      return;
-    }
-    if (drag.id !== e.pointerId) return;
+    if (drag || e.pointerType !== 'mouse') return;
+    clearGesture();
+    hit = position(e);
+    requestFrame();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId || !size) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 4) return;
     drag.moved = true;
     const scale = 160 / size;
     lon = drag.lon - dx * scale;
-    lat = limit(drag.lat + dy * scale, -90, 90);
+    // Discard overshoot at a pole so reversing the same swipe moves immediately.
+    lat = limit(lat + dy * scale, -90, 90);
+    drag.y = e.clientY;
     const v = (drag.last - e.clientX) * scale / Math.max(8, e.timeStamp - drag.t);
     drag.velocity = limit((drag.velocity + v) / 2, -.42, .42);
     drag.last = e.clientX;
     drag.t = e.timeStamp;
     requestFrame();
-  });
+  }, {capture:true, passive:true});
+
   function release(e) {
     if (!drag || drag.id !== e.pointerId) return;
     if (e.type === 'pointerup') {
       if (!drag.moved) hit = position(e);
       else if (!reduce.matches && e.timeStamp - drag.t < 90) speed = drag.velocity;
+      // A swipe suspends autoplay briefly. A tap leaves longer to read the country label.
+      // Only the controls and motion preferences change the persistent play state.
+      if (spinning) {
+        resumeTimer = setTimeout(() => {
+          resumeTimer = 0;
+          hit = null;
+          requestFrame();
+        }, drag.moved ? 1200 : 2200);
+      }
     }
     drag = null;
     requestFrame();
   }
-  for (const type of ['pointerup','lostpointercapture','pointercancel']) canvas.addEventListener(type, release);
+  for (const type of ['pointerup','pointercancel']) window.addEventListener(type, release, true);
+  canvas.addEventListener('lostpointercapture', release);
   canvas.addEventListener('pointerleave', e => {
     if (e.pointerType === 'mouse') {
       hit = null;
@@ -214,10 +242,20 @@ function mount({world, markers, records}) {
   });
   toggle.addEventListener('click', () => setSpin(!spinning));
   reduce.addEventListener('change', () => setSpin(false));
-  document.addEventListener('visibilitychange', requestFrame);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+
+  function resetInteraction() {
+    clearGesture();
+    cancelAnimationFrame(frame);
+    frame = 0;
     requestFrame();
+  }
+  window.addEventListener('blur', resetInteraction);
+  window.addEventListener('pageshow', resetInteraction);
+  document.addEventListener('visibilitychange', resetInteraction);
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    if (visible) requestFrame();
+    else resetInteraction();
   }).observe(canvas);
   canvas.hidden = false;
   canvas.tabIndex = 0;
