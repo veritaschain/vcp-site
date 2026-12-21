@@ -61,6 +61,7 @@ function mount({world, markers, records}) {
     }
 
     // Project tiny destinations separately, clipping points on the far side.
+    let nearest = 3.5; // Small destinations can share part of a hit area.
     const dots = [];
     const stream = projection.stream({point: (x, y) => dots.push([x, y])});
     for (const [id, [x, y]] of points) {
@@ -73,7 +74,13 @@ function mount({world, markers, records}) {
       ctx.fill();
       ctx.strokeStyle = '#fff';
       ctx.stroke();
-      if (hit && Math.hypot(px - hit.x, py - hit.y) < 3.5) over = records[id];
+      if (hit) {
+        const distance = Math.hypot(px - hit.x, py - hit.y);
+        if (distance < nearest) {
+          nearest = distance;
+          over = records[id];
+        }
+      }
     }
 
     const shade = ctx.createRadialGradient(size * .38, size * .29, radius * .07, center, center, radius);
