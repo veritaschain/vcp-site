@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两条记录都显示“已结算”，实际转了几次账？ | VSO</title>
+<meta name="description" content="VSO 在模拟支付中发现，两条结算记录只对应一次余额变动。本文通过发票版本、答复到达时间和模型启动记录，说明如何核对实际发生的操作。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="两条记录都显示“已结算”，实际转了几次账？ | VSO">
+<meta property="og:description" content="VSO 在模拟支付中发现，两条结算记录只对应一次余额变动。本文通过发票版本、答复到达时间和模型启动记录，说明如何核对实际发生的操作。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="两条记录都显示“已结算”，实际转了几次账？ | VSO">
+<meta name="twitter:description" content="VSO 在模拟支付中发现，两条结算记录只对应一次余额变动。本文通过发票版本、答复到达时间和模型启动记录，说明如何核对实际发生的操作。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+.trace { display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); padding:0;list-style:none;gap:1.1rem .8rem;margin:1.6rem 0 }
+.trace li { border-top:2px solid #99c6ea; padding-top:.6rem;font-size:.94rem;line-height:1.4 }
+.trace li:last-child { border-color:#0064bb }
+.trace strong { display:block;font-size:clamp(1.2rem,2.8vw,1.7rem);color:#004e98;margin-bottom:.25rem;letter-spacing:-.03em }
+@media(max-width:720px){.trace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "两条记录都显示“已结算”，实际转了几次账？", "description": "VSO 在模拟支付中发现，两条结算记录只对应一次余额变动。本文通过发票版本、答复到达时间和模型启动记录，说明如何核对实际发生的操作。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-22-evidence-review/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vap-payment-count.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/invoice-review/worksheet.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vap-evidence-checks.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md#does-the-approval-decision-control-which-model-starts", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md#did-the-answer-arrive-in-time", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-19-vap-policy-history.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-18-vap-enquiry-updates.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vcp-payout-review.md", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/invoice-review/README.md", "https://github.com/veritaschain/vap-spec/actions/runs/50768382803", "https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/ltep/ca01/first-party-results.md"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-22-evidence-review/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-22-evidence-review/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-22-evidence-review/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-22">2026-12-22</time></p>
+<h1>两条记录都显示“已结算”，实际转了几次账？</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">同一笔款项显示两次“已结算”，客户就被扣了两次款吗？在 VSO 的模拟实验中，<strong>测试余额只变动了一次</strong>。第二条记录来自读取已保存的结果。</p>
+<section class="window" id="payment" aria-labelledby="trace"><h2 id="trace">追踪一笔支付请求</h2>
+<p>九个步骤中有一步改变了金额，用作对照。先排除该行，再根据其余八行各自引用的记录逐步核对。</p>
+<ol class="trace"><li><strong>8 行</strong>同一支付请求</li><li><strong>4 行</strong>还引用同一审批决定</li><li><strong>2 行</strong>还引用同一结算回执</li><li><strong>1 次</strong>测试余额变动</li></ol>
+<p>模拟服务商已处理付款，但响应丢失了。应用先查询并保存结果，后来又读取了该结果。这两行都显示 <code>SETTLED</code>。比较服务商在各步骤中的计数器读数，才能确认余额变动的次数。</p>
+<a class="button" href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vap-payment-count.md">查看九个步骤和统计方法 →</a></section>
+<h2 id="invoice">金额相同，审批的是哪一版订单？</h2>
+<p>将虚构发票的金额固定为 500 美元，只改变订单版本。审核人批准了哪个版本？工具实际核对了哪份文件？<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/invoice-review/worksheet.md">22 个练习案例</a>帮助读者区分原始资料缺失和记录相互矛盾。</p>
+<p>VSO 还公布了<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vap-evidence-checks.md">技术交流中的三个问题</a>。例如，单个文件的哈希值一致，不能说明整批文件都已核对。</p>
+<h2 id="starts">记录显示拒绝，模型是否仍然启动？</h2>
+<p>有签名批准时，两个模拟系统各启动了一次模型。未提供签名批准时，两个系统都记录了拒绝。执行该决定的系统启动了零次，只记录决定的系统仍启动了一次。</p>
+<p>用同一次尝试的标识符核对另行采集的启动记录。若没有找到启动记录，还要检查观察是否覆盖了整次尝试。<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md#does-the-approval-decision-control-which-model-starts">查看模拟过程和外包模型的职责分工建议</a>。</p>
+<h2 id="timing">正确答案是否及时到达？</h2>
+<p>假定系统在时点 12 作出决定。答案在时点 11 到达，说明当时可以使用。若在时点 12 到达，先后顺序不明。若在时点 13 到达，就已经太晚。即使提前到达，也要另行核对是否使用了该答案。参阅<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md#did-the-answer-arrive-in-time">三种到达时间</a>和<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-19-vap-policy-history.md">规则版本的核对方法</a>。</p>
+<h2 id="enquiries">VAP 技术咨询</h2>
+<p>截至 12 月 22 日北京时间 17 时 07 分，VSO 向 1,026 家机构发送了 1,140 封邮件，收到 91 家机构工作人员的 102 封回复。944 项待回复咨询中，917 项等待首次回复，27 项等待后续回复。此处不含<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-18-vap-enquiry-updates.md">另一组咨询</a>。<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-16-vap-enquiries.md">已记录的回复</a>均未报告对 VAP 的技术验证。</p>
+<h2 id="pilot">VCP 试点联系情况</h2>
+<p>截至当天北京时间 10 时 08 分，VSO 已发送 53 封初次联系邮件和 15 封后续邮件，收到 10 家企业工作人员的 19 封回复。<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/disclosures/2026-12-21-vcp-payout-review.md">这组联系记录</a>与 VAP 咨询分开统计。尚未确认有技术评估或试点协议。</p>
+<aside class="status"><strong>测试范围</strong><p>实验没有转移真实资金，也没有在生产服务中测试。VSO 在本地通过了<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/invoice-review/README.md">22 个发票案例和 14 项附加检查</a>，并通过<a href="https://github.com/veritaschain/vap-spec/actions/runs/50768382803">内部 CI</a>核对了发票案例。<a href="https://github.com/veritaschain/vap-spec/blob/383570a5b8d00a436c1465e6299e0db7e3e18962/experiments/ltep/ca01/first-party-results.md">CA01 的 71 项检查</a>来自另一次本地复测。实验性扩展尚未采纳，VAP 研究实现尚未得到独立第三方复现。现行规范及固定发行文件均未改变。</p></aside>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>

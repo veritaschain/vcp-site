@@ -36,6 +36,7 @@ TEXT = {
         latest_label='12月18日の集計と数え方',
         enquiry_dec19='12月19日10時47分（日本時間）までに、同じ1,026機関へ計1,127通を送り、79機関の担当者から88通の返信を受けました。VAPの技術検証を報告した機関はありません。地図とCSVの対象期間は従来どおりです。', dec19_label='12月19日の内訳',
         dec21_time='12月21日10時（日本時間）', dec21_totals='VAPの照会先は1,026機関、送信は1,128通です。80機関の担当者から89通の返信があり、953件で初回の返信か続報を待っています。', dec21_more='照会の内訳と別集計',
+        dec22_time='12月22日18時07分（日本時間）', dec22_totals='VSOはVAPについて1,026機関に計1,140通を送り、91機関の担当者から102通の返信を受けました。初回の返信待ちは917件、続報待ちは27件です。VAPを技術的に検証したとの報告はありません。', dec22_more='照会の集計方法と内訳',
         dec21_date='12月21日追記', dec21_note='同じ5件の照会への遅延通知は累計9通です。同一の再送分に届いた2通を含みます。この再送分の配信結果は未確定です。遅延通知は担当者の返信に含めません。', dec21_label='集計から除いたやり取り',
         title='VAP・VCPの提案先一覧 | VSO — VeritasChain',
         heading='提案先の国・地域', section='標準化', language='言語', skip='一覧へ移動',
@@ -63,6 +64,7 @@ TEXT = {
         latest_label='18 December totals and counting method',
         enquiry_dec19='By 10:47 JST on 19 December, VSO had sent 1,127 emails to the same 1,026 institutions. Staff at 79 institutions sent 88 replies. None reported technical validation of VAP. The map and CSV retain their original date range.', dec19_label='19 December breakdown',
         dec21_time='21 December, 01:00 UTC', dec21_totals='VSO sent 1,128 VAP emails to 1,026 institutions. Staff at 80 institutions sent 89 replies. A total of 953 enquiries await a first or further reply.', dec21_more='See the breakdown and separate group',
+        dec22_time='22 December, 09:07 UTC', dec22_totals='VSO sent 1,140 emails about VAP to 1,026 institutions. Staff at 91 institutions sent 102 replies. VSO awaits a first reply on 917 enquiries and a further reply on 27. No institution reported technical validation of VAP.', dec22_more='How VSO counted the enquiries',
         dec21_date='21 December update', dec21_note='Nine delay notices concern the same five enquiries. Two relate to one resend whose delivery remains unconfirmed. Delay notices do not count as staff replies.', dec21_label='Correspondence outside these counts',
         title='VAP and VCP proposals by country and territory | VSO — VeritasChain',
         heading='Proposals by country and territory', section='Standardization', language='Language', skip='Skip to the list',
@@ -90,6 +92,7 @@ TEXT = {
         latest_label='12 月 18 日的统计结果与口径',
         enquiry_dec19='截至 12 月 19 日 10:47（日本时间），VSO 向同一批 1,026 家机构发送了 1,127 封邮件，收到 79 家机构工作人员的 88 封回复。没有机构报告已对 VAP 进行技术验证。地图和 CSV 的统计周期保持不变。', dec19_label='12 月 19 日统计明细',
         dec21_time='12 月 21 日 9 时（北京时间）', dec21_totals='VSO 就 VAP 向 1,026 家机构发送了 1,128 封邮件，收到 80 家机构工作人员的 89 封回复。953 项咨询仍在等待首次回复或进一步回复。', dec21_more='查看明细和另一组统计',
+        dec22_time='12 月 22 日 17 时 07 分（北京时间）', dec22_totals='VSO 就 VAP 向 1,026 家机构发送了 1,140 封邮件，收到 91 家机构工作人员的 102 封回复。其中，917 项咨询仍在等待首次回复，27 项在等待后续回复。没有机构报告已对 VAP 进行技术验证。', dec22_more='查看咨询统计口径和明细',
         dec21_date='12 月 21 日补充', dec21_note='同一批 5 项咨询累计收到 9 封延迟通知，其中两封涉及同一次重发。该次投递结果仍未确定。延迟通知不计入工作人员回复。', dec21_label='未计入统计的往来',
         title='VAP 与 VCP 提案涉及的国家和地区一览 | VSO — VeritasChain',
         heading='提案涉及的国家和地区', section='标准化', language='语言', skip='跳至列表',
@@ -124,7 +127,7 @@ def page(lang, rows, groups):
     schema = json.dumps({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
         'name': t['title'], 'description': t['description'], 'url': url,
-        'inLanguage': langtag, 'datePublished': PUBLISHED, 'dateModified': '2026-12-21',
+        'inLanguage': langtag, 'datePublished': PUBLISHED, 'dateModified': '2026-12-22',
         'publisher': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)', 'url': SITE + '/'},
         'isPartOf': {'@type': 'WebSite', 'url': SITE + '/'},
     }, ensure_ascii=False)
@@ -238,7 +241,8 @@ def page(lang, rows, groups):
         <p id="enquiry-count-20261218">{t['enquiry_latest']} <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}#enquiries">{t['latest_label']} →</a></p>
         <p id="enquiry-count-20261219">{t['enquiry_dec19']} <a href="/vso/announcements/2026-12-20-policy-history/{suffix(lang)}#enquiries">{t['dec19_label']} →</a></p>
         <p id="enquiry-update-20261221"><strong>{t['dec21_date']}</strong> · {t['dec21_note']} <a href="/vso/announcements/2026-12-21-decision-records/{suffix(lang)}#enquiries">{t['dec21_label']} →</a></p>
-        <p id="enquiries-20261221"><strong>{t['dec21_time']}</strong> · {t['dec21_totals']} <a href="/vso/announcements/2026-12-21-vap-public-review/{suffix(lang)}#enquiries">{t['dec21_more']} →</a></p></div>
+        <p id="enquiries-20261221"><strong>{t['dec21_time']}</strong> · {t['dec21_totals']} <a href="/vso/announcements/2026-12-21-vap-public-review/{suffix(lang)}#enquiries">{t['dec21_more']} →</a></p>
+        <p id="enquiries-20261222"><strong>{t['dec22_time']}</strong> · {t['dec22_totals']} <a href="/vso/announcements/2026-12-22-evidence-review/{suffix(lang)}#enquiries">{t['dec22_more']} →</a></p></div>
         <div><h3>VCP</h3><p>{t['vcp']}</p>{refs}</div>
     </div>
     <p>{t['rules']}</p><p>{t['privacy']}</p>
