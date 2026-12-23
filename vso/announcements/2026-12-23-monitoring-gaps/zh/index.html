@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拒绝启动后，AI 真的没有运行吗？ | VSO</title>
+<meta name="description" content="VSO 的两次模拟试验留下了相同的部分日志，但其中一次任务随后从队列启动。本文说明如何识别监测空白和重复记录，并公布 12 月 23 日的 VAP 与 VCP 联络进展。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="拒绝启动后，AI 真的没有运行吗？ | VSO">
+<meta property="og:description" content="VSO 的两次模拟试验留下了相同的部分日志，但其中一次任务随后从队列启动。本文说明如何识别监测空白和重复记录，并公布 12 月 23 日的 VAP 与 VCP 联络进展。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="拒绝启动后，AI 真的没有运行吗？ | VSO">
+<meta name="twitter:description" content="VSO 的两次模拟试验留下了相同的部分日志，但其中一次任务随后从队列启动。本文说明如何识别监测空白和重复记录，并公布 12 月 23 日的 VAP 与 VCP 联络进展。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "拒绝启动后，AI 真的没有运行吗？", "description": "VSO 的两次模拟试验留下了相同的部分日志，但其中一次任务随后从队列启动。本文说明如何识别监测空白和重复记录，并公布 12 月 23 日的 VAP 与 VCP 联络进展。", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#can-a-task-still-start-after-a-refusal", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#can-three-records-cover-only-two-attempts", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-19-vap-policy-history.md#which-time-is-missing", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#which-build-generated-the-warning", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#how-to-read-the-figures", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-21-vcp-payout-review.md#correspondence", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#why-did-86-proposals-produce-87-threads"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-23-monitoring-gaps/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-23-monitoring-gaps/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-23-monitoring-gaps/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-23">2026-12-23</time></p>
+<h1>拒绝启动后，AI 真的没有运行吗？</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">服务拒绝启动 AI 模型，手头的日志中也没有启动记录。这能证明模型一直没有运行吗？在 VSO 的两次模拟试验中，审核人员看到的记录完全一致，但<strong>其中一次模型随后启动了。</strong></p>
+<nav class="actions" aria-label="本文目录"><a href="#monitoring">对照观测记录</a><a href="#counts">VAP 与 VCP 联络进展</a><a href="#editorial">文章和教材推荐</a></nav>
+<section class="window" id="monitoring" aria-labelledby="observation"><h2 id="observation">队列后半段发生了什么？</h2>
+<p>任务可以直接启动，也可以排队等待处理。去掉队列最后一个时段的观测记录后，两次试验留下的记录如下。</p>
+<table class="matrix"><caption>两次试验中可查到的相同记录</caption><thead><tr><th scope="col">处理路径</th><th scope="col">前半段</th><th scope="col">后半段</th></tr></thead><tbody><tr><th scope="row">直接调用</th><td>未观察到启动</td><td>未观察到启动</td></tr><tr><th scope="row">队列</th><td>未观察到启动</td><td class="gap">没有观测记录</td></tr></tbody></table>
+<p>一次任务始终没有启动，另一次则在缺失的时段从队列启动。审核人员只能确认，在有记录的三个时段内未观察到启动。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#can-a-task-still-start-after-a-refusal">查看模拟条件和观测范围（英文） →</a></p></section>
+<h2>三条记录可能只对应两次尝试</h2>
+<p>请求方列出的是 <strong>A、B、C</strong>，日志中却是 <strong>A、A、C</strong>。数量和哈希值检查均通过。逐一核对尝试编号后，才发现 A 重复、B 缺失。</p>
+<p>要判断 A 是否执行了两次、B 的结果如何，还需查看各请求对应的账户明细。如果两份记录都漏掉同一次尝试，相互比对也无法发现。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#can-three-records-cover-only-two-attempts">查看编号核对示例（英文）</a></p>
+<h2>两个需要核对时间和版本的问题</h2>
+<ul><li><strong>证据保护是否连续？</strong> 既有案例 H10 缺少密钥最早可能泄露的时间。H17 的期限已知，但缺乏独立证据来确定最迟何时完成更新。两者均无法判定。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-19-vap-policy-history.md#which-time-is-missing">比较缺失的时间信息（英文）</a></li>
+<li><strong>警告来自获批的版本吗？</strong> 软件更新后，界面显示的版本号可能没有变化。应从警告追溯到执行记录，再将实际运行的版本与获批版本对照。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#which-build-generated-the-warning">查看对照步骤（英文）</a></li></ul>
+<p class="asof">联络统计截至 <time datetime="2026-12-23T13:00:00+09:00">2026 年 12 月 23 日 12:00（北京时间）</time></p>
+<h2 id="counts">VAP 机构咨询与 VCP 试点邀请</h2>
+<p><strong>VAP 机构咨询。</strong> VSO 向 1,026 家机构共发送 1,148 封邮件，含重发和后续联络。98 家机构的工作人员共回复 110 封。910 项咨询在等待首次回复，27 项在等待进一步回复。自动通知单独统计。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#how-to-read-the-figures">查看机构统计（英文）</a></p>
+<p><strong>VCP 试点邀请。</strong> 初次联络 53 封，后续联络 16 封。11 家企业的工作人员共回复 21 封，较上次增加的一封是礼貌性回复。尚未确认有企业完成技术评估或同意试点。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-21-vcp-payout-review.md#correspondence">查看试点联络记录（英文）</a></p>
+<h2 id="editorial">为什么 86 项推荐对应 87 个邮件会话？</h2>
+<p>12 月 22 日至 23 日，VSO 就 86 项文章和资料推荐发送了 90 封邮件，其中包括 4 封后续邮件。一篇应编辑邀请撰写的稿件使用了新标题，因此同一项推荐对应两个会话。</p>
+<p>发送总数包括一封投递失败的邮件，不含网页表单。两位编辑已回复，约稿尚待刊发决定。自动回执和休假通知不计入编辑回复，以上数据与机构咨询、试点邀请分开统计。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#why-did-86-proposals-produce-87-threads">查看统计方法（英文）</a></p>
+<aside class="status"><strong>验证范围</strong><p>本文引用既有模拟试验和说明性示例，未增加测试数量。VSO 区分本地测试、自有 CI 和外部反馈。实验性扩展仍未采纳，第三方独立复现尚未得到确认。</p></aside>
+<nav class="actions" aria-label="相关阅读"><a href="/research/">研究资料（英文）</a><a href="/vcp/pilot-guide/">VCP 试点指南（英文）</a><a href="/vso/announcements/2026-12-22-evidence-review/zh/#pilot-1958">12 月 22 日的记录</a></nav>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>
