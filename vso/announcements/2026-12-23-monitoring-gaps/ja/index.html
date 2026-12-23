@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIが起動しなかったと、ログから言えるか | VSO</title>
+<meta name="description" content="拒否の記録が同じでも、一方のAIは後で起動しました。VSOの模擬試験で監視の空白と記録の重複を読み解き、12月23日時点のVAP・VCPの照会状況を報告します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AIが起動しなかったと、ログから言えるか | VSO">
+<meta property="og:description" content="拒否の記録が同じでも、一方のAIは後で起動しました。VSOの模擬試験で監視の空白と記録の重複を読み解き、12月23日時点のVAP・VCPの照会状況を報告します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIが起動しなかったと、ログから言えるか | VSO">
+<meta name="twitter:description" content="拒否の記録が同じでも、一方のAIは後で起動しました。VSOの模擬試験で監視の空白と記録の重複を読み解き、12月23日時点のVAP・VCPの照会状況を報告します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIが起動しなかったと、ログから言えるか", "description": "拒否の記録が同じでも、一方のAIは後で起動しました。VSOの模擬試験で監視の空白と記録の重複を読み解き、12月23日時点のVAP・VCPの照会状況を報告します。", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-23-monitoring-gaps/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#起動を拒否した後でも処理は始まり得るか", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#記録が3件でも試行が2件しか残っていないことはあるか", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-19-vap-policy-history.md#どの時刻が分からないのか", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#警告を出したのはどの版か", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#照会を始めた日ごとの集計", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-21-vcp-payout-review.md#連絡状況", "https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#提案86件に対してスレッドが87件あるのはなぜか"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2026-12-23-monitoring-gaps/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-23-monitoring-gaps/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2026-12-23-monitoring-gaps/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-23">2026-12-23</time></p>
+<h1>AIが起動しなかったと、ログから言えるか</h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">AIの起動を拒否した記録があり、手元のログに起動の記録はありません。これで処理は止まったと言えるでしょうか。VSOの二つの模擬試行では、<strong>一方だけが後から起動しました。</strong></p>
+<nav class="actions" aria-label="記事内の目次"><a href="#monitoring">観測記録を比べる</a><a href="#counts">VAP・VCPの照会</a><a href="#editorial">記事・教材の提案</a></nav>
+<section class="window" id="monitoring" aria-labelledby="observation"><h2 id="observation">見えなかったのは、待ち行列の後半</h2>
+<p>依頼を直接処理する経路と、待ち行列から後で処理する経路があります。後者の最後の観測区間を除くと、二つの試行で確認できる記録は次のように一致しました。</p>
+<table class="matrix"><caption>二つの試行に共通する観測記録</caption><thead><tr><th scope="col">処理経路</th><th scope="col">前半</th><th scope="col">後半</th></tr></thead><tbody><tr><th scope="row">直接呼び出し</th><td>起動を観測せず</td><td>起動を観測せず</td></tr><tr><th scope="row">待ち行列</th><td>起動を観測せず</td><td class="gap">観測記録なし</td></tr></tbody></table>
+<p>一方は最後まで停止し、もう一方は記録のない区間に待ち行列から起動しました。報告できるのは「観測できた3区間では起動を確認しなかった」ことまでです。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#起動を拒否した後でも処理は始まり得るか">模擬試験の条件と観測範囲を読む →</a></p></section>
+<h2>3件ずつあっても、同じ3件とは限らない</h2>
+<p>依頼側には <strong>A、B、C</strong>、ログには <strong>A、A、C</strong> が残りました。件数とハッシュ値の検査は通りましたが、試行IDを一つずつ突き合わせると、Aの重複とBの欠落が分かりました。</p>
+<p>Aの処理が2回実行されたか、Bがどうなったかを調べるには、各依頼に対応する明細が必要です。双方の記録から同じ試行が抜けていた場合も、この照合だけでは分かりません。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#記録が3件でも試行が2件しか残っていないことはあるか">試行IDの照合例</a></p>
+<h2>時刻と版を確かめる二つの問い</h2>
+<ul><li><strong>証拠の更新は期限に間に合ったか。</strong> 既存の模擬例H10では、鍵が漏えいし得た最も早い時点が分かりません。H17では期限が分かっても、遅くともいつ更新されたかを独立した証拠で確認できません。判定はともに「不明」です。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-19-vap-policy-history.md#どの時刻が分からないのか">足りない時刻を比較する</a></li>
+<li><strong>承認した版が警告を出したか。</strong> 画面の版番号が同じでも、中身が更新されている場合があります。警告から実行記録をたどり、そのとき使った版と承認済みの版を照合します。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#警告を出したのはどの版か">警告の照合手順</a></li></ul>
+<p class="asof">照会と提案の集計 <time datetime="2026-12-23T13:00:00+09:00">2026年12月23日 13時00分（日本時間）時点</time></p>
+<h2 id="counts">VAPへの照会とVCPの試行打診</h2>
+<p><strong>VAPの機関向け照会。</strong> VSOは1,026機関へ再送・追加連絡を含め1,148通を送り、98機関の担当者から計110通の返信を受けました。初回返信待ち910件、続報待ち27件です。自動通知は担当者の返信に含めていません。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#照会を始めた日ごとの集計">機関別集計の内訳</a></p>
+<p><strong>VCPの試行打診。</strong> 初回53通、追加16通を送り、11社の担当者から計21通の返信がありました。前回から増えた1通は挨拶の返信です。技術評価の実施や試行への合意は確認されていません。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-21-vcp-payout-review.md#連絡状況">試行打診の記録</a></p>
+<h2 id="editorial">記事・教材の提案は86件。メールのスレッドが87件ある理由</h2>
+<p>12月22〜23日に、VSOは86件の提案について追加連絡4通を含む90通を送信しました。編集担当者に依頼された原稿1本を別の件名で送ったため、同じ提案に二つのスレッドができました。</p>
+<p>送信数には不達1通を含み、ウェブフォームでの申請は含みません。編集担当者2人から返信があり、依頼原稿の掲載可否は未確定です。自動受付や不在通知は除き、機関向け照会・試行打診とも別に集計しています。<a href="https://github.com/veritaschain/vap-spec/blob/c1c8bf90b8dcc72033c449f74fa64328415d31e0/disclosures/2026-12-16-vap-enquiries.md#提案86件に対してスレッドが87件あるのはなぜか">提案とメールの数え方</a></p>
+<aside class="status"><strong>検証の範囲</strong><p>この記事は既存の模擬試験と説明用の例を扱い、試験件数を追加していません。VSOのローカル試験・自社CI、外部からの返信、第三者による独立再現は区別しています。実験的拡張は未採択で、第三者による独立再現は未成立です。</p></aside>
+<nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vcp/pilot-guide/ja/">VCP試行ガイド</a><a href="/vso/announcements/2026-12-22-evidence-review/ja/#pilot-1958">12月22日時点の記録</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>
