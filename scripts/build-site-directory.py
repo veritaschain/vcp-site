@@ -16,7 +16,7 @@ URL = ORIGIN + '/sitemap/'
 TITLE = 'Site Directory | VeritasChain Protocol (VCP) & VSO'
 DESCRIPTION = ('Browse the official VSO website: AI governance and audit-trail guides, '
                'VAP and VCP specifications, developer resources, certification, research and multilingual articles.')
-LANGUAGES = {'en': 'English', 'ja': '日本語', 'zh': '简体中文', 'zh-CN': '简体中文'}
+LANGUAGES = {'en': 'English', 'ja': '日本語', 'es': 'Español', 'zh': '简体中文', 'zh-CN': '简体中文'}
 GROUPS = OrderedDict((name, []) for name in (
     'Start here', 'AI governance and audit-trail guides',
     'Frameworks, profiles and developer resources', 'Tools and demonstrations',
