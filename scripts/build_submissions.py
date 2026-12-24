@@ -20,10 +20,15 @@ BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
 UPDATED = '2026-12-24'
-DECEMBER_REPORT = ('https://github.com/veritaschain/vap-spec/blob/'
-                   '9ad7d2a8be0c79a8781a1ebe2253dcacf91746b9/disclosures/2026-12-16-vap-enquiries.md')
-DECEMBER_24_REPORT = ('https://github.com/veritaschain/vap-spec/blob/'
-                      '9ad7d2a8be0c79a8781a1ebe2253dcacf91746b9/disclosures/2026-12-24-vap-enquiries.md')
+DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
+               '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
+DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
+DECEMBER_24_REPORT = DISCLOSURES + '2026-12-24-vap-enquiries.md'
+SEVEN_GROUPS = DISCLOSURES + '2026-12-24-vap-accountancy-charities.md'
+# First contacts per day (14–17 Dec) and per group (24 Dec), not email volumes.
+EARLY_CONTACTS = sum((117, 71, 295, 543))
+DECEMBER_24_GROUPS = (12, 24, 30, 38, 40, 50, 44)
+INSTITUTION_CONTACTS = EARLY_CONTACTS + sum(DECEMBER_24_GROUPS)
 ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                   '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
@@ -33,10 +38,17 @@ LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'),
 
 TEXT = {
     'ja': dict(
+        contact_link='12月のVAP照会先は延べ{total}機関',
+        contact_heading='VAP照会先の数え方',
+        contact_detail=('12月14〜17日の{early}機関と、24日20時35分（日本時間）までの延べ{day}機関を合わせて、延べ{total}機関です。'
+                        '24日の第1〜7回の内訳は順に{groups}機関で、照会メール242通のうち同じ機関の別窓口への再送4通を除きました。'),
+        contact_scope=('送信先を各回で数え、回をまたいで同じ機関が含まれる場合があります。再送・追加連絡・同じ照会のフォーム提出は加算しません。'
+                       '10月のVCP提案と12月の別集計の88通は地図の対象ですが、機関数には含めていません。受領・承認・採択の件数ではありません。'),
+        later='24日の全7回', later_dates='20時35分までに24日の提案先は68か国・地域になりました。追加の21か国・地域はすべて過去の提案先で、一覧とCSVに日付を追記しました。',
         updated='2026年12月24日更新',
         additions='12月16・17日の記録から25か国・地域、24日の記録からさらに11か国を追加しました。',
-        reconciliation='従来の162か国・地域と照合し、12月16日の送信分から21か国・地域、17日分から4か国・地域を追加しました。24日10時13分（日本時間）までの66通の提案先は重複を除くと47か国・地域で、このうち36か国・地域は17日までの記録と重なります。国・地域の内訳はVSOの送信履歴で照合しました。以下の報告は照会全体の集計です。',
-        report_early='12月14〜17日の照会', report_latest='12月24日の照会',
+        reconciliation='従来の162か国・地域と照合し、12月16日の送信分から21か国・地域、17日分から4か国・地域を追加しました。24日10時13分（日本時間）までの66通の提案先は重複を除くと47か国・地域で、このうち36か国・地域は17日までの記録と重なります。国・地域の内訳はVSOの送信履歴で照合しました。',
+        report_early='12月14〜17日の照会', report_latest='24日の第1〜4回',
         enquiry_update='12月17日7時02分時点で、14日からの技術照会先は534機関でした。',
         enquiry_followup='12月17日13時37分（日本時間）までに、VSOは1,026機関に再送や追加連絡を含めて計1,079通を送りました。29機関の担当者からの返信34通と自動通知が届いた照会143件は別集計です。VAPの技術検証を報告した返信はありません。当時の地図とCSVのVAP欄は14・15日分でした。',
         enquiry_source='照会の集計表', followup_label='12月18日の続報',
@@ -67,10 +79,17 @@ TEXT = {
         privacy='VSOが自らの送信記録を基に作成しました。この一覧には個別の宛先や通信内容を掲載していません。地図は分布の概略です。正確な掲載範囲は一覧とCSVで確認できます。',
         vaplink='12月14日の照会記録', rounds=['第1回・10か国','第2回・8か国','第3回・8か国'], corrections='訂正履歴', top='一覧の先頭へ'),
     'en': dict(
+        contact_link='December VAP enquiries · {total} institutional contacts',
+        contact_heading='How VSO counts institutional contacts',
+        contact_detail=('VSO recorded {early} institutions on 14–17 December and {day} contacts on 24 December by 20:35 JST, for {total} institutional contacts. '
+                        'The seven groups on 24 December accounted for {groups} contacts respectively. Four of the 242 enquiry emails went to other addresses at the same institutions.'),
+        contact_scope=('Each group counts an institution once. An institution may appear in more than one group. Resends, follow-ups and forms for existing enquiries add no contacts. '
+                       'The map includes October VCP proposals and a separate set of 88 December messages. The institution count excludes both. These figures do not establish receipt, endorsement or adoption.'),
+        later='All seven groups on 24 December', later_dates='By 20:35 JST, the 24 December records covered 68 countries and territories. All 21 additional destinations were already on the map. The list and CSV now include their new dates.',
         updated='Updated 24 December 2026',
         additions='Records from 16–17 December added 25 destinations. The 24 December update added 11 more.',
-        reconciliation='The records for 16 December added 21 countries and territories to the original list. Those for 17 December added four more. The 66 emails sent by 10:13 JST on 24 December covered 47 distinct destinations. VSO had already contacted 36 of them by 17 December. VSO checked the destinations against its sent mail. The reports below give aggregate figures for the enquiries.',
-        report_early='14–17 December enquiries', report_latest='24 December enquiries',
+        reconciliation='The records for 16 December added 21 countries and territories to the original list. Those for 17 December added four more. The 66 emails sent by 10:13 JST on 24 December covered 47 distinct destinations. VSO had already contacted 36 of them by 17 December. VSO checked the destinations against its sent mail.',
+        report_early='14–17 December enquiries', report_latest='Groups 1–4 on 24 December',
         enquiry_update='As of 07:02 JST on 17 December, VSO had contacted 534 institutions since 14 December.',
         enquiry_followup='By 13:37 JST on 17 December, VSO had sent 1,079 emails to 1,026 institutions, including resends and follow-ups. Staff at 29 institutions sent 34 replies. VSO counted 143 automated notices separately. No reply reported technical validation of VAP. At the time, the VAP map and CSV covered only 14–15 December.',
         enquiry_source='Enquiry totals', followup_label='18 December update',
@@ -101,10 +120,17 @@ TEXT = {
         privacy='VSO compiled this list from its own records. Recipient details and correspondence remain private. The map is an overview. The list and CSV provide the complete set for these dates.',
         vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
     'zh': dict(
+        contact_link='12 月 VAP 咨询对象累计 {total} 家机构',
+        contact_heading='VAP 咨询机构的统计方法',
+        contact_detail=('12 月 14 日至 17 日的 {early} 家机构，加上 24 日截至日本时间 20:35 的 {day} 家，累计为 {total} 家。'
+                        '24 日七批的机构数依次为 {groups} 家。当天的 242 封咨询邮件中，有 4 封改发至同一机构的其他地址，未重复计入。'),
+        contact_scope=('同一批次内每家机构只计一次，不同批次之间可能重复。重发、后续联系和同一咨询的表单提交不另计。'
+                       '地图涵盖 10 月的 VCP 提案和 12 月另行统计的 88 封邮件，机构数不含这两项。该数字不代表收件、认可或采纳数量。'),
+        later='24 日全部七批咨询', later_dates='截至日本时间 20:35，24 日的记录涵盖 68 个国家和地区。新增的 21 个目的地均已在地图上，名单和 CSV 已补充相应日期。',
         updated='更新于 2026 年 12 月 24 日',
         additions='12 月 16 日和 17 日的记录新增 25 个国家和地区，24 日的记录又新增 11 个国家。',
-        reconciliation='与原名单相比，12 月 16 日的记录新增 21 个国家和地区，17 日又新增 4 个。截至 12 月 24 日 10:13（日本时间），当日的 66 封邮件涉及 47 个不同的国家和地区，其中 36 个已出现在截至 17 日的记录中。VSO 根据发件记录核对了名单，以下报告提供汇总数据。',
-        report_early='12 月 14 日至 17 日的咨询', report_latest='12 月 24 日的咨询',
+        reconciliation='与原名单相比，12 月 16 日的记录新增 21 个国家和地区，17 日又新增 4 个。截至 12 月 24 日 10:13（日本时间），当日的 66 封邮件涉及 47 个不同的国家和地区，其中 36 个已出现在截至 17 日的记录中。VSO 根据发件记录核对了名单。',
+        report_early='12 月 14 日至 17 日的咨询', report_latest='24 日第 1 至 4 批咨询',
         enquiry_update='截至 12 月 17 日 07:02（日本时间），VSO 自 14 日起已向 534 家机构发出技术咨询。',
         enquiry_followup='截至 12 月 17 日 13:37（日本时间），VSO 已向 1,026 家机构发送共 1,079 封邮件，含重发及后续联络。29 家机构的工作人员回复了 34 封，另有 143 项咨询的自动通知。没有回信报告对 VAP 进行了技术验证。当时地图和 CSV 中的 VAP 数据仅涵盖 14 日和 15 日。',
         enquiry_source='咨询统计表', followup_label='12 月 18 日进展',
@@ -192,6 +218,11 @@ def page(lang, rows, groups):
                       for n, label in zip(('', '-additional', '-round3'), t['rounds']))
     anchor = '#日本語' if lang == 'ja' else ''
     vap_note = VAP_RECORD + anchor
+    total = f'{INSTITUTION_CONTACTS:,}'
+    separator = ', ' if lang == 'en' else '、'
+    breakdown = t['contact_detail'].format(
+        early=f'{EARLY_CONTACTS:,}', day=sum(DECEMBER_24_GROUPS), total=total,
+        groups=separator.join(map(str, DECEMBER_24_GROUPS)))
     newlines = '\n'
     return f'''<!doctype html>
 <!-- Generated by scripts/build_submissions.py from countries.csv -->
@@ -215,7 +246,7 @@ def page(lang, rows, groups):
 <link rel="canonical" href="{url}">
 {newlines.join(alternates)}
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="{BASE}directory.css">
+<link rel="stylesheet" href="{BASE}directory.css?v=20261224">
 {HEADER_ASSETS}
 <script type="application/ld+json">{schema}</script>
 <script defer src="{BASE}directory.js"></script>
@@ -232,6 +263,7 @@ def page(lang, rows, groups):
         <h1>{t['heading']}</h1>
         <p class="lead">{t['intro']}</p>
         <dl>{stats}</dl>
+        <a class="institution-link" href="#institutions">{t['contact_link'].format(total=total)} <span aria-hidden="true">↓</span></a>
         <p class="summary">{t['note'].format(overlap=overlap)} {t['additions']}</p>
     </div>
     <figure><img src="{BASE}world.svg?v={UPDATED}" width="720" height="360" alt="{t['map']}">
@@ -259,8 +291,11 @@ def page(lang, rows, groups):
     <time datetime="{PUBLISHED}">{t['asof']}</time> · <time datetime="{UPDATED}">{t['updated']}</time>
     <h2 id="method-title">{t['info']}</h2>
     <p>{t['method']}</p>
-    <p id="coverage-20261224">{t['reconciliation']}</p>
-    <a href="{DECEMBER_REPORT}{anchor}">{t['report_early']} ↗</a> · <a href="{DECEMBER_24_REPORT}{anchor}">{t['report_latest']} ↗</a>
+    <p id="coverage-20261224">{t['reconciliation']} {t['later_dates']}</p>
+    <h3 id="institutions">{t['contact_heading']}</h3>
+    <p>{breakdown}</p>
+    <p>{t['contact_scope']}</p>
+    <a href="{DECEMBER_REPORT}{anchor}">{t['report_early']} ↗</a> · <a href="{DECEMBER_24_REPORT}{anchor}">{t['report_latest']} ↗</a> · <a href="{SEVEN_GROUPS}{anchor}">{t['later']} ↗</a>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

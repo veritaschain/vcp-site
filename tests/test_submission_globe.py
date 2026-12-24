@@ -45,6 +45,12 @@ class SubmissionGlobe(unittest.TestCase):
             page = (ROOT / (prefix + 'index.html')).read_text(encoding='utf-8')
             hero = page.split('<section class="home-hero"', 1)[1].split('</section>', 1)[0]
             self.assertIn(f'data-count="{len(expected)}"', hero)
-            self.assertRegex(hero, rf'id="outreach-link" href="/standardization/submissions/{prefix}">[^<]*{len(expected)}')
+            link = re.search(rf'<a id="outreach-link" href="/standardization/submissions/{prefix}">(.*?)</a>', hero, re.S)
+            self.assertIsNotNone(link)
+            counts = re.findall(r'<span class="outreach-stat"><strong>([\d,]+)</strong>[^<]+</span>', link[1])
+            self.assertEqual(counts, [str(len(expected)), '1,264'])
+            directory = (ROOT / 'standardization/submissions' / prefix / 'index.html').read_text(encoding='utf-8')
+            self.assertRegex(directory, rf'<a class="institution-link" href="#institutions">[^<]*{counts[1]}')
+            self.assertIn('<h3 id="institutions">', directory)
             self.assertIn(f'href="/{asset}" as="fetch"', page)
             self.assertEqual(len(re.findall('src="/assets/js/submission-globe.js', page)), 1)

@@ -43,12 +43,17 @@ class SubmissionDirectory(unittest.TestCase):
         for date, total, additions in (
             ('2026-12-16', 120, 'AI BD BH CL CM CO EG FO GU ID IN KW MS MX MY MZ OM SA TC VN ZA'),
             ('2026-12-17', 142, 'MP NE PR TW'),
-            ('2026-12-24', 47, 'CF CG GQ GW KI LY MH NR TD TM VA'),
+            ('2026-12-24', 68, 'CF CG GQ GW KI LY MH NR TD TM VA'),
         ):
             self.assertEqual(len(days[date]), total)
             self.assertEqual(days[date] - known, set(additions.split()))
             known.update(days[date])
         self.assertEqual(known, self.vap | self.vcp)
+        # From 10:13 to 20:35 JST, 21 existing destinations gained a date only.
+        evening = set('BB BH BM BW CY FJ GH JM KE LK MU MW NG NP NZ RW TZ UG ZA ZM ZW'.split())
+        self.assertTrue(evening <= days['2026-12-24'])
+        self.assertEqual(len(days['2026-12-24'] - evening), 47)
+        self.assertTrue(evening <= original | self.vcp | days['2026-12-16'] | days['2026-12-17'])
         archive = (ROOT / 'standardization/index.html').read_text(encoding='utf-8')
         codes = re.findall(r'data-outreach-date="2026-10-26" data-country="([A-Z]{2})"', archive)
         self.assertCountEqual(self.vcp, codes)
