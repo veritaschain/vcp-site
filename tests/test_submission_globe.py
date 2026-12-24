@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class SubmissionGlobe(unittest.TestCase):
     def test_coverage_and_locales(self):
-        asset = 'assets/maps/submissions-20261221.json'
+        asset = 'assets/maps/submissions-20261224.json'
         data = json.loads((ROOT / asset).read_text(encoding='utf-8'))
         with (ROOT / 'standardization/submissions/countries.csv').open(encoding='utf-8') as csv_file:
             rows = list(csv.DictReader(csv_file))
@@ -22,6 +22,16 @@ class SubmissionGlobe(unittest.TestCase):
             expected[row['code']] = name
         self.assertEqual(len(rows), len(expected))
         self.assertEqual(data['records'], expected)
+        previous = json.loads((ROOT / 'assets/maps/submissions-20261221.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['world'], previous['world'])
+        self.assertEqual(len(expected.keys() - previous['records'].keys()), 36)
+        for code, record in previous['records'].items():
+            # Georgia was already red via VCP and now has VAP dates too.
+            if code == 'GE':
+                record = dict(record, kind='VAP · VCP')
+            self.assertEqual(expected[code], record)
+        for code, point in previous['markers'].items():
+            self.assertEqual(data['markers'][code], point)
         polygons = {p['id'] for p in data['world']['objects']['land']['geometries'] if p['arcs']}
         self.assertLessEqual(data['markers'].keys(), expected.keys())
         self.assertLessEqual(expected.keys(), polygons | data['markers'].keys())

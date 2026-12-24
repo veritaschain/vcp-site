@@ -22,13 +22,33 @@ class SubmissionDirectory(unittest.TestCase):
     def test_public_scope(self):
         self.assertEqual(list(self.rows[0]), ['code', 'region', 'en', 'ja', 'zh', 'vap_dates_jst', 'vcp_dates_jst'])
         self.assertEqual(len(self.rows), len(self.vap | self.vcp))
-        self.assertEqual((len(self.vap), len(self.vcp), len(self.vap & self.vcp)), (161, 26, 25))
-        self.assertFalse({'EU', 'CO', 'ZA', 'NE', 'PW', 'LA', 'MZ'} & self.vap)
+        self.assertEqual((len(self.vap), len(self.vcp), len(self.vap & self.vcp)), (198, 26, 26))
+        self.assertFalse({'EU', 'REG', 'PW', 'LA'} & self.vap)
+        days = {f'2026-12-{d}': set() for d in (14, 15, 16, 17, 24)}
         for row in self.rows:
             self.assertRegex(row['code'], r'^[A-Z]{2}$')
             self.assertIn(row['vcp_dates_jst'], ('', '2026-10-26'))
-            self.assertIn(row['vap_dates_jst'], ('', '2026-12-14', '2026-12-15', '2026-12-14|2026-12-15'))
+            dates = row['vap_dates_jst'].split('|')
+            self.assertEqual(dates, sorted(set(dates)))
+            for date in dates:
+                self.assertIn(date, days)
+                days[date].add(row['code'])
             self.assertNotRegex(' '.join(row.values()), r'@|https?://|[0-9a-f]{16}')
+        # Preserve the first snapshot and count only first appearances thereafter.
+        original = days['2026-12-14'] | days['2026-12-15']
+        self.assertEqual((len(original), len(original & self.vcp)), (161, 25))
+        self.assertFalse({'EU', 'CO', 'ZA', 'NE', 'PW', 'LA', 'MZ'} & original)
+        known = original | self.vcp
+        self.assertEqual(len(known), 162)
+        for date, total, additions in (
+            ('2026-12-16', 120, 'AI BD BH CL CM CO EG FO GU ID IN KW MS MX MY MZ OM SA TC VN ZA'),
+            ('2026-12-17', 142, 'MP NE PR TW'),
+            ('2026-12-24', 47, 'CF CG GQ GW KI LY MH NR TD TM VA'),
+        ):
+            self.assertEqual(len(days[date]), total)
+            self.assertEqual(days[date] - known, set(additions.split()))
+            known.update(days[date])
+        self.assertEqual(known, self.vap | self.vcp)
         archive = (ROOT / 'standardization/index.html').read_text(encoding='utf-8')
         codes = re.findall(r'data-outreach-date="2026-10-26" data-country="([A-Z]{2})"', archive)
         self.assertCountEqual(self.vcp, codes)
