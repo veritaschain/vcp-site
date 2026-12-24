@@ -241,6 +241,12 @@ def policy(text: str, page: str) -> tuple[str, dict]:
         'worker-src': ["'self'", 'blob:'],
         'form-action': ["'self'", *sorted(destinations['form-action'])],
     }
+    if page == 'guides/ai-flight-recorder/ja/classroom/index.html':
+        # Preserve the print-only page's original deny-by-default policy.
+        if scripts or handlers or sources.local_scripts or sources.external_scripts or any(destinations.values()):
+            raise ValueError(f'Review new sources for the offline classroom page: {page}')
+        directives = {name: ["'none'"] for name in directives}
+        directives['style-src'] = ["'unsafe-inline'"]
     serialized = '; '.join(name + ' ' + ' '.join(values) for name, values in directives.items())
     record = {'inline_script_hashes': scripts, 'handler_hashes': handlers,
               'external_scripts': sources.external_scripts, 'local_scripts': sorted(sources.local_scripts),
