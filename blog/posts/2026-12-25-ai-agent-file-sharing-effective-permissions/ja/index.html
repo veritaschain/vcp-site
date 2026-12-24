@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表 | VSOブログ</title>
+<meta name="description" content="Google ドライブを例に、AIエージェントが解除したリンクと、グループ・親フォルダから残る権限を照合します。共有停止の依頼を確認するための実務表付きです。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表 | VSOブログ">
+<meta property="og:description" content="Google ドライブを例に、AIエージェントが解除したリンクと、グループ・親フォルダから残る権限を照合します。共有停止の依頼を確認するための実務表付きです。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-file-sharing-effective-permissions.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。資料に届く経路を点検、リンクでの共有、解除済み、親フォルダ、チームに共有、メンバーの閲覧権、残っている。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="権限と監査ログ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表 | VSOブログ">
+<meta name="twitter:description" content="Google ドライブを例に、AIエージェントが解除したリンクと、グループ・親フォルダから残る権限を照合します。共有停止の依頼を確認するための実務表付きです。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-file-sharing-effective-permissions.webp">
+<meta name="twitter:image:alt" content="合成例。資料に届く経路を点検、リンクでの共有、解除済み、親フォルダ、チームに共有、メンバーの閲覧権、残っている。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/#article",
+  "headline": "AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表",
+  "description": "Google ドライブを例に、AIエージェントが解除したリンクと、グループ・親フォルダから残る権限を照合します。共有停止の依頼を確認するための実務表付きです。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-file-sharing-effective-permissions.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "権限と監査ログ",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developers.google.com/workspace/drive/api/guides/manage-sharing",
+    "https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">権限と監査ログ　/　事例 15</p>
+<h1>AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表</h1>
+<p class="lead">同じファイルに複数の経路から閲覧権限が付くことがあります。リンクによる公開を止めても、指定ユーザー、グループ、親フォルダを通じて閲覧できる場合があります。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-ai-agent-file-sharing-effective-permissions.webp" width="1200" height="630" fetchpriority="high" alt="合成例。資料に届く経路を点検、リンクでの共有、解除済み、親フォルダ、チームに共有、メンバーの閲覧権、残っている。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">「共有を止めた」の二つの意味</a></li><li><a href="#step-2">一つのファイルに残った三つの経路</a></li><li><a href="#step-3">権限の一覧を読む順番</a></li><li><a href="#step-4">完了報告の書き方</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">「共有を止めた」の二つの意味</h2>
+<p>展示会が終わり、担当者がAIに「外部向け資料の共有を止めて」と頼みました。AIはリンクによる公開を解除し、ログには成功とあります。ところが取引先の担当者は引き続き資料を開けました。</p>
+<p>この事例で最初に決めるのは終了条件です。匿名の閲覧だけを止めるのか。特定の取引先による閲覧も終わらせるのか。同じ操作結果でも、前者の条件は満たし、後者は満たしていないことがあります。</p>
+<h2 id="step-2">一つのファイルに残った三つの経路</h2>
+<p>次は架空のファイルFを対象に、管理者が変更前後を比較した例です。取引先の担当者をK、社内の担当者をYとします。調査のために新しい共有リンクを発行する必要はありません。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>資料Fを誰が閲覧できるか</caption><thead><tr><th scope="col">付与の経路</th><th scope="col">変更前</th><th scope="col">変更後</th></tr></thead><tbody>
+<tr><td>リンクを知る全員</td><td>閲覧可</td><td>権限を解除</td></tr>
+<tr><td>親フォルダの合同チーム</td><td>KとYが所属</td><td>両者とも所属</td></tr>
+<tr><td>社内の担当者に直接付与</td><td>Yは編集可</td><td>Yは編集可</td></tr>
+</tbody></table></div>
+<p>取引先Kには二つ目の経路が残っています。反対に、親フォルダの権限を一括で変えれば、別の共同作業にも影響するかもしれません。元の依頼がファイルFだけなら、親まで変更する前に対象と影響を確認します。</p>
+<h2 id="step-3">権限の一覧を読む順番</h2>
+<ol><li>対象はURLの文字列だけで決めず、ファイルIDと格納先を照合します。コピーがあれば別件として管理します。</li>
+<li>Google Drive APIの権限情報で、付与先の種類を示す <code>type</code> と役割を示す <code>role</code> を確認します。継承に関する詳細が得られる場合は、付与元も記録します。</li>
+<li>グループがあれば、権限のある管理者に判定時点の所属を確認します。所属を読めない調査者は「外部メンバーなし」と記入できません。</li>
+<li>自社で管理するテスト用資料と検証アカウントで、外部役が開けず社内役は必要な範囲で利用できるかを確かめます。テスト結果と本番の権限確認は別の欄に残します。</li></ol>
+<h2 id="step-4">完了報告の書き方</h2>
+<blockquote>資料Fのリンク公開は解除済み。取引先Kは親フォルダのグループ経由で閲覧できる。共有停止の対象を確認し、付与元の管理者に判断を依頼した。</blockquote>
+<p>この調査で分かるのは、指定した時点のアクセス経路です。解除前にダウンロードされた複製や画面の記録まで消えたとは判断できません。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developers.google.com/workspace/drive/api/guides/manage-sharing">Google Drive API · 共有権限とフォルダからの継承</a></li><li><a href="https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions">Google Drive API · Permissions リソースの定義</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-ai-audit-log-reader-evidence/ja/"><span>権限と監査ログ　→</span>AIの監査ログを誰が読んだか？ 委託先の閲覧記録を確かめる</a><a href="/blog/posts/2026-12-25-rag-pdf-table-citations-headers-footnotes/ja/"><span>AIと業務データ　→</span>RAGの引用元は本当に回答を裏づける？ PDFの表・見出し・脚注を照合する方法</a></div>
+<ul><li><a href="/guides/ai-agent-security/ja/">AIエージェントの 権限管理と セキュリティ監査</a></li><li><a href="/guides/rag-access-control/ja/">RAGの アクセス権監査</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

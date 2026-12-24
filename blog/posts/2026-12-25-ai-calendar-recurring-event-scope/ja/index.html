@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法 | VSOブログ</title>
+<meta name="description" content="AIエージェントが移動した会議を、元の開始時刻、シリーズID、変更後の時刻で照合します。次回だけ、以降すべて、シリーズ全体を見分ける手順と検算例です。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法 | VSOブログ">
+<meta property="og:description" content="AIエージェントが移動した会議を、元の開始時刻、シリーズID、変更後の時刻で照合します。次回だけ、以降すべて、シリーズ全体を見分ける手順と検算例です。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-calendar-recurring-event-scope.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。承認した範囲と実際の予定、変更対象外、1月4日　維持、承認済み、11日 → 12日、要確認、18日 → 19日。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="権限と監査ログ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法 | VSOブログ">
+<meta name="twitter:description" content="AIエージェントが移動した会議を、元の開始時刻、シリーズID、変更後の時刻で照合します。次回だけ、以降すべて、シリーズ全体を見分ける手順と検算例です。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-calendar-recurring-event-scope.webp">
+<meta name="twitter:image:alt" content="合成例。承認した範囲と実際の予定、変更対象外、1月4日　維持、承認済み、11日 → 12日、要確認、18日 → 19日。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/#article",
+  "headline": "AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法",
+  "description": "AIエージェントが移動した会議を、元の開始時刻、シリーズID、変更後の時刻で照合します。次回だけ、以降すべて、シリーズ全体を見分ける手順と検算例です。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-calendar-recurring-event-scope.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "権限と監査ログ",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developers.google.com/workspace/calendar/api/guides/recurringevents",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-ai-calendar-recurring-event-scope/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">権限と監査ログ　/　事例 14</p>
+<h1>AIに「次の会議だけ変更」と頼んだら？ 繰り返し予定の監査方法</h1>
+<p class="lead">変更後のカレンダーを一日だけ見ても、「次の会議だけ」という依頼を守れたかは分かりません。元の開催回を一つに特定し、その前後の回と親の繰り返し規則を変更前後で照合します。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-ai-calendar-recurring-event-scope.webp" width="1200" height="630" fetchpriority="high" alt="合成例。承認した範囲と実際の予定、変更対象外、1月4日　維持、承認済み、11日 → 12日、要確認、18日 → 19日。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">火曜に移った会議を、月曜の記録から探す</a></li><li><a href="#step-2">元の開催枠を失わない三つの項目</a></li><li><a href="#step-3">戻す前に残す一行</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">火曜に移った会議を、月曜の記録から探す</h2>
+<p>毎週月曜9時からの定例会で、担当者がAIに「来週だけ火曜の午後に移して」と依頼しました。AIは火曜14時を提案し、担当者は1月12日14時からの一回を承認しました。時刻はすべて日本時間とします。</p>
+<p>予定表を1月12日で検索すると、同名の会議が二つあります。片方は別のチームの定例会です。件名や移動後の日付では、どちらを変更したか決められません。ここでは予定表の識別子を固定し、シリーズと元の開催枠を組にして追います。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>シリーズMの開催枠を変更前後で比べる合成例（2027年）</caption><thead><tr><th scope="col">元の開催枠</th><th scope="col">承認した結果</th><th scope="col">読み直した結果</th></tr></thead><tbody>
+<tr><td>1月4日 9時</td><td>変更なし</td><td>1月4日 9時</td></tr><tr><td>1月11日 9時</td><td>12日 14時</td><td>1月12日 14時</td></tr>
+<tr><td>1月18日 9時</td><td>変更なし</td><td>1月19日 14時</td></tr></tbody></table></div>
+<p>本来の対象は期待どおり動きました。しかし翌週も火曜です。成功表示が一度出ても、変更範囲は要確認です。翌週に別の承認があった可能性もあるため、この表だけでAIによる誤変更とは断定しません。</p>
+<h2 id="step-2">元の開催枠を失わない三つの項目</h2>
+<p>Google Calendar APIでは、繰り返し予定の各回にある <code>recurringEventId</code> は親の予定を指し、<code>originalStartTime</code> は親の規則による元の開始時刻を示します。その回が移動しても、現在の <code>start</code> と元の時刻を区別できます。日付だけの終日予定では日時を無理に午前0時へ変換せず、日付のまま残します。</p>
+<ol><li>操作前に、依頼時点の「来週」を実際の日付に置き換えます。予定表、親ID、元の日時、タイムゾーンと対象回数を承認記録に残します。</li>
+<li>変更後は親の終了条件と、後続の別シリーズが作られていないかを見ます。途中からの変更で親の予定が分かれると、古い親IDだけを検索しても続きが見えません。</li>
+<li>移動元と移動先を両方読み、二重に残っていないか、翌週の操作主体と時刻が今回の依頼に結び付くかを確認します。</li></ol>
+<h2 id="step-3">戻す前に残す一行</h2>
+<blockquote>シリーズM、対象は1月11日の回のみ。12日への移動を確認。翌週にも差分があるため、別の変更依頼と照合するまで一括復元を保留。</blockquote>
+<p>差分が見つかっても、シリーズ全体を戻すと他の担当者の変更まで失うことがあります。参加者への変更通知や出欠の更新も別の記録です。ここで確認できるのは、調べた範囲の予定表に反映された内容までです。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developers.google.com/workspace/calendar/api/guides/recurringevents">Google Calendar API · 繰り返し予定と特定の回の変更</a></li><li><a href="https://developers.google.com/workspace/calendar/api/v3/reference/events">Google Calendar API · Eventsの項目定義</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-ai-agent-file-sharing-effective-permissions/ja/"><span>権限と監査ログ　→</span>AIが共有リンクを解除しても資料が見えるのはなぜ？ 閲覧権限の点検表</a><a href="/blog/posts/2026-12-25-ai-meeting-minutes-proposals-and-decisions/ja/"><span>AIと業務データ　→</span>AI議事録で提案が決定事項に変わったら？ 発言の訂正と保留を見分ける方法</a></div>
+<ul><li><a href="/guides/ai-agent-security/ja/">AIエージェントの 権限管理と セキュリティ監査</a></li><li><a href="/blog/posts/2026-12-06-agent-email-approval-diff/ja/">AIエージェントのメール送信承認：宛先や添付が変わったらどう扱うか</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

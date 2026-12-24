@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方 | VSOブログ</title>
+<meta name="description" content="100株から150株への変更依頼中に10株が約定した例で、注文の希望数量と有効数量を分けます。FIXのPending Replaceを読み、VCPとの対応表に何を残すかを整理します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方 | VSOブログ">
+<meta property="og:description" content="100株から150株への変更依頼中に10株が約定した例で、注文の希望数量と有効数量を分けます。FIXのPending Replaceを読み、VCPとの対応表に何を残すかを整理します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-vcp-fix-pending-replace-order.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。累積30株の時点を比較、元の総数量、100株、変更待ち、残り 70株、150株に変更確定、残り 120株。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="取引と記録">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方 | VSOブログ">
+<meta name="twitter:description" content="100株から150株への変更依頼中に10株が約定した例で、注文の希望数量と有効数量を分けます。FIXのPending Replaceを読み、VCPとの対応表に何を残すかを整理します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-vcp-fix-pending-replace-order.webp">
+<meta name="twitter:image:alt" content="合成例。累積30株の時点を比較、元の総数量、100株、変更待ち、残り 70株、150株に変更確定、残り 120株。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/#article",
+  "headline": "VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方",
+  "description": "100株から150株への変更依頼中に10株が約定した例で、注文の希望数量と有効数量を分けます。FIXのPending Replaceを読み、VCPとの対応表に何を残すかを整理します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-vcp-fix-pending-replace-order.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引と記録",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf#page=18",
+    "https://github.com/veritaschain/vcp-spec/blob/05147b7e432cc5df8d8b8af5ad7288af973f8e9e/spec/v1.2/VCP-Specification-v1_2_en.md"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引と記録　/　事例 20</p>
+<h1>VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方</h1>
+<p class="lead">数量変更を依頼した瞬間に、新しい数量が有効になったとは限りません。変更待ちに届いた約定を元の注文にひも付け、変更が受け付けられた時点の累積約定数量と残数量を読み直します。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-vcp-fix-pending-replace-order.webp" width="1200" height="630" fetchpriority="high" alt="合成例。累積30株の時点を比較、元の総数量、100株、変更待ち、残り 70株、150株に変更確定、残り 120株。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">変更中の10株をどちらに入れるか</a></li><li><a href="#step-2">状態表示と今回の出来事を別々に読む</a></li><li><a href="#step-3">VCPの記録から元の報告に戻れるようにする</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">変更中の10株をどちらに入れるか</h2>
+<p>100株の注文Xで20株が約定した後、担当者が注文全体を150株へ増やす依頼Yを出しました。確定の返答を待つ間に、さらに10株が約定しました。端末には「変更待ち」と表示されたままです。</p>
+<p>ここでは、変更後の150株がすでに約定した分を含む総数量で、取引先が数量変更を受け付けた合成例を使います。実在する注文や取引条件ではありません。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>注文変更の前後で有効な数量を検算する</caption><thead><tr><th scope="col">受信側の記録</th><th scope="col">有効な総数</th><th scope="col">累積約定</th><th scope="col">残数</th></tr></thead><tbody>
+<tr><td>Xが一部約定</td><td>100</td><td>20</td><td>80</td></tr><tr><td>Yを変更待ちとして受信</td><td>100</td><td>20</td><td>80</td></tr>
+<tr><td>待機中にXが10株約定</td><td>100</td><td>30</td><td>70</td></tr><tr><td>150株への変更が確定</td><td>150</td><td>30</td><td>120</td></tr></tbody></table></div>
+<h2 id="step-2">状態表示と今回の出来事を別々に読む</h2>
+<p>FIX Trading Communityの注文状態遷移例C.1.bには、変更待ちの間に約定が発生する場面があります。注文の状態を示す <code>OrdStatus</code> に変更待ちが出ていても、今回の報告の種類を示す <code>ExecType</code> が取引を伝えることがあります。画面の状態欄だけでは新たな約定を見落とします。</p>
+<p>表の最後で150から20だけを引くと、残数は130株になってしまいます。変更待ちの10株を加えた累積30株を使えば、150 − 30 ＝ 120株です。逆に、変更の確定通知がない時点で120株を確定値にするのも早計です。変更が拒否されたなら、追加の約定や取消がない限り、この例では70株が残ります。</p>
+<h2 id="step-3">VCPの記録から元の報告に戻れるようにする</h2>
+<p>VeritasChain Protocol（VCP）は、取引の判断や実行を後で検証できる形で記録するためのプロトコルです。VCP v1.2の第3.1節にイベントの流れ、第5.6.3節に相互参照用の構造例があります。これだけで各社のFIX報告がどのイベントに対応するかまで一意に決まるわけではありません。</p>
+<p>そこで、VSOの実務例では別の対応表に、取引先、元注文X、変更依頼Y、各報告の識別子、累積数量、参照先のVCPイベントIDを並べます。変更依頼と取引先の確定報告には別々の行を割り当てます。元の報告に戻れない行は「対応未確認」のままにします。</p>
+<p>これは照合方法の提案です。数量が一致していても、途中の報告がすべて残っていることや、特定の実装が仕様に完全に適合することまでは示せません。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf#page=18">FIX Trading Community · Order State Changes（EP284）C.1.b</a></li><li><a href="https://github.com/veritaschain/vcp-spec/blob/05147b7e432cc5df8d8b8af5ad7288af973f8e9e/spec/v1.2/VCP-Specification-v1_2_en.md">VCP v1.2 英語本文 · 第3.1節と第5.6.3節（参照版固定）</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/"><span>取引と記録　→</span>FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける</a><a href="/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/"><span>取引と記録　→</span>プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い</a></div>
+<ul><li><a href="/what-is-vcp/ja/">VCPとは？ VeritasChain Protocol</a></li><li><a href="/vcp/pilot-guide/ja/">金融機関・ブローカー向け VCP パイロット計画</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

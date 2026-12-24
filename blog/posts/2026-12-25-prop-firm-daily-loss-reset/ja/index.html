@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い | VSOブログ</title>
+<meta name="description" content="日付が変わると、前日からの含み損はどこに入るのか。架空の口座履歴を残高基準と有効証拠金基準で計算し、判定の違いと問い合わせに必要な記録を示します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い | VSOブログ">
+<meta property="og:description" content="日付が変わると、前日からの含み損はどこに入るのか。架空の口座履歴を残高基準と有効証拠金基準で計算し、判定の違いと問い合わせに必要な記録を示します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-prop-firm-daily-loss-reset.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。有効証拠金  9,850ドル、残高基準の下限、9,900ドル、有効証拠金基準の下限、9,700ドル、判定、方式で変わる。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="取引と記録">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い | VSOブログ">
+<meta name="twitter:description" content="日付が変わると、前日からの含み損はどこに入るのか。架空の口座履歴を残高基準と有効証拠金基準で計算し、判定の違いと問い合わせに必要な記録を示します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-prop-firm-daily-loss-reset.webp">
+<meta name="twitter:image:alt" content="合成例。有効証拠金  9,850ドル、残高基準の下限、9,900ドル、有効証拠金基準の下限、9,700ドル、判定、方式で変わる。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/#article",
+  "headline": "プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い",
+  "description": "日付が変わると、前日からの含み損はどこに入るのか。架空の口座履歴を残高基準と有効証拠金基準で計算し、判定の違いと問い合わせに必要な記録を示します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-prop-firm-daily-loss-reset.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引と記録",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://ftmo.com/en/trading-objectives/"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-prop-firm-daily-loss-reset/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引と記録　/　事例 01</p>
+<h1>プロップファームの日次最大損失をどう計算する？ 日付をまたぐ含み損の扱い</h1>
+<p class="lead">日次最大損失の判定を確かめるには、日付の切り替え時に何を基準額にしたかを確認します。同じ含み損を持ち越しても、口座残高から測る場合と、有効証拠金から測る場合で、翌日の判定が変わります。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-prop-firm-daily-loss-reset.webp" width="1200" height="630" fetchpriority="high" alt="合成例。有効証拠金  9,850ドル、残高基準の下限、9,900ドル、有効証拠金基準の下限、9,700ドル、判定、方式で変わる。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">決済していないのに、午前0時を過ぎると警告が出た</a></li><li><a href="#step-2">同じ9,850ドルを、二つの下限と比べる</a></li><li><a href="#step-3">当日のルールと判定時刻を取り寄せる</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">決済していないのに、午前0時を過ぎると警告が出た</h2><p>ある日の取引で200ドルの利益を確定し、別のポジションは含み損を抱えたまま翌日に持ち越しました。日付が変わってから増えた含み損は150ドルです。それでも、画面には日次上限の300ドルを超えたという通知が出ました。どの数字を突き合わせればよいでしょうか。</p><p>次の架空口座では、取引サーバーの時計が午前0時を指すと新しい一日が始まります。通貨はすべて米ドルで、入出金、手数料、スワップはゼロとします。有効証拠金は、確定した損益を反映した残高に未決済の含み損益を足した額です。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>日付の切り替え前後に記録した口座の状態（米ドル）</caption><thead><tr><th scope="col">サーバー時刻</th><th scope="col">残高</th><th scope="col">含み損益</th><th scope="col">有効証拠金</th></tr></thead><tbody><tr><td>10日 00:00</td><td>10,000</td><td>0</td><td>10,000</td></tr><tr><td>10日 23:59</td><td>10,200</td><td>−200</td><td>10,000</td></tr><tr><td>11日 00:00</td><td>10,200</td><td>−200</td><td>10,000</td></tr><tr><td>11日 00:15</td><td>10,200</td><td>−350</td><td>9,850</td></tr></tbody></table></div><h2 id="step-2">同じ9,850ドルを、二つの下限と比べる</h2><p>ここでは比較用に二つのルールを作ります。どちらも日初の基準額から300ドルを引いて下限を決め、有効証拠金が下限を割った時点で超過とします。下限と同額なら超過にはしません。</p><p><strong>A方式は日初の残高を使います。</strong>11日の下限は10,200 − 300 ＝ 9,900ドル。00:15の有効証拠金はこれを50ドル下回ります。午前0時の時点ですでに含み損が200ドルあったので、下限までの差は100ドルでした。</p><p><strong>B方式は日初の有効証拠金を使います。</strong>11日の下限は10,000 − 300 ＝ 9,700ドル。00:15にはまだ150ドルの差があります。持ち越した含み損の200ドルが、基準額に織り込まれたためです。</p><h2 id="step-3">当日のルールと判定時刻を取り寄せる</h2><p>実際のルールを読む手掛かりとして、FTMOの公開資料では日次の下限を計算する残高の記録時刻や、有効証拠金に含む費用を確認できます。ここでの二方式は違いを示すための仮定です。自分の口座については、該当するプランと判定当日に適用された版を確認します。</p><p>照会文には「11日00:15の通知について、サーバーの時差、日初の基準額、適用した下限、最初に下限を割った時刻と有効証拠金、その内訳を教えてください」と書けます。手数料がすでに残高に反映されているなら、再計算で二度引かないようにします。</p><p>表から分かるのは、A方式なら00:15には下限を割っていたことまでです。途中の評価記録がなければ、初めて割った時刻も、B方式で一度も割らなかったことも確定できません。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://ftmo.com/en/trading-objectives/">FTMO「Trading Objectives」Maximum Daily Loss の基準時刻と有効証拠金の内訳</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-slippage-reference-time-weighted-fills/ja/"><span>取引と記録　→</span>スリッページは800円か1,300円か？ 分割約定の平均価格と基準時刻を照合する</a><a href="/blog/posts/2026-12-25-commission-rate-change-rounding/ja/"><span>取引と記録　→</span>取引手数料が1円合わないときは、料率の改定日と端数処理を確かめる</a></div>
+<ul><li><a href="/propfirms/ja/">プロップファーム向けの取引記録と検証</a></li><li><a href="/vso/announcements/2026-12-24-propfirm-dual-logging/ja/">出金トラブルで、二つの取引ログから何が分かるか：propfirm.plとの共著記事</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

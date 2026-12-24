@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー - VSO</title>
-    <meta name="description" content="安全拒否来歴（Safe Refusal Provenance）とAIアカウンタビリティの未来についての技術的詳細分析。CAP-SRPがAIの生成拒否を検証可能にする上での重要なギャップにどう対処するか。">
+    <title>CAP-SRPで生成リクエストと拒否記録を照合する方法 | VSO</title>
+    <meta name="description" content="どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。">
     <meta name="keywords" content="CAP-SRP, VAP, AI拒否, コンテンツ真正性, SCITT, C2PA, EU AI Act, 暗号学的監査証跡, xAI Grok, AIセーフティ">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
@@ -16,11 +16,14 @@
 
 
     <!-- Open Graph -->
-    <meta property="og:title" content="CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー - VSO">
-    <meta property="og:description" content="安全拒否来歴（Safe Refusal Provenance）とAIアカウンタビリティの未来についての技術的詳細分析。CAP-SRPがAIの生成拒否を検証可能にする上での重要なギャップにどう対処するか。">
+    <meta property="og:title" content="CAP-SRPで生成リクエストと拒否記録を照合する方法 | VSO">
+    <meta property="og:description" content="どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/">
     <meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="VeritasChain — Verifiable records of AI decisions and actions">
     <meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
     <meta property="og:locale" content="ja_JP">
     <meta property="article:published_time" content="2026-01-28T00:00:00Z">
@@ -31,9 +34,10 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Veritas_chain">
-    <meta name="twitter:title" content="CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー - VSO">
-    <meta name="twitter:description" content="安全拒否来歴（Safe Refusal Provenance）とAIアカウンタビリティの未来についての技術的詳細分析。CAP-SRPがAIの生成拒否を検証可能にする上での重要なギャップにどう対処するか。">
+    <meta name="twitter:title" content="CAP-SRPで生成リクエストと拒否記録を照合する方法 | VSO">
+    <meta name="twitter:description" content="どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。">
     <meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+    <meta name="twitter:image:alt" content="VeritasChain — Verifiable records of AI decisions and actions">
 
     <!-- Language Alternates -->
     <link rel="alternate" hreflang="en" href="https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/">
@@ -306,8 +310,9 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー",
-        "description": "安全拒否来歴とAIアカウンタビリティの未来についての技術的詳細分析。",
+        "url": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/",
+        "headline": "CAP-SRPで生成リクエストと拒否記録を照合する方法",
+        "description": "どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。",
         "image": "https://veritaschain.org/assets/OGP.png",
         "author": {
             "@type": "Organization",
@@ -325,15 +330,16 @@
             "@id": "https://veritaschain.org/#organization"
         },
         "datePublished": "2026-01-28T00:00:00Z",
-        "dateModified": "2026-01-28T00:00:00Z",
+        "dateModified": "2026-12-25",
         "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/",
         "inLanguage": "ja",
         "@id": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/#article"
     }
     </script>
-    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/#webpage", "url": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/", "name": "CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー - VSO", "description": "安全拒否来歴（Safe Refusal Provenance）とAIアカウンタビリティの未来についての技術的詳細分析。CAP-SRPがAIの生成拒否を検証可能にする上での重要なギャップにどう対処するか。", "inLanguage": "ja", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}}</script>
+    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/#webpage", "url": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/", "name": "CAP-SRPで生成リクエストと拒否記録を照合する方法 | VSO", "description": "どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。", "inLanguage": "ja", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}}</script>
 
 <script defer src="/assets/js/analytics.js?v=20261103"></script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://veritaschain.org/blog/ja/"}, {"@type": "ListItem", "position": 3, "name": "CAP-SRPで生成リクエストと拒否記録を照合する方法", "item": "https://veritaschain.org/blog/posts/2026-01-28-cap-srp-proving-what-ai-didnt-generate/ja/"}]}</script>
     <link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/journal.css"><link rel="stylesheet" href="/assets/css/site-tailwind.css">
 </head>
 <body style="background: #0f172a; min-height: 100vh;">
@@ -357,13 +363,9 @@
                 </span>
             </div>
             
-            <h1 style="font-size: 2.5rem; font-weight: 800; color: #f1f5f9; line-height: 1.2; margin-bottom: 1.5rem;">
-                CAP-SRP：AIが生成しなかったことの検証可能な証拠——AIコンテンツ真正性の欠落レイヤー
-            </h1>
+            <h1 style="font-size: 2.5rem; font-weight: 800; color: #f1f5f9; line-height: 1.2; margin-bottom: 1.5rem;">CAP-SRPで生成リクエストと拒否記録を照合する方法</h1>
             
-            <p style="font-size: 1.25rem; color: #94a3b8; line-height: 1.6; margin-bottom: 2rem;">
-                安全拒否来歴（Safe Refusal Provenance）とAIアカウンタビリティの未来についての技術的詳細分析。米国35州の司法長官がxAIのセーフガードが機能している証拠を要求した時、同社は不可能な課題に直面しました——拒否には暗号学的な痕跡が残っていなかったのです。
-            </p>
+            <p style="font-size: 1.25rem; color: #94a3b8; line-height: 1.6; margin-bottom: 2rem;">どのリクエストに対して拒否が記録されたかを調べます。記録が一致しても、ログの外で生成がなかったことまでは証明できません。</p>
             
             <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; color: #64748b; font-size: 0.9rem;">
                 <span><i class="far fa-calendar"></i> 2026年1月28日</span>
@@ -384,7 +386,7 @@
     <!-- Article Content -->
     <article class="article-content">
 <!-- vso-dated-notice -->
-<div role="note" style="margin:0 0 1.75rem 0;padding:0.9rem 1.1rem;border:1px solid rgba(245,158,11,0.55);border-left:4px solid #f59e0b;border-radius:8px;background:rgba(245,158,11,0.10);font-size:0.9rem;line-height:1.65;text-align:left;"><strong>編集注（2026年10月7日追記）</strong> この記事は2026年1月28日に公開した記録です。版数・日付・数値・規制の施行時期は公開時点のものです。 公開後、規則(EU) 2026/1744により、EU AI Actの高リスク規定の適用開始は2027年12月2日（附属書IIIのシステム）および2028年8月2日（附属書Iのシステム）に変更されました。 ドラフトとして引用しているSCITTアーキテクチャとCOSE Receiptsは、2026年6月にRFC 9943・RFC 9942として発行されました。 法令上の要件およびVSO仕様の機能に関する記述の一部は、2026年10月7日に訂正しました。 現在の状況：<a href="/standardization/ja/" style="color:inherit;text-decoration:underline;">標準化の状況</a> · <a href="/vap/ja/" style="color:inherit;text-decoration:underline;">VAPとプロファイル</a></div>
+<div role="note" style="margin:0 0 1.75rem 0;padding:0.9rem 1.1rem;border:1px solid rgba(245,158,11,0.55);border-left:4px solid #f59e0b;border-radius:8px;background:rgba(245,158,11,0.10);font-size:0.9rem;line-height:1.65;text-align:left;"><strong>編集注（2026年10月7日追記）</strong> この記事は2026年1月28日に公開した記録です。版数・日付・数値・規制の施行時期は公開時点のものです。 公開後、規則(EU) 2026/1744により、EU AI Actの高リスク規定の適用開始は2027年12月2日（附属書IIIのシステム）および2028年8月2日（附属書Iのシステム）に変更されました。 ドラフトとして引用しているSCITTアーキテクチャとCOSE Receiptsは、2026年6月にRFC 9943・RFC 9942として発行されました。 法令上の要件およびVSO仕様の機能に関する記述の一部は、2026年10月7日に訂正しました。 現在の状況：<a href="/standardization/ja/" style="color:inherit;text-decoration:underline;">標準化の状況</a> · <a href="/vap/ja/" style="color:inherit;text-decoration:underline;">VAPとプロファイル</a><span id="editorial-review-2026-12-25" style="display:block;margin-top:.65rem;"><strong>2026年12月25日の訂正・補足</strong><br>EU AI法の透明性義務には経過措置があります。<a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" style="color:inherit;text-decoration:underline;">改正後のEU AI法第111条第4項</a>により、2026年8月2日より前に市場投入された合成コンテンツ生成システムの提供者には、第50条第2項が求める出力へのマーキングに対応するため、2026年12月2日までの猶予がありました。</span><span id="case-summary-update" style="display:block;margin-top:.5rem">2026年12月25日に見出しと要約を改めました。以下の分析は執筆当時のものです。</span></div>
 
         <div class="prose">
             

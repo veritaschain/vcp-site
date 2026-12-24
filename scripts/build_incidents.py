@@ -189,6 +189,8 @@ INC = {
         'jump': 'Browse records by review date',
         'compare': 'Compare cases by topic and evidence question in the incident library',
         'guide': ('AI agent security evaluation checklist', '/guides/ai-agent-security/#checklist'),
+        'example': ('How 838 claims were assessed in 122 records from the 15 December 2026 snapshot (analysis published 16 December 2026)',
+                    '/blog/posts/2026-12-16-ai-incident-claims/'),
         'find': ('Records appear in order of initial review, newest first. Use your browser’s Find command to locate an '
                  'organization or record ID. Select a title to see the event date, jurisdiction, claims and sources.'),
         'scope': ('VSO checks reports against court filings, regulators’ releases and statements from the parties where '
@@ -253,6 +255,8 @@ INC = {
         'jump': '検証日順に事例を見る',
         'compare': '事件ライブラリで分野別・証拠の論点別に比較する',
         'guide': ('AIエージェントのセキュリティ評価チェックリスト', '/guides/ai-agent-security/ja/#checklist'),
+        'example': ('AIインシデントの影響範囲を調べる例　架空のリクエスト120件から表示先と顧客IDを分けて集計する',
+                    '/blog/posts/2026-12-25-ai-incident-affected-user-count/ja/'),
         'find': ('初回の検証日が新しい順に掲載しています。ブラウザーのページ内検索で組織名や記録IDを検索し、'
                  '見出しを選ぶと、発生日、法域、検証した主張と出典を確認できます。'),
         'scope': ('VSOは報告内容を裁判書類、規制当局の発表、当事者の声明などの一次情報と照合します。入手できない場合は、'
@@ -386,6 +390,7 @@ def incidents_page(lang, data):
             f'<section class="box"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p><ul>{rules}</ul>'
             f'<h3 id="registration-criteria">{t["registration_h"]}</h3><p>{esc(t["registration"])}</p>'
             f'<h3>{t["method_h"]}</h3><p>{esc(t["method"])}</p><p>{a(*t["guide"])}</p>'
+            f'<p>{a(*t["example"])}</p>'
             + (f'<p class="small">{esc(t["excluded"].format(items=items))}</p>' if items else '') +
             '</section>\n' + section_16(lang) + status(lang) +
             f'<h2 id="records">{t["index"]} ({len(records)})</h2><p>{esc(t["find"])}</p><ul class="toc">{toc}</ul>\n'
