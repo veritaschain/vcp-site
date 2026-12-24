@@ -265,7 +265,7 @@ function mount({world, markers, records}) {
   setSpin(spinning);
 }
 
-fetch('/assets/maps/submissions-20261221.json')
+fetch('/assets/maps/submissions-20261224.json')
   .then(response => response.json())
   .then(mount)
   .catch(() => {
