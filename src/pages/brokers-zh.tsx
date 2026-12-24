@@ -1,65 +1,64 @@
 import { html } from 'hono/html'
 
 export const brokersPageZh = () => html`
+
 <!DOCTYPE html>
 <html data-tw-theme="default" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob: https://*.google-analytics.com https://fonts.googleapis.com https://www.googletagmanager.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
-    <script defer src="/assets/js/analytics.js?v=20261103"></script>
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="/assets/img/logo.png" type="image/png">
     <link rel="shortcut icon" href="/assets/img/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/img/logo.png">
-    
+
     <!-- Primary Meta Tags -->
-    <title>机构经纪商VCP | 密码学证明最佳执行 | MiFID II相关审计轨迹</title>
-    <meta name="title" content="机构经纪商VCP | 密码学证明最佳执行 | MiFID II相关审计轨迹">
-    <meta name="description" content="全球唯一能以密码学方式证明最佳执行的协议。符合MiFID II RTS 25/28和欧盟AI法案第12条的审计轨迹。为机构经纪商、ECN和审计公司提供无侵入式边车集成。">
-    <meta name="keywords" content="最佳执行, MiFID II, RTS 25, RTS 28, 欧盟AI法案, 算法交易, 审计轨迹, 密码学证明, 机构经纪商, ECN, 合规, 监管科技, 交易透明度, VCP, VeritasChain">
+    <title>面向经纪商的算法交易审计轨迹 | VCP / VSO</title>
+    <meta name="title" content="机构经纪商VCP | 以密码学方式验证最佳执行 | MiFID II相关审计轨迹">
+    <meta name="description" content="了解面向经纪商和ECN的VeritasChain Protocol（VCP）：密码学事件记录、边车集成，以及用于独立审查审计轨迹的证据设计。">
+    <meta name="keywords" content="最佳执行, MiFID II, 授权条例 (EU) 2025/1155, 时钟同步, RTS 28, 欧盟AI法案, 算法交易, 审计轨迹, 密码学证明, 机构经纪商, ECN, 合规, 监管科技, 交易透明度, VCP, VeritasChain">
     <meta name="author" content="VeritasChain Standards Organization (VSO)">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    
+
     <!-- Canonical & Language Alternates -->
-    <link rel="canonical" href="https://veritaschain.org/brokers/zh/">
-    <link rel="alternate" hreflang="en" href="https://veritaschain.org/brokers/">
-    <link rel="alternate" hreflang="ja" href="https://veritaschain.org/brokers/ja/">
-    <link rel="alternate" hreflang="zh" href="https://veritaschain.org/brokers/zh/">
-    <link rel="alternate" hreflang="x-default" href="https://veritaschain.org/brokers/">
-    
+
+
+
+
+
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="VeritasChain">
-    <meta property="og:url" content="https://veritaschain.org/brokers/zh/">
-    <meta property="og:title" content="机构经纪商VCP | 密码学证明最佳执行">
-    <meta property="og:description" content="全球唯一能以密码学方式证明最佳执行的协议。符合MiFID II RTS 25/28和欧盟AI法案第12条。为机构经纪商、ECN和审计公司提供服务。">
-    <meta property="og:image" content="https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png">
+    <meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+    <meta property="og:url" content="https://veritaschain.org/docs/brokers/zh/">
+    <meta property="og:title" content="面向经纪商的算法交易审计轨迹 | VCP / VSO">
+    <meta property="og:description" content="了解面向经纪商和ECN的VeritasChain Protocol（VCP）：密码学事件记录、边车集成，以及用于独立审查审计轨迹的证据设计。">
+    <meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="VeritasChain Protocol - 密码学最佳执行验证">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Veritas_chain">
     <meta name="twitter:creator" content="@Veritas_chain">
-    <meta name="twitter:title" content="机构经纪商VCP | 密码学证明最佳执行">
-    <meta name="twitter:description" content="全球唯一能以密码学方式证明最佳执行的协议。符合MiFID II的审计轨迹，适用于机构尽职调查。">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png">
+    <meta name="twitter:title" content="面向经纪商的算法交易审计轨迹 | VCP / VSO">
+    <meta name="twitter:description" content="了解面向经纪商和ECN的VeritasChain Protocol（VCP）：密码学事件记录、边车集成，以及用于独立审查审计轨迹的证据设计。">
+    <meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
     <meta name="twitter:image:alt" content="VeritasChain Protocol - 密码学最佳执行验证">
-    
+
     <!-- Additional SEO Meta -->
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="format-detection" content="telephone=no">
-    
+
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
     {
@@ -68,38 +67,14 @@ export const brokersPageZh = () => html`
         "name": "VeritasChain Standards Organization",
         "alternateName": "VSO",
         "url": "https://veritaschain.org",
-        "logo": "https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png",
+        "logo": "https://veritaschain.org/assets/OGP.png",
         "description": "在算法时代建立密码学可验证的交易标准"
     }
     </script>
-    
+
     <!-- Structured Data - WebPage -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "机构经纪商VCP",
-        "description": "全球唯一能以密码学方式证明最佳执行的协议。符合MiFID II RTS 25/28和欧盟AI法案第12条的审计轨迹。",
-        "url": "https://veritaschain.org/brokers/zh/",
-        "inLanguage": "zh",
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": "VeritasChain",
-            "url": "https://veritaschain.org"
-        },
-        "about": {
-            "@type": "Service",
-            "name": "VeritasChain Protocol (VCP)",
-            "serviceType": "算法交易审计协议",
-            "provider": {
-                "@type": "Organization",
-                "name": "VeritasChain Standards Organization"
-            },
-            "areaServed": "Worldwide"
-        }
-    }
-    </script>
-    
+
+
     <!-- Structured Data - FAQPage -->
     <script type="application/ld+json">
     {
@@ -111,7 +86,7 @@ export const brokersPageZh = () => html`
                 "name": "什么是VCP（VeritasChain Protocol）？",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "VCP是全球唯一能以密码学方式证明算法交易最佳执行的协议。它创建符合MiFID II RTS 25/28和欧盟AI法案第12条的可检测篡改审计轨迹。"
+                    "text": "VCP是一项开放协议，使算法交易的最佳执行可通过密码学方式验证。它创建可检测篡改的审计轨迹，生成与欧盟时钟同步规则（授权条例 (EU) 2025/1155，已于2026年3月2日取代MiFID II RTS 25）和欧盟AI法案第12条相关的证据；符合VCP本身并不构成法律合规。"
                 }
             },
             {
@@ -124,73 +99,73 @@ export const brokersPageZh = () => html`
             },
             {
                 "@type": "Question",
-                "name": "VCP是否符合MiFID II法规？",
+                "name": "VCP与MiFID II要求有何关系？",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "是的。VCP的数据模型原生支持MiFID II RTS 25/27/28和欧盟AI法案第12条的要求。PTP时间同步和算法ID会自动记录。"
+                    "text": "VCP的数据模型记录与欧盟时钟同步规则（授权条例 (EU) 2025/1155，已于2026年3月2日取代MiFID II RTS 25）和欧盟AI法案第12条要求相关的信息。PTP时间同步和算法ID会自动记录。"
                 }
             }
         ]
     }
     </script>
-    
+
 
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-    
+
     <!-- VCP Common Header/Footer Components -->
-    <script src="/assets/js/vcp-header.js"></script>
+    <script src="/assets/js/vcp-header.js?v=20261014"></script>
     <script src="/assets/js/vcp-footer.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
-        
+
         body {
             font-family: 'Noto Sans SC', sans-serif;
         }
-        
+
         .font-serif {
             font-family: 'Noto Serif SC', serif;
         }
-        
+
         .gradient-hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
         }
-        
+
         .verified-glow {
             animation: glow 2s ease-in-out infinite alternate;
         }
-        
+
         @keyframes glow {
             from { box-shadow: 0 0 10px #10b981, 0 0 20px #10b981, 0 0 30px #10b981; }
             to { box-shadow: 0 0 15px #10b981, 0 0 30px #10b981, 0 0 45px #10b981; }
         }
-        
+
         .chain-animation {
             animation: chain 3s ease-in-out infinite;
         }
-        
+
         @keyframes chain {
             0%, 100% { transform: translateX(0); }
             50% { transform: translateX(10px); }
         }
-        
+
         .highlight-text {
             background: linear-gradient(180deg, transparent 60%, rgba(16, 185, 129, 0.3) 60%);
         }
-        
+
         .card-hover {
             transition: all 0.3s ease;
         }
-        
+
         .card-hover:hover {
             transform: translateY(-5px);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
-        
+
         .architecture-line {
             stroke-dasharray: 5, 5;
             animation: dash 20s linear infinite;
         }
-        
+
         @keyframes dash {
             to { stroke-dashoffset: -100; }
         }
@@ -199,15 +174,20 @@ export const brokersPageZh = () => html`
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
         }
-        
+
         .use-case-card:hover {
             border-left-color: #10b981;
             background-color: #f8fafc;
         }
     </style>
-    <link rel="stylesheet" href="/assets/css/interior.css">
-    <link rel="stylesheet" href="/assets/css/feature-intros.css">
-    <link rel="stylesheet" href="/assets/css/site-tailwind.css">
+    <link rel="canonical" href="https://veritaschain.org/docs/brokers/zh/">
+    <link rel="alternate" hreflang="en" href="https://veritaschain.org/docs/brokers/">
+    <link rel="alternate" hreflang="ja" href="https://veritaschain.org/docs/brokers/ja/">
+    <link rel="alternate" hreflang="zh-CN" href="https://veritaschain.org/docs/brokers/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://veritaschain.org/docs/brokers/">
+    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/docs/brokers/zh/#webpage", "url": "https://veritaschain.org/docs/brokers/zh/", "name": "面向经纪商的算法交易审计轨迹 | VCP / VSO", "description": "了解面向经纪商和ECN的VeritasChain Protocol（VCP）：密码学事件记录、边车集成，以及用于独立审查审计轨迹的证据设计。", "inLanguage": "zh-CN", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "about": {"@type": "CreativeWork", "name": "VeritasChain Protocol (VCP)", "url": "https://github.com/veritaschain/vcp-spec", "version": "1.2.0"}}</script>
+    <script defer src="/assets/js/analytics.js?v=20261103"></script>
+    <link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/feature-intros.css"><link rel="stylesheet" href="/assets/css/site-tailwind.css">
 </head>
 <body class="bg-slate-50">
     <!-- VCP Common Header -->
@@ -226,7 +206,7 @@ export const brokersPageZh = () => html`
                 <rect width="100" height="100" fill="url(#grid)" class="text-emerald-500"/>
             </svg>
         </div>
-        
+
         <div class="max-w-6xl mx-auto px-6 py-20 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <!-- Left Content -->
@@ -235,22 +215,22 @@ export const brokersPageZh = () => html`
                         <i class="fas fa-shield-alt"></i>
                         经纪商VCP标准
                     </div>
-                    
+
                     <p class="text-slate-400 text-sm font-semibold tracking-wider mb-4 uppercase">
                         For Institutional Brokers, ECNs & Audit Firms
                     </p>
-                    
+
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight">
                         验证最佳执行。
                         <span class="block text-emerald-400">以监管级证据。</span>
                     </h1>
-                    
+
                     <p class="text-xl text-slate-300 mb-8 leading-relaxed">
                         VCP作为<span class="highlight-text text-white font-semibold">边车</span>与您的执行系统并行运行，<br>
-                        生成符合<span class="highlight-text text-white font-semibold">MiFID II RTS 25 / 欧盟AI法案第12条</span>的<br>
+                        生成与<span class="highlight-text text-white font-semibold">欧盟时钟同步规则（授权条例 (EU) 2025/1155，原 MiFID II RTS 25）/ 欧盟AI法案第12条</span>相关、可检测篡改的<br>
                         适用于<span class="highlight-text text-white font-semibold">机构尽职调查</span>的审计轨迹。
                     </p>
-                    
+
                     <div class="flex flex-wrap gap-4">
                         <a href="https://github.com/veritaschain/vcp-spec" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg hover:shadow-emerald-500/30">
                             <i class="fas fa-file-alt"></i>
@@ -262,7 +242,7 @@ export const brokersPageZh = () => html`
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Right Visual -->
                 <div class="hidden lg:flex justify-center items-center">
                     <div class="relative">
@@ -280,7 +260,7 @@ export const brokersPageZh = () => html`
                                 <i class="fas fa-check text-2xl text-white"></i>
                             </div>
                         </div>
-                        
+
                         <!-- Verified Badge -->
                         <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-emerald-500/20 text-emerald-400 px-6 py-2 rounded-full text-sm font-bold border border-emerald-500/50">
                             <i class="fas fa-shield-alt mr-2"></i>已验证
@@ -296,14 +276,14 @@ export const brokersPageZh = () => html`
         <div class="max-w-5xl mx-auto px-6">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">
-                    如何<span class="text-red-600">证明</span>"公平执行"？
+                    如何<span class="text-red-600">验证</span>"公平执行"？
                 </h2>
                 <p class="text-lg text-slate-600 max-w-3xl mx-auto">
                     交易者心存疑虑。监管机构正在加强监督。<br>
                     然而，CSV和数据库日志可以被任何拥有管理员权限的人修改。
                 </p>
             </div>
-            
+
             <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500 p-8 rounded-r-lg">
                 <div class="flex items-start gap-4">
                     <i class="fas fa-exclamation-triangle text-amber-600 text-3xl mt-1"></i>
@@ -324,11 +304,11 @@ export const brokersPageZh = () => html`
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">
-                    只有VCP能传递的三条信息
+                    VCP传递的三条信息
                 </h2>
-                <p class="text-slate-600">全球没有其他人能说出这三点。</p>
+                <p class="text-slate-600">VCP为经纪商提供的三点价值。</p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Card 1: Cryptographic Best Execution -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-emerald-500">
@@ -346,23 +326,23 @@ export const brokersPageZh = () => html`
                     <div class="bg-emerald-50 p-4 rounded-lg">
                         <p class="text-sm text-emerald-800 font-medium">
                             <i class="fas fa-check-circle mr-2"></i>
-                            消除"各执一词"的争论。与交易者建立绝对信任。
+                            消除"各执一词"的争论。为交易者提供可自行核验的证据。
                         </p>
                     </div>
                 </div>
-                
+
                 <!-- Card 2: Compliance by Design -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-blue-500">
                     <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-balance-scale text-3xl text-blue-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">设计即合规</h3>
-                    <p class="text-sm text-blue-600 font-semibold mb-4">设计阶段即满足MiFID RTS 25/28的日志结构</p>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">设计即生成监管证据</h3>
+                    <p class="text-sm text-blue-600 font-semibold mb-4">旨在生成与欧盟时钟同步规则（原 MiFID II RTS 25）相关证据的日志结构</p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        VCP的数据模型原生支持MiFID II（RTS 25/27/28）和欧盟AI法案的要求。
+                        VCP定义了可用于审查适用的记录保存和时间义务的审计记录字段。是否适用、如何实施以及法律合规性需另行评估；符合VCP并不表示符合MiFID II或欧盟AI法案。
                     </p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        PTP时间同步状态和算法ID自动记录——无需事后数据处理。
+                        实施方必须采集适用的时钟同步状态和算法标识符。仅有数据结构并不能证明这些值已被测量、保存或准确无误。
                     </p>
                     <div class="bg-blue-50 p-4 rounded-lg">
                         <p class="text-sm text-blue-800 font-medium">
@@ -371,7 +351,7 @@ export const brokersPageZh = () => html`
                         </p>
                     </div>
                 </div>
-                
+
                 <!-- Card 3: Non-Intrusive Sidecar & Trusted Data Layer -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-purple-500">
                     <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
@@ -383,12 +363,12 @@ export const brokersPageZh = () => html`
                         无需修改现有撮合引擎或FIX网关。VCP作为边车通过API接收日志，异步处理签名和存储。
                     </p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        兼容CompliAI™或Omnia™等审计平台，为其提供密码学可验证的输入数据。
+                        可为第三方审计平台提供密码学可验证的输入数据。
                     </p>
                     <div class="bg-purple-50 p-4 rounded-lg">
                         <p class="text-sm text-purple-800 font-medium">
                             <i class="fas fa-check-circle mr-2"></i>
-                            对现有系统性能零影响。最快2周内完成实施和PoC启动。
+                            设计为在关键路径之外运行。最快2周内完成实施和PoC启动。
                         </p>
                     </div>
                 </div>
@@ -407,10 +387,10 @@ export const brokersPageZh = () => html`
                     "我们不会在您的核心系统中添加任何代码。只需将日志流式传输到VCP即可。"
                 </p>
             </div>
-            
+
             <!-- Architecture Diagram -->
             <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="broker-flow flex flex-col md:flex-row items-center justify-between gap-8">
                     <!-- Broker's Engine -->
                     <div class="flex-1">
                         <div class="bg-slate-700/50 border border-slate-600 rounded-xl p-6 text-center">
@@ -426,7 +406,7 @@ export const brokersPageZh = () => html`
                             </span>
                         </div>
                     </div>
-                    
+
                     <!-- Arrow -->
                     <div class="hidden md:block">
                         <svg width="60" height="40" viewBox="0 0 60 40">
@@ -434,7 +414,7 @@ export const brokersPageZh = () => html`
                             <polygon points="50,15 60,20 50,25" fill="#10b981"/>
                         </svg>
                     </div>
-                    
+
                     <!-- VCP Sidecar -->
                     <div class="flex-1">
                         <div class="bg-emerald-500/20 border-2 border-emerald-500 rounded-xl p-6 text-center">
@@ -445,7 +425,7 @@ export const brokersPageZh = () => html`
                             <p class="text-emerald-300 text-sm">哈希 → 签名<br/>→ Merkle树构建</p>
                         </div>
                     </div>
-                    
+
                     <!-- Arrow -->
                     <div class="hidden md:block">
                         <svg width="60" height="40" viewBox="0 0 60 40">
@@ -453,7 +433,7 @@ export const brokersPageZh = () => html`
                             <polygon points="50,15 60,20 50,25" fill="#10b981"/>
                         </svg>
                     </div>
-                    
+
                     <!-- Immutable Storage -->
                     <div class="flex-1">
                         <div class="bg-slate-700/50 border border-slate-600 rounded-xl p-6 text-center">
@@ -478,7 +458,7 @@ export const brokersPageZh = () => html`
                 </h2>
                 <p class="text-slate-600">经纪商和ECN可以如何利用VCP</p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-6">
                 <!-- Case 1: Institutional Due Diligence -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
@@ -492,20 +472,20 @@ export const brokersPageZh = () => html`
                         为机构入驻、流动性提供商审查和算法交易治理审计提供可验证证据。
                     </p>
                 </div>
-                
+
                 <!-- Case 2: Regulatory Compliance Automation -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                             <i class="fas fa-robot text-xl text-blue-600"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900">监管合规自动化</h4>
+                        <h4 class="font-bold text-slate-900">监管证据自动化</h4>
                     </div>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        通过密码学保护的日志自动生成与MiFID II RTS 25 / 欧盟AI法案第12条记录保存义务相关的证据。
+                        通过密码学保护的日志，自动生成与欧盟时钟同步规则（授权条例 (EU) 2025/1155，原 MiFID II RTS 25）和记录保存相关的证据；在系统被归类为高风险时，也可生成与欧盟AI法案第12条日志记录相关的证据（算法交易不在附件三之列；附件三规则自2027年12月2日起适用）。
                     </p>
                 </div>
-                
+
                 <!-- Case 3: Execution Forensics -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
                     <div class="flex items-center gap-3 mb-4">
@@ -515,7 +495,7 @@ export const brokersPageZh = () => html`
                         <h4 class="font-bold text-slate-900">执行取证</h4>
                     </div>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        为监管机构和审计师提供信号→订单→执行链的数学可证明重建。
+                        为监管机构和审计师提供信号→订单→执行链的密码学可验证重建。
                     </p>
                 </div>
             </div>
@@ -529,16 +509,16 @@ export const brokersPageZh = () => html`
                 <i class="fas fa-star"></i>
                 早期采用者计划
             </div>
-            
+
             <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-6">
                 成为透明度先锋
             </h2>
-            
+
             <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
-                VSO目前正在招募先驱合作伙伴（早期采用者）面向机构市场基础设施开展与MiFID对齐的VCP实施。
+                VSO目前正在招募先驱合作伙伴（早期采用者），面向机构市场基础设施开展与MiFID对齐的VCP实施。
                 VCP实施可以从特定货币对和有限服务器配置的PoC开始。
             </p>
-            
+
             <div class="bg-white/10 rounded-xl p-8 mb-8 backdrop-blur-sm">
                 <h3 class="text-xl font-bold text-white mb-6">早期采用者权益</h3>
                 <div class="grid md:grid-cols-3 gap-6">
@@ -547,14 +527,14 @@ export const brokersPageZh = () => html`
                             <i class="fas fa-users text-xl text-white"></i>
                         </div>
                         <p class="text-white font-semibold mb-1">全程工程支持</p>
-                        <p class="text-slate-400 text-sm">VSO技术团队提供实施支持</p>
+                        <p class="text-slate-400 text-sm">由VeritasChain株式会社提供实施支持</p>
                     </div>
                     <div class="text-center">
                         <div class="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
                             <i class="fas fa-newspaper text-xl text-white"></i>
                         </div>
                         <p class="text-white font-semibold mb-1">联合新闻发布</p>
-                        <p class="text-slate-400 text-sm">"全球首家"联合发布权</p>
+                        <p class="text-slate-400 text-sm">联合发布权</p>
                     </div>
                     <div class="text-center">
                         <div class="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -565,15 +545,15 @@ export const brokersPageZh = () => html`
                     </div>
                 </div>
             </div>
-            
+
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="mailto:partners@veritaschain.org?subject=VCP%20PoC%E5%92%A8%E8%AF%A2%20-%20%E6%9C%BA%E6%9E%84%E5%AE%A2%E6%88%B7" class="bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-lg font-bold text-lg transition-all shadow-lg hover:shadow-emerald-500/30">
                     <i class="fas fa-envelope mr-2"></i>
                     咨询PoC（机构客户）
                 </a>
                 <a href="https://github.com/veritaschain/vcp-spec" target="_blank" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-10 py-4 rounded-lg font-bold text-lg transition-all">
-                    <i class="fas fa-download mr-2"></i>
-                    下载白皮书
+                    <i class="fas fa-file-alt mr-2"></i>
+                    在GitHub上查看规范
                 </a>
             </div>
         </div>

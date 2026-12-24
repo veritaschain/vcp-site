@@ -1,65 +1,64 @@
 import { html } from 'hono/html'
 
 export const brokersPageEn = () => html`
+
 <!DOCTYPE html>
 <html data-tw-theme="default" lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: blob: https://*.google-analytics.com https://fonts.googleapis.com https://www.googletagmanager.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
-    <script defer src="/assets/js/analytics.js?v=20261103"></script>
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Favicon -->
     <link rel="icon" href="/assets/img/logo.png" type="image/png">
     <link rel="shortcut icon" href="/assets/img/logo.png" type="image/png">
     <link rel="apple-touch-icon" href="/assets/img/logo.png">
-    
+
     <!-- Primary Meta Tags -->
-    <title>VCP for Institutional Brokers | Cryptographic Best Execution Proof | MiFID II-Relevant Audit Trails</title>
-    <meta name="title" content="VCP for Institutional Brokers | Cryptographic Best Execution Proof | MiFID II-Relevant Audit Trails">
-    <meta name="description" content="A protocol that makes Best Execution cryptographically verifiable. MiFID II RTS 25/28 & EU AI Act Article 12 compliant audit trails. Non-intrusive sidecar integration for institutional brokers, ECNs & audit firms.">
-    <meta name="keywords" content="Best Execution, MiFID II, RTS 25, RTS 28, EU AI Act, algorithmic trading, audit trail, cryptographic proof, institutional broker, ECN, compliance, regulatory technology, RegTech, trading transparency, VCP, VeritasChain">
+    <title>Algorithmic Trading Audit Trails for Brokers | VCP / VSO</title>
+    <meta name="title" content="VCP for Institutional Brokers | Cryptographic Best Execution Evidence | MiFID II-Relevant Audit Trails">
+    <meta name="description" content="Explore VeritasChain Protocol (VCP) for brokers and ECNs: cryptographic event records, sidecar integration and evidence for independent audit-trail reviews.">
+    <meta name="keywords" content="Best Execution, MiFID II, Delegated Regulation (EU) 2025/1155, clock synchronisation, RTS 28, EU AI Act, algorithmic trading, audit trail, cryptographic proof, institutional broker, ECN, compliance, regulatory technology, RegTech, trading transparency, VCP, VeritasChain">
     <meta name="author" content="VeritasChain Standards Organization (VSO)">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    
+
     <!-- Canonical & Language Alternates -->
-    <link rel="canonical" href="https://veritaschain.org/brokers/">
-    <link rel="alternate" hreflang="en" href="https://veritaschain.org/brokers/">
-    <link rel="alternate" hreflang="ja" href="https://veritaschain.org/brokers/ja/">
-    <link rel="alternate" hreflang="zh" href="https://veritaschain.org/brokers/zh/">
-    <link rel="alternate" hreflang="x-default" href="https://veritaschain.org/brokers/">
-    
+
+
+
+
+
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="VeritasChain">
-    <meta property="og:url" content="https://veritaschain.org/brokers/">
-    <meta property="og:title" content="VCP for Institutional Brokers | Cryptographic Best Execution Proof">
-    <meta property="og:description" content="A protocol that makes Best Execution cryptographically verifiable. MiFID II RTS 25/28 & EU AI Act Article 12 compliant. For institutional brokers, ECNs & audit firms.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png">
+    <meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+    <meta property="og:url" content="https://veritaschain.org/docs/brokers/">
+    <meta property="og:title" content="Algorithmic Trading Audit Trails for Brokers | VCP / VSO">
+    <meta property="og:description" content="Explore VeritasChain Protocol (VCP) for brokers and ECNs: cryptographic event records, sidecar integration and evidence for independent audit-trail reviews.">
+    <meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="VeritasChain Protocol - Cryptographic Best Execution Verification">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ja_JP">
     <meta property="og:locale:alternate" content="zh_CN">
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@Veritas_chain">
     <meta name="twitter:creator" content="@Veritas_chain">
-    <meta name="twitter:title" content="VCP for Institutional Brokers | Cryptographic Best Execution Proof">
-    <meta name="twitter:description" content="A protocol that makes Best Execution cryptographically verifiable. MiFID II compliant audit trails for institutional due-diligence.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png">
+    <meta name="twitter:title" content="Algorithmic Trading Audit Trails for Brokers | VCP / VSO">
+    <meta name="twitter:description" content="Explore VeritasChain Protocol (VCP) for brokers and ECNs: cryptographic event records, sidecar integration and evidence for independent audit-trail reviews.">
+    <meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
     <meta name="twitter:image:alt" content="VeritasChain Protocol - Cryptographic Best Execution Verification">
-    
+
     <!-- Additional SEO Meta -->
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="format-detection" content="telephone=no">
-    
+
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
     {
@@ -68,65 +67,17 @@ export const brokersPageEn = () => html`
         "name": "VeritasChain Standards Organization",
         "alternateName": "VSO",
         "url": "https://veritaschain.org",
-        "logo": "https://raw.githubusercontent.com/veritaschain/vcp-site/main/assets/OGP.png",
+        "logo": "https://veritaschain.org/assets/OGP.png",
         "description": "Establishing cryptographically-verifiable trading standards for the Algorithmic Age",
         "sameAs": [
             "https://github.com/VeritasChain"
         ]
     }
     </script>
-    
+
     <!-- Structured Data - WebPage -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "VCP for Institutional Brokers",
-        "description": "A protocol that makes Best Execution cryptographically verifiable. MiFID II RTS 25/28 & EU AI Act Article 12 compliant audit trails.",
-        "url": "https://veritaschain.org/brokers/",
-        "inLanguage": "en",
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": "VeritasChain",
-            "url": "https://veritaschain.org"
-        },
-        "about": {
-            "@type": "Service",
-            "name": "VeritasChain Protocol (VCP)",
-            "serviceType": "Algorithmic Trading Audit Protocol",
-            "provider": {
-                "@type": "Organization",
-                "name": "VeritasChain Standards Organization"
-            },
-            "areaServed": "Worldwide",
-            "audience": {
-                "@type": "Audience",
-                "audienceType": "Institutional Brokers, ECNs, Audit Firms"
-            }
-        },
-        "mainEntity": {
-            "@type": "Product",
-            "name": "VCP - VeritasChain Protocol",
-            "description": "Cryptographic audit trail protocol for algorithmic trading compliance",
-            "brand": {
-                "@type": "Brand",
-                "name": "VeritasChain"
-            },
-            "category": "RegTech / Compliance Software",
-            "offers": {
-                "@type": "Offer",
-                "availability": "https://schema.org/InStock",
-                "priceSpecification": {
-                    "@type": "PriceSpecification",
-                    "priceCurrency": "USD",
-                    "price": "0",
-                    "description": "PoC period license fee waived"
-                }
-            }
-        }
-    }
-    </script>
-    
+
+
     <!-- Structured Data - FAQPage (for SEO rich snippets) -->
     <script type="application/ld+json">
     {
@@ -138,7 +89,7 @@ export const brokersPageEn = () => html`
                 "name": "What is VCP (VeritasChain Protocol)?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "VCP is an open protocol that makes Best Execution in algorithmic trading cryptographically verifiable. It creates tamper-evident audit trails that produce evidence relevant to MiFID II RTS 25 and EU AI Act Article 12; conformance does not by itself constitute legal compliance."
+                    "text": "VCP is an open protocol that makes Best Execution in algorithmic trading cryptographically verifiable. It creates tamper-evident audit trails that produce evidence relevant to the EU clock-synchronisation rules (Delegated Regulation (EU) 2025/1155, which replaced MiFID II RTS 25 on 2 March 2026) and EU AI Act Article 12; conformance does not by itself constitute legal compliance."
                 }
             },
             {
@@ -154,70 +105,70 @@ export const brokersPageEn = () => html`
                 "name": "How does VCP relate to MiFID II requirements?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "VCP's data model records the information relevant to MiFID II RTS 25 and EU AI Act Article 12 requirements. PTP time synchronization and algorithm IDs are automatically recorded."
+                    "text": "VCP's data model records the information relevant to the EU clock-synchronisation rules (Delegated Regulation (EU) 2025/1155, which replaced MiFID II RTS 25 on 2 March 2026) and EU AI Act Article 12 requirements. PTP time synchronization and algorithm IDs are automatically recorded."
                 }
             }
         ]
     }
     </script>
-    
+
 
     <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-    
+
     <!-- VCP Common Header/Footer Components -->
-    <script src="/assets/js/vcp-header.js"></script>
+    <script src="/assets/js/vcp-header.js?v=20261014"></script>
     <script src="/assets/js/vcp-footer.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-        
+
         body {
             font-family: 'Inter', sans-serif;
         }
-        
+
         .font-serif {
             font-family: 'Playfair Display', serif;
         }
-        
+
         .gradient-hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
         }
-        
+
         .verified-glow {
             animation: glow 2s ease-in-out infinite alternate;
         }
-        
+
         @keyframes glow {
             from { box-shadow: 0 0 10px #10b981, 0 0 20px #10b981, 0 0 30px #10b981; }
             to { box-shadow: 0 0 15px #10b981, 0 0 30px #10b981, 0 0 45px #10b981; }
         }
-        
+
         .chain-animation {
             animation: chain 3s ease-in-out infinite;
         }
-        
+
         @keyframes chain {
             0%, 100% { transform: translateX(0); }
             50% { transform: translateX(10px); }
         }
-        
+
         .highlight-text {
             background: linear-gradient(180deg, transparent 60%, rgba(16, 185, 129, 0.3) 60%);
         }
-        
+
         .card-hover {
             transition: all 0.3s ease;
         }
-        
+
         .card-hover:hover {
             transform: translateY(-5px);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
-        
+
         .architecture-line {
             stroke-dasharray: 5, 5;
             animation: dash 20s linear infinite;
         }
-        
+
         @keyframes dash {
             to { stroke-dashoffset: -100; }
         }
@@ -226,15 +177,20 @@ export const brokersPageEn = () => html`
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
         }
-        
+
         .use-case-card:hover {
             border-left-color: #10b981;
             background-color: #f8fafc;
         }
     </style>
-    <link rel="stylesheet" href="/assets/css/interior.css">
-    <link rel="stylesheet" href="/assets/css/feature-intros.css">
-    <link rel="stylesheet" href="/assets/css/site-tailwind.css">
+    <link rel="canonical" href="https://veritaschain.org/docs/brokers/">
+    <link rel="alternate" hreflang="en" href="https://veritaschain.org/docs/brokers/">
+    <link rel="alternate" hreflang="ja" href="https://veritaschain.org/docs/brokers/ja/">
+    <link rel="alternate" hreflang="zh-CN" href="https://veritaschain.org/docs/brokers/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://veritaschain.org/docs/brokers/">
+    <script id="site-webpage" type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://veritaschain.org/docs/brokers/#webpage", "url": "https://veritaschain.org/docs/brokers/", "name": "Algorithmic Trading Audit Trails for Brokers | VCP / VSO", "description": "Explore VeritasChain Protocol (VCP) for brokers and ECNs: cryptographic event records, sidecar integration and evidence for independent audit-trail reviews.", "inLanguage": "en", "isPartOf": {"@id": "https://veritaschain.org/#website"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "about": {"@type": "CreativeWork", "name": "VeritasChain Protocol (VCP)", "url": "https://github.com/veritaschain/vcp-spec", "version": "1.2.0"}}</script>
+    <script defer src="/assets/js/analytics.js?v=20261103"></script>
+    <link rel="stylesheet" href="/assets/css/interior.css"><link rel="stylesheet" href="/assets/css/feature-intros.css"><link rel="stylesheet" href="/assets/css/site-tailwind.css">
 </head>
 <body class="bg-slate-50">
     <!-- VCP Common Header -->
@@ -253,7 +209,7 @@ export const brokersPageEn = () => html`
                 <rect width="100" height="100" fill="url(#grid)" class="text-emerald-500"/>
             </svg>
         </div>
-        
+
         <div class="max-w-6xl mx-auto px-6 py-20 relative z-10">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <!-- Left Content -->
@@ -262,22 +218,22 @@ export const brokersPageEn = () => html`
                         <i class="fas fa-shield-alt"></i>
                         The VCP Standard for Brokers
                     </div>
-                    
+
                     <p class="text-slate-400 text-sm font-semibold tracking-wider mb-4 uppercase">
                         For Institutional Brokers, ECNs & Audit Firms
                     </p>
-                    
+
                     <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6 leading-tight">
                         Verify Best Execution.
-                        <span class="block text-emerald-400">With Regulatory-Grade Evidence.</span>
+                        <span class="block text-emerald-400">With Verifiable Audit Records.</span>
                     </h1>
-                    
+
                     <p class="text-xl text-slate-300 mb-8 leading-relaxed">
                         VCP runs as a <span class="highlight-text text-white font-semibold">sidecar</span> beside your execution systems,<br>
-                        generating <span class="highlight-text text-white font-semibold">tamper-evident, MiFID II RTS 25 / EU AI Act Article 12</span><br>
-                        compliant audit trails suitable for <span class="highlight-text text-white font-semibold">institutional due-diligence</span>.
+                        generating <span class="highlight-text text-white font-semibold">tamper-evident audit trails relevant to EU clock-synchronisation rules (Delegated Regulation (EU) 2025/1155, formerly MiFID II RTS 25) / EU AI Act Article 12</span><br>
+                        suitable for <span class="highlight-text text-white font-semibold">institutional due-diligence</span>.
                     </p>
-                    
+
                     <div class="flex flex-wrap gap-4">
                         <a href="https://github.com/veritaschain/vcp-spec" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center gap-2 shadow-lg hover:shadow-emerald-500/30">
                             <i class="fas fa-file-alt"></i>
@@ -289,7 +245,7 @@ export const brokersPageEn = () => html`
                         </a>
                     </div>
                 </div>
-                
+
                 <!-- Right Visual -->
                 <div class="hidden lg:flex justify-center items-center">
                     <div class="relative">
@@ -307,7 +263,7 @@ export const brokersPageEn = () => html`
                                 <i class="fas fa-check text-2xl text-white"></i>
                             </div>
                         </div>
-                        
+
                         <!-- Verified Badge -->
                         <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-emerald-500/20 text-emerald-400 px-6 py-2 rounded-full text-sm font-bold border border-emerald-500/50">
                             <i class="fas fa-shield-alt mr-2"></i>VERIFIED
@@ -323,14 +279,14 @@ export const brokersPageEn = () => html`
         <div class="max-w-5xl mx-auto px-6">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4">
-                    How Do You <span class="text-red-600">Prove</span> "Fair Execution"?
+                    How Do You <span class="text-red-600">Verify</span> "Fair Execution"?
                 </h2>
                 <p class="text-lg text-slate-600 max-w-3xl mx-auto">
                     Traders are suspicious. Regulators are tightening oversight.<br>
                     Yet CSV and database logs can be modified by anyone with admin access.
                 </p>
             </div>
-            
+
             <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-amber-500 p-8 rounded-r-lg">
                 <div class="flex items-start gap-4">
                     <i class="fas fa-exclamation-triangle text-amber-600 text-3xl mt-1"></i>
@@ -355,7 +311,7 @@ export const brokersPageEn = () => html`
                 </h2>
                 <p class="text-slate-600">What VCP offers brokers, in three points.</p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Card 1: Cryptographic Best Execution -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-emerald-500">
@@ -363,7 +319,7 @@ export const brokersPageEn = () => html`
                         <i class="fas fa-fingerprint text-3xl text-emerald-600"></i>
                     </div>
                     <h3 class="text-xl font-bold text-slate-900 mb-2">Cryptographic Best Execution</h3>
-                    <p class="text-sm text-emerald-600 font-semibold mb-4">The only way to prove Best Execution cryptographically</p>
+                    <p class="text-sm text-emerald-600 font-semibold mb-4">Making Best Execution cryptographically verifiable</p>
                     <p class="text-slate-600 leading-relaxed mb-4">
                         VCP chains all events from order creation to execution using hash chains and seals them with Ed25519 digital signatures.
                     </p>
@@ -373,32 +329,32 @@ export const brokersPageEn = () => html`
                     <div class="bg-emerald-50 p-4 rounded-lg">
                         <p class="text-sm text-emerald-800 font-medium">
                             <i class="fas fa-check-circle mr-2"></i>
-                            Eliminate "he said, she said" disputes. Build absolute trust with traders.
+                            Eliminate "he said, she said" disputes. Give traders evidence they can check themselves.
                         </p>
                     </div>
                 </div>
-                
+
                 <!-- Card 2: Compliance by Design -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-blue-500">
                     <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
                         <i class="fas fa-balance-scale text-3xl text-blue-600"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Compliance by Design</h3>
-                    <p class="text-sm text-blue-600 font-semibold mb-4">Log structure that clears MiFID RTS 25/28 by design</p>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Regulatory Evidence by Design</h3>
+                    <p class="text-sm text-blue-600 font-semibold mb-4">Log structure designed to produce evidence relevant to EU clock-synchronisation rules (formerly MiFID II RTS 25)</p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        VCP's data model natively supports MiFID II (RTS 25/27/28) and EU AI Act requirements.
+                        VCP defines fields for audit records that can support a review of applicable recordkeeping and timing obligations. Applicability, implementation and legal compliance require separate assessment; VCP conformance does not establish MiFID II or EU AI Act compliance.
                     </p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        PTP time synchronization status and algorithm IDs are automatically recorded—no post-processing required.
+                        Implementations must collect the applicable clock-synchronization status and algorithm identifiers. A schema alone does not establish that these values were measured, retained or accurate.
                     </p>
                     <div class="bg-blue-50 p-4 rounded-lg">
                         <p class="text-sm text-blue-800 font-medium">
                             <i class="fas fa-check-circle mr-2"></i>
-                            Dramatically reduce audit costs and minimize regulatory risk.
+                            Review recorded evidence and remaining implementation gaps.
                         </p>
                     </div>
                 </div>
-                
+
                 <!-- Card 3: Non-Intrusive Sidecar & Trusted Data Layer -->
                 <div class="bg-white rounded-xl shadow-lg p-8 card-hover border-t-4 border-purple-500">
                     <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
@@ -410,12 +366,12 @@ export const brokersPageEn = () => html`
                         No need to modify your existing matching engine or FIX gateway. VCP runs as a sidecar, receiving logs via API and processing signatures asynchronously.
                     </p>
                     <p class="text-slate-600 leading-relaxed mb-4">
-                        Compatible with audit platforms such as CompliAI™ or Omnia™, providing them with cryptographically-verifiable input data.
+                        Can provide third-party audit platforms with cryptographically verifiable input data.
                     </p>
                     <div class="bg-purple-50 p-4 rounded-lg">
                         <p class="text-sm text-purple-800 font-medium">
                             <i class="fas fa-check-circle mr-2"></i>
-                            Zero latency impact. Implementation & PoC possible in as little as 2 weeks.
+                            Designed to run off the critical path. Implementation & PoC possible in as little as 2 weeks.
                         </p>
                     </div>
                 </div>
@@ -434,10 +390,10 @@ export const brokersPageEn = () => html`
                     "We don't add a single line of code to your core systems. Just stream your logs to VCP."
                 </p>
             </div>
-            
+
             <!-- Architecture Diagram -->
             <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="broker-flow flex flex-col md:flex-row items-center justify-between gap-8">
                     <!-- Broker's Engine -->
                     <div class="flex-1">
                         <div class="bg-slate-700/50 border border-slate-600 rounded-xl p-6 text-center">
@@ -453,7 +409,7 @@ export const brokersPageEn = () => html`
                             </span>
                         </div>
                     </div>
-                    
+
                     <!-- Arrow -->
                     <div class="hidden md:block">
                         <svg width="60" height="40" viewBox="0 0 60 40">
@@ -461,7 +417,7 @@ export const brokersPageEn = () => html`
                             <polygon points="50,15 60,20 50,25" fill="#10b981"/>
                         </svg>
                     </div>
-                    
+
                     <!-- VCP Sidecar -->
                     <div class="flex-1">
                         <div class="bg-emerald-500/20 border-2 border-emerald-500 rounded-xl p-6 text-center">
@@ -472,7 +428,7 @@ export const brokersPageEn = () => html`
                             <p class="text-emerald-300 text-sm">Hashing → Signing<br/>→ Merkle Tree Construction</p>
                         </div>
                     </div>
-                    
+
                     <!-- Arrow -->
                     <div class="hidden md:block">
                         <svg width="60" height="40" viewBox="0 0 60 40">
@@ -480,8 +436,8 @@ export const brokersPageEn = () => html`
                             <polygon points="50,15 60,20 50,25" fill="#10b981"/>
                         </svg>
                     </div>
-                    
-                    <!-- Append-Only Storage -->
+
+                    <!-- Immutable Storage -->
                     <div class="flex-1">
                         <div class="bg-slate-700/50 border border-slate-600 rounded-xl p-6 text-center">
                             <div class="w-16 h-16 bg-slate-600 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -505,7 +461,7 @@ export const brokersPageEn = () => html`
                 </h2>
                 <p class="text-slate-600">How brokers and ECNs can leverage VCP</p>
             </div>
-            
+
             <div class="grid md:grid-cols-3 gap-6">
                 <!-- Case 1: Institutional Due Diligence -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
@@ -519,20 +475,20 @@ export const brokersPageEn = () => html`
                         Provide verifiable evidence for institutional onboarding, liquidity provider reviews, and algo-trading governance audits.
                     </p>
                 </div>
-                
+
                 <!-- Case 2: Regulatory Compliance Automation -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                             <i class="fas fa-robot text-xl text-blue-600"></i>
                         </div>
-                        <h4 class="font-bold text-slate-900">Regulatory Compliance Automation</h4>
+                        <h4 class="font-bold text-slate-900">Regulatory Evidence Automation</h4>
                     </div>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        Automatically produce evidence relevant to MiFID II RTS 25 / EU AI Act Article 12 record-keeping obligations with cryptographically-secured logs.
+                        Automatically produce evidence relevant to EU clock-synchronisation (Delegated Regulation (EU) 2025/1155, formerly MiFID II RTS 25) and record-keeping and, where a system is classified as high-risk, to EU AI Act Article 12 logging (algorithmic trading is not listed in Annex III; Annex III rules apply from 2 December 2027), with cryptographically-secured logs.
                     </p>
                 </div>
-                
+
                 <!-- Case 3: Execution Forensics -->
                 <div class="bg-white rounded-xl p-6 use-case-card">
                     <div class="flex items-center gap-3 mb-4">
@@ -542,7 +498,7 @@ export const brokersPageEn = () => html`
                         <h4 class="font-bold text-slate-900">Execution Forensics</h4>
                     </div>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        Offer regulators and auditors mathematically-provable reconstruction of signal → order → execution chains.
+                        Offer regulators and auditors cryptographically verifiable reconstruction of signal → order → execution chains.
                     </p>
                 </div>
             </div>
@@ -556,16 +512,16 @@ export const brokersPageEn = () => html`
                 <i class="fas fa-star"></i>
                 Early Adopter Program
             </div>
-            
+
             <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-6">
                 Join the Vanguard of Transparency
             </h2>
-            
+
             <p class="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
-                VSO is currently recruiting pioneering partners for the world's first MiFID-aligned VCP implementation for Institutional Market Infrastructure.
+                VSO is currently recruiting pioneering partners for a MiFID-aligned VCP implementation for Institutional Market Infrastructure.
                 VCP implementation can start with a PoC limited to specific asset classes and server configurations.
             </p>
-            
+
             <div class="bg-white/10 rounded-xl p-8 mb-8 backdrop-blur-sm">
                 <h3 class="text-xl font-bold text-white mb-6">Early Adopter Incentives</h3>
                 <div class="grid md:grid-cols-3 gap-6">
@@ -574,14 +530,14 @@ export const brokersPageEn = () => html`
                             <i class="fas fa-users text-xl text-white"></i>
                         </div>
                         <p class="text-white font-semibold mb-1">Full Engineering Support</p>
-                        <p class="text-slate-400 text-sm">VSO technical team provides implementation support</p>
+                        <p class="text-slate-400 text-sm">Implementation support is provided by VeritasChain Co., Ltd.</p>
                     </div>
                     <div class="text-center">
                         <div class="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
                             <i class="fas fa-newspaper text-xl text-white"></i>
                         </div>
                         <p class="text-white font-semibold mb-1">Joint Press Release</p>
-                        <p class="text-slate-400 text-sm">"World's First" co-branded announcement rights</p>
+                        <p class="text-slate-400 text-sm">Co-branded announcement rights</p>
                     </div>
                     <div class="text-center">
                         <div class="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -592,15 +548,15 @@ export const brokersPageEn = () => html`
                     </div>
                 </div>
             </div>
-            
+
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="mailto:partners@veritaschain.org?subject=VCP%20PoC%20Inquiry%20-%20Institutional" class="bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-lg font-bold text-lg transition-all shadow-lg hover:shadow-emerald-500/30">
                     <i class="fas fa-envelope mr-2"></i>
                     Inquire About PoC (Institutional)
                 </a>
                 <a href="https://github.com/veritaschain/vcp-spec" target="_blank" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 px-10 py-4 rounded-lg font-bold text-lg transition-all">
-                    <i class="fas fa-download mr-2"></i>
-                    Download Whitepaper
+                    <i class="fas fa-file-alt mr-2"></i>
+                    View the Specification on GitHub
                 </a>
             </div>
         </div>
