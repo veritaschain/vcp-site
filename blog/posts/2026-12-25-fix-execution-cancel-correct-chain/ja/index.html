@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける | VSOブログ</title>
+<meta name="description" content="同じ注文に約定、訂正、再訂正、取消が届いたとき、どの数量が残るのか。FIXのExecIDとExecRefIDを架空の5通でたどり、累積数量の照合と参照先が欠けたときの扱いを解説します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける | VSOブログ">
+<meta property="og:description" content="同じ注文に約定、訂正、再訂正、取消が届いたとき、どの数量が残るのか。FIXのExecIDとExecRefIDを架空の5通でたどり、累積数量の照合と参照先が欠けたときの扱いを解説します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-fix-execution-cancel-correct-chain.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。ExecRefID でたどる注文 O7、当初の約定、40株 ＋ 60株、後半を訂正、60株 → 50株、前半を取消、残るのは50株。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="取引と記録">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける | VSOブログ">
+<meta name="twitter:description" content="同じ注文に約定、訂正、再訂正、取消が届いたとき、どの数量が残るのか。FIXのExecIDとExecRefIDを架空の5通でたどり、累積数量の照合と参照先が欠けたときの扱いを解説します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-fix-execution-cancel-correct-chain.webp">
+<meta name="twitter:image:alt" content="合成例。ExecRefID でたどる注文 O7、当初の約定、40株 ＋ 60株、後半を訂正、60株 → 50株、前半を取消、残るのは50株。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/#article",
+  "headline": "FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける",
+  "description": "同じ注文に約定、訂正、再訂正、取消が届いたとき、どの数量が残るのか。FIXのExecIDとExecRefIDを架空の5通でたどり、累積数量の照合と参照先が欠けたときの扱いを解説します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-fix-execution-cancel-correct-chain.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引と記録",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-Specification-Trade.pdf#page=12",
+    "https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf#page=46"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-fix-execution-cancel-correct-chain/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引と記録　/　事例 02</p>
+<h1>FIXの約定取消と再訂正を追うには？ ExecRefIDで集計対象を見分ける</h1>
+<p class="lead">FIXで一つの約定が何度も訂正されたときは、各報告がどの報告を参照しているかを追います。注文ごとに最後の一通だけを読むと、同じ注文に含まれる別の約定まで消してしまうことがあります。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-fix-execution-cancel-correct-chain.webp" width="1200" height="630" fetchpriority="high" alt="合成例。ExecRefID でたどる注文 O7、当初の約定、40株 ＋ 60株、後半を訂正、60株 → 50株、前半を取消、残るのは50株。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">注文は一つ、約定は二つ、届いた報告は五通</a></li><li><a href="#step-2">再訂正の参照先は最初のE2か、直前のE3か</a></li><li><a href="#step-3">報告を消さず、集計に使う行を選ぶ</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">注文は一つ、約定は二つ、届いた報告は五通</h2><p>架空の注文O7で100株を発注しました。最初の40株と次の60株で、いったん全数が約定します。ところが、その後で訂正が二通、さらに取消が一通届きました。取引明細に載せる数量を、五通の報告から組み立て直してみます。</p><p>表はFIXの約定報告（ExecutionReport）から必要な項目を抜き出し、読みやすく並べたものです。<code>ExecID</code>（17）は今回の報告の識別子、<code>ExecRefID</code>（19）は訂正や取消の対象となる報告の識別子です。記号F・G・Hは<code>ExecType</code>（150）の値です。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>注文O7の約定履歴。右端は各報告を反映した直後の合計</caption><thead><tr><th scope="col">ExecID</th><th scope="col">種別</th><th scope="col">ExecRefID</th><th scope="col">報告内容</th><th scope="col">累積数量</th></tr></thead><tbody><tr><td>E1</td><td>F 約定</td><td>—</td><td>40株、500円</td><td>40株</td></tr><tr><td>E2</td><td>F 約定</td><td>—</td><td>60株、501円</td><td>100株</td></tr><tr><td>E3</td><td>G 訂正</td><td>E2</td><td>50株、501円</td><td>90株</td></tr><tr><td>E4</td><td>G 再訂正</td><td>E3</td><td>50株、502円</td><td>90株</td></tr><tr><td>E5</td><td>H 約定取消</td><td>E1</td><td>40株分を取消</td><td>50株</td></tr></tbody></table></div><h2 id="step-2">再訂正の参照先は最初のE2か、直前のE3か</h2><p>FIX Trading CommunityのTrade仕様では、同じ約定を再び訂正するとき、直前の訂正報告のExecIDを参照するよう示しています。この例でE4が指すのはE3です。E2からE3への訂正で60株を50株に置き換え、E4ではその50株の単価だけを改めます。</p><p>一方、E5が取り消すのはE1です。E5の直前にあるE4は有効なまま残ります。最終的な数量は40 ＋ 50 − 40 ＝ 50株、約定代金は50 × 502 ＝ 25,100円です。ここでのHは報告済みの約定を取り消す指示です。未約定分の注文も取り消されたかは、別途、注文状態を確認します。</p><h2 id="step-3">報告を消さず、集計に使う行を選ぶ</h2><p>照合表には「E1はE5で取消。E2、E3は後続の訂正あり。集計対象はE4」と書き、五通とも保存します。累積数量を表す<code>CumQty</code>（14）は訂正時点の注文全体の値です。各行を足し上げず、その時点で有効な約定の合計と比べます。</p><p>E4が届いているのにE3が見当たらなければ、同じ数量や近い時刻の報告を代わりに結び付けるのは危険です。受信範囲と再送履歴を調べ、参照先の報告を依頼します。採用するFIXの版や接続先の取り決めも確認し、対応がつくまで当該約定の集計は保留します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-Specification-Trade.pdf#page=12">FIX Trading Community「Trade」12ページ、ExecutionReportの取消・訂正と再訂正</a></li><li><a href="https://www.fixtrading.org/wp-content/uploads/download-manager-files/FIX-Latest-as-of-EP284-Order-State-Changes.pdf#page=46">FIX Trading Community「Order State Changes」EP284、J.1.aの約定訂正と取消の例</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-vcp-fix-pending-replace-order/ja/"><span>取引と記録　→</span>VCPとFIXで注文変更を追うには？ 変更待ちに約定した数量の読み方</a><a href="/blog/posts/2026-12-25-slippage-reference-time-weighted-fills/ja/"><span>取引と記録　→</span>スリッページは800円か1,300円か？ 分割約定の平均価格と基準時刻を照合する</a></div>
+<ul><li><a href="/what-is-vcp/ja/">VCPとは？ VeritasChain Protocol</a></li><li><a href="/docs/brokers/ja/">ブローカー向けの最良執行と取引記録</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

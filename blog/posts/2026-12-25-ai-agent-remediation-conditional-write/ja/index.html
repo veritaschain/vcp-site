@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定 | VSOブログ</title>
+<meta name="description" content="自動修復中に担当者が同じ設定を変更した場面を、HTTPのIf-Matchと412で読み解きます。停止した処理と復旧したサービスを別々に判定する記録例です。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定 | VSOブログ">
+<meta property="og:description" content="自動修復中に担当者が同じ設定を変更した場面を、HTTPのIf-Matchと412で読み解きます。停止した処理と復旧したサービスを別々に判定する記録例です。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-remediation-conditional-write.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。更新の条件と実行結果、10:01　AIが取得、設定値 8、10:02　担当者が変更、設定値 3、10:03　AIが4を要求、HTTP 412。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="権限と監査ログ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定 | VSOブログ">
+<meta name="twitter:description" content="自動修復中に担当者が同じ設定を変更した場面を、HTTPのIf-Matchと412で読み解きます。停止した処理と復旧したサービスを別々に判定する記録例です。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-remediation-conditional-write.webp">
+<meta name="twitter:image:alt" content="合成例。更新の条件と実行結果、10:01　AIが取得、設定値 8、10:02　担当者が変更、設定値 3、10:03　AIが4を要求、HTTP 412。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/#article",
+  "headline": "AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定",
+  "description": "自動修復中に担当者が同じ設定を変更した場面を、HTTPのIf-Matchと412で読み解きます。停止した処理と復旧したサービスを別々に判定する記録例です。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-agent-remediation-conditional-write.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "権限と監査ログ",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.13"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">権限と監査ログ　/　事例 16</p>
+<h1>AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定</h1>
+<p class="lead">自動修復のログには、異常を見つけた根拠、承認された操作、読んだ版、更新時の条件、実際の応答、復旧後の観測を残します。特に注意したいのは、AIが書き込みに失敗しても、サービスはすでに直っている場合です。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-ai-agent-remediation-conditional-write.webp" width="1200" height="630" fetchpriority="high" alt="合成例。更新の条件と実行結果、10:01　AIが取得、設定値 8、10:02　担当者が変更、設定値 3、10:03　AIが4を要求、HTTP 412。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">「再試行してください」が危ない場面</a></li><li><a href="#step-2">条件不一致を、処理の失敗理由として残す</a></li><li><a href="#step-3">復旧と作業完了を別の欄にする</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">「再試行してください」が危ない場面</h2>
+<p>検証用の帳票サービスで、同時処理数が8に上がり、待ち時間が長くなりました。運用担当者は、対象の設定を8から4へ戻す一回の操作をAIエージェントに許可しました。ところが書き込みの直前に、別の担当者が手動で3に下げました。</p>
+<p>このときAIが「4へ戻せなかった」とだけ認識し、最新版に対して更新を繰り返すと、手動の対応を上書きします。変更を認めた前提が残っているかを、更新そのものの条件として確かめたい場面です。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>処理番号R7の記録と別系統の観測（合成例）</caption><thead><tr><th scope="col">時刻</th><th scope="col">証拠</th><th scope="col">読み取れること</th></tr></thead><tbody>
+<tr><td>10時00分</td><td>監視記録M1</td><td>待ち時間が基準を超過</td></tr>
+<tr><td>10時01分</td><td>設定の取得結果</td><td>値8、ETagは "r17"</td></tr>
+<tr><td>10時02分</td><td>担当者の変更履歴</td><td>値3、ETagは "r18"</td></tr>
+<tr><td>10時03分</td><td>AIの条件付き更新</td><td>"r17" を指定し、応答は412</td></tr>
+<tr><td>10時08分</td><td>再取得と監視記録M2</td><td>値3、直近5分の待ち時間は基準内</td></tr></tbody></table></div>
+<h2 id="step-2">条件不一致を、処理の失敗理由として残す</h2>
+<p>この例のAPIは強いETagと条件付き更新をサポートしています。HTTPの <code>If-Match</code> は現在の表現のタグと指定したタグを強い比較で照合します。ここでは <code>If-Match: "r17"</code> を付けた要求に <code>412 Precondition Failed</code> が返りました。この要求を根拠に、AIが値を4に変更したとは書けません。</p>
+<p>412だけから、別の担当者の氏名や変更内容も分かりません。表の3行目を補うには管理側の履歴が要ります。APIが同じ機能を提供していないときは、製品が定める版番号や競合制御を調べます。直前の再取得だけでは、その後の書き込み競合が残ります。</p>
+<h2 id="step-3">復旧と作業完了を別の欄にする</h2>
+<p>引き継ぎには「AI更新は条件不一致で終了。設定値は3。10時08分に監視指標の回復を確認。設定を4にする必要性は再評価」と書けます。回復した原因まで特定するには、負荷や別の操作の記録も必要です。</p>
+<p>再試行を認める場合も、古い承認を新しい版にそのまま流用できるかを先に取り決めます。操作番号と監視記録を別々に追えると、担当者は、もう一度修復すべきか、しばらく観測すべきかを判断できます。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1">RFC 9110 §13.1.1 · If-Match の比較と条件付き更新</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.13">RFC 9110 §15.5.13 · 412 Precondition Failed</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/"><span>権限と監査ログ　→</span>AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する</a><a href="/blog/posts/2026-12-25-ai-batch-partial-success/ja/"><span>権限と監査ログ　→</span>一括更新でHTTP 200でも一部失敗？ AIの処理結果を項目別に照合する</a></div>
+<ul><li><a href="/guides/ai-agent-audit-log/ja/">AIエージェントの 監査ログに 何を残すか</a></li><li><a href="/blog/posts/2026-12-14-agent-stop-evidence/ja/">AIエージェントを停止した証拠は何か：取消・資格情報失効・処理中タスクを分ける</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

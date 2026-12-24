@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する | VSOブログ</title>
+<meta name="description" content="AIのレビュー後にコミットが追加されたとき、GitHubのレビュー対象、差分、テスト対象を照合する手順です。レビュー漏れと、同じファイルへの追記を区別します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する | VSOブログ">
+<meta property="og:description" content="AIのレビュー後にコミットが追加されたとき、GitHubのレビュー対象、差分、テスト対象を照合する手順です。レビュー漏れと、同じファイルへの追記を区別します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-code-review-commit-coverage.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。最終版とテスト範囲の照合、AIの指摘対象、版 A、追加コミット、版 B、版 B の新しい分岐、テスト対象外。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="権限と監査ログ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する | VSOブログ">
+<meta name="twitter:description" content="AIのレビュー後にコミットが追加されたとき、GitHubのレビュー対象、差分、テスト対象を照合する手順です。レビュー漏れと、同じファイルへの追記を区別します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-code-review-commit-coverage.webp">
+<meta name="twitter:image:alt" content="合成例。最終版とテスト範囲の照合、AIの指摘対象、版 A、追加コミット、版 B、版 B の新しい分岐、テスト対象外。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/#article",
+  "headline": "AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する",
+  "description": "AIのレビュー後にコミットが追加されたとき、GitHubのレビュー対象、差分、テスト対象を照合する手順です。レビュー漏れと、同じファイルへの追記を区別します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-ai-code-review-commit-coverage.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "権限と監査ログ",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://docs.github.com/en/rest/pulls/reviews",
+    "https://docs.github.com/en/rest/commits/commits#compare-two-commits"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">権限と監査ログ　/　事例 17</p>
+<h1>AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する</h1>
+<p class="lead">プルリクエストにAIのコメントがあっても、その後に追加した変更を読んだかは分かりません。レビューが参照したコミットと、いま取り込もうとしているコミットの間にある差分を先に開きます。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-ai-code-review-commit-coverage.webp" width="1200" height="630" fetchpriority="high" alt="合成例。最終版とテスト範囲の照合、AIの指摘対象、版 A、追加コミット、版 B、版 B の新しい分岐、テスト対象外。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">指摘はゼロ、追加したのは一行だけ</a></li><li><a href="#step-2">GitHubで見る三つの場所</a></li><li><a href="#step-3">再レビューを頼むときの一文</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">指摘はゼロ、追加したのは一行だけ</h2>
+<p>あるチームが、見積書の保存先を案件ごとに分ける修正を準備しました。AIのレビュー後、開発者が一行だけ書き直し、テストも通りました。「保存先を変えた実装はレビュー済み」と書いてよいでしょうか。</p>
+<p>調べると、その一行は案件番号のないデータを共通フォルダへ送る処理でした。テストは案件番号がある場合に限られていました。変更量が小さくても、対象者が変わり得るため、前のレビューをどこまで使えるかが問題になります。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>同じPRに残った三つの記録。識別子は説明用の略号</caption><thead><tr><th scope="col">記録</th><th scope="col">対象</th><th scope="col">確認した内容</th></tr></thead><tbody>
+<tr><td>AIレビュー R1</td><td>版A</td><td>通常の保存先の分離</td></tr>
+<tr><td>追加コミット</td><td>版B</td><td>案件番号がない場合の保存先を追加</td></tr>
+<tr><td>自動テスト T1</td><td>版B</td><td>案件番号がある場合のみ実行</td></tr></tbody></table></div>
+<h2 id="step-2">GitHubで見る三つの場所</h2>
+<ol><li><strong>レビュー記録。</strong>GitHubのプルリクエストレビューには、対象のコミットを示す <code>commit_id</code> があります。AIが通常の会話欄にコメントしただけなら、実行記録で入力の版を探します。投稿時刻からの推測は避けます。</li>
+<li><strong>追加差分。</strong>レビュー時の版Aから現在の版Bを比較します。ファイル名が一致していても、変更された行と呼び出す関数まで見ます。履歴を書き換えた場合は共通の祖先を確認し、一方向の比較で変更全体を表せるか確かめます。</li>
+<li><strong>テスト結果。</strong>実際にチェックアウトした版、試験名と入力条件を開きます。PRの先端と、取り込み先と組み合わせたテスト用の版が異なる場合は両方を記録します。</li></ol>
+<h2 id="step-3">再レビューを頼むときの一文</h2>
+<blockquote>版Aから版Bで追加した「案件番号なし」の分岐を対象に、共通フォルダへ保存される条件と閲覧可能な利用者を確認してください。版Bで番号なしの試験を追加し、試験名と確認した版を返してください。</blockquote>
+<p>受付コメントを残すだけで終えず、次のレビュー記録に対象の版と分岐が書かれているかを確認します。差分の全量が大きい場合は、レビュー対象から除いたファイルや入力の途中で省略された範囲も記します。</p>
+<p>コミットが一致して確かめられるのは、どの版に対するレビューかという点です。AIが全行を読んだか、実行時の権限設定が適切か、別の不具合がないかは、それぞれ別の根拠が必要です。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://docs.github.com/en/rest/pulls/reviews">GitHub REST API · Pull request reviews のcommit_id</a></li><li><a href="https://docs.github.com/en/rest/commits/commits#compare-two-commits">GitHub REST API · 2つのコミットの比較</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-ai-agent-remediation-conditional-write/ja/"><span>権限と監査ログ　→</span>AIエージェントの自動修復で何をログに残す？ 変更の競合と復旧の判定</a><a href="/blog/posts/2026-12-25-audit-log-api-pagination-gaps/ja/"><span>取引と記録　→</span>監査ログAPIで0件のページが返ったら？ カーソルと時刻境界で取得漏れを調べる</a></div>
+<ul><li><a href="/guides/ai-agent-security/ja/">AIエージェントの 権限管理と セキュリティ監査</a></li><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

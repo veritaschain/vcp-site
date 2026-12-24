@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法 | VSOブログ</title>
+<meta name="description" content="明細も数字も正しく読めたのに、請求書の転記額が2,000円多い。架空の請求書を使い、小計、値引き、送料、前受金を順に照合して、AI-OCRの読み違いと転記先の誤りを切り分けます。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法 | VSOブログ">
+<meta property="og:description" content="明細も数字も正しく読めたのに、請求書の転記額が2,000円多い。架空の請求書を使い、小計、値引き、送料、前受金を順に照合して、AI-OCRの読み違いと転記先の誤りを切り分けます。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="合成例。明細から転記先まで、商品小計、12,000円、値引き・送料を反映、12,100円、今回の支払額、10,100円。">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:section" content="AIと業務データ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法 | VSOブログ">
+<meta name="twitter:description" content="明細も数字も正しく読めたのに、請求書の転記額が2,000円多い。架空の請求書を使い、小計、値引き、送料、前受金を順に照合して、AI-OCRの読み違いと転記先の誤りを切り分けます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation.webp">
+<meta name="twitter:image:alt" content="合成例。明細から転記先まで、商品小計、12,000円、値引き・送料を反映、12,100円、今回の支払額、10,100円。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/#article",
+  "headline": "請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法",
+  "description": "明細も数字も正しく読めたのに、請求書の転記額が2,000円多い。架空の請求書を使い、小計、値引き、送料、前受金を順に照合して、AI-OCRの読み違いと転記先の誤りを切り分けます。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation.webp",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIと業務データ",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法",
+      "item": "https://veritaschain.org/blog/posts/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case work">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIと業務データ　/　事例 09</p>
+<h1>請求書のAI-OCRで合計金額が違うとき、明細から転記ミスを見つける方法</h1>
+<p class="lead">明細の数量と単価から小計を出し、請求書に書かれた加算・減算を一つずつ反映します。計算した金額を原本、AI-OCRの抽出結果、転記先の三か所で比べると、どこで差が生まれたかを絞れます。</p>
+<p class="by"><time datetime="2026-12-25">2026年12月25日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-25-invoice-ai-ocr-total-line-item-reconciliation.webp" width="1200" height="630" fetchpriority="high" alt="合成例。明細から転記先まで、商品小計、12,000円、値引き・送料を反映、12,100円、今回の支払額、10,100円。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">2,000円の差は、どの欄から来たのか</a></li><li><a href="#step-2">原本、抽出結果、転記先を一列に並べる</a></li><li><a href="#step-3">合計が一致しても明細を一度は見る</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">2,000円の差は、どの欄から来たのか</h2>
+<p>備品の請求書を取り込んだところ、支払予定表には12,100円、原本の「今回お支払額」には10,100円と表示されました。差額は2,000円です。今回の転記先に必要なのは、前受金を差し引いた後の金額です。</p>
+<p>次の架空の請求書では、各行に印字された金額を円単位で使います。小計には商品代だけが含まれ、値引きと送料は請求書全体に一度だけ適用されると明記されています。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>請求書B-17を上から検算した結果</caption><thead><tr><th scope="col">原本の欄</th><th scope="col">計算の内訳</th><th scope="col">照合する値</th></tr></thead><tbody>
+<tr><th scope="row">収納箱</th><td>4個 × 1,800円</td><td>7,200円</td></tr>
+<tr><th scope="row">仕切り板</th><td>6枚 × 800円</td><td>4,800円</td></tr>
+<tr><th scope="row">商品小計</th><td>7,200 ＋ 4,800</td><td>12,000円</td></tr>
+<tr><th scope="row">合計</th><td>12,000 − 値引き500 ＋ 送料600</td><td>12,100円</td></tr>
+<tr><th scope="row">今回お支払額</th><td>12,100 − 前受金2,000</td><td>10,100円</td></tr>
+</tbody></table></div>
+<p>転記された12,100円は、原本に実在する数字です。金額の文字を拡大しても誤りは見つかりません。まず「合計」と「今回お支払額」を両方抽出できたか、それぞれにどの項目名が付いたかを調べます。</p>
+<h2 id="step-2">原本、抽出結果、転記先を一列に並べる</h2>
+<p>例えばAmazon Textractの請求書解析では、合計を表す<code>TOTAL</code>と支払額を表す<code>AMOUNT_DUE</code>を別の項目として扱います。ページ番号と抽出位置も返すため、原本のどの数字を拾ったかを確かめられます。自社の製品で使う項目名は、その製品の出力に合わせてください。</p>
+<ol><li>原本の「今回お支払額」を囲み、同じ行の金額とページ番号を控えます。</li><li>抽出された二つの値を確認します。支払額の位置で「10,700」と読んでいれば、数字の読み違いを疑います。</li><li>支払額が10,100円と正しく抽出されていれば、支払予定表がどの項目を参照しているかを調べます。例では合計欄を参照していました。</li></ol>
+<h2 id="step-3">合計が一致しても明細を一度は見る</h2>
+<p>収納箱を7,800円、仕切り板を4,200円と誤読しても、小計は12,000円のままです。数量と単価を掛けた結果を各行と比べると、600円ずつ逆向きにずれたことが分かります。複数ページなら前ページからの繰越を明細に足していないかも確認します。</p>
+<p>修正記録には「B-17、1ページ下段、支払予定額12,100円を10,100円に訂正。参照先を今回お支払額に変更」と残します。別の様式で前受金の扱いが読み取れないときは、この式を当てはめずに発行元へ確認します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://docs.aws.amazon.com/textract/latest/dg/invoices-receipts.html">Amazon Textract「Analyzing invoices and receipts」金額の項目、ページ番号、抽出位置</a></li></ul>
+<p class="note">資料確認日　2026年12月25日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-25-commission-rate-change-rounding/ja/"><span>取引と記録　→</span>取引手数料が1円合わないときは、料率の改定日と端数処理を確かめる</a><a href="/blog/posts/2026-12-25-excel-csv-long-order-ids/ja/"><span>取引と記録　→</span>ExcelでCSVの長い注文IDが変わったら、原本から文字列で読み直す</a></div>
+<ul><li><a href="/blog/posts/2026-12-15-evidence-same-filename-intake/ja/">同じファイル名の証拠を取り違えない：受領IDとハッシュで整理する</a></li><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>
