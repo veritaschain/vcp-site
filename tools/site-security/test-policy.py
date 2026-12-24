@@ -17,6 +17,15 @@ class PolicyGate(unittest.TestCase):
     def document(self, body):
         return '<!doctype html><html><head><meta charset="utf-8">' + body + '</head><body></body></html>'
 
+    def test_classroom_remains_scriptless(self):
+        path = 'guides/ai-flight-recorder/ja/classroom/index.html'
+        serialized, _ = policy(self.document('<style>body{color:black}</style>'), path)
+        for directive in serialized.split('; '):
+            name, value = directive.split(' ', 1)
+            self.assertEqual(value, "'unsafe-inline'" if name == 'style-src' else "'none'")
+        with self.assertRaises(ValueError):
+            policy(self.document('<script>console.log(1)</script>'), path)
+
     def test_source_scope_excludes_recorder_development_html_only(self):
         public = {
             'index.html', 'tools/another-tool/index.html',
