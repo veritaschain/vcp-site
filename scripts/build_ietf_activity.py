@@ -10,6 +10,10 @@ Nothing is selected or left out. When a message is sent to the list, add its
 record in the same change (archive id, URL, UTC date and subject exactly as
 archived), set "checked", and add any notes it needs.
 
+A message the same author sent to the list from another address is recorded too.
+Its record carries "sender": "other-address" and a note that says so. The other
+address is not written into the data; the archive shows it.
+
 The related document review is separate from the SCITT message list.
 Its date does not change the last archive check or the number of messages.
 
@@ -20,7 +24,7 @@ needs context, is explained by a note in "notes" and referenced from the record.
     python3 scripts/build_ietf_activity.py --check    fail if the data is invalid or the pages are stale
     python3 scripts/build_ietf_activity.py --verify-online
         compare every record with the IETF archive (date, subject, sender) and
-        list messages from the sender in the archive's recent static indexes
+        list messages from the author in the archive's recent static indexes
         that are not recorded. Uses the network; not part of the PR checks.
 """
 import argparse
@@ -46,6 +50,7 @@ MSG_URL = re.compile(r'^https://mailarchive\.ietf\.org/arch/msg/scitt/([A-Za-z0-
 CONTEXTS = ('started-by-author', 'reply-in-author-thread', 'reply-in-other-thread')
 DISPOSITIONS = ('changes-recorded', 'partly-open', 'no-replies', 'not-applicable')
 SIGNATURE_NOTES = ('signature-nonprofit', 'signature-title')
+OTHER_ADDRESS = 'other-address'
 LOCALES = {'en': 'en_US', 'ja': 'ja_JP'}
 ANALYTICS = '<script defer src="/assets/js/analytics.js?v=20261103"></script>'
 
@@ -76,6 +81,8 @@ T = {
         'intro': ('This page lists every message sent from {sender} to the IETF SCITT mailing list ({list}), from the first, '
                   'on {first}, to the latest, on {last}: {n} messages. Replies in other participants’ threads are included. '
                   'Each entry links to the message in the IETF archive and to its thread.'),
+        'intro_other': {1: ' One of the {n} was sent by the same author from another address and is marked.',
+                        2: ' {k} of the {n} were sent by the same author from another address and are marked.'},
         'status_h': 'What this record does and does not show',
         'status': [
             ('Posting to an IETF mailing list is open to anyone and is individual participation. None of VSO’s individual drafts '
@@ -87,6 +94,8 @@ T = {
         ],
         'method_h': 'How the record was compiled',
         'scope_rule': 'Scope: every message from {sender} to {list}. Nothing is selected or left out.',
+        'scope_other': 'A message the same author sent to the list from another address is listed as well and is marked.',
+        'other_badge': 'Sent from another address',
         'out_scope': 'Not covered: {items}.',
         'out_scope_items': {'Other IETF mailing lists': 'other IETF mailing lists',
                             'Messages sent to individuals off the list': 'messages sent to individuals off the list',
@@ -125,6 +134,8 @@ T = {
         'intro': ('このページは、{sender} から IETF SCITT メーリングリスト（{list}）に送ったメッセージを、最初の {first} から'
                   '最新の {last} まで、すべて掲載しています（{n} 通）。他の参加者のスレッドへの返信も含みます。各項目から、'
                   'IETF のアーカイブにあるメッセージとそのスレッドにリンクしています。'),
+        'intro_other': {1: '{n} 通のうち1通は、同じ送信者が別のアドレスから送ったもので、その旨を表示しています。',
+                        2: '{n} 通のうち {k} 通は、同じ送信者が別のアドレスから送ったもので、その旨を表示しています。'},
         'status_h': 'この記録が示すこと、示さないこと',
         'status': [
             ('IETF のメーリングリストには誰でも投稿でき、投稿は個人としての参加です。ここで扱う VSO の個人ドラフトはどれも IETF の'
@@ -134,6 +145,8 @@ T = {
         ],
         'method_h': '記録の作り方',
         'scope_rule': '範囲：{sender} から {list} へのすべてのメッセージ。選別や除外はしていません。',
+        'scope_other': '同じ送信者が別のアドレスからリストに送ったメッセージも掲載し、その旨を表示しています。',
+        'other_badge': '別のアドレスから送信',
         'out_scope': '対象外：{items}。',
         'out_scope_items': {'Other IETF mailing lists': '他の IETF メーリングリスト',
                             'Messages sent to individuals off the list': 'リスト外で個人に送ったメッセージ',
@@ -230,6 +243,11 @@ def validate(data):
             fail(f'{rid}: subject must be the archived subject')
         if r.get('context') not in CONTEXTS:
             fail(f'{rid}: unknown context {r.get("context")!r}')
+        if 'sender' in r:
+            if r['sender'] != OTHER_ADDRESS:
+                fail(f'{rid}: "sender" may only be {OTHER_ADDRESS!r}; omit it for the scope sender')
+            if not [nid for nid in r.get('notes', []) if nid not in SIGNATURE_NOTES]:
+                fail(f'{rid}: a message sent from another address needs a note that says so')
         for doc in r.get('documents', []):
             if not re.fullmatch(r'draft-[a-z0-9-]+?(-\d\d)?', doc):
                 fail(f'{rid}: bad document name {doc!r}')
@@ -279,10 +297,14 @@ def page(lang, data):
     scope = data['scope']
     intro = t['intro'].format(sender=scope['sender'], list=scope['list'], first=records[0]['date_utc'][:10],
                               last=records[-1]['date_utc'][:10], n=len(records))
+    other = sum(1 for r in records if r.get('sender') == OTHER_ADDRESS)
+    if other:
+        intro += t['intro_other'][1 if other == 1 else 2].format(n=len(records), k=other)
     status = ''.join(f'<li>{esc(x)}</li>' for x in t['status'])
     out_scope = ('、' if lang == 'ja' else ', ').join(t['out_scope_items'][x] for x in scope['out_of_scope'])
     method = (f'<section class="box"><h2>{esc(t["method_h"])}</h2><p>{esc(data["method"][lang])}</p>'
               f'<p>{esc(t["scope_rule"].format(sender=scope["sender"], list=scope["list"]))} '
+              + (f'{esc(t["scope_other"])} ' if other else '') +
               f'{esc(t["out_scope"].format(items=out_scope))}</p>'
               f'<p class="small">{esc(t["ai"])} {esc(t["checked"].format(date=data["checked"]))}</p></section>\n')
     review = data['related_review']
@@ -307,6 +329,8 @@ def page(lang, data):
                          for nid in SIGNATURE_NOTES if nid in r['notes'])
         docs = ' · '.join(doc_link(d) for d in r.get('documents', []))
         meta = f'{esc(stamp(r["date_utc"]))} · {esc(t["context"][r["context"]])}'
+        if r.get('sender') == OTHER_ADDRESS:
+            meta += f' · {esc(t["other_badge"])}'
         body = (f'<li class="entry" id="m-{esc(r["archive_id"])}"><div class="meta">{meta}</div>'
                 f'<h3 lang="en">{a(r["subject"], r["url"])}</h3>'
                 f'<p class="small">{a(t["thread"], r["thread_url"])}' + (f' · {docs}' if docs else '') + '</p>')
@@ -389,9 +413,21 @@ def header_fields(page_html):
     out = {}
     for line in text.splitlines():
         key, sep, value = line.strip().partition(':')
-        if sep and key in ('Date', 'Subject', 'X-MailFrom'):
+        if sep and key in ('Date', 'Subject', 'X-MailFrom', 'From'):
             out.setdefault(key, value.strip())
     return out
+
+
+def archived_date_utc(value):
+    """Return an archived Date header as YYYY-MM-DDTHH:MM:SSZ.
+
+    A "-0000" zone parses as a naive time. RFC 5322 section 3.3 says such a time is UTC,
+    so it is not converted from the local zone of the machine that runs the check.
+    """
+    sent = parsedate_to_datetime(value)
+    if sent.tzinfo is None:
+        sent = sent.replace(tzinfo=timezone.utc)
+    return sent.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def verify_online(data, delay=2.0):
@@ -403,12 +439,18 @@ def verify_online(data, delay=2.0):
         except OSError as exc:
             problems.append(f'{r["archive_id"]}: fetch failed ({exc})')
             continue
-        date = parsedate_to_datetime(h['Date']).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ') if 'Date' in h else ''
+        date = archived_date_utc(h['Date']) if 'Date' in h else ''
         if date != r['date_utc']:
             problems.append(f'{r["archive_id"]}: date {date!r} != {r["date_utc"]!r}')
         if h.get('Subject') != r['subject']:
             problems.append(f'{r["archive_id"]}: subject {h.get("Subject")!r} != {r["subject"]!r}')
-        if h.get('X-MailFrom', '').lower() != sender:
+        mail_from = h.get('X-MailFrom', '').lower()
+        if r.get('sender') == OTHER_ADDRESS:
+            # Recorded as sent by the same author from another address: the envelope
+            # sender differs from the scope sender and the From name is the author's.
+            if not mail_from or mail_from == sender or 'kamimura' not in h.get('From', '').lower():
+                problems.append(f'{r["archive_id"]}: not a message from another address of the author')
+        elif mail_from != sender:
             problems.append(f'{r["archive_id"]}: sender {h.get("X-MailFrom")!r}')
         time.sleep(delay)
     known = {r['archive_id'] for r in data['records']}
