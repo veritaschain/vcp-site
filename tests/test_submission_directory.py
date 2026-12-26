@@ -22,9 +22,9 @@ class SubmissionDirectory(unittest.TestCase):
     def test_public_scope(self):
         self.assertEqual(list(self.rows[0]), ['code', 'region', 'en', 'ja', 'zh', 'vap_dates_jst', 'vcp_dates_jst'])
         self.assertEqual(len(self.rows), len(self.vap | self.vcp))
-        self.assertEqual((len(self.vap), len(self.vcp), len(self.vap & self.vcp)), (198, 26, 26))
+        self.assertEqual((len(self.vap), len(self.vcp), len(self.vap & self.vcp)), (200, 26, 26))
         self.assertFalse({'EU', 'REG', 'PW', 'LA'} & self.vap)
-        days = {f'2026-12-{d}': set() for d in (14, 15, 16, 17, 24, 25, 26)}
+        days = {f'2026-12-{d}': set() for d in (14, 15, 16, 17, 24, 25, 26, 27)}
         for row in self.rows:
             self.assertRegex(row['code'], r'^[A-Z]{2}$')
             self.assertIn(row['vcp_dates_jst'], ('', '2026-10-26'))
@@ -46,6 +46,7 @@ class SubmissionDirectory(unittest.TestCase):
             ('2026-12-24', 68, 'CF CG GQ GW KI LY MH NR TD TM VA'),
             ('2026-12-25', 62, ''),
             ('2026-12-26', 93, ''),
+            ('2026-12-27', 105, 'IL TR'),
         ):
             self.assertEqual(len(days[date]), total)
             self.assertEqual(days[date] - known, set(additions.split()))
@@ -80,8 +81,13 @@ class SubmissionDirectory(unittest.TestCase):
             contacts = html.split('<h3 id="institutions">')[1].split('<div class="sources">')[0]
             for value in ('1,026', '238', '1,264', '350', '341', '1,605'):
                 self.assertIn(value, contacts)
-            reports = re.findall(r'/disclosures/2026-12-2[56]-vap-[a-z-]+\.md', contacts)
-            self.assertEqual(len(set(reports)), 6)
+            reports = re.findall(r'/disclosures/2026-12-2[567]-vap-[a-z-]+\.md', contacts)
+            self.assertEqual(len(set(reports)), 8)
+            offices = contacts.split('<p id="offices-20261227">')[1]
+            for value in ('74', '45', '78', '109', '104', '99', '111'):
+                self.assertIn(value, offices)
+            self.assertIn('2026-12-27-vap-road-and-rail.md', offices)
+            self.assertIn('2026-12-27-vap-ip-records.md', offices)
             separate = contacts.split('<p id="metrology-20261226">')[1].split('</p>')[0]
             self.assertIn('2026-12-26-vap-legal-metrology.md', separate)
             for value in ('97', '44', '99', '39', '15'):

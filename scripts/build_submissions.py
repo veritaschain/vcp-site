@@ -19,7 +19,7 @@ SITE = 'https://veritaschain.org'
 BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
-UPDATED = '2026-12-26'
+UPDATED = '2026-12-27'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -49,6 +49,11 @@ INSTITUTION_CONTACTS = THROUGH_24 + RECENT_CONTACTS
 METROLOGY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                     '56953f5ec63fb65d0eaa6a8be9493b99d736498b/disclosures/'
                     '2026-12-26-vap-legal-metrology.md')
+OFFICE_REPORTS = ('https://github.com/veritaschain/vap-spec/blob/'
+                  'ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/')
+TRANSPORT = OFFICE_REPORTS + '2026-12-27-vap-road-and-rail.md'
+IP_RECORDS = OFFICE_REPORTS + '2026-12-27-vap-ip-records.md'
+METROLOGY_UPDATE = OFFICE_REPORTS + '2026-12-26-vap-legal-metrology.md'
 ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                   '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
@@ -58,7 +63,7 @@ LOCALES = {'en': ('English', 'en', 'en_US'), 'ja': ('日本語', 'ja', 'ja_JP'),
 
 TEXT = {
     'ja': dict(
-        contact_link='12月のVAP照会先は延べ{total}機関',
+        contact_link='12月26日20時08分までのVAP照会先は延べ{total}機関',
         contact_heading='VAP照会先の数え方',
         contact_detail=('12月14〜17日の{early}機関と、24日20時35分（日本時間）までの延べ{day}機関を合わせて、当時の累計は延べ{total}機関でした。'
                         '24日の第1〜7回の内訳は順に{groups}機関で、照会メール242通のうち同じ機関の別窓口への再送4通を除きました。'),
@@ -74,8 +79,16 @@ TEXT = {
         metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
         metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
-        updated='2026年12月26日更新',
-        additions='12月16・17日の記録から25か国・地域、24日の記録からさらに11か国を追加しました。',
+        updated='2026年12月27日更新',
+        dates27=('12月27日3時06分（日本時間）までの送信記録を照合しました。交通の43か国・地域と知的財産の97か国・地域のうち、35か国・地域が重なり、計105か国・地域に日付を記載しました。'
+                 '不達や遅延の通知がない通常送信、自動受信確認、受付番号のある公式フォームを対象としました。休業や再送依頼の通知だけでは加えず、広域機関の加盟国にも広げていません。'),
+        offices27='以下は部門を含む窓口単位の記録です。延べ機関数には加算しません。',
+        transport='道路・鉄道（12月27日2時34分、日本時間）',
+        transport_note='45か国・地域の74窓口に、再送を含めて78回送信しました。',
+        ip='知的財産（12月27日3時06分、日本時間）',
+        ip_note='99か国・地域の104窓口と広域5機関の計109窓口に、再送を含めて111回送信しました。',
+        delay='12月27日2時時点で、法定計量の到達未確認89窓口のうち1件に遅延通知がありました。',
+        additions='12月16・17日の記録から25か国・地域、24日の記録から11か国、27日の記録からトルコとイスラエルを追加しました。',
         reconciliation='従来の162か国・地域と照合し、12月16日の送信分から21か国・地域、17日分から4か国・地域を追加しました。24日10時13分（日本時間）までの66通の提案先は重複を除くと47か国・地域で、このうち36か国・地域は17日までの記録と重なります。国・地域の内訳はVSOの送信履歴で照合しました。',
         report_early='12月14〜17日の照会', report_latest='24日の第1〜4回',
         enquiry_update='12月17日7時02分時点で、14日からの技術照会先は534機関でした。',
@@ -92,9 +105,9 @@ TEXT = {
         dec21_date='12月21日追記', dec21_note='同じ5件の照会への遅延通知は累計9通です。同一の再送分に届いた2通を含みます。この再送分の配信結果は未確定です。遅延通知は担当者の返信に含めません。', dec21_label='集計から除いたやり取り',
         title='VAP・VCPの提案先一覧 | VSO — VeritasChain',
         heading='提案先の国・地域', section='標準化', language='言語', skip='一覧へ移動',
-        description='VeritasChain Standards Organization（VSO）が2026年10月26日と12月14〜17日・24〜26日にVAP・VCPを提案した国・地域を、規格別・地域別に検索できます。',
+        description='VeritasChain Standards Organization（VSO）が2026年10月26日と12月14〜17日・24〜27日にVAP・VCPを提案した国・地域を、規格別・地域別に検索できます。',
         asof='2026年12月16日公開', intro='2026年10月と12月にVSOが提案した国・地域を一覧で表示しています。',
-        stats=['国・地域（重複除外）', 'VAP · 12月14〜17日・24〜26日', 'VCP · 10月26日'],
+        stats=['国・地域（重複除外）', 'VAP · 12月14〜17日・24〜27日', 'VCP · 10月26日'],
         map='VAPとVCPの提案先の分布。小さな島や地域は下の一覧で確認できます。', legend=['VAPのみ','VCPのみ','両方'],
         list='国・地域から探す', download='CSVをダウンロード', info='集計方法と出典', search='国名・地域名・2文字コード',
         region='地域で絞り込む', anywhere='全地域', project='規格で絞り込む', all='すべて', both='両方',
@@ -108,7 +121,7 @@ TEXT = {
         privacy='VSOが自らの送信記録を基に作成しました。この一覧には個別の宛先や通信内容を掲載していません。地図は分布の概略です。正確な掲載範囲は一覧とCSVで確認できます。',
         vaplink='12月14日の照会記録', rounds=['第1回・10か国','第2回・8か国','第3回・8か国'], corrections='訂正履歴', top='一覧の先頭へ'),
     'en': dict(
-        contact_link='December VAP enquiries · {total} institutional contacts',
+        contact_link='VAP through 26 Dec, 20:08 JST · {total} institutional contacts',
         contact_heading='How VSO counts institutional contacts',
         contact_detail=('VSO recorded {early} institutions on 14–17 December and {day} contacts on 24 December by 20:35 JST, for {total} institutional contacts. '
                         'The seven groups on 24 December accounted for {groups} contacts respectively. Four of the 242 enquiry emails went to other addresses at the same institutions.'),
@@ -126,8 +139,16 @@ TEXT = {
         metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
         metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
-        updated='Updated 26 December 2026',
-        additions='Records from 16–17 December added 25 destinations. The 24 December update added 11 more.',
+        updated='Updated 27 December 2026',
+        dates27=('VSO checked its sending records through 03:06 JST on 27 December. Of 43 transport and 97 intellectual property destinations that qualified, 35 overlapped. The list records that date for 105 countries and territories. '
+                 'We counted ordinary sends without a failure or delay notice, automated acknowledgements and official forms with reference numbers. Closure or resubmission notices alone did not qualify. We excluded regional offices from the geographic count.'),
+        offices27='These figures count offices, including departments. They are separate from the institutional contact total.',
+        transport='Road and rail (27 December, 02:34 JST)',
+        transport_note='VSO contacted 74 offices in 45 countries and territories in 78 attempts, including repeat submissions.',
+        ip='Intellectual property (27 December, 03:06 JST)',
+        ip_note='VSO made 111 attempts, including repeat submissions, to contact 109 offices. These comprise 104 offices in 99 countries and territories and five regional offices.',
+        delay='At 02:00 JST on 27 December, one of the 89 unconfirmed metrology deliveries had a delay notice.',
+        additions='Records from 16–17 December added 25 destinations. The 24 December update added 11 more. Türkiye and Israel joined the list on 27 December.',
         reconciliation='The records for 16 December added 21 countries and territories to the original list. Those for 17 December added four more. The 66 emails sent by 10:13 JST on 24 December covered 47 distinct destinations. VSO had already contacted 36 of them by 17 December. VSO checked the destinations against its sent mail.',
         report_early='14–17 December enquiries', report_latest='Groups 1–4 on 24 December',
         enquiry_update='As of 07:02 JST on 17 December, VSO had contacted 534 institutions since 14 December.',
@@ -144,9 +165,9 @@ TEXT = {
         dec21_date='21 December update', dec21_note='Nine delay notices concern the same five enquiries. Two relate to one resend whose delivery remains unconfirmed. Delay notices do not count as staff replies.', dec21_label='Correspondence outside these counts',
         title='VAP and VCP proposals by country and territory | VSO — VeritasChain',
         heading='Proposals by country and territory', section='Standardization', language='Language', skip='Skip to the list',
-        description='Explore the countries and territories where VeritasChain Standards Organization (VSO) made VAP and VCP proposals on 26 October, 14–17 December and 24–26 December 2026. Filter by region or specification.',
+        description='Explore the countries and territories where VeritasChain Standards Organization (VSO) made VAP and VCP proposals on 26 October, 14–17 December and 24–27 December 2026. Filter by region or specification.',
         asof='Published 16 December 2026', intro='This list shows the countries and territories where VSO made proposals in October and December 2026.',
-        stats=['Distinct destinations', 'VAP · 14–17, 24–26 Dec', 'VCP · 26 Oct'],
+        stats=['Distinct destinations', 'VAP · 14–17, 24–27 Dec', 'VCP · 26 Oct'],
         map='Map of VAP and VCP proposals by country and territory. See the list for small islands and territories.', legend=['VAP only','VCP only','Both'],
         list='Find a destination', download='Download CSV', info='Method and sources', search='Country, territory or two-letter code',
         region='Filter by region', anywhere='All regions', project='Filter by specification', all='All', both='Both',
@@ -160,7 +181,7 @@ TEXT = {
         privacy='VSO compiled this list from its own records. Recipient details and correspondence remain private. The map is an overview. The list and CSV provide the complete set for these dates.',
         vaplink='14 December enquiry record', rounds=['First 10 countries','Next 8 countries','Final 8 countries'], corrections='Corrections', top='Back to the list'),
     'zh': dict(
-        contact_link='12 月 VAP 咨询对象累计 {total} 家次',
+        contact_link='截至 12 月 26 日日本时间 20:08，VAP 咨询对象累计 {total} 家次',
         contact_heading='VAP 咨询机构的统计方法',
         contact_detail=('12 月 14 日至 17 日的 {early} 家机构，加上 24 日截至日本时间 20:35 的 {day} 家，当时累计为 {total} 家次。'
                         '24 日七批的机构数依次为 {groups} 家。当天的 242 封咨询邮件中，有 4 封改发至同一机构的其他地址，未重复计入。'),
@@ -176,8 +197,16 @@ TEXT = {
         metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
         metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
-        updated='更新于 2026 年 12 月 26 日',
-        additions='12 月 16 日和 17 日的记录新增 25 个国家和地区，24 日的记录又新增 11 个国家。',
+        updated='更新于 2026 年 12 月 27 日',
+        dates27=('VSO 核对了截至 12 月 27 日日本时间 03:06 的发送记录。交通领域有 43 个国家和地区符合条件，知识产权领域有 97 个。其中 35 个重合，共为 105 个国家和地区标注了当日日期。'
+                 '统计包括未收到退信或延迟通知的常规发送、自动收件确认和获得受理编号的官方表单。仅收到休假或重发通知的记录不计入，也不计入区域机构的成员国。'),
+        offices27='以下按联络窗口统计，包括机构下属部门，与机构累计数分开计算。',
+        transport='道路与铁路（12 月 27 日日本时间 02:34）',
+        transport_note='涉及 45 个国家和地区的 74 个窗口，含重发共发送 78 次。',
+        ip='知识产权（12 月 27 日日本时间 03:06）',
+        ip_note='涉及 99 个国家和地区的 104 个窗口及 5 个区域机构，共 109 个窗口，含重发共发送 111 次。',
+        delay='截至 12 月 27 日日本时间 02:00，法定计量领域尚未确认送达的 89 个窗口中，1 个有延迟通知。',
+        additions='12 月 16 日和 17 日的记录新增 25 个国家和地区，24 日的记录新增 11 个国家，27 日又新增土耳其和以色列。',
         reconciliation='与原名单相比，12 月 16 日的记录新增 21 个国家和地区，17 日又新增 4 个。截至 12 月 24 日 10:13（日本时间），当日的 66 封邮件涉及 47 个不同的国家和地区，其中 36 个已出现在截至 17 日的记录中。VSO 根据发件记录核对了名单。',
         report_early='12 月 14 日至 17 日的咨询', report_latest='24 日第 1 至 4 批咨询',
         enquiry_update='截至 12 月 17 日 07:02（日本时间），VSO 自 14 日起已向 534 家机构发出技术咨询。',
@@ -194,9 +223,9 @@ TEXT = {
         dec21_date='12 月 21 日补充', dec21_note='同一批 5 项咨询累计收到 9 封延迟通知，其中两封涉及同一次重发。该次投递结果仍未确定。延迟通知不计入工作人员回复。', dec21_label='未计入统计的往来',
         title='VAP 与 VCP 提案涉及的国家和地区一览 | VSO — VeritasChain',
         heading='提案涉及的国家和地区', section='标准化', language='语言', skip='跳至列表',
-        description='查询 VeritasChain Standards Organization（VSO）在 2026 年 10 月 26 日、12 月 14 日至 17 日和 24 日至 26 日的 VAP 与 VCP 提案所涉及的国家和地区，可按地区或规范筛选。',
+        description='查询 VeritasChain Standards Organization（VSO）在 2026 年 10 月 26 日、12 月 14 日至 17 日和 24 日至 27 日的 VAP 与 VCP 提案所涉及的国家和地区，可按地区或规范筛选。',
         asof='发布于 2026 年 12 月 16 日', intro='以下是 VSO 在 2026 年 10 月和 12 月的提案所涉及的国家和地区。',
-        stats=['国家和地区（去重）', 'VAP · 12 月 14–17 日及 24–26 日', 'VCP · 10 月 26 日'],
+        stats=['国家和地区（去重）', 'VAP · 12 月 14–17 日及 24–27 日', 'VCP · 10 月 26 日'],
         map='VAP 与 VCP 提案涉及的国家和地区分布图。较小的岛屿和地区请参阅下方列表。', legend=['仅 VAP','仅 VCP','两者均有'],
         list='查找国家和地区', download='下载 CSV', info='统计方法与来源', search='国家、地区名称或两字母代码',
         region='按地区筛选', anywhere='全部地区', project='按规范筛选', all='全部', both='两者均有',
@@ -352,6 +381,7 @@ def page(lang, rows, groups):
     <p>{t['method']}</p>
     <p id="coverage-20261224">{t['reconciliation']} {t['later_dates']}</p>
     <p id="coverage-20261226">{new_dates}</p>
+    <p id="coverage-20261227">{t['dates27']}</p>
     <h3 id="institutions">{t['contact_heading']}</h3>
     <p>{recent}</p>
     <p><strong>{t['recent_days'][0]}</strong> · {" · ".join(group_links[:split_at])}<br>
@@ -360,6 +390,10 @@ def page(lang, rows, groups):
     <p>{t['contact_scope']}</p>
     <a href="{DECEMBER_REPORT}{anchor}">{t['report_early']} ↗</a> · <a href="{DECEMBER_24_REPORT}{anchor}">{t['report_latest']} ↗</a> · <a href="{SEVEN_GROUPS}{anchor}">{t['later']} ↗</a>
     <p id="metrology-20261226"><a href="{METROLOGY_RECORD}{anchor}">{t['metrology_title']} ↗</a> · {t['metrology']}</p>
+    <p><a href="{METROLOGY_UPDATE}{anchor or '#delivery-update'}">{t['delay']} ↗</a></p>
+    <p id="offices-20261227">{t['offices27']}</p>
+    <p><a href="{TRANSPORT}{anchor or '#enquiry-results'}">{t['transport']} ↗</a> · {t['transport_note']}</p>
+    <p><a href="{IP_RECORDS}{anchor or '#enquiry-results'}">{t['ip']} ↗</a> · {t['ip_note']}</p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

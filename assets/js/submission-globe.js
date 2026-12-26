@@ -61,7 +61,10 @@ function mount({world, markers, records}) {
     }
 
     // Project tiny destinations separately, clipping points on the far side.
-    let nearest = 3.5; // Small destinations can share part of a hit area.
+    const markerRadius = Math.max(1.65, radius * .009);
+    // On narrow screens a marker's invisible touch padding can cover a
+    // neighbouring country. Prefer the polygon unless the visible dot is hit.
+    let nearest = over ? markerRadius : 3.5;
     const dots = [];
     const stream = projection.stream({point: (x, y) => dots.push([x, y])});
     for (const [id, [x, y]] of points) {
@@ -69,7 +72,7 @@ function mount({world, markers, records}) {
       if (!dots.length) continue;
       const [px, py] = dots.pop();
       ctx.beginPath();
-      ctx.arc(px, py, Math.max(1.65, radius * .009), 0, 2 * Math.PI);
+      ctx.arc(px, py, markerRadius, 0, 2 * Math.PI);
       ctx.fillStyle = '#f1283b';
       ctx.fill();
       ctx.strokeStyle = '#fff';
@@ -265,7 +268,7 @@ function mount({world, markers, records}) {
   setSpin(spinning);
 }
 
-fetch('/assets/maps/submissions-20261224.json')
+fetch('/assets/maps/submissions-20261227.json')
   .then(response => response.json())
   .then(mount)
   .catch(() => {
