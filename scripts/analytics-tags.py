@@ -3,7 +3,7 @@
 
 No app/demo, redirect, source, maintenance or fixed distribution is instrumented.
 The live docs/brokers landing pages are public content, not fixed distributions.
-The VeraCheck evidence viewer is explicitly excluded even when in the sitemap.
+The VeraCheck evidence viewer and scriptless classroom page remain untracked even in the sitemap.
 Run after page generators: python3 scripts/analytics-tags.py write | check
 """
 import re
@@ -21,7 +21,10 @@ PUBLIC_DOC_PAGES = {
     'docs/brokers/ja/index.html',
     'docs/brokers/zh/index.html',
 }
-NO_ANALYTICS_PAGES = {'vap/cpp/veracheck/index.html'}
+NO_ANALYTICS_PAGES = {
+    'vap/cpp/veracheck/index.html',
+    'guides/ai-flight-recorder/ja/classroom/index.html',
+}
 ANALYTICS_LOADER = re.compile(r'<script\b[^>]*src=[\"\x27]/assets/js/analytics\.js(?:\?[^\"\x27]*)?[\"\x27]', re.I)
 
 def eligible(path):
