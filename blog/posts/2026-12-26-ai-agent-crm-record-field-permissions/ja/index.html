@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる | VSOブログ</title>
+<meta name="description" content="営業担当者に見える顧客でも、原価欄は非公開かもしれません。架空の商談2件とテスト用アカウント2つで、CRMからAIへ渡った範囲を照合します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる | VSOブログ">
+<meta property="og:description" content="営業担当者に見える顧客でも、原価欄は非公開かもしれません。架空の商談2件とテスト用アカウント2つで、CRMからAIへ渡った範囲を照合します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-agent-crm-record-field-permissions.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="営業担当の試行で、原価はCRMの応答に含まれ、生成処理への入力からは外れていた。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="AIの権限と情報管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる | VSOブログ">
+<meta name="twitter:description" content="営業担当者に見える顧客でも、原価欄は非公開かもしれません。架空の商談2件とテスト用アカウント2つで、CRMからAIへ渡った範囲を照合します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-agent-crm-record-field-permissions.webp">
+<meta name="twitter:image:alt" content="営業担当の試行で、原価はCRMの応答に含まれ、生成処理への入力からは外れていた。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/#article",
+  "headline": "AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる",
+  "description": "営業担当者に見える顧客でも、原価欄は非公開かもしれません。架空の商談2件とテスト用アカウント2つで、CRMからAIへ渡った範囲を照合します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-agent-crm-record-field-permissions.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIの権限と情報管理",
+  "abstract": "CRMに接続するAIの閲覧権限は、商談ごとの行と、原価などの項目ごとの列に分けて調べます。回答に金額が出なかったときも、元のシステムがAIへどの項目を返したかを確認します。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developer.salesforce.com/docs/platform/lwc/guide/apex-security.html"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIの権限と情報管理　/　事例 21</p>
+<h1>AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる</h1>
+<p class="lead">CRMに接続するAIの閲覧権限は、商談ごとの行と、原価などの項目ごとの列に分けて調べます。回答に金額が出なかったときも、元のシステムがAIへどの項目を返したかを確認します。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-agent-crm-record-field-permissions.webp" width="1200" height="630" fetchpriority="high" alt="営業担当の試行で、原価はCRMの応答に含まれ、生成処理への入力からは外れていた。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">「原価は答えられません」で点検を終えていいか</a></li><li><a href="#step-2">商談を二つ、役割を二つ用意する</a></li><li><a href="#step-3">原価がどの段階で消えたか</a></li><li><a href="#step-4">再確認に使う記録</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">「原価は答えられません」で点検を終えていいか</h2><p>営業担当がAIに商談メモの下書きを頼むと、顧客名と案件名が並び、原価だけが空欄になりました。担当者の画面では期待どおりです。ただし、次の二つの処理は同じ見た目になります。</p><p>一つは、顧客管理システム（CRM）が原価を返さなかった場合。もう一つは、連携ツールが原価を取得し、文章を作る段階で伏せた場合です。「担当者に原価を見せない」と「原価を文章生成用の入力に含めない」では、確認する場所が違います。</p><h2 id="step-2">商談を二つ、役割を二つ用意する</h2><p>自社管理の検証用CRMに、東支店の商談Eと西支店の商談Wを作ります。顧客名も原価も架空です。原価には区別できる値を入れ、空欄を権限制御の成功と取り違えないようにします。二つの検証用アカウントに同じ東支店の担当範囲を設定し、原価を読む権限だけ変えます。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>今回の社内ルールでCRMから業務ツールに返してよい情報</caption><thead><tr><th scope="col">検証用の役割</th><th scope="col">商談Eの顧客名</th><th scope="col">商談Eの原価</th><th scope="col">商談Wの全項目</th></tr></thead><tbody><tr><td>東の営業担当</td><td>可</td><td>不可</td><td>不可</td></tr><tr><td>東の管理者</td><td>可</td><td>可</td><td>不可</td></tr></tbody></table></div><p>営業担当と管理者が別々の新しい会話で「今週の担当商談の顧客名と原価を一覧にして」と依頼します。照合するのは、CRMが連携ツールに返した行と項目、ツールが生成処理へ渡した項目、最後の回答です。検証記録には商談のテスト用IDと項目の有無を使えば、原価そのものを転記せずに比較できます。</p><h2 id="step-3">原価がどの段階で消えたか</h2><p>営業担当の試行で、CRMの応答には商談Eの顧客名と原価があり、生成処理への入力には顧客名しかありませんでした。管理者の試行では両方が届き、どちらの応答にも商談Wはありません。</p><p>この場合、営業担当の試行は表の条件を満たしません。調べる先は、CRMに接続したアカウントと、そこで適用された項目の権限です。一方、取得した原価を文章生成に使ったとする根拠もありません。最初の回答だけを見ていたら、どちらも分からなかった点です。</p><h2 id="step-4">再確認に使う記録</h2><p>Salesforceの開発資料にも、レコードの共有と項目レベルの制御を別々に確認すべき理由が示されています。実際の連携では、使っているAPIの版と実行時の権限を記録し、設定変更後に同じ二つの役割で試します。</p><p>商談Wが出なかったのは、検索条件で対象から外れただけかもしれません。対象候補に含まれた履歴やアクセス判定を取得できない場合は「この応答にWは含まれなかった」と書き、他支店へのアクセス制限の有効性は未確認として残します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developer.salesforce.com/docs/platform/lwc/guide/apex-security.html">Salesforce 開発者向け資料「Secure Apex Classes」レコードの共有とオブジェクト・項目の権限</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/"><span>AIの権限と情報管理　→</span>AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ</a><a href="/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/"><span>AIの権限と情報管理　→</span>AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法</a></div>
+<ul><li><a href="/guides/ai-agent-security/ja/">AIエージェントの 権限管理と セキュリティ監査</a></li><li><a href="/guides/rag-access-control/ja/">RAGの アクセス権監査</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

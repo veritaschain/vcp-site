@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較 | VSOブログ</title>
+<meta name="description" content="買い1.0、売り0.4の取引後に、残る建玉は1件か2件か。MetaTrader 5の口座方式、約定の入出区分、ポジション識別子を使って数量の違いを読み解きます。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較 | VSOブログ">
+<meta property="og:description" content="買い1.0、売り0.4の取引後に、残る建玉は1件か2件か。MetaTrader 5の口座方式、約定の入出区分、ポジション識別子を使って数量の違いを読み解きます。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-netting-hedging-open-position-count.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="買い1.0と売り0.4の差は買い0.6。反対売買の扱いで建玉は1件にも2件にもなる。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="取引履歴とVCP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較 | VSOブログ">
+<meta name="twitter:description" content="買い1.0、売り0.4の取引後に、残る建玉は1件か2件か。MetaTrader 5の口座方式、約定の入出区分、ポジション識別子を使って数量の違いを読み解きます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-netting-hedging-open-position-count.webp">
+<meta name="twitter:image:alt" content="買い1.0と売り0.4の差は買い0.6。反対売買の扱いで建玉は1件にも2件にもなる。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/#article",
+  "headline": "MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較",
+  "description": "買い1.0、売り0.4の取引後に、残る建玉は1件か2件か。MetaTrader 5の口座方式、約定の入出区分、ポジション識別子を使って数量の違いを読み解きます。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-netting-hedging-open-position-count.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引履歴とVCP",
+  "abstract": "MT5で反対売買の後に何件の建玉が残るかは、口座の管理方式と、その売買が既存の建玉を閉じたかどうかで決まります。買いと売りを差し引いた数量だけでは、残っているポジション数は分かりません。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.mql5.com/en/docs/trading/positionselect",
+    "https://www.mql5.com/en/docs/constants/tradingconstants/positionproperties",
+    "https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引履歴とVCP　/　事例 37</p>
+<h1>MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較</h1>
+<p class="lead">MT5で反対売買の後に何件の建玉が残るかは、口座の管理方式と、その売買が既存の建玉を閉じたかどうかで決まります。買いと売りを差し引いた数量だけでは、残っているポジション数は分かりません。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-mt5-netting-hedging-open-position-count.webp" width="1200" height="630" fetchpriority="high" alt="買い1.0と売り0.4の差は買い0.6。反対売買の扱いで建玉は1件にも2件にもなる。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">同じ「買い0.6」の裏側を比べる</a></li><li><a href="#step-2">約定履歴に建玉の列を足す</a></li><li><a href="#step-3">ツールが1件だけ返した理由を確認する</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">同じ「買い0.6」の裏側を比べる</h2>
+<p>ある取引報告書の銘柄別の欄には「買い0.6ロット」、取引端末には買いと売りの2行があります。保有量が食い違っているのでしょうか。ここでいうロットは取引量の単位です。例では同じ銘柄で、最初の建玉はゼロ、約定は買い1.0と売り0.4の2回だけとします。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>2回目の売りが成立した直後。両建ての例では別の建玉を新規に開いた</caption><thead><tr><th scope="col">管理方式</th><th scope="col">残る建玉</th><th scope="col">売買の差</th><th scope="col">絶対量の合計</th></tr></thead><tbody>
+<tr><td>ネッティング</td><td>買い0.6</td><td>買い0.6</td><td>0.6</td></tr>
+<tr><td>ヘッジ</td><td>買い1.0、売り0.4</td><td>買い0.6</td><td>1.4</td></tr></tbody></table></div>
+<p>差はどちらも1.0 − 0.4で同じ。一方、残っている各建玉の数量を方向に関係なく足すと、後者は1.4です。集計に使う列名を「保有量」だけにすると、この二つの数字が区別できません。絶対量の合計を、そのまま必要証拠金と読むこともできません。</p>
+<h2 id="step-2">約定履歴に建玉の列を足す</h2>
+<p>MetaQuotesのリファレンスでは、ネッティング方式は同じ銘柄に一つのポジションを持ち、ヘッジ方式では複数を保有できます。ヘッジ方式でも、先の買いを指定して0.4だけ決済したなら、表の2行目の状況にはなりません。</p>
+<p>約定明細を開き、取引方向の隣に <code>DEAL_ENTRY</code> と <code>DEAL_POSITION_ID</code> を並べます。前者は新規や決済などの区分、後者はどの建玉に関係したかを調べる手掛かりです。売りが新規で、買いとは別の識別子なら、2行目の説明に合います。未約定の指値注文はこの集計から外します。</p>
+<h2 id="step-3">ツールが1件だけ返した理由を確認する</h2>
+<p>自作の集計画面が売りの0.4を表示しない場合は、取得方法にも目を向けます。銘柄名を指定する <code>PositionSelect</code> は、ヘッジ方式で同じ銘柄の建玉が複数あると、チケット番号が一番小さいものを選びます。成功したという応答だけで全件取得を判断できません。</p>
+<p>そこで同じ口座、同じ時点での建玉一覧と照合し、件数、買い計、売り計、差し引きの4欄を報告します。建玉の識別子とチケット番号は、サーバー側の処理などで一致しなくなる場合もあります。いずれの番号で突き合わせたかを集計表に書いておくと、後の調査で別の取引を追う手戻りを減らせます。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.mql5.com/en/docs/trading/positionselect">MetaQuotes「PositionSelect」口座方式と銘柄指定で選ばれるポジション</a></li><li><a href="https://www.mql5.com/en/docs/constants/tradingconstants/positionproperties">MetaQuotes「Position Properties」識別子とチケット番号の違い</a></li><li><a href="https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties">MQL5リファレンス「Deal Properties」約定の種類、売買損益、費用、入出区分</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/"><span>取引履歴とVCP　→</span>MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる</a><a href="/blog/posts/2026-12-26-prop-firm-minimum-trading-days-open-positions/ja/"><span>取引履歴とVCP　→</span>プロップファームの最低取引日数はどう数える？ 保有日・決済日・新規約定日の違い</a></div>
+<ul><li><a href="/propfirms/ja/">プロップファーム向けの取引記録と検証</a></li><li><a href="/vcp/pilot-guide/ja/">金融機関・ブローカー向け VCP パイロット計画</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

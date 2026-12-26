@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？ | VSOブログ</title>
+<meta name="description" content="1万件の判定結果を表にして、偽陽性率・適合率・再現率を計算します。正常な処理が多いときの誤報件数と、担当者が確認に使う時間の見積もり方を紹介します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？ | VSOブログ">
+<meta property="og:description" content="1万件の判定結果を表にして、偽陽性率・適合率・再現率を計算します。正常な処理が多いときの誤報件数と、担当者が確認に使う時間の見積もり方を紹介します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-alert-false-positive-rate-precision.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="正常な9,900件のうち誤報は99件。警告全189件に対しては約52％が誤報。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="事故対応とAI評価">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？ | VSOブログ">
+<meta name="twitter:description" content="1万件の判定結果を表にして、偽陽性率・適合率・再現率を計算します。正常な処理が多いときの誤報件数と、担当者が確認に使う時間の見積もり方を紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-alert-false-positive-rate-precision.webp">
+<meta name="twitter:image:alt" content="正常な9,900件のうち誤報は99件。警告全189件に対しては約52％が誤報。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/#article",
+  "headline": "AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？",
+  "description": "1万件の判定結果を表にして、偽陽性率・適合率・再現率を計算します。正常な処理が多いときの誤報件数と、担当者が確認に使う時間の見積もり方を紹介します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-alert-false-positive-rate-precision.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "事故対応とAI評価",
+  "abstract": "偽陽性率は、正常な処理のうちAIが誤って警告した割合です。担当者が知りたい「届いた警告のうち、何割が誤報か」は、警告の総数で割ります。異常がまれな職場では、偽陽性率が低くても誤報の数が本当の異常の数を上回ることがあります。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case work">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">事故対応とAI評価　/　事例 31</p>
+<h1>AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？</h1>
+<p class="lead">偽陽性率は、正常な処理のうちAIが誤って警告した割合です。担当者が知りたい「届いた警告のうち、何割が誤報か」は、警告の総数で割ります。異常がまれな職場では、偽陽性率が低くても誤報の数が本当の異常の数を上回ることがあります。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-alert-false-positive-rate-precision.webp" width="1200" height="630" fetchpriority="high" alt="正常な9,900件のうち誤報は99件。警告全189件に対しては約52％が誤報。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">試験報告の1％と、現場の「半分は空振り」</a></li><li><a href="#step-2">見る方向を変えると分母が変わる</a></li><li><a href="#step-3">試験用に異常を多く集めると何が変わるか</a></li><li><a href="#step-4">確認作業に何時間を見込むか</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">試験報告の1％と、現場の「半分は空振り」</h2><p>書類の仕分けを担当するチームが、送り先の誤りを見つけるAIを試しています。試験担当者は「偽陽性率は1％」と説明しました。確認を任された人は「届く警告の半分は、正しい送り先をもう一度見直しているだけです」と言います。</p><p>両方が同時に正しいか確かめるため、正しい送り先が別の台帳で分かっている1万件を用意しました。誤った送り先は100件です。書類ごとに判定は一度で、警告のないものも台帳と照合します。次のように、実際の状態とAIの判定を掛け合わせた表を「混同行列」と呼びます。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>書類1万件の送り先とAIの警告の関係（件）</caption><thead><tr><th scope="col">台帳との照合</th><th scope="col">警告あり</th><th scope="col">警告なし</th><th scope="col">合計</th></tr></thead><tbody><tr><td>誤った送り先</td><td>90</td><td>10</td><td>100</td></tr><tr><td>正しい送り先</td><td>99</td><td>9,801</td><td>9,900</td></tr><tr><td>合計</td><td>189</td><td>9,811</td><td>10,000</td></tr></tbody></table></div><h2 id="step-2">見る方向を変えると分母が変わる</h2><p><strong>偽陽性率</strong>を知るには「正しい送り先」の行を横に読みます。正常なのに警告された書類は99件。99 ÷ 9,900 ＝ 1％です。一方、誤った送り先をどれだけ拾えたかを示す<strong>再現率</strong>は、その上の行で90 ÷ 100 ＝ 90％です。残る10件は見逃しです。</p><p>今度は「警告あり」の列を縦に読みます。調べてみて本当に送り先が違った割合を<strong>適合率</strong>といい、90 ÷ 189 で約47.6％です。したがって警告のうち誤報の割合は99 ÷ 189 で約52.4％。確認担当者の感覚と合います。</p><h2 id="step-3">試験用に異常を多く集めると何が変わるか</h2><p>同じ1万件でも、誤った送り先を1,000件含む試験ならどうでしょう。仮に再現率90％、偽陽性率1％が変わらなければ、本物の警告は900件、誤報は9,000件の1％で90件です。適合率は900 ÷ 990 で約90.9％まで上がります。</p><p>AIの判定方法が同じでも、もともとの異常の割合が変わるだけで結果が動きます。過去のトラブルを集めた難問集での適合率を、ふだんの仕事にそのまま当てはめるのは危険です。書類の種類や難しさも違う場合は、再現率と偽陽性率が変わる可能性もあります。</p><h2 id="step-4">確認作業に何時間を見込むか</h2><p>最初の表で1件の確認に一律5分かかるとすれば、警告189件の確認は計945分、15時間45分です。うち誤報99件に8時間15分を使います。判定を調整して警告を減らす場合は、見逃し10件がどう変わったかも同じ書類で比較します。</p><p>実務で警告分しか確認していなければ、警告なしの列で何件を見逃したかは不明です。そこをゼロで埋めず、警告の有無を問わず正解を確かめた別の試験結果と、現場の確認件数を分けて報告します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=en">Google「Classification: Accuracy, recall, precision, and related metrics」混同行列、偽陽性率、適合率、再現率の定義</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/"><span>事故対応とAI評価　→</span>AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？</a><a href="/blog/posts/2026-12-26-ai-support-resolution-reopen-window/ja/"><span>事故対応とAI評価　→</span>AIチャットの解決率をどう測る？ 有人対応に移らなかった82件のその後</a></div>
+<ul><li><a href="/guides/ai-governance/ja/">AIガバナンスで 誰が何を決めるか</a></li><li><a href="/incidents/review-2026/ja/">AIの「完了」を、 誰が確かめるのか</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

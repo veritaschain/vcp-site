@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？ | VSOブログ</title>
+<meta name="description" content="プロンプトに機密情報を貼り付けた疑いがあるとき、外部送信先、保存の条件、モデルの学習利用を別々に点検します。確認できた範囲を伝える社内報告の例も掲載します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？ | VSOブログ">
+<meta property="og:description" content="プロンプトに機密情報を貼り付けた疑いがあるとき、外部送信先、保存の条件、モデルの学習利用を別々に点検します。確認できた範囲を伝える社内報告の例も掲載します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-generative-ai-prompt-retention-training.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="依頼R27の外部送信は確認できたが、製品名の置換結果は不明で、保存と学習利用の条件は照会中。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="AIの権限と情報管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？ | VSOブログ">
+<meta name="twitter:description" content="プロンプトに機密情報を貼り付けた疑いがあるとき、外部送信先、保存の条件、モデルの学習利用を別々に点検します。確認できた範囲を伝える社内報告の例も掲載します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-generative-ai-prompt-retention-training.webp">
+<meta name="twitter:image:alt" content="依頼R27の外部送信は確認できたが、製品名の置換結果は不明で、保存と学習利用の条件は照会中。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/#article",
+  "headline": "生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？",
+  "description": "プロンプトに機密情報を貼り付けた疑いがあるとき、外部送信先、保存の条件、モデルの学習利用を別々に点検します。確認できた範囲を伝える社内報告の例も掲載します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-generative-ai-prompt-retention-training.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIの権限と情報管理",
+  "abstract": "入力欄への貼り付け、外部サービスへの送信、サービス内の保存、モデルの学習利用は別の出来事です。疑いが生じたら内容を再送せず、社内窓口に知らせ、送信時の経路と契約・設定を同じ案件として照合します。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developers.openai.com/api/docs/guides/your-data",
+    "https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIの権限と情報管理　/　事例 26</p>
+<h1>生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？</h1>
+<p class="lead">入力欄への貼り付け、外部サービスへの送信、サービス内の保存、モデルの学習利用は別の出来事です。疑いが生じたら内容を再送せず、社内窓口に知らせ、送信時の経路と契約・設定を同じ案件として照合します。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-generative-ai-prompt-retention-training.webp" width="1200" height="630" fetchpriority="high" alt="依頼R27の外部送信は確認できたが、製品名の置換結果は不明で、保存と学習利用の条件は照会中。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">送信ボタンの先で何が起きたか</a></li><li><a href="#step-2">通信の記録から言えること</a></li><li><a href="#step-3">「学習利用なし」の適用範囲を読む</a></li><li><a href="#step-4">調査中に出せる一報</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">送信ボタンの先で何が起きたか</h2><p>広報担当が未発表の資料を要約した後で、元の文書に社外秘の製品名が含まれていたと気付きました。社内の生成AI画面には「学習利用なし」と表示されています。この説明で、製品名が社外に出なかったことまで確かめられるでしょうか。</p><p>ここでは実際の機密を使わず、架空の製品名「試作Z41」を入れた演習で調べます。社内システムは外部の要約APIを利用し、送信前に製品名を記号に置き換える設計です。調査担当には、利用日時、利用した画面、操作の受付番号、情報の区分を伝えます。関係のない人が読めるチャットへの原文の転記は避けます。</p><h2 id="step-2">通信の記録から言えること</h2><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>要約依頼R27について点検した三つの資料</caption><thead><tr><th scope="col">手元の資料</th><th scope="col">分かったこと</th><th scope="col">まだ分からないこと</th></tr></thead><tbody><tr><td>文書の版履歴</td><td>原稿に試作Z41があった</td><td>実際に選択した範囲</td></tr><tr><td>社内中継の送信記録</td><td>R27を要約APIへ送信</td><td>置換後の具体的な内容</td></tr><tr><td>提供元の応答記録</td><td>対応する処理が成功</td><td>その後の保存先や利用目的</td></tr></tbody></table></div><p>送信の事実は確認できました。中継の記録にあるのは処理番号と宛先だけです。置換機能が有効だったという設定を見つけても、依頼R27で全出現箇所が置き換わったかは分かりません。別のテストでうまく置換できても、当日の入力内容を復元したことにはなりません。</p><h2 id="step-3">「学習利用なし」の適用範囲を読む</h2><p>提供元への問い合わせに、疑いのある原稿をそのまま添える必要はありません。まず、利用した生成AIサービス名、法人契約の対象、接続先プロジェクト、利用機能、当時の設定をそろえます。個人向けチャットの説明で、社内の外部API契約を判断しないようにします。</p><p>例えばOpenAIのAPI資料では、明示的な共有への同意とモデル改善への利用の関係、不正利用監視の記録、機能上の状態保存をそれぞれ説明しています。Google CloudのGeminiプラットフォームの資料でも、学習に関する制約と、契約条件に応じた不正利用監視の記録が別の項目にあります。</p><p>社内で用意した中継サービスのログや文書の作業コピーも見直します。外部API側の設定を変更しても、自社の保存先は別に管理されているためです。</p><h2 id="step-4">調査中に出せる一報</h2><p>「要約依頼R27の外部送信を確認。社外秘の語が置換後の送信内容に残ったかは不明。保存条件と学習利用の設定は、利用したプロジェクトの当時の記録を管理者に照会中」。この書き方なら、確定した通信と未確認の情報漏洩を区別できます。次回の報告では、どの記録で何を更新したかを追記します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI「Data controls in the OpenAI platform」APIデータの利用、監視ログ、機能別の保存</a></li><li><a href="https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention">Google Cloud「Gemini platform and zero data retention」学習に関する制約とログの条件</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-chat-memory-history-context/ja/"><span>AIの権限と情報管理　→</span>新しいチャットでAIが前の案件名を答えた。会話履歴とメモリの調べ方</a><a href="/blog/posts/2026-12-26-ai-data-exposure-cdn-access-evidence/ja/"><span>事故対応とAI評価　→</span>AIの要約ファイルが公開状態に。アクセスログで閲覧や保存まで分かる？</a></div>
+<ul><li><a href="/guides/ai-governance/ja/">AIガバナンスで 誰が何を決めるか</a></li><li><a href="/incidents/ja/">AI事件の検証記録</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

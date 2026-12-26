@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？ | VSOブログ</title>
+<meta name="description" content="推薦モデルの首位の商品が、利用者の画面にない理由を調べます。在庫除外、種類の調整、表示枠の違いを同じリクエストで追跡する実例です。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？ | VSOブログ">
+<meta property="og:description" content="推薦モデルの首位の商品が、利用者の画面にない理由を調べます。在庫除外、種類の調整、表示枠の違いを同じリクエストで追跡する実例です。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-recommendation-ranking-display-log.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="最高点の商品Aは在庫切れで除外。再調整後に最初に表示されたのは商品Bと商品D。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="事故対応とAI評価">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？ | VSOブログ">
+<meta name="twitter:description" content="推薦モデルの首位の商品が、利用者の画面にない理由を調べます。在庫除外、種類の調整、表示枠の違いを同じリクエストで追跡する実例です。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-recommendation-ranking-display-log.webp">
+<meta name="twitter:image:alt" content="最高点の商品Aは在庫切れで除外。再調整後に最初に表示されたのは商品Bと商品D。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/#article",
+  "headline": "AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？",
+  "description": "推薦モデルの首位の商品が、利用者の画面にない理由を調べます。在庫除外、種類の調整、表示枠の違いを同じリクエストで追跡する実例です。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-recommendation-ranking-display-log.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "事故対応とAI評価",
+  "abstract": "AIの推薦順位を確かめるには、同じリクエストで集めた候補、採点結果、掲載ルールを適用した後の順番、端末での表示記録を比べます。モデルが最も高く評価した商品と、利用者の画面で最初に表示された商品は異なることがあります。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://developers.google.com/machine-learning/recommendation/overview/types",
+    "https://developers.google.com/analytics/devguides/collection/ga4/reference/events#view_item_list"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case work">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">事故対応とAI評価　/　事例 32</p>
+<h1>AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？</h1>
+<p class="lead">AIの推薦順位を確かめるには、同じリクエストで集めた候補、採点結果、掲載ルールを適用した後の順番、端末での表示記録を比べます。モデルが最も高く評価した商品と、利用者の画面で最初に表示された商品は異なることがあります。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-recommendation-ranking-display-log.webp" width="1200" height="630" fetchpriority="high" alt="最高点の商品Aは在庫切れで除外。再調整後に最初に表示されたのは商品Bと商品D。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">モデル担当と店舗担当が違う商品を指した</a></li><li><a href="#step-2">得点順のリストに掲載ルールを重ねる</a></li><li><a href="#step-3">画面に返した3件のうち、最初に見えたのは2件</a></li><li><a href="#step-4">同じ商品ページを後から開く前に</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">モデル担当と店舗担当が違う商品を指した</h2><p>文具店の通販サイトで、商品ページの下に「あなたへのおすすめ」を出しています。朝の打ち合わせで、モデル担当は「商品Aが1位でした」と説明しました。一方、店舗担当が同じ場面のスマホ画面を確かめると、左端は商品B、隣は商品Dです。集計をやり直す前に、二人の言う「1位」がどの時点のことかを確かめましょう。</p><p>Googleの推薦システム教材では、候補を集める工程、各候補に点数を付ける工程、条件に合わせて順位を調整する工程が紹介されています。ここでは商品ページの推薦要求R31に対して、四つの商品が候補に入った架空の例を考えます。</p><h2 id="step-2">得点順のリストに掲載ルールを重ねる</h2><p>店では、該当の配送地域で在庫がない商品を外します。さらに、先頭の2枠には可能なら違う種類の商品を並べ、後ろに回した商品も残します。スコアが大きいほど高い評価とします。得点はこのモデル内の並べ替えに使う値で、購入の確率ではありません。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>要求R31に対して商品ごとに残った順位</caption><thead><tr><th scope="col">候補と種類</th><th scope="col">得点順</th><th scope="col">調整後</th><th scope="col">初期表示</th></tr></thead><tbody><tr><td>A ノート</td><td>1位（92点）</td><td>在庫切れで除外</td><td>なし</td></tr><tr><td>B ペン</td><td>2位（88点）</td><td>1位</td><td>左</td></tr><tr><td>C ペン</td><td>3位（84点）</td><td>3位</td><td>枠外</td></tr><tr><td>D 付箋</td><td>4位（77点）</td><td>2位</td><td>右</td></tr></tbody></table></div><p>Bが先頭に来た理由はAの在庫です。DがCを追い越した理由は種類の調整です。したがって、Dを2位に押し上げた理由を調べるために、モデルがDをCより高く採点した理由を探しても見つかりません。</p><h2 id="step-3">画面に返した3件のうち、最初に見えたのは2件</h2><p>サーバーはB、D、Cの3件を返しました。この店のスマホ版は横送り式で、一度に表示できるのは2件です。端末側では、商品カードが表示領域に入ったとき、要求番号、掲載枠、商品番号、位置、時刻を記録しています。Cには最初の表示記録がありません。横送り後の記録が欠けていれば、その後も表示されなかったとは言えません。</p><p>商品リストの提示を計測する例にはGoogle Analyticsの「view_item_list」があり、商品ごとの位置を表す項目もあります。自社の計測がデータの受信時に動くのか、画面に出たときに動くのかは、端末ごとにテストしておきます。表示を検知しただけで、本人が商品を見て関心を持ったことまでは分かりません。</p><h2 id="step-4">同じ商品ページを後から開く前に</h2><p>当時の在庫の版、モデルの版、掲載ルールの版、画面の種類を要求番号から引けるようにしておきます。翌朝にはAの在庫が補充され、別の表示テストに切り替わっているかもしれません。</p><p>照会には「要求R31の得点首位はA。配送地域の在庫を反映した後の首位はB。端末で確認できた初期表示はBとD」と、対象とした段階を添えて回答できます。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://developers.google.com/machine-learning/recommendation/overview/types">Google「Recommendation systems overview」候補生成、採点、再ランキングの役割</a></li><li><a href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events#view_item_list">Google Analytics「Recommended events」view_item_list と商品の位置を示す index</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/"><span>事故対応とAI評価　→</span>RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる</a><a href="/blog/posts/2026-12-26-ai-alert-false-positive-rate-precision/ja/"><span>事故対応とAI評価　→</span>AIの偽陽性率が1％でも、アラートの半分が誤報になるのはなぜ？</a></div>
+<ul><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li><li><a href="/guides/ai-agent-audit-log/ja/">AIエージェントの 監査ログに 何を残すか</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

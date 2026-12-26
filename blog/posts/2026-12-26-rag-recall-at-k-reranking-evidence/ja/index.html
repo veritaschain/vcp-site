@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる | VSOブログ</title>
+<meta name="description" content="社内検索で必要な2資料が上位3件に残ったかを、二つの質問で採点します。再ランキングで直る順位の問題と、候補自体に不足がある場合を切り分けます。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる | VSOブログ">
+<meta property="og:description" content="社内検索で必要な2資料が上位3件に残ったかを、二つの質問で採点します。再ランキングで直る順位の問題と、候補自体に不足がある場合を切り分けます。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-rag-recall-at-k-reranking-evidence.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="質問1の正解は資料AとB。上位3件にAだけが含まれる時点では再現率50％、再順位付け後はAとBで100％。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="事故対応とAI評価">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる | VSOブログ">
+<meta name="twitter:description" content="社内検索で必要な2資料が上位3件に残ったかを、二つの質問で採点します。再ランキングで直る順位の問題と、候補自体に不足がある場合を切り分けます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-rag-recall-at-k-reranking-evidence.webp">
+<meta name="twitter:image:alt" content="質問1の正解は資料AとB。上位3件にAだけが含まれる時点では再現率50％、再順位付け後はAとBで100％。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/#article",
+  "headline": "RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる",
+  "description": "社内検索で必要な2資料が上位3件に残ったかを、二つの質問で採点します。再ランキングで直る順位の問題と、候補自体に不足がある場合を切り分けます。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-rag-recall-at-k-reranking-evidence.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "事故対応とAI評価",
+  "abstract": "Recall@3は、あらかじめ正解とした資料のうち、検索結果の上位3件に含まれる割合です。再ランキングの前後だけでなく、並べ替えの対象となる候補全体も採点すれば、順位を直すだけでは届かない資料が分かります。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval",
+    "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case work">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">事故対応とAI評価　/　事例 33</p>
+<h1>RAGの検索精度をどう測る？ Recall@3で再ランキングの効果を確かめる</h1>
+<p class="lead">Recall@3は、あらかじめ正解とした資料のうち、検索結果の上位3件に含まれる割合です。再ランキングの前後だけでなく、並べ替えの対象となる候補全体も採点すれば、順位を直すだけでは届かない資料が分かります。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-rag-recall-at-k-reranking-evidence.webp" width="1200" height="630" fetchpriority="high" alt="質問1の正解は資料AとB。上位3件にAだけが含まれる時点では再現率50％、再順位付け後はAとBで100％。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">社内AIの検索だけを採点する</a></li><li><a href="#step-2">最初の5件を保存し、上位3件を比べる</a></li><li><a href="#step-3">もう一問は何度並べ替えても50％が上限</a></li><li><a href="#step-4">検索結果と回答の間にもう一つの確認を置く</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">社内AIの検索だけを採点する</h2><p>備品の貸出窓口で、社内の資料を検索し、見つけた文章を使って回答する仕組み（RAG）を試します。質問は「プロジェクターを休日に受け取る手順は？」。予約方法が書かれた資料Aと、休日の鍵の受け渡しを説明する資料Bの両方が必要です。検索が予約方法しか拾っていなければ、回答文を直す前に探し方を見直す余地があります。</p><p>テストでは、担当者が資料の範囲を限定し、質問ごとに必要な資料を先に決めておきます。もう一問は「返却が予定より遅れるときの連絡先と延長の操作は？」で、連絡先一覧Dと延長手順Eを正解とします。この例では、一つの資料に検索結果は一つです。</p><h2 id="step-2">最初の5件を保存し、上位3件を比べる</h2><p>検索で5件を取り出し、別のモデルで質問との関係が強い順に並べ直すことにしました。これを再ランキングと呼びます。X、Y、Z、Wはそれぞれの質問では不要な資料です。左から順に、その段階で上位にある資料を並べます。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>同じ候補を並べ替えた結果</caption><thead><tr><th scope="col">質問</th><th scope="col">検索した5件</th><th scope="col">最初の上位3件</th><th scope="col">再ランキング後の上位3件</th></tr></thead><tbody><tr><td>休日の受取</td><td>A・X・Y・B・Z</td><td>A・X・Y</td><td>B・A・X</td></tr><tr><td>延長</td><td>X・D・Y・Z・W</td><td>X・D・Y</td><td>D・Y・X</td></tr></tbody></table></div><p>休日の受取では、最初の上位3件にある正解はAだけです。分母は正解の総数なので、Recall@3は1 ÷ 2 ＝ 50％です。並べ替えるとBも入り、2 ÷ 2 ＝ 100％。ここで「3件中2件だから約67％」と計算した場合は、出した結果に占める正解の割合、つまり適合率を測っています。</p><h2 id="step-3">もう一問は何度並べ替えても50％が上限</h2><p>延長の質問では、Dが2位から1位になっても、上位3件に残る正解は1件です。最初の5件にEがありません。この5件しか扱わない限り、並べ直してもEは加わりません。Microsoftの検索サービスの資料でも、候補を並べ替える処理が対象とする範囲を確認できます。表の5件はこの演習用の設定です。</p><p>2問を同じ重みで平均すると、再現率は50％から75％に上昇しました。しかし延長を担当する人にとって、必要な手順は依然として足りません。資料Eが検索対象に入っていたかを確かめ、次に候補数を増やして何位で出るかを調べます。</p><h2 id="step-4">検索結果と回答の間にもう一つの確認を置く</h2><p>正解が上位にそろった質問でも、文字数の制約でモデルに渡す際に一方の文章が切れることがあります。資料番号の一覧に加え、実際に渡した該当箇所と回答に反映された手順を確認します。</p><p>実務で同じ資料の複数の断片が候補に出る場合は、資料単位で測るのか、必要な段落単位で測るのかを先に決めます。資料Aの断片を二つ取ってもBの代わりにはなりません。集計単位の違う結果を同じ改善率にまとめないことが大切です。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval">Elastic「Ranking evaluation」質問ごとの関連性評価とRecall at Kの定義</a></li><li><a href="https://learn.microsoft.com/en-us/azure/search/semantic-search-overview">Microsoft Learn「Semantic ranking in Azure AI Search」既存の上位候補を並べ替える仕組みと制約</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/"><span>事故対応とAI評価　→</span>AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方</a><a href="/blog/posts/2026-12-26-ai-recommendation-ranking-display-log/ja/"><span>事故対応とAI評価　→</span>AIの商品推薦で「1位」が違う。候補の順位と実際の表示をどう追う？</a></div>
+<ul><li><a href="/blog/posts/2026-12-13-rag-outdated-travel-policy/ja/">社内AIが古い出張規程を引用したら？ RAGの検索結果と回答を照合する方法</a></li><li><a href="/guides/rag-access-control/ja/">RAGの アクセス権監査</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

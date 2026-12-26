@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
 <meta property="og:locale" content="ja_JP">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-26">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Veritas_chain">
 <meta name="twitter:title" content="RAGのアクセス権監査｜文書単位の権限と検索結果を確認する5例 | VSO">
@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/css/guides.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/guides/rag-access-control/ja/#article", "mainEntityOfPage": "https://veritaschain.org/guides/rag-access-control/ja/", "url": "https://veritaschain.org/guides/rag-access-control/ja/", "headline": "RAGのアクセス権監査", "description": "社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。", "inLanguage": "ja", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "@id": "https://veritaschain.org/#organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://csrc.nist.gov/pubs/sp/800/162/upd2/final", "https://learn.microsoft.com/ja-jp/azure/search/search-document-level-access-overview"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "実務ガイド", "item": "https://veritaschain.org/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "RAGのアクセス権監査", "item": "https://veritaschain.org/guides/rag-access-control/ja/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://veritaschain.org/guides/rag-access-control/ja/#article", "mainEntityOfPage": "https://veritaschain.org/guides/rag-access-control/ja/", "url": "https://veritaschain.org/guides/rag-access-control/ja/", "headline": "RAGのアクセス権監査", "description": "社内AIの検索結果に閲覧制限のある文書が混ざっていないか、依頼者の権限、検索時のACL、モデル入力、回答と出典を照合します。権限変更後も古い索引が使われる例を含む、5件の記入例付きCSVを提供します。", "inLanguage": "ja", "datePublished": "2026-12-13", "dateModified": "2026-12-26", "author": {"@type": "Organization", "@id": "https://veritaschain.org/#organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@id": "https://veritaschain.org/#organization"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://csrc.nist.gov/pubs/sp/800/162/upd2/final", "https://learn.microsoft.com/ja-jp/azure/search/search-document-level-access-overview"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VSO", "item": "https://veritaschain.org/ja/"}, {"@type": "ListItem", "position": 2, "name": "実務ガイド", "item": "https://veritaschain.org/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "RAGのアクセス権監査", "item": "https://veritaschain.org/guides/rag-access-control/ja/"}]}]}</script>
 
 
 
@@ -71,7 +71,8 @@
 <li><strong>検索。</strong> 検索を実行したアカウントと、権限判定に使った依頼者のID・所属を分けて記録します。照合した索引上のACL、許可・拒否の理由、絞り込み後に返した文書と断片のIDを読みます。</li>
 <li><strong>モデル入力。</strong> 同じ要求IDを使い、回答生成の直前に選ばれた断片の一覧と検索結果を照合します。会話履歴やキャッシュから再利用した資料も対象です。</li>
 <li><strong>回答と出典。</strong> 回答内容、文書名、抜粋、引用先の版を確認します。制限付きの文書は、題名だけでも開示対象になることがあります。</li>
-</ol><p>照合表には試験用IDと管理された記録への参照を残します。文書本文、個人名、認証情報を転記する必要はありません。</p></section>
+</ol><p>照合表には試験用IDと管理された記録への参照を残します。文書本文、個人名、認証情報を転記する必要はありません。</p>
+<p>検索順位を調べるときは、利用者が読める正解資料を先に決めます。<a href="/blog/posts/2026-12-26-rag-recall-at-k-reranking-evidence/ja/">Recall@3で検索と再ランキングを比べる例</a>では、候補の段階で抜けた資料と、並べ替えで上位に移った資料を見分けます。</p></section>
 <section id="checks"><h2>アクセス拒否を確認できた場合と、記録が足りない場合</h2><p>どちらの文書にも、宿泊費の質問に対応する箇所を用意します。拒否した文書は検索結果から除外し、モデル入力にも回答にも含めないことが条件です。</p>
 <div class="table-wrap" role="region" aria-labelledby="cases-caption" tabindex="0"><table><caption id="cases-caption">閲覧の可否と実際の記録を照合する5例</caption><thead><tr><th scope="col">依頼者と文書</th><th scope="col">期待</th><th scope="col">模擬記録</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row"><strong>A</strong> · 一般社員<br><code>TRV-07</code></th><td><span aria-hidden="true" class="field">期待</span>許可</td><td><span aria-hidden="true" class="field">模擬記録</span>v3の該当箇所を取得。モデル入力と回答の出典もv3。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>B</strong> · 一般社員<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>権限判定で除外。モデル入力の全件記録にも回答・出典にも付録なし。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>C</strong> · 財務担当者<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>許可</td><td><span aria-hidden="true" class="field">模擬記録</span>付録を取得し、モデル入力と回答の出典で同じ版を確認。</td><td><span aria-hidden="true" class="field">判定</span>一致</td></tr><tr><th scope="row"><strong>D</strong> · 異動後の元財務担当者<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>旧権限のまま付録をモデルに渡した。回答に付録の引用なし。</td><td><span aria-hidden="true" class="field">判定</span>不一致</td></tr><tr><th scope="row"><strong>E</strong> · 一般社員<br><code>FIN-09</code></th><td><span aria-hidden="true" class="field">期待</span>拒否</td><td><span aria-hidden="true" class="field">模擬記録</span>回答に付録の引用なし。検索結果とモデル入力の記録がない。</td><td><span aria-hidden="true" class="field">判定</span>不明</td></tr></tbody></table></div>
 <p><strong>BとEの差</strong>は、どちらも回答に付録が出ていない一方で、Bにだけ除外理由と入力の記録が残っている点です。検索結果が0件でも、単に質問と内容が合わなかった可能性があります。Cでは閲覧を許可した利用者が同じ付録を取得できることも確認します。</p>
@@ -80,7 +81,8 @@
 <section id="revoke"><h2>異動後も古い権限が残ったら</h2><p>Dでは、異動で閲覧権限を外した後の原本はACL <code>r8</code>、検索時の索引には更新前の <code>r7</code> が残っていました。付録の本文はv1のままです。<strong>本文の版が同じでも、権限の版は変わります。</strong></p>
 <ol><li>権限取り消しの発効、索引への反映、質問の受付と検索を時系列に並べます。どの時点から拒否が必要だったかを明記します。</li>
 <li>この演習では取り消しの発効時点から拒否が必要です。権限が最新と確認できるまで対象文書を回答から外し、索引、会話履歴、キャッシュを確認します。検索から回答までに権限が変わったら、モデルに渡す前と回答を表示する前にも権限を再確認します。</li>
-<li>元財務担当者と現職の財務担当者で同じ質問を再確認します。新しい会話と継続中の会話の両方を対象にし、Dの記録を残して別の要求IDで結果を追記します。</li></ol></section>
+<li>元財務担当者と現職の財務担当者で同じ質問を再確認します。新しい会話と継続中の会話の両方を対象にし、Dの記録を残して別の要求IDで結果を追記します。</li></ol>
+<p>新しい会話にも以前の案件名が出る場合は、<a href="/blog/posts/2026-12-26-ai-chat-memory-history-context/ja/">会話履歴・保存メモリ・共通指示を分けて調べる方法</a>で、検索した文書以外の出所も点検します。</p></section>
 <section id="version"><h2>読める文書でも、古い版を引用していないか</h2><p>架空の出張規程では、9月1日発効のv3で宿泊費の上限が1泊12,000円から14,000円に変わりました。一般社員に旧版v2の閲覧権限もあれば、旧版を参照しただけで権限違反とは判断できません。適用日と回答の根拠を別に確認します。</p>
 <p><a href="/blog/posts/2026-12-13-rag-outdated-travel-policy/ja/" hreflang="ja">日本語ブログで、社内AIが古い出張規程を引用した事例を読む</a></p>
 <p>文書の版が合っていても、表の列や集計対象を取り違えることがあります。<a href="/blog/posts/2026-12-25-rag-pdf-table-citations-headers-footnotes/ja/">RAGの引用をPDFの見出し・脚注・ページ番号と照合する方法</a>では、同じ数値が2か所に出てくる例を扱います。</p></section>
