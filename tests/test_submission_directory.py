@@ -24,7 +24,7 @@ class SubmissionDirectory(unittest.TestCase):
         self.assertEqual(len(self.rows), len(self.vap | self.vcp))
         self.assertEqual((len(self.vap), len(self.vcp), len(self.vap & self.vcp)), (198, 26, 26))
         self.assertFalse({'EU', 'REG', 'PW', 'LA'} & self.vap)
-        days = {f'2026-12-{d}': set() for d in (14, 15, 16, 17, 24)}
+        days = {f'2026-12-{d}': set() for d in (14, 15, 16, 17, 24, 25, 26)}
         for row in self.rows:
             self.assertRegex(row['code'], r'^[A-Z]{2}$')
             self.assertIn(row['vcp_dates_jst'], ('', '2026-10-26'))
@@ -44,11 +44,14 @@ class SubmissionDirectory(unittest.TestCase):
             ('2026-12-16', 120, 'AI BD BH CL CM CO EG FO GU ID IN KW MS MX MY MZ OM SA TC VN ZA'),
             ('2026-12-17', 142, 'MP NE PR TW'),
             ('2026-12-24', 68, 'CF CG GQ GW KI LY MH NR TD TM VA'),
+            ('2026-12-25', 62, ''),
+            ('2026-12-26', 78, ''),
         ):
             self.assertEqual(len(days[date]), total)
             self.assertEqual(days[date] - known, set(additions.split()))
             known.update(days[date])
         self.assertEqual(known, self.vap | self.vcp)
+        self.assertEqual(len(days['2026-12-25'] | days['2026-12-26']), 102)
         # From 10:13 to 20:35 JST, 21 existing destinations gained a date only.
         evening = set('BB BH BM BW CY FJ GH JM KE LK MU MW NG NP NZ RW TZ UG ZA ZM ZW'.split())
         self.assertTrue(evening <= days['2026-12-24'])
@@ -69,6 +72,11 @@ class SubmissionDirectory(unittest.TestCase):
             for page in ('', 'standardization/', 'vap/', 'what-is-vcp/'):
                 source = (ROOT / page / lang / 'index.html').read_text(encoding='utf-8')
                 self.assertIn(f'href="/standardization/submissions/{lang}"', source)
+            contacts = html.split('<h3 id="institutions">')[1].split('<div class="sources">')[0]
+            for value in ('1,026', '238', '1,264', '350', '341', '1,605'):
+                self.assertIn(value, contacts)
+            reports = re.findall(r'/disclosures/2026-12-2[56]-vap-[a-z-]+\.md', contacts)
+            self.assertEqual(len(set(reports)), 5)
         ET.parse(PUBLIC / 'world.svg')
 
     def test_reproducible_build(self):

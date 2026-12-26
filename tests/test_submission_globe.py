@@ -48,7 +48,7 @@ class SubmissionGlobe(unittest.TestCase):
             link = re.search(rf'<a id="outreach-link" href="/standardization/submissions/{prefix}">(.*?)</a>', hero, re.S)
             self.assertIsNotNone(link)
             counts = re.findall(r'<span class="outreach-stat"><strong>([\d,]+)</strong>[^<]+</span>', link[1])
-            self.assertEqual(counts, [str(len(expected)), '1,264'])
+            self.assertEqual(counts, [str(len(expected)), '1,605'])
             directory = (ROOT / 'standardization/submissions' / prefix / 'index.html').read_text(encoding='utf-8')
             self.assertRegex(directory, rf'<a class="institution-link" href="#institutions">[^<]*{counts[1]}')
             self.assertIn('<h3 id="institutions">', directory)
