@@ -45,6 +45,10 @@ RECENT_GROUPS = DECEMBER_25_GROUPS + DECEMBER_26_GROUPS
 RECENT_CONTACTS = sum(count for _, count, _ in RECENT_GROUPS)
 RECENT_EMAILS = sum(emails for _, _, emails in RECENT_GROUPS)
 INSTITUTION_CONTACTS = THROUGH_24 + RECENT_CONTACTS
+# The later report counts offices, including departments. Keep that unit separate.
+METROLOGY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
+                    '56953f5ec63fb65d0eaa6a8be9493b99d736498b/disclosures/'
+                    '2026-12-26-vap-legal-metrology.md')
 ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                   '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
@@ -67,6 +71,9 @@ TEXT = {
                        '送信先の集計には、再送後も不達だった1機関を含みます。'),
         recent_labels=('公共調達', '資格登録', '環境観測', '賭博・宝くじ等の監督', '食品安全'),
         recent_link='{name}（{count}機関）', recent_days=('12月25日開始', '12月26日開始'),
+        metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
+        metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
+                   '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
         updated='2026年12月26日更新',
         additions='12月16・17日の記録から25か国・地域、24日の記録からさらに11か国を追加しました。',
         reconciliation='従来の162か国・地域と照合し、12月16日の送信分から21か国・地域、17日分から4か国・地域を追加しました。24日10時13分（日本時間）までの66通の提案先は重複を除くと47か国・地域で、このうち36か国・地域は17日までの記録と重なります。国・地域の内訳はVSOの送信履歴で照合しました。',
@@ -116,6 +123,9 @@ TEXT = {
                        'The count includes one institution where both delivery attempts failed.'),
         recent_labels=('Public procurement', 'Professional registers', 'Environmental monitoring', 'Gambling oversight', 'Food safety'),
         recent_link='{name} ({count})', recent_days=('Opened 25 December', 'Opened 26 December'),
+        metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
+        metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
+                   'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
         updated='Updated 26 December 2026',
         additions='Records from 16–17 December added 25 destinations. The 24 December update added 11 more.',
         reconciliation='The records for 16 December added 21 countries and territories to the original list. Those for 17 December added four more. The 66 emails sent by 10:13 JST on 24 December covered 47 distinct destinations. VSO had already contacted 36 of them by 17 December. VSO checked the destinations against its sent mail.',
@@ -163,6 +173,9 @@ TEXT = {
                        '按发送对象统计，包含重发后仍未送达的 1 家机构。'),
         recent_labels=('公共采购', '执业资格注册', '环境监测', '博彩与彩票监管', '食品安全'),
         recent_link='{name}（{count} 家）', recent_days=('12 月 25 日开始', '12 月 26 日开始'),
+        metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
+        metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
+                   '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
         updated='更新于 2026 年 12 月 26 日',
         additions='12 月 16 日和 17 日的记录新增 25 个国家和地区，24 日的记录又新增 11 个国家。',
         reconciliation='与原名单相比，12 月 16 日的记录新增 21 个国家和地区，17 日又新增 4 个。截至 12 月 24 日 10:13（日本时间），当日的 66 封邮件涉及 47 个不同的国家和地区，其中 36 个已出现在截至 17 日的记录中。VSO 根据发件记录核对了名单。',
@@ -346,6 +359,7 @@ def page(lang, rows, groups):
     <p>{breakdown}</p>
     <p>{t['contact_scope']}</p>
     <a href="{DECEMBER_REPORT}{anchor}">{t['report_early']} ↗</a> · <a href="{DECEMBER_24_REPORT}{anchor}">{t['report_latest']} ↗</a> · <a href="{SEVEN_GROUPS}{anchor}">{t['later']} ↗</a>
+    <p id="metrology-20261226"><a href="{METROLOGY_RECORD}{anchor}">{t['metrology_title']} ↗</a> · {t['metrology']}</p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

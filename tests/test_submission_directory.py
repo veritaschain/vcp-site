@@ -45,13 +45,18 @@ class SubmissionDirectory(unittest.TestCase):
             ('2026-12-17', 142, 'MP NE PR TW'),
             ('2026-12-24', 68, 'CF CG GQ GW KI LY MH NR TD TM VA'),
             ('2026-12-25', 62, ''),
-            ('2026-12-26', 78, ''),
+            ('2026-12-26', 93, ''),
         ):
             self.assertEqual(len(days[date]), total)
             self.assertEqual(days[date] - known, set(additions.split()))
             known.update(days[date])
         self.assertEqual(known, self.vap | self.vcp)
-        self.assertEqual(len(days['2026-12-25'] | days['2026-12-26']), 102)
+        self.assertEqual(len(days['2026-12-25'] | days['2026-12-26']), 111)
+        # The metrology report added dates only. Preserve the 20:08 JST snapshot.
+        metrology = set('AG AT BR BZ EC FR GD GY IN JO JP LK RO TT UG'.split())
+        self.assertTrue(metrology <= days['2026-12-26'])
+        self.assertEqual(len(days['2026-12-26'] - metrology), 78)
+        self.assertEqual(len((days['2026-12-26'] - metrology) | days['2026-12-25']), 102)
         # From 10:13 to 20:35 JST, 21 existing destinations gained a date only.
         evening = set('BB BH BM BW CY FJ GH JM KE LK MU MW NG NP NZ RW TZ UG ZA ZM ZW'.split())
         self.assertTrue(evening <= days['2026-12-24'])
@@ -76,7 +81,11 @@ class SubmissionDirectory(unittest.TestCase):
             for value in ('1,026', '238', '1,264', '350', '341', '1,605'):
                 self.assertIn(value, contacts)
             reports = re.findall(r'/disclosures/2026-12-2[56]-vap-[a-z-]+\.md', contacts)
-            self.assertEqual(len(set(reports)), 5)
+            self.assertEqual(len(set(reports)), 6)
+            separate = contacts.split('<p id="metrology-20261226">')[1].split('</p>')[0]
+            self.assertIn('2026-12-26-vap-legal-metrology.md', separate)
+            for value in ('97', '44', '99', '39', '15'):
+                self.assertIn(value, separate)
         ET.parse(PUBLIC / 'world.svg')
 
     def test_reproducible_build(self):
