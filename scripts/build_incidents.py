@@ -181,22 +181,21 @@ def status(lang):
 INC = {
     'en': {
         'url': '/incidents/',
-        'title': 'AI Incident Reports and Source Checks | VSO — VeritasChain',
-        'h1': 'AI incident verification records',
+        'title': 'AI Incident Reports | {n} Cases with Sources and Evidence | VSO',
+        'h1': 'AI incident reports',
         'eyebrow': 'VSO · INCIDENT VERIFICATION',
-        'desc': ('Browse AI incident reports by review date. Check claims against cited sources, distinguish allegations '
-                 'from confirmed facts and see what evidence is missing.'),
-        'intro': ('Which claims about an AI incident can you verify? Each record shows what VSO could confirm on the '
-                  'review date, which sources it used and what remains uncertain.'),
-        'jump': 'Browse records by review date',
-        'compare': 'Compare cases by topic and evidence question in the incident library',
+        'desc': ('Search {n} AI incident reports by organization, review month or record ID. '
+                 'Check the sources behind each claim and see which details remain unconfirmed.'),
+        'intro': ('Search {n} reports of AI incidents and related events. See which sources '
+                  'VSO reviewed, what the evidence supports and what remains uncertain.'),
+        'jump': 'How VSO checks reports',
+        'compare': 'Compare cases by topic',
         'guide': ('AI agent security evaluation checklist', '/guides/ai-agent-security/#checklist'),
         'example': ('How 838 claims were assessed in 122 records from the 15 December 2026 snapshot (analysis published 16 December 2026)',
                     '/blog/posts/2026-12-16-ai-incident-claims/'),
         'delivery_example': ('From public access to confirmed delivery: reading a synthetic CDN log (in Japanese)',
                              '/blog/posts/2026-12-26-ai-data-exposure-cdn-access-evidence/ja/'),
-        'find': ('Records appear in order of initial review, newest first. Use your browser’s Find command to locate an '
-                 'organization or record ID. Select a title to see the event date, jurisdiction, claims and sources.'),
+        'find': 'Months refer to the first VSO review. The event date appears in each record.',
         'scope': ('VSO checks reports against court filings, regulators’ releases and statements from the parties where '
                   'available. Otherwise it uses the most reliable reporting it can obtain. Each record identifies the '
                   'source type and the limits of any proposed use of VAP. These dated checks do not track live case status '
@@ -227,7 +226,6 @@ INC = {
         'reasons': {'HOLD': 'on hold', 'DO-NOT-PUBLISH-AS-NEW': 'not recorded as new incidents (no new primary facts)',
                     'awaiting re-verification': 'awaiting re-verification', 'registration undecided': 'registration undecided'},
         'data': 'Data (JSON, CC BY 4.0)',
-        'index': 'Records',
         'verified': 'Verified',
         'event': 'Event',
         'allegations': 'Allegations — untested',
@@ -249,22 +247,21 @@ INC = {
     },
     'ja': {
         'url': '/incidents/ja/',
-        'title': 'AIインシデント事例一覧と出典の検証記録 | VSO — VeritasChain',
-        'h1': 'AI事件の検証記録',
-        'eyebrow': 'VSO · 事件検証',
-        'desc': ('AIインシデントの事例を検証日順に掲載。裁判書類、当局発表、当事者の声明や報道をもとに、'
-                 'VSOが確認できた事実と未確認の主張を、出典・法域・検証日とともに示します。'),
-        'intro': ('AIインシデントについて、どこまで裏付けが取れているのでしょうか。事例ごとに、VSOが検証日に確認できた内容と、'
-                  'その根拠となる資料、未確認の点をまとめました。'),
-        'jump': '検証日順に事例を見る',
-        'compare': '事件ライブラリで分野別・証拠の論点別に比較する',
+        'title': 'AIインシデント事例一覧｜{n}件の出典と検証結果 | VSO',
+        'h1': 'AIインシデント事例一覧',
+        'eyebrow': 'VSO · 検証記録',
+        'desc': ('AIインシデントと関連事例{n}件を、組織名・検証月・記録IDで検索できます。'
+                 '情報漏洩やAIエージェントの権限をめぐる報告について、出典、確認できた事実、未確認の点を示します。'),
+        'intro': ('AIインシデントと関連事例の報告{n}件を掲載。VSOが出典と照合し、'
+                  '確認できた事実と未確認の点を事例ごとにまとめました。'),
+        'jump': '検証方法と掲載基準',
+        'compare': '分野別に事例を比較する',
         'guide': ('AIエージェントのセキュリティ評価チェックリスト', '/guides/ai-agent-security/ja/#checklist'),
         'example': ('AIインシデントの影響範囲を調べる例　架空のリクエスト120件から表示先と顧客IDを分けて集計する',
                     '/blog/posts/2026-12-25-ai-incident-affected-user-count/ja/'),
         'delivery_example': ('AIの要約を公開したとき、閲覧の有無を配信ログからどこまで確かめられるか',
                              '/blog/posts/2026-12-26-ai-data-exposure-cdn-access-evidence/ja/'),
-        'find': ('初回の検証日が新しい順に掲載しています。ブラウザーのページ内検索で組織名や記録IDを検索し、'
-                 '見出しを選ぶと、発生日、法域、検証した主張と出典を確認できます。'),
+        'find': '月はVSOが初めて検証した時期です。発生日は各記録に記載しています。',
         'scope': ('VSOは報告内容を裁判書類、規制当局の発表、当事者の声明などの一次情報と照合します。入手できない場合は、'
                   '入手可能な範囲で最も信頼できる報道を使います。各記録には資料の種類とVAPの適用を考える際の限界を明記しています。'
                   '検証日以降の進展を随時追うものではなく、各事件でのVAPの実装や有効性を立証するものでもありません。'),
@@ -291,7 +288,6 @@ INC = {
         'reasons': {'HOLD': '保留', 'DO-NOT-PUBLISH-AS-NEW': '新しい一次情報がないため新規事件として記録していないもの',
                     'awaiting re-verification': '再検証待ち', 'registration undecided': '登録未決'},
         'data': 'データ（JSON、CC BY 4.0）',
-        'index': '記録一覧',
         'verified': '検証日',
         'event': '発生',
         'allegations': '主張（未検証）',
@@ -368,11 +364,67 @@ def record_html(lang, r):
         out += f'<h3>{t["sources"]}</h3><ul class="src">{sources}</ul>'
     if corr:
         out += f'<h3>{t["corr"]}</h3><ul class="src">{corr}</ul>'
-    return out + '</li>'
+    back = '索引に戻る' if lang == 'ja' else 'Back to the index'
+    return out + f'<p class="small">{a(back, "#records")}</p></li>'
+
+
+INDEX_CSS = (
+    'html{scroll-padding-top:90px}html[lang="ja"] li.entry h2{padding-inline-end:.5em}#records{margin:24px 0 14px;padding:20px 22px;border-radius:18px;background:#f5f5f7}'
+    '#records summary{cursor:pointer;color:#005db3;font-weight:600;padding:10px 0}'
+    '#records details{border-top:1px solid #d8d8de}#records details:last-child{margin-bottom:-6px}'
+    '#records ul.toc{margin:6px 0 16px}#records li{break-inside:avoid;overflow-wrap:anywhere;margin-bottom:14px}'
+    '#records .query{display:flex;gap:8px;margin-top:6px}#records input,#records button{font:inherit;padding:9px 12px;'
+    'border-radius:10px;line-height:1.5;border:1px solid #85858a;color:#1d1d1f;background:white}'
+    '#records input{min-width:0;flex:1}#records button{color:#0056a8;cursor:pointer}'
+    '#records :focus-visible{outline:3px solid #005db3;outline-offset:2px}'
+    '.case-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 24px}'
+    '.case-links a{background:white;border:1px solid #d8d8de;border-radius:14px;padding:12px 14px;line-height:1.5}'
+    '.case-links strong{display:block;font-size:.85rem;color:#424246;margin-bottom:4px}'
+    '@media(max-width:700px){h1:lang(ja){font-size:clamp(1.7rem,7.6vw,2.5rem);word-break:keep-all}.case-links{grid-template-columns:1fr}#records{padding:16px}#records button{padding:8px}}'
+)
+
+
+def incident_index(lang, records):
+    # Group by the initial review date, preserving every fragment and the record order.
+    ja = lang == 'ja'
+    months = {}
+    for r in records:
+        months.setdefault(r['verified'][:7], []).append(r)
+    sections = []
+    for month, items in months.items():
+        count = f'{len(items)}件' if ja else str(len(items))
+        links = ''.join(
+            f'<li><time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time> · '
+            f'{esc(r["id"])}<br>{a(r["title"][lang], "#" + r["id"])}</li>' for r in items)
+        sections.append(f'<details><summary>{esc(month)} (<span>{count}</span>)</summary>'
+                        f'<ul class="toc">{links}</ul></details>')
+    examples = [
+        ('V1217EIM1', 'OpenAI · EIM1', 'What access was approved?', 'どこまで接続が許されていたか'),
+        ('V1206POSTHOG', 'PostHog', 'What did the logs contain?', 'ログに何が残っていたか'),
+        ('V1214AWSDDA', 'AWS', 'Whose name appeared in the audit log?', '監査ログに誰の操作と残ったか'),
+    ]
+    ids = {r['id'] for r in records}
+    if any(rid not in ids for rid, *_ in examples):
+        raise ValueError('Featured incident missing from the index')
+    cards = ''.join(f'<a href="#{rid}"><strong>{name}</strong>{jp if ja else en}</a>'
+                    for rid, name, en, jp in examples)
+    title = '事例を探す' if ja else 'Find a report'
+    label = '組織名、キーワード、記録ID' if ja else 'Organization, keyword or record ID'
+    clear = 'クリア' if ja else 'Clear'
+    topic = '事例から読み解く' if ja else 'Explore three cases'
+    return (f'<section id="records" aria-labelledby="index-title"><h2 id="index-title">{title}</h2>'
+            f'<div role="search" hidden><label for="record-query">{label}</label>'
+            '<div class="query"><input id="record-query" type="search" autocomplete="off" maxlength="120" '
+            f'spellcheck="false"><button type="button">{clear}</button></div>'
+            '<p class="small" role="status" aria-live="polite"></p></div>'
+            f'<p class="small">{INC[lang]["find"]}</p>{"".join(sections)}</section>'
+            f'<nav class="case-links" aria-label="{topic}">{cards}</nav>')
 
 
 def incidents_page(lang, data):
-    t = INC[lang]
+    t = dict(INC[lang])
+    for key in ('title', 'intro', 'desc'):
+        t[key] = t[key].format(n=len(data['records']))
     alt = {code: INC[code]['url'] for code in ('en', 'ja')}
     ld = {'@context': 'https://schema.org', '@type': 'Dataset', 'name': t['h1'], 'description': t['desc'],
           'url': SITE + t['url'], 'inLanguage': lang, 'dateModified': data['as_of'],
@@ -381,29 +433,28 @@ def incidents_page(lang, data):
                            'contentUrl': SITE + '/incidents/incidents.json'},
           'creator': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)'}}
     records = sorted(data['records'], key=lambda r: (r['verified'], r['id']), reverse=True)
-    toc = ''.join(f'<li><time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time> · '
-                  f'{esc(r["id"])}<br>{a(r["title"][lang], "#" + r["id"])}</li>' for r in records)
     fmt = '{r}（{n}件）' if lang == 'ja' else '{r} ({n})'
     items = ('、' if lang == 'ja' else ', ').join(
         fmt.format(r=t['reasons'].get(x['reason'], x['reason']), n=x['count'])
         for x in data.get('excluded_counts', []) if x['count'])
     rules = ''.join(f'<li>{esc(x)}</li>' for x in t['rules'])
     c = COMMON[lang]
-    body = (f'<main><div class="eyebrow">{t["eyebrow"]} · {data["as_of"]}</div><h1>{t["h1"]}</h1>'
+    heading = esc(t['h1']).replace('事例一覧', '<wbr>事例一覧')
+    body = (f'<main><div class="eyebrow">{t["eyebrow"]} · {data["as_of"]}</div><h1>{heading}</h1>'
             f'<p class="intro">{esc(t["intro"])}</p>'
-            f'<p>{a(t["jump"], "#records")} · {a(t["compare"], c["library_page"][1])}</p>'
+            f'{incident_index(lang, records)}'
+            f'<p>{a(t["jump"], "#review-method")} · {a(t["compare"], c["library_page"][1])}</p>'
             f'<p class="small">{a(t["data"], "/incidents/incidents.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n'
-            f'<section class="box"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p><ul>{rules}</ul>'
+            f'<section class="box" id="review-method"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p><ul>{rules}</ul>'
             f'<h3 id="registration-criteria">{t["registration_h"]}</h3><p>{esc(t["registration"])}</p>'
             f'<h3>{t["method_h"]}</h3><p>{esc(t["method"])}</p><p>{a(*t["guide"])}</p>'
             f'<p>{a(*t["example"])}</p>'
             f'<p>{a(*t["delivery_example"])}</p>'
             + (f'<p class="small">{esc(t["excluded"].format(items=items))}</p>' if items else '') +
             '</section>\n' + section_16(lang) + status(lang) +
-            f'<h2 id="records">{t["index"]} ({len(records)})</h2><p>{esc(t["find"])}</p><ul class="toc">{toc}</ul>\n'
             f'<ol class="records">{"".join(record_html(lang, r) for r in records)}</ol></main>\n')
-    extra = 'main [id]{scroll-margin-top:80px}ul.toc li{break-inside:avoid;overflow-wrap:anywhere;margin-bottom:12px}'
-    return head(lang, t['title'], t['desc'], t['url'], alt, ld, extra) + top(lang, alt) + body + footer()
+    script = '<script defer src="/assets/js/incident-index.js"></script>'
+    return head(lang, t['title'], t['desc'], t['url'], alt, ld, INDEX_CSS, script) + top(lang, alt) + body + footer()
 
 
 # ---------------------------------------------------------------- library

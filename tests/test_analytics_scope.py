@@ -21,6 +21,13 @@ class AnalyticsScope(unittest.TestCase):
         self.assertNotIn('googletagmanager.com', source)
         self.assertNotIn('google-analytics.com', source)
 
+    def test_classroom_remains_scriptless_in_the_sitemap(self):
+        path = 'guides/ai-flight-recorder/ja/classroom/index.html'
+        self.assertIn('<loc>https://veritaschain.org/guides/ai-flight-recorder/ja/classroom/</loc>',
+                      (ROOT / 'sitemap.xml').read_text())
+        self.assertFalse(tags.eligible(ROOT / path))
+        self.assertNotIn('<script', (ROOT / path).read_text().lower())
+
     def test_viewer_stays_excluded_even_if_listed_in_sitemap(self):
         with patch.object(tags, '_paths', {VIEWER}):
             self.assertFalse(tags.eligible(ROOT / VIEWER))
