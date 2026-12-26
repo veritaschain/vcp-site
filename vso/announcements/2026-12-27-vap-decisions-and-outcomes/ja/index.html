@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「ブロック」の記録だけで、発注を止めたと言えるか | VSO</title>
+<meta name="description" content="同じブロック判定でも、台帳を照合すると結果は3通りに分かれました。VSOが合成例で、発注、AI要約の再利用、乗客への案内、特許文献の訂正を検証する手順を紹介します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="「ブロック」の記録だけで、発注を止めたと言えるか | VSO">
+<meta property="og:description" content="同じブロック判定でも、台帳を照合すると結果は3通りに分かれました。VSOが合成例で、発注、AI要約の再利用、乗客への案内、特許文献の訂正を検証する手順を紹介します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="「ブロック」の記録だけで、発注を止めたと言えるか | VSO">
+<meta name="twitter:description" content="同じブロック判定でも、台帳を照合すると結果は3通りに分かれました。VSOが合成例で、発注、AI要約の再利用、乗客への案内、特許文献の訂正を検証する手順を紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "「ブロック」の記録だけで、発注を止めたと言えるか", "description": "同じブロック判定でも、台帳を照合すると結果は3通りに分かれました。VSOが合成例で、発注、AI要約の再利用、乗客への案内、特許文献の訂正を検証する手順を紹介します。", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-decisions-and-outcomes.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/experiments/decision-and-outcome-worksheet.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/experiments/publication-review/revisions.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-report-review.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-road-and-rail.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-ip-records.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-environmental-monitoring.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-25-vap-public-procurement.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-legal-metrology.md", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-25-vap-professional-registers.md", "https://github.com/veritaschain/vap-spec/actions/runs/51979017071", "https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-19-vap-receipt-inputs.md#which-bytes-go-into-the-digest"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2026-12-27-vap-decisions-and-outcomes/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2026-12-27-vap-decisions-and-outcomes/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-27">2026-12-27</time></p>
+<h1><span>「ブロック」の</span><span>記録だけで、</span><span>発注を止めたと</span><span>言えるか</span></h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">仕入先も金額も同じ500ドルの発注です。承認されたのは発注書PO9の第3版ですが、送信されたのは第4版。3回の別々の試行で、システムはいずれも「ブロック」と記録しました。<strong>実際に台帳に載ったのは何件でしょうか。</strong></p>
+<nav class="actions" aria-label="記事内の目次"><a href="#orders">発注と台帳</a><a href="#publication">AI要約</a><a href="#delivery">配送と日報</a><a href="#transport">運行案内</a><a href="#patents">特許文献</a><a href="#enquiries">技術照会</a></nav><section class="window" id="orders" aria-labelledby="orders-heading"><h2 id="orders-heading">記帳を確認できたのは1件。残る2件はどう違うか</h2><p><strong>A6</strong>　台帳に記帳があった。判定と記帳の前後関係や経路は、別に調べる必要があります。</p>
+<p><strong>A2</strong>　監視した期間内に記帳はありませんでした。何が記帳を防いだのかは、この記録だけでは分かりません。</p>
+<p><strong>A5</strong>　台帳の観測記録が欠けています。記帳があったかどうかは不明です。</p>
+</section><p>A2とA5では「ブロック後の記帳を観測したか」という欄がどちらも偽になります。監査報告には、台帳を確認できたか、どの期間を調べたかも残します。これらはVSOの合成例です。実際の防止率は算出できません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-decisions-and-outcomes.md">5つの実験を比較した研究ノート</a> · <a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/experiments/decision-and-outcome-worksheet.md">検証用の記入シート</a></p>
+<h2 id="publication">公開時に原文の版を確認できたか</h2>
+<p>AI要約の再利用を扱う合成例で、公開時刻を10とします。R1は時刻10の記録で原文Aを確認でき、再利用の条件を満たします。R9は最後の観測が時刻9です。その後に原文が変わったか分からないため、判定は「不明」です。</p>
+<p>外部レビュアーはこの2例について、最初の判断を記録し、判定手順を手で追ってダイジェストを再計算しました。Pythonは実行していません。VSOは別途プログラムを実行し、同じ2つの判定を得ました。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/experiments/publication-review/revisions.md">R1・R9のレビュー記録</a> · <a href="/vso/announcements/2026-12-26-ai-summary-review/ja/">12月26日公開の12例の内訳</a></p>
+<h2 id="delivery">同じ配送記録が2通届いたら</h2>
+<p>9時07分の配送記録が9時12分に再び届きました。同じ引き渡しで、IDも認証済みの内容も一致するなら、証拠が裏付ける配送は1回です。再受信の事実は残します。受取側が中身を受け入れたかは別の問いです。</p>
+<p>一方、営業所ごとに1行の日報で東が2行、西が0行なら、重複も欠落も所見です。誤りを検出したか、要約に残したか、要約だけを読んだ人が修正点を把握できたかを分けて評価します。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-report-review.md">配送と日報の演習</a></p>
+<h2 id="transport">8時30分までに乗客全員に伝わったか</h2>
+<p>架空のバス便で、8時05分に発車時刻の変更を承認しました。表示器Aは8時23分に旧時刻の9時を表示。8時27分には通知先40件が送信待ちで、表示器Bで新時刻の9時20分を確認したのは8時31分です。期限までに案内を読んだ人数は分かりません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-road-and-rail.md">運行案内の時系列</a></p>
+<h2 id="patents">検索結果が2行なら出願も2件か</h2>
+<p>架空の特許文献P42では、名称の異なる2行が同じ出願A17を参照しています。訂正記録C9をたどると、初版と訂正版だと分かります。公開された出願は1件です。特許が付与されたかどうかは、この資料からは判断できません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-ip-records.md">出願・公開・訂正をたどる</a></p>
+<h2 id="enquiries">12月27日の照会と提案先の更新</h2>
+<p>提案先一覧にトルコとイスラエルが加わり、合計は198から200か国・地域になりました。窓口数や再送回数は、地図の国・地域数とは別に集計しています。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-road-and-rail.md">道路・鉄道</a>は、日本時間2時34分時点で45か国・地域の74窓口に再送を含め78回送信。52窓口は到達未確認、1窓口は不達で代替経路も未確認です。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-27-vap-ip-records.md">知的財産</a>は、日本時間3時06分時点で99か国・地域の104窓口と広域5機関の計109窓口に111回送信。86窓口は到達未確認です。広域機関の加盟国を個別の提案先には数えていません。</p>
+<p>いずれの分野でも、集計時点で技術的な回答や支持表明は確認していません。窓口には機関内の部門も含むため、12月26日20時08分時点の延べ1,605機関には加算していません。</p>
+<p><a href="/standardization/submissions/ja/#institutions">提案先の一覧とCSV</a></p>
+<details><summary>前回の照会でその後分かったこと</summary><p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-environmental-monitoring.md">環境監視</a>では24機関からの自動通知が計28通になりました。担当者からの返信はフォームの案内で、技術回答はまだありません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-25-vap-public-procurement.md">公共調達</a>と<a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-legal-metrology.md">法定計量</a>はそれぞれ1件の配信遅延を記録。<a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-25-vap-professional-registers.md">資格登録</a>は同じ機関への再送で、62機関に計63通です。</p>
+</details><aside class="status"><strong>検証の範囲</strong><p>VSOはAIの支援を受けて資料を整理しました。VSOが手元で実施した5分野の試験、自社CIでの公開審査実験65テストの成功、外部の手作業による2例の確認は、それぞれ範囲が異なります。技術提案と実験的拡張は未採択で、第三者による独立再現は未成立です。現行仕様と固定配布物に変更はありません。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-26-vap-decisions-and-outcomes.md">VSOのローカル試験記録</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/51979017071">自社CIの実行記録</a></p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="https://github.com/veritaschain/vap-spec/blob/ed13b08dfbc8f69e508c445132af0767a5d81d16/disclosures/2026-12-19-vap-receipt-inputs.md#which-bytes-go-into-the-digest">受領証と元の文書の照合</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>

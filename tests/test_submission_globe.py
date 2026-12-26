@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class SubmissionGlobe(unittest.TestCase):
     def test_coverage_and_locales(self):
-        asset = 'assets/maps/submissions-20261224.json'
+        asset = 'assets/maps/submissions-20261227.json'
         data = json.loads((ROOT / asset).read_text(encoding='utf-8'))
         with (ROOT / 'standardization/submissions/countries.csv').open(encoding='utf-8') as csv_file:
             rows = list(csv.DictReader(csv_file))
@@ -24,7 +24,14 @@ class SubmissionGlobe(unittest.TestCase):
         self.assertEqual(data['records'], expected)
         previous = json.loads((ROOT / 'assets/maps/submissions-20261221.json').read_text(encoding='utf-8'))
         self.assertEqual(data['world'], previous['world'])
-        self.assertEqual(len(expected.keys() - previous['records'].keys()), 36)
+        dec24 = json.loads((ROOT / 'assets/maps/submissions-20261224.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(dec24['records'].keys() - previous['records'].keys()), 36)
+        self.assertEqual(expected.keys() - dec24['records'].keys(), {'IL', 'TR'})
+        self.assertEqual(data['world'], dec24['world'])
+        for code, record in dec24['records'].items():
+            self.assertEqual(expected[code], record)
+        for code, point in dec24['markers'].items():
+            self.assertEqual(data['markers'][code], point)
         for code, record in previous['records'].items():
             # Georgia was already red via VCP and now has VAP dates too.
             if code == 'GE':

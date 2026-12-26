@@ -48,7 +48,7 @@ for (const id of Object.keys(records)) {
   if (!markers[id] && !shapes.some(d => d.id === id && geoArea(d) > 0)) throw Error('Missing ' + id);
 }
 const save = (path, data) => writeFileSync('../../assets/' + path, data);
-save('maps/submissions-20261224.json', JSON.stringify({world, markers, records})+'\n');
+save('maps/submissions-20261227.json', JSON.stringify({world, markers, records})+'\n');
 
 const bundle = await build({
   stdin: {contents: 'export {geoOrthographic, geoPath, geoGraticule} from "d3-geo"; export {feature} from "topojson-client";', resolveDir:process.cwd()},
