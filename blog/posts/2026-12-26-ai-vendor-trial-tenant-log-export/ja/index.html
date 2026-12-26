@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法 | VSOブログ</title>
+<meta name="description" content="AIの導入トライアルで、顧客別の記録が混ざらないかを確認。件数は合っているのに別組織の1行が紛れた架空のCSVを使い、ベンダーに返す確認事項まで示します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法 | VSOブログ">
+<meta property="og:description" content="AIの導入トライアルで、顧客別の記録が混ざらないかを確認。件数は合っているのに別組織の1行が紛れた架空のCSVを使い、ベンダーに返す確認事項まで示します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-vendor-trial-tenant-log-export.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3件ずつの記録をIDで照合すると、組織AのCSVでA2が欠落し、組織BのB2が混入していた。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="AIの権限と情報管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法 | VSOブログ">
+<meta name="twitter:description" content="AIの導入トライアルで、顧客別の記録が混ざらないかを確認。件数は合っているのに別組織の1行が紛れた架空のCSVを使い、ベンダーに返す確認事項まで示します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-vendor-trial-tenant-log-export.webp">
+<meta name="twitter:image:alt" content="3件ずつの記録をIDで照合すると、組織AのCSVでA2が欠落し、組織BのB2が混入していた。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/#article",
+  "headline": "AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法",
+  "description": "AIの導入トライアルで、顧客別の記録が混ざらないかを確認。件数は合っているのに別組織の1行が紛れた架空のCSVを使い、ベンダーに返す確認事項まで示します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-vendor-trial-tenant-log-export.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIの権限と情報管理",
+  "abstract": "AIサービスの監査ログを書き出したら、画面との件数比較に加えて、含まれるはずの操作IDと実際に含まれたIDを突き合わせます。1件の欠落と1件の混入が同時に起きると、合計だけは一致します。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-vendor-trial-tenant-log-export/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIの権限と情報管理　/　事例 25</p>
+<h1>AIサービスの選定で監査ログを試す。自社分だけを書き出せるか確認する方法</h1>
+<p class="lead">AIサービスの監査ログを書き出したら、画面との件数比較に加えて、含まれるはずの操作IDと実際に含まれたIDを突き合わせます。1件の欠落と1件の混入が同時に起きると、合計だけは一致します。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-vendor-trial-tenant-log-export.webp" width="1200" height="630" fetchpriority="high" alt="3件ずつの記録をIDで照合すると、組織AのCSVでA2が欠落し、組織BのB2が混入していた。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">試用前に用意してもらう二つの組織</a></li><li><a href="#step-2">3件ずつだから合格、とは言えない理由</a></li><li><a href="#step-3">どこまで分かり、何を問い合わせるか</a></li><li><a href="#step-4">選定表に書ける結論</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">試用前に用意してもらう二つの組織</h2><p>「管理画面に自社の履歴だけが表示される」というデモを見た調達担当が、本契約の前に確かめたいことがあります。数か月分のログを後からファイルで受け取るときも、対象は自社分だけでしょうか。</p><p>ここでいうテナントは、サービスが顧客のデータや利用者を管理する単位です。支店ごとに契約が別なら、一社が複数のテナントを持つこともあります。まず、何を一つの単位として分ける契約かを確かめます。</p><p>試用には、提供元と合意して自社で管理できる架空の組織AとBを用意します。実在の他社データは使いません。それぞれで管理者を分け、所定の期間にAは3回、Bは2回、合成文書の要約を実行します。対象の操作が1回につき1行記録されることと、集計への反映待ち時間を事前に確認します。控えにはサービスが発行した操作IDを残し、組織と操作の対応を決めておきます。</p><h2 id="step-2">3件ずつだから合格、とは言えない理由</h2><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>架空の試用結果。IDの先頭文字は試験担当が付けた組織の目印</caption><thead><tr><th scope="col">照合元</th><th scope="col">対象の操作ID</th><th scope="col">件数</th></tr></thead><tbody><tr><td>Aの実行控え</td><td>A1、A2、A3</td><td>3</td></tr><tr><td>Bの実行控え</td><td>B1、B2</td><td>2</td></tr><tr><td>Aの管理画面</td><td>A1、A2、A3</td><td>3</td></tr><tr><td>Aが取得したCSV</td><td>A1、A3、B2</td><td>3</td></tr></tbody></table></div><p>Aの実行控えからCSVにないものを探すとA2が残ります。向きを逆にしてCSVからAの控えにないものを探すとB2が残り、Bの控えに対応しました。ここで「A2の欠落」と「B2の混入」をそれぞれ記録します。一つを直しても、もう一つが解消される保証はありません。</p><h2 id="step-3">どこまで分かり、何を問い合わせるか</h2><p>Microsoftの設計資料も、共有した基盤から応答を返す際にテナントと利用者を考慮するよう説明しています。このテストでは、Aの通常画面と、ファイルを作る処理で、どちらの組織の範囲が適用されたかが確認点です。</p><p>担当者には「Aの管理者で依頼した出力ジョブJ5について、対象組織、期間と時差、抽出条件、結果の受け渡し先を確認してください」と伝えます。ファイルは共有を止め、調査用に元のままアクセスを制限して保管します。最初の問い合わせは合成IDの差分だけでもできます。</p><h2 id="step-4">選定表に書ける結論</h2><p>記載例は「管理画面は期待した3件と一致。CSVの内容に過不足があり、書き出し機能の採用判断を保留」です。原因はこの表だけでは分かりません。改善後も同じ期間の結果と、新しい操作を含む別期間の結果を分けて確認します。二つの試験用組織で一致したことから、すべての顧客やすべての出力方法の安全性までは評価できません。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models">Microsoft Azure Architecture Center「Tenancy Models for a Multitenant Solution」顧客とテナントの対応、共有基盤での認可</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/"><span>AIの権限と情報管理　→</span>AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる</a><a href="/blog/posts/2026-12-26-generative-ai-prompt-retention-training/ja/"><span>AIの権限と情報管理　→</span>生成AIに社外秘を入力したかもしれない。送信・保存・学習利用をどう調べる？</a></div>
+<ul><li><a href="/guides/ai-governance/ja/">AIガバナンスで 誰が何を決めるか</a></li><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

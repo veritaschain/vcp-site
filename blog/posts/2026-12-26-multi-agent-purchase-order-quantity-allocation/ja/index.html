@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法 | VSOブログ</title>
+<meta name="description" content="承認した用紙は100箱。倉庫と支店のAIが別々に70箱と50箱を発注すると、どちらも単独では上限内です。再委任時の数量配分を比較し、実際の超過を確かめます。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法 | VSOブログ">
+<meta property="og:description" content="承認した用紙は100箱。倉庫と支店のAIが別々に70箱と50箱を発注すると、どちらも単独では上限内です。再委任時の数量配分を比較し、実際の超過を確かめます。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-multi-agent-purchase-order-quantity-allocation.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="100箱の決裁を2担当に分けて70箱と50箱を発注し、受諾数が20箱超過した。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="AIの権限と情報管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法 | VSOブログ">
+<meta name="twitter:description" content="承認した用紙は100箱。倉庫と支店のAIが別々に70箱と50箱を発注すると、どちらも単独では上限内です。再委任時の数量配分を比較し、実際の超過を確かめます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-multi-agent-purchase-order-quantity-allocation.webp">
+<meta name="twitter:image:alt" content="100箱の決裁を2担当に分けて70箱と50箱を発注し、受諾数が20箱超過した。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/#article",
+  "headline": "2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法",
+  "description": "承認した用紙は100箱。倉庫と支店のAIが別々に70箱と50箱を発注すると、どちらも単独では上限内です。再委任時の数量配分を比較し、実際の超過を確かめます。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-multi-agent-purchase-order-quantity-allocation.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIの権限と情報管理",
+  "abstract": "複数のAIに分けて発注を任せるときは、一つの承認にひも付く全発注を合計します。親の承認数量を子にそのまま伝えるだけでは、各担当が同じ残り枠を使う可能性があります。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.rfc-editor.org/rfc/rfc9396.html#section-2"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIの権限と情報管理　/　事例 23</p>
+<h1>2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法</h1>
+<p class="lead">複数のAIに分けて発注を任せるときは、一つの承認にひも付く全発注を合計します。親の承認数量を子にそのまま伝えるだけでは、各担当が同じ残り枠を使う可能性があります。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-multi-agent-purchase-order-quantity-allocation.webp" width="1200" height="630" fetchpriority="high" alt="100箱の決裁を2担当に分けて70箱と50箱を発注し、受諾数が20箱超過した。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">100箱の決裁が二つの発注先に分かれた</a></li><li><a href="#step-2">親の承認番号で注文を集め直す</a></li><li><a href="#step-3">発注前に枠をどう分けるか</a></li><li><a href="#step-4">委任状に残す条件</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">100箱の決裁が二つの発注先に分かれた</h2><p>購買担当が承認したのは、コピー用紙を合計100箱まで購入することでした。品番はP4、1箱は5冊入り、納入先は倉庫と支店の2か所です。購買AIは在庫のある取引先を探し、納入先ごとのAIに発注を依頼しました。</p><p>倉庫側は「100箱まで」の範囲で70箱、支店側も同じ条件で50箱を選びました。各担当が確認した時点では、発注済み数量はともにゼロ。取引先から二つの注文受諾が返ってきたところで、経理が20箱の超過に気付きます。</p><h2 id="step-2">親の承認番号で注文を集め直す</h2><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table class="wide"><caption>決裁P4-08に対応する合成の注文記録。取消・返品はなし</caption><thead><tr><th scope="col">担当</th><th scope="col">入力された数量</th><th scope="col">箱への換算</th><th scope="col">取引先の記録</th></tr></thead><tbody><tr><td>倉庫担当AI</td><td>70箱</td><td>70箱</td><td>注文Aを受諾</td></tr><tr><td>支店担当AI</td><td>250冊</td><td>50箱</td><td>注文Bを受諾</td></tr><tr><td>合計</td><td>600冊相当</td><td>120箱</td><td>受諾2件</td></tr></tbody></table></div><p>支店向けの依頼は冊数で記録されていました。品番と当時の梱包表があれば250 ÷ 5 ＝ 50箱にそろえられます。ここで数えているのは取引先が受諾した数です。見積書の数量や同じ注文の出荷連絡を足すと二重に数えてしまいます。実際の納品数量は検収記録を待ってください。</p><h2 id="step-3">発注前に枠をどう分けるか</h2><p><strong>先に配分する場合。</strong>倉庫に70箱、支店に30箱を割り当てておけば、支店が依頼できるのは150冊までです。残り100冊は保留にし、別の承認か配分変更を待ちます。支店が「見積もりのみ」を許された場合、発注枠は数量にかかわらずゼロです。</p><p><strong>共通の残数を使う場合。</strong>残数の確認と引き当てを一つの処理にまとめます。倉庫が70箱を確保した後は、支店が参照できる残数は30箱。注文の応答が途切れた場合の扱いも決めます。受諾の有無が分からないまま枠を戻すと、同じ数量を再び発注できてしまうからです。</p><h2 id="step-4">委任状に残す条件</h2><p>親の承認番号、子の担当、対象品番、許された操作、数量と単位、引き当てた枠の変化を、注文番号と一緒に残します。枠を動かしたときは、移動前の権限がいつ終了したかも必要です。</p><p>別の例で、発注前に倉庫への配分を60箱に減らし、未使用の10箱を支店に移す場合は、「倉庫70→60、支店30→40」を一組で記録します。支店の枠だけ40に変わった記録では、倉庫分と合わせて最大110箱を発注できた疑いが残ります。</p><p>操作と対象を具体的に表す考え方は、OAuthの詳細な認可要求を扱うRFC 9396が参考になります。この例にある箱数の配分、引き当て、承認超過の扱いはVSOが設けた購買業務上のルールです。同RFCを採用するだけで複数の注文の合計が制限されるわけではありません。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc9396.html#section-2">RFC 9396 §2「Request Parameter authorization_details」操作や対象を指定する詳細な認可要求</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/"><span>AIの権限と情報管理　→</span>AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ</a><a href="/blog/posts/2026-12-26-ai-helpdesk-app-installation-status/ja/"><span>AIの権限と情報管理　→</span>社内AIが「インストール完了」と回答。申請したパソコンにアプリがないのはなぜ？</a></div>
+<ul><li><a href="/blog/posts/2026-12-10-agent-delegation-expiry/ja/">AIエージェントへの権限委譲は誰が終わらせるか：期限・委任元・再委任の記録</a></li><li><a href="/guides/ai-governance/ja/">AIガバナンスで 誰が何を決めるか</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

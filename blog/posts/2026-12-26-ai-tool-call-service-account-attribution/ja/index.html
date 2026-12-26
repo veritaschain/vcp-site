@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ | VSOブログ</title>
+<meta name="description" content="同じサービスアカウントが同じ秒に実行した二つの更新を、どう見分けるか。依頼IDと呼び出しID、委任を示す情報の役割を、備品の配送先変更で解説します。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ | VSOブログ">
+<meta property="og:description" content="同じサービスアカウントが同じ秒に実行した二つの更新を、どう見分けるか。依頼IDと呼び出しID、委任を示す情報の役割を、備品の配送先変更で解説します。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-tool-call-service-account-attribution.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="備品P17の更新から呼び出しC41、依頼R82を経て、受付時の利用者U9にたどり着く。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="AIの権限と情報管理">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ | VSOブログ">
+<meta name="twitter:description" content="同じサービスアカウントが同じ秒に実行した二つの更新を、どう見分けるか。依頼IDと呼び出しID、委任を示す情報の役割を、備品の配送先変更で解説します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-tool-call-service-account-attribution.webp">
+<meta name="twitter:image:alt" content="備品P17の更新から呼び出しC41、依頼R82を経て、受付時の利用者U9にたどり着く。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/#article",
+  "headline": "AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ",
+  "description": "同じサービスアカウントが同じ秒に実行した二つの更新を、どう見分けるか。依頼IDと呼び出しID、委任を示す情報の役割を、備品の配送先変更で解説します。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-tool-call-service-account-attribution.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "AIの権限と情報管理",
+  "abstract": "ツールの監査ログに共用のサービスアカウントしか出ないときは、処理ごとのIDを使って、受付時に認証した利用者までさかのぼります。時刻とアカウント名が一致しても、依頼者が一人に絞れるとは限りません。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1",
+    "https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case audit">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">AIの権限と情報管理　/　事例 22</p>
+<h1>AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ</h1>
+<p class="lead">ツールの監査ログに共用のサービスアカウントしか出ないときは、処理ごとのIDを使って、受付時に認証した利用者までさかのぼります。時刻とアカウント名が一致しても、依頼者が一人に絞れるとは限りません。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-tool-call-service-account-attribution.webp" width="1200" height="630" fetchpriority="high" alt="備品P17の更新から呼び出しC41、依頼R82を経て、受付時の利用者U9にたどり着く。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">同じ秒、同じ配送先、二つの依頼</a></li><li><a href="#step-2">更新から受付までの橋渡しを探す</a></li><li><a href="#step-3">委任情報はどこまで補えるか</a></li><li><a href="#step-4">中間の記録がなかったら</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">同じ秒、同じ配送先、二つの依頼</h2><p>社内AIに備品の配送先を変更する機能を付けました。月曜の朝、総務が調べたいのは「管理番号P17の配送先を本館から別館に変えたのは誰の依頼か」です。配送システムには、09時08分12秒に連携用アカウントで別館への変更が2件記録されていました。</p><p>AIへの依頼は受け付けた順に処理されるとは限りません。一覧の先頭に並んだ更新を最初の依頼者に結び付けると、別の人に確認の電話をかけることになります。今回は記録を配送側から逆に読みます。</p><h2 id="step-2">更新から受付までの橋渡しを探す</h2><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>二つの変更で、各システムが保持していた対応関係</caption><thead><tr><th scope="col">記録元</th><th scope="col">備品P17の系統</th><th scope="col">備品P18の系統</th></tr></thead><tbody><tr><td>配送システムの更新記録</td><td>P17、呼出C41</td><td>P18、呼出C42</td></tr><tr><td>連携サービスの処理記録</td><td>C41は依頼R82から</td><td>C42は依頼R81から</td></tr><tr><td>社内AIの受付記録</td><td>R82、利用者U9</td><td>R81、利用者U4</td></tr></tbody></table></div><p>P17の更新に記録されたC41は、その呼び出しを送る際に連携サービスが発行したIDです。連携側に同じIDと親の依頼R82が残っています。受付側ではR82に利用者U9の認証記録が対応します。更新を実行したアカウントは2件とも同じですが、P17の依頼は後から受付番号を得たU9にたどり着きました。</p><p>実務ではIDの発行元と有効範囲も記します。部署ごとに番号を振り直す仕組みなら、部署をまたいでR82を検索しただけでは候補が二つ以上残ります。自由入力の依頼文に書かれた氏名も、認証時に確定した利用者とは区別します。</p><h2 id="step-3">委任情報はどこまで補えるか</h2><p>OAuthのトークン交換を扱うRFC 8693の4.1節では、トークンが誰について述べているかを示す主体と、委任を受けた実行者を表す<code>act</code>の関係を例示しています。利用中の仕組みでこれらの情報が得られる場合は、検証済みの識別情報を手掛かりにできます。トークン自体を調査票に貼る必要はありません。</p><p>Google Cloudの監査ログにも、サービスアカウントと短期認証情報を作成した主体が併記される例があります。ただし、後者を記録しないサービスもあります。認証情報を作った人が個々の配送依頼を出したとも限りません。</p><h2 id="step-4">中間の記録がなかったら</h2><p>連携側にC41とR82の対応がなく、ほかに両者を結ぶ記録もなければ、総務への回答は「P17の配送先を連携用アカウントが変更。依頼者は未特定」とします。対応がそろった本例でも確かめられたのは認証済みの依頼元までで、配送先変更の権限や上長の決裁は別に確認します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc8693.html#section-4.1">RFC 8693 §4.1「Actor」委任を受けた実行者の表現</a></li><li><a href="https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts">Google Cloud「Example logs for service accounts」短期認証情報による操作の記録例と制約</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-agent-crm-record-field-permissions/ja/"><span>AIの権限と情報管理　→</span>AIエージェントはCRMのどこまで読める？ 顧客ごと・項目ごとの権限を調べる</a><a href="/blog/posts/2026-12-26-multi-agent-purchase-order-quantity-allocation/ja/"><span>AIの権限と情報管理　→</span>2つのAIエージェントに発注を任せたら承認数を超えた。分割発注の照合方法</a></div>
+<ul><li><a href="/guides/ai-agent-audit-log/ja/">AIエージェントの 監査ログに 何を残すか</a></li><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

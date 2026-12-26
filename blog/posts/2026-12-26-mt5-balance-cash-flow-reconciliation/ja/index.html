@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる | VSOブログ</title>
+<meta name="description" content="出金後の残高が330ドル増えたのに、明細の売買益は550ドル。入出金、手数料、スワップを分け、二重控除を見つける残高照合表を作ります。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる | VSOブログ">
+<meta property="og:description" content="出金後の残高が330ドル増えたのに、明細の売買益は550ドル。入出金、手数料、スワップを分け、二重控除を見つける残高照合表を作ります。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-balance-cash-flow-reconciliation.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="残高の増加330ドルに出金200ドルを足し戻すと、費用反映後の損益530ドルと一致する。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="取引履歴とVCP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる | VSOブログ">
+<meta name="twitter:description" content="出金後の残高が330ドル増えたのに、明細の売買益は550ドル。入出金、手数料、スワップを分け、二重控除を見つける残高照合表を作ります。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-balance-cash-flow-reconciliation.webp">
+<meta name="twitter:image:alt" content="残高の増加330ドルに出金200ドルを足し戻すと、費用反映後の損益530ドルと一致する。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/#article",
+  "headline": "MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる",
+  "description": "出金後の残高が330ドル増えたのに、明細の売買益は550ドル。入出金、手数料、スワップを分け、二重控除を見つける残高照合表を作ります。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-mt5-balance-cash-flow-reconciliation.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引履歴とVCP",
+  "abstract": "取引口座の残高差には、売買による損益のほか入出金や費用が含まれます。まず同じ期間の残高差から入出金の純額を除き、残った金額を費用反映後の明細と照合します。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-mt5-balance-cash-flow-reconciliation/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引履歴とVCP　/　事例 38</p>
+<h1>MT5の残高増加と売買損益が一致しない理由を、入出金と費用から調べる</h1>
+<p class="lead">取引口座の残高差には、売買による損益のほか入出金や費用が含まれます。まず同じ期間の残高差から入出金の純額を除き、残った金額を費用反映後の明細と照合します。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-mt5-balance-cash-flow-reconciliation.webp" width="1200" height="630" fetchpriority="high" alt="残高の増加330ドルに出金200ドルを足し戻すと、費用反映後の損益530ドルと一致する。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">まず通帳のように残高をつなぐ</a></li><li><a href="#step-2">別の経路で530ドルを確かめる</a></li><li><a href="#step-3">CSVに「損益」としか書かれていない場合</a></li><li><a href="#step-4">残差が消えても取引ごとの調査は残る</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">まず通帳のように残高をつなぐ</h2>
+<p>月初残高が10,000ドル、月末残高が10,330ドル。ところが約定明細の売買益は550ドルあり、差が220ドルあります。調べたいのは、このうちいくらが口座から外へ移動し、いくらが取引の費用になったかです。</p>
+<p>例では、月初と月末に未決済の建玉がなく、同一通貨で記帳され、入金や残高調整はありません。金額の符号は口座にとっての増減に統一します。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>架空の月次照合表。累計は項目別に足した検算値で、時系列の残高ではない</caption><thead><tr><th scope="col">項目</th><th scope="col">増減（ドル）</th><th scope="col">検算値（ドル）</th></tr></thead><tbody>
+<tr><td>月初残高</td><td>―</td><td>10,000</td></tr>
+<tr><td>確定した売買損益</td><td>＋550</td><td>10,550</td></tr>
+<tr><td>手数料</td><td>−12</td><td>10,538</td></tr>
+<tr><td>スワップ</td><td>−8</td><td>10,530</td></tr>
+<tr><td>外部への出金</td><td>−200</td><td>10,330</td></tr></tbody></table></div>
+<h2 id="step-2">別の経路で530ドルを確かめる</h2>
+<p>残高から見ると、10,330 − 10,000 ＝ 330ドルです。外部への資金移動はマイナス200ドルなので、330 −（−200）＝ 530ドル。一方、約定明細から見ると550 − 12 − 8 ＝ 530ドル。二つの集計はここで初めて同じ範囲になります。</p>
+<p>銀行への着金額が送金費用で変わっていても、この表の出金欄には取引口座から引かれた金額を使います。銀行側の差は出金明細と着金明細の別表で調べます。口座の境界を越えて一つの集計にすると、費用の発生箇所が分からなくなります。</p>
+<h2 id="step-3">CSVに「損益」としか書かれていない場合</h2>
+<p>MetaTrader 5の約定プロパティには、<code>DEAL_PROFIT</code>、<code>DEAL_COMMISSION</code>、<code>DEAL_SWAP</code>、<code>DEAL_FEE</code> などがあります。残高操作、調整、手数料の記帳などを表す取引種別もあります。出力された帳票がこれらをどの列にまとめたかを、内訳の分かる1件と照らしてください。</p>
+<p>例の明細がすでに差引後の530ドルを「損益」としていた場合、もう一度20ドルを引くと510ドルになり、計算した月末残高は10,310ドルです。差の20ドルが費用の合計と一致すれば二重控除を疑えますが、一致だけで原因を決めず、同じ費用行が二度参照されていないかを確かめます。</p>
+<h2 id="step-4">残差が消えても取引ごとの調査は残る</h2>
+<p>月末残高と検算値の差がゼロでも、同額で逆向きの誤記は打ち消し合います。取引ごとの正しさが必要なら、約定番号と記帳番号を一つずつ照合します。不明な調整額があれば都合よく損益に入れず、元の行と説明を求める金額を残します。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties">MQL5リファレンス「Deal Properties」約定の種類、売買損益、費用、入出区分</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-mt5-netting-hedging-open-position-count/ja/"><span>取引履歴とVCP　→</span>MT5のポジション数が合わないときは？ ネッティングとヘッジの取引履歴を比較</a><a href="/blog/posts/2026-12-26-prop-firm-consistency-best-day-denominator/ja/"><span>取引履歴とVCP　→</span>プロップファームの一貫性ルールとは？ 最高益の日が45％にも60％にもなる理由</a></div>
+<ul><li><a href="/blog/posts/2026-12-25-commission-rate-change-rounding/ja/">取引手数料が1円合わないときは、料率の改定日と端数処理を確かめる</a></li><li><a href="/guides/ai-audit-trail/ja/">AI監査証跡とは？ 判断をたどる 監査ログの例</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

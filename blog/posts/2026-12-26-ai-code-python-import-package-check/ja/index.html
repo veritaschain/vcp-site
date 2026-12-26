@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方 | VSOブログ</title>
+<meta name="description" content="AIのコード補完に見慣れないライブラリ名が現れたら、何を根拠に採用できるでしょうか。PILとPillowの例で、公式の対応表から導入先の記録までをたどります。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方 | VSOブログ">
+<meta property="og:description" content="AIのコード補完に見慣れないライブラリ名が現れたら、何を根拠に採用できるでしょうか。PILとPillowの例で、公式の対応表から導入先の記録までをたどります。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-code-python-import-package-check.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="コードのPILと配布名Pillowの対応を資料で確認し、ビルドB42の取込記録を調べる。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="事故対応とAI評価">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方 | VSOブログ">
+<meta name="twitter:description" content="AIのコード補完に見慣れないライブラリ名が現れたら、何を根拠に採用できるでしょうか。PILとPillowの例で、公式の対応表から導入先の記録までをたどります。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-code-python-import-package-check.webp">
+<meta name="twitter:image:alt" content="コードのPILと配布名Pillowの対応を資料で確認し、ビルドB42の取込記録を調べる。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/#article",
+  "headline": "AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方",
+  "description": "AIのコード補完に見慣れないライブラリ名が現れたら、何を根拠に採用できるでしょうか。PILとPillowの例で、公式の対応表から導入先の記録までをたどります。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-ai-code-python-import-package-check.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "事故対応とAI評価",
+  "abstract": "AIが書いたimport文だけでは、入手すべきPythonパッケージは決まりません。まず公式資料でコードに出てくる名前と配布名の対応を確かめ、採用を承認した配布元・版・ファイルを、対象のビルドで実際に取り込んだ記録と照合します。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/",
+    "https://pip.pypa.io/en/stable/reference/installation-report/"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-ai-code-python-import-package-check/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case work">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">事故対応とAI評価　/　事例 30</p>
+<h1>AIが提案したPythonライブラリは実在する？ import名と配布名の確かめ方</h1>
+<p class="lead">AIが書いたimport文だけでは、入手すべきPythonパッケージは決まりません。まず公式資料でコードに出てくる名前と配布名の対応を確かめ、採用を承認した配布元・版・ファイルを、対象のビルドで実際に取り込んだ記録と照合します。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-ai-code-python-import-package-check.webp" width="1200" height="630" fetchpriority="high" alt="コードのPILと配布名Pillowの対応を資料で確認し、ビルドB42の取込記録を調べる。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">「PILを使うならPILを追加」は正しいか</a></li><li><a href="#step-2">調べる前に、プロジェクトの中を見る</a></li><li><a href="#step-3">同じ形式のレポートでも実行の種類が違う</a></li><li><a href="#step-4">差し戻すときのコメント</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">「PILを使うならPILを追加」は正しいか</h2><p>社内の画像整理ツールで、写真の縦横サイズを読み取る処理をAIに相談しました。提案されたコードの冒頭は「from PIL import Image」。その下に、依存関係の一覧にもPILという名前を加えるようにとの説明が続きます。レビューでは、この二つを別々に確認します。</p><p>Pythonの公式パッケージングガイドが紹介する実例に、画像処理ライブラリのPillowがあります。<strong>コードで読み込むときの名前はPIL、配布名はPillow</strong>です。配布名の検索だけをしてPILが見つからず、コードまで架空だと片付けると、正しい候補を見落とします。反対に、文字列が一致する候補を見つけても、その作者が意図したものだとは分かりません。</p><h2 id="step-2">調べる前に、プロジェクトの中を見る</h2><p>まずリポジトリ内の自作モジュール、社内向けの配布物、既存の依存関係を確認します。AIが新たに必要だと述べた機能が、すでに承認済みのライブラリで提供されているかもしれません。公開資料に見当たらないだけなら「対応する配布物を確認できず」と書き、追加の判断を保留します。</p><p>対応を確認できた後も、社内で取り込みを認めた範囲が残ります。次は、架空の社内台帳の例です。P17は候補を管理する社内番号で、台帳の原票には配布名、版、保管場所、配布ファイルの識別情報がそろっています。</p><p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>画像整理ツールの変更を受け入れる前の確認</caption><thead><tr><th scope="col">記録</th><th scope="col">内容</th><th scope="col">判断できること</th></tr></thead><tbody><tr><td>コード案</td><td>PILを参照</td><td>読み込む名前</td></tr><tr><td>承認台帳</td><td>Pillowの原票P17</td><td>使用を認めたファイル</td></tr><tr><td>事前の見積もり</td><td>P17を選択予定</td><td>導入の計画</td></tr><tr><td>ビルドB42の取込記録</td><td>P17の原票と一致</td><td>この処理での取込</td></tr></tbody></table></div><h2 id="step-3">同じ形式のレポートでも実行の種類が違う</h2><p>pipの公式資料によると、インストールのレポートには実際に導入したものを記録でき、事前確認のモードでは導入する予定のものも記録できます。計画のファイルを「導入済みの証拠」として添付しないよう、実行の種類、対象のビルド番号、処理の終了結果を一緒に確かめます。</p><p>すでに環境に入っていたものは、その回の取込一覧だけでは確認できない場合があります。調べたいのが完成品に含まれた版なら、完成品に対応する部品表や対象環境の記録を別途使います。B42で取り込んだファイルが本番で読み込まれたと結論づけるには、配備先の版と実行記録も必要です。</p><h2 id="step-4">差し戻すときのコメント</h2><p>「PILとPillowの対応は公式資料で確認できました。依存関係の記載を配布名に合わせ、採用する版と社内原票、対象ビルドの取込結果を添えてください」。この依頼なら、見慣れない名前を実際に動かして試す必要がありません。名称の照合後も、機能の正しさ、利用条件、配布物の安全性はそれぞれの審査に残ります。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://packaging.python.org/en/latest/discussions/distribution-package-vs-import-package/">Python Packaging User Guide「Distribution package vs. import package」PILとPillowの対応、名前から推測するリスク</a></li><li><a href="https://pip.pypa.io/en/stable/reference/installation-report/">pip「Installation Report」実際の導入と事前確認で生成されるレポートの違い</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-ai-data-exposure-cdn-access-evidence/ja/"><span>事故対応とAI評価　→</span>AIの要約ファイルが公開状態に。アクセスログで閲覧や保存まで分かる？</a><a href="/blog/posts/2026-12-26-ai-helpdesk-app-installation-status/ja/"><span>AIの権限と情報管理　→</span>社内AIが「インストール完了」と回答。申請したパソコンにアプリがないのはなぜ？</a></div>
+<ul><li><a href="/blog/posts/2026-12-25-ai-code-review-commit-coverage/ja/">AIコードレビューは最終版まで届いたか？ GitHubの追加コミットを確認する</a></li><li><a href="/guides/ai-governance/ja/">AIガバナンスで 誰が何を決めるか</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>

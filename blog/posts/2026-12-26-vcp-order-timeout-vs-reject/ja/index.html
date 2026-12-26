@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VCPの注文ログでタイムアウトと注文拒否をどう見分ける？ | VSOブログ</title>
+<meta name="description" content="注文画面にエラーが出た直後、取引先から何が返ったのか。VCP v1.2のERR_TIMEOUTとERR_REJECT、注文の応答、遅れて届く約定明細を、三つの模擬記録で読み分けます。">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="VCPの注文ログでタイムアウトと注文拒否をどう見分ける？ | VSOブログ">
+<meta property="og:description" content="注文画面にエラーが出た直後、取引先から何が返ったのか。VCP v1.2のERR_TIMEOUTとERR_REJECT、注文の応答、遅れて届く約定明細を、三つの模擬記録で読み分けます。">
+<meta property="og:url" content="https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/">
+<meta property="og:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-vcp-order-timeout-vs-reject.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="注文Aを送信し、2秒後に待ち時間を超えた後、5秒後に約定報告が届いた例。">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:section" content="取引履歴とVCP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Veritas_chain">
+<meta name="twitter:title" content="VCPの注文ログでタイムアウトと注文拒否をどう見分ける？ | VSOブログ">
+<meta name="twitter:description" content="注文画面にエラーが出た直後、取引先から何が返ったのか。VCP v1.2のERR_TIMEOUTとERR_REJECT、注文の応答、遅れて届く約定明細を、三つの模擬記録で読み分けます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/blog/editorial/2026-12-26-vcp-order-timeout-vs-reject.webp">
+<meta name="twitter:image:alt" content="注文Aを送信し、2秒後に待ち時間を超えた後、5秒後に約定報告が届いた例。">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<link rel="stylesheet" href="/assets/css/vso-field-notes.css">
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/#article",
+  "headline": "VCPの注文ログでタイムアウトと注文拒否をどう見分ける？",
+  "description": "注文画面にエラーが出た直後、取引先から何が返ったのか。VCP v1.2のERR_TIMEOUTとERR_REJECT、注文の応答、遅れて届く約定明細を、三つの模擬記録で読み分けます。",
+  "url": "https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/",
+  "mainEntityOfPage": "https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/",
+  "image": "https://veritaschain.org/assets/blog/editorial/2026-12-26-vcp-order-timeout-vs-reject.webp",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "inLanguage": "ja",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://veritaschain.org/#organization",
+    "name": "VeritasChain Standards Organization (VSO)",
+    "url": "https://veritaschain.org/vso/ja/",
+    "logo": "https://veritaschain.org/assets/img/logo.png",
+    "publishingPrinciples": "https://veritaschain.org/vso/editorial/ja/",
+    "correctionsPolicy": "https://veritaschain.org/vso/corrections/ja/"
+  },
+  "articleSection": "取引履歴とVCP",
+  "abstract": "タイムアウトは、ある処理が制限時間を超えたという記録です。相手が注文を拒否したと判断するには、その注文に対応する拒否の記録が要ります。待ち時間を超えた後に約定報告が届くこともあります。",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://veritaschain.org/blog/ja/",
+    "name": "VeritasChain VSO ブログ"
+  },
+  "citation": [
+    "https://github.com/veritaschain/vcp-spec/blob/026bce361d62d86a7c2cb1802214c95b4d393667/spec/v1.2/VCP-Specification-v1_2_en.md"
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "VSO",
+      "item": "https://veritaschain.org/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ブログ",
+      "item": "https://veritaschain.org/blog/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "VCPの注文ログでタイムアウトと注文拒否をどう見分ける？",
+      "item": "https://veritaschain.org/blog/posts/2026-12-26-vcp-order-timeout-vs-reject/ja/"
+    }
+  ]
+}</script>
+</head>
+<body class="vso-case trade">
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<main id="main">
+<nav class="trail" aria-label="パンくず"><a href="/ja/">VSO</a><span>/</span><a href="/blog/ja/">ブログ</a><span>/</span><a href="/blog/ja/#casebook">実務事例集</a></nav>
+<article id="article">
+<header class="banner">
+<div>
+<p class="series">取引履歴とVCP　/　事例 39</p>
+<h1>VCPの注文ログでタイムアウトと注文拒否をどう見分ける？</h1>
+<p class="lead">タイムアウトは、ある処理が制限時間を超えたという記録です。相手が注文を拒否したと判断するには、その注文に対応する拒否の記録が要ります。待ち時間を超えた後に約定報告が届くこともあります。</p>
+<p class="by"><time datetime="2026-12-26">2026年12月26日</time><br>執筆　<a href="/vso/ja/" rel="author">VeritasChain Standards Organization (VSO)</a></p>
+</div>
+<figure><img class="cover" src="/assets/blog/editorial/2026-12-26-vcp-order-timeout-vs-reject.webp" width="1200" height="630" fetchpriority="high" alt="注文Aを送信し、2秒後に待ち時間を超えた後、5秒後に約定報告が届いた例。"></figure>
+</header>
+<div class="reading">
+<nav id="toc" aria-label="記事の目次"><strong>この記事の内容</strong><ol><li><a href="#step-1">「失敗した」という画面表示を三つに分ける</a></li><li><a href="#step-2">VCPのどの記録を読むか</a></li><li><a href="#step-3">拒否されたのは元注文か、変更依頼か</a></li><li><a href="#step-4">調査結果に二つの時点を残す</a></li><li><a href="#sources">出典と参考資料</a></li><li><a href="#related">関連する実務例</a></li></ol></nav>
+<div class="copy">
+<h2 id="step-1">「失敗した」という画面表示を三つに分ける</h2>
+<p>サポート担当者のもとに、同じ赤い警告を表示した注文A、B、Cの記録が届きました。取引アプリの画面では、一つの「エラー」という言葉でまとめられています。どれも取引が成立しなかったと説明してよいでしょうか。</p>
+<p class="scroll-hint">表が画面に収まらないときは左右にスクロールできます。</p><div class="scroll" tabindex="0" role="region" aria-label="事例の照合表"><table><caption>訓練用に簡略化した注文記録。経過時間は送信側で計測</caption><thead><tr><th scope="col">注文</th><th scope="col">送信後2秒まで</th><th scope="col">その後の確認</th></tr></thead><tbody>
+<tr><td>A</td><td>応答がなく待機終了</td><td>5秒後にAの全数量の約定報告を受信</td></tr>
+<tr><td>B</td><td>1秒後に新規注文Bへの拒否を受信</td><td>取引先の記録でもBの拒否を確認</td></tr>
+<tr><td>C</td><td>応答がなく待機終了</td><td>照会も時間切れ。取引先の記録は未入手</td></tr></tbody></table></div>
+<p>Aは「時間内に応答がなかった」と「後で約定報告が届いた」の両方が成り立ちます。Bは相手側の拒否記録と一致しています。Cは送信側が待ち終えたことしか分からず、結果を未確認として扱います。</p>
+<h2 id="step-2">VCPのどの記録を読むか</h2>
+<p>VeritasChain Protocol（VCP）は、アルゴリズム取引の判断や実行を、後から検証できる形で記録するための仕様です。v1.2の第3.2.1節では、処理の時間超過を <code>ERR_TIMEOUT</code>、取引相手による注文や要求の拒否を <code>ERR_REJECT</code> として区別しています。</p>
+<p>時間超過は注文以外の照会や接続確認でも記録され得ます。Cには新規注文と状況照会という二つの処理があるので、時間超過の行が2件あっても新規注文が2件とは限りません。エラーの対象処理と、任意の関連イベント識別子 <code>CorrelatedEventID</code> の有無を確かめます。</p>
+<h2 id="step-3">拒否されたのは元注文か、変更依頼か</h2>
+<p>別の例で、元注文Dの受理後に数量の変更を依頼し、その変更だけが拒否されたとします。ここで拒否の語だけを拾うと、元注文まで消えてしまいます。元の注文番号、変更要求の番号、相手が返した報告の参照先をそれぞれ別欄に置きましょう。変更拒否の後、元注文がどうなったかは改めて確認が必要です。</p>
+<p>また、VCPの状態図では受理を表すACKの後に、全約定、部分約定、取消の分岐があります。受理を示す記録だけで全約定に丸を付けることもできません。</p>
+<h2 id="step-4">調査結果に二つの時点を残す</h2>
+<p>Aの受付票には「送信から2秒の時点では結果不明。送信5秒後、取引先の報告番号R8で全約定を確認」と追記します。5秒は報告を受け取るまでの時間です。取引が成立した正確な瞬間は別の記録から読み取ります。Cの調査では相手側の注文一覧や約定明細が次の確認先になります。エラー件数を集計する場合も、この区別を残すと、通信の問題と注文処理の結果を別々に説明できます。</p>
+<section class="refs">
+<h2 id="sources">出典と参考資料</h2>
+<ul><li><a href="https://github.com/veritaschain/vcp-spec/blob/026bce361d62d86a7c2cb1802214c95b4d393667/spec/v1.2/VCP-Specification-v1_2_en.md">VeritasChain Protocol（VCP）v1.2 英語版、第3.1節の状態図、第3.2.1節のエラー種別（参照版固定）</a></li></ul>
+<p class="note">資料確認日　2026年12月26日。事例の数値や操作履歴は、手順を説明するために作成した合成データです。文章と図表の作成に生成AIを使用しました。</p>
+<p class="note">本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。</p>
+</section>
+<section>
+<h2 id="related">関連する実務例</h2>
+<div class="next"><a href="/blog/posts/2026-12-26-vcp-erasure-event-scope/ja/"><span>取引履歴とVCP　→</span>VCP v1.2のERASUREとは？ 消去記録と、実際に確認できた範囲の読み方</a><a href="/blog/posts/2026-12-26-ai-tool-call-service-account-attribution/ja/"><span>AIの権限と情報管理　→</span>AIのツール呼び出しを誰が依頼したか。サービスアカウントからたどる監査ログ</a></div>
+<ul><li><a href="/what-is-vcp/ja/">VCPとは？ VeritasChain Protocol</a></li><li><a href="/vcp/pilot-guide/ja/">金融機関・ブローカー向け VCP パイロット計画</a></li></ul>
+<a href="/blog/ja/#casebook">実務事例集に戻る</a>
+</section>
+</div>
+</div>
+</article>
+</main>
+<footer>
+<nav aria-label="編集情報"><a href="/vso/editorial/ja/">編集方針</a><a href="/vso/corrections/ja/">訂正記録</a><a href="/contact/">お問い合わせ</a></nav>
+<span>© 2026 VSO　<a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></span>
+</footer>
+</body>
+</html>
