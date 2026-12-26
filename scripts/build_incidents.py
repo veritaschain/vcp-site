@@ -92,6 +92,7 @@ COMMON = {
         'corrections': ('Corrections log', '/vso/corrections/'),
         'records_page': ('Incident verification records', '/incidents/'),
         'library_page': ('Incident library and VAP mapping', '/incidents/library/'),
+        'review_page': ('2026 review · When AI says “done,” who can check?', '/incidents/review-2026/'),
         'limits_page': ('What VAP does not do', '/vap/limits/'),
         'back': ('VAP overview', '/vap/'),
     },
@@ -106,6 +107,7 @@ COMMON = {
         'corrections': ('訂正記録', '/vso/corrections/ja/'),
         'records_page': ('事件検証記録', '/incidents/ja/'),
         'library_page': ('事件ライブラリとVAPの対応', '/incidents/library/ja/'),
+        'review_page': ('2026年特集　AIの「完了」を、誰が確かめるのか', '/incidents/review-2026/ja/'),
         'limits_page': ('VAPにできないこと', '/vap/limits/ja/'),
         'back': ('VAP の概要', '/vap/ja/'),
         'ref_tr': '参考訳',
@@ -592,7 +594,8 @@ def library_page(lang, data, vmap, limits):
             return f'<a class="chip" href="#{esc(qdefs[qid]["slug"])}" title="{esc(label)}">{esc(qid)}</a>'
         return f'<span class="chip" title="{esc(label)}">{esc(qid)}</span>'
 
-    links = (f'<p class="small">{a(t["links_records"], inc["url"])} · {a(t["data"], "/incidents/incidents.json")} · '
+    links = (f'<p><strong>{a(*c["review_page"])}</strong></p>\n'
+             f'<p class="small">{a(t["links_records"], inc["url"])} · {a(t["data"], "/incidents/incidents.json")} · '
              f'{a(t["map_data"], "/incidents/vap-map.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n')
     read = ''.join(f'<li>{esc(x)}</li>' for x in t['read'])
     counts = {qid: t['count_fmt'].format(q=qid[1:], n=len(by_q[qid])) for qid in ('T1', 'T2', 'T3', 'T4', 'T5')}
