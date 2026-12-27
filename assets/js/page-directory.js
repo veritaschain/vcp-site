@@ -17,6 +17,30 @@ const copy = {
         groups: ['すべての分野', 'はじめに', 'VAP・プロファイル', 'VCP・開発', '研究資料',
             '実務ガイド', 'ツール・デモ', '活用事例', '認証', 'VSO・運営方針', 'お知らせ', 'ブログ']
     },
+    ko: {
+        title: '전체 페이지', search: '제목 또는 URL로 검색', topic: '주제', language: '언어',
+        languages: '모든 언어', close: '닫기', loading: '페이지를 불러오는 중…',
+        empty: '검색 결과가 없습니다. 다른 검색어를 입력하거나 필터를 초기화하세요.', reset: '필터 초기화',
+        error: '목록을 불러오지 못했습니다.', map: '사이트맵 열기',
+        groups: ['모든 주제', '시작하기', 'VAP 및 프로파일', 'VCP 및 개발', '연구',
+            '실무 가이드', '도구 및 데모', '활용 사례', '인증', 'VSO 및 정책', '소식', '블로그']
+    },
+    es: {
+        title: 'Todas las páginas', search: 'Buscar por título o URL', topic: 'Tema', language: 'Idioma',
+        languages: 'Todos los idiomas', close: 'Cerrar', loading: 'Cargando páginas…',
+        empty: 'No se encontraron páginas. Prueba otra consulta o borra los filtros.', reset: 'Borrar filtros',
+        error: 'No se pudo cargar la lista.', map: 'Abrir el mapa del sitio',
+        groups: ['Todos los temas', 'Primeros pasos', 'VAP y perfiles', 'VCP y desarrollo', 'Investigación',
+            'Guías prácticas', 'Herramientas y demos', 'Casos de uso', 'Certificación', 'VSO y políticas', 'Noticias', 'Blog']
+    },
+    fr: {
+        title: 'Toutes les pages', search: 'Rechercher par titre ou URL', topic: 'Thème', language: 'Langue',
+        languages: 'Toutes les langues', close: 'Fermer', loading: 'Chargement des pages…',
+        empty: 'Aucune page trouvée. Essayez un autre terme ou effacez les filtres.', reset: 'Effacer les filtres',
+        error: 'Impossible de charger la liste.', map: 'Ouvrir le plan du site',
+        groups: ['Tous les thèmes', 'Pour commencer', 'VAP et profils', 'VCP et développement', 'Recherche',
+            'Guides pratiques', 'Outils et démos', 'Cas d’usage', 'Certification', 'VSO et politiques', 'Actualités', 'Blog']
+    },
     zh: {
         title: '全部页面', search: '搜索标题或网址', topic: '主题', language: '语言',
         languages: '全部语言', close: '关闭', loading: '加载中…',
@@ -28,7 +52,7 @@ const copy = {
 };
 
 function groupFor(path) {
-    if (/^\/(?:ja\/|zh\/)?$|^\/(overview|sitemap)\//.test(path)) return 1;
+    if (/^\/(?:(?:ja|zh|ko|es|fr)\/)?$|^\/(overview|sitemap)\//.test(path)) return 1;
     if (/^\/(explorer|benchmark|vcc|vap\/at\/vap-at-portal|vap\/cpp\/veracheck)\//.test(path)) return 6;
     if (/^\/vap\/cpp\/verasnap\/(eula|docs\/android-privacy)\//.test(path)) return 9;
     if (path.startsWith('/vap/')) return 2;
@@ -90,6 +114,7 @@ function createDirectory(lang, trigger) {
                 <select class="language" aria-label="${t.language}">
                     <option value="">${t.languages}</option>
                     <option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+                    <option value="ko">한국어</option><option value="es">Español</option><option value="fr">Français</option>
                 </select>
             </div>
             <div class="body">
@@ -124,7 +149,8 @@ function createDirectory(lang, trigger) {
             .replace(/^veritaschainstandardsorganization$/, 'veritaschain standards organization');
         const words = query.split(' ');
         const preferred = language.value || lang;
-        const suffix = preferred === 'en' ? '' : preferred + '/';
+        // Only ja and zh have translated overview pages.
+        const suffix = ['ja', 'zh'].includes(preferred) ? preferred + '/' : '';
         let overview = null;
         if (['vap', 'verifiable ai provenance', 'verifiable ai provenance framework'].includes(query)) overview = '/vap/' + suffix;
         if (query === 'vcp' || query === 'veritaschain protocol') overview = '/what-is-vcp/' + suffix;
@@ -150,7 +176,12 @@ function createDirectory(lang, trigger) {
             if (first) nav.prepend(first);
         }
         $('.results').scrollTop = 0;
-        $('[role=status]').textContent = lang === 'ja' ? count + '件' : lang === 'zh' ? count + ' 个页面' : count + (count === 1 ? ' page' : ' pages');
+        const unit = {
+            ja: '件', zh: ' 个页面', ko: '개 페이지',
+            es: count === 1 ? ' página' : ' páginas',
+            fr: count <= 1 ? ' page' : ' pages'
+        }[lang] || (count === 1 ? ' page' : ' pages');
+        $('[role=status]').textContent = count + unit;
         $('.notice').hidden = $('.reset').hidden = count > 0;
         $('.notice').textContent = t.empty;
     }
@@ -192,7 +223,7 @@ function createDirectory(lang, trigger) {
             title.lang = row.lang;
             title.textContent = row.title.replace(/\s+[|｜]\s*(?:VCP|VAP|VSO|VeritasChain)\b.*$/i, '');
             const badge = document.createElement('small');
-            badge.textContent = ({ en: 'EN', ja: '日本語', zh: '中文' })[row.lang] || row.lang;
+            badge.textContent = ({ en: 'EN', ja: '日本語', zh: '中文', ko: '한국어', es: 'ES', fr: 'FR' })[row.lang] || row.lang;
             link.append(title, badge);
             links.append(link);
             row.link = link;

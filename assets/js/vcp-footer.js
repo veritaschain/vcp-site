@@ -8,7 +8,7 @@
  * Attributes:
  *   - theme: "dark" (default) or "light"
  *     <vcp-footer theme="light"></vcp-footer>
- *   - lang: "en" (default), "ja", or "zh" - sets content language
+ *   - lang: "en" (default), "ja", "zh", or homepage-only "ko", "es", "fr" - sets content language
  *     <vcp-footer lang="ja"></vcp-footer>
  *
  * The component automatically loads vcp-footer.css for styling.
@@ -23,17 +23,11 @@
         link.id = cssId;
         link.rel = 'stylesheet';
         link.type = 'text/css';
-        // Determine the base path from the script location
-        const scripts = document.getElementsByTagName('script');
-        let basePath = '/assets/css/';
-        for (let i = 0; i < scripts.length; i++) {
-            const src = scripts[i].src;
-            if (src.includes('vcp-footer.js')) {
-                basePath = src.replace('/js/vcp-footer.js', '/css/');
-                break;
-            }
-        }
-        link.href = basePath + 'vcp-footer.css';
+        // Resolve next to the script while keeping the cache key on the CSS file.
+        const scriptURL = new URL(document.currentScript.src);
+        const cssURL = new URL('../css/vcp-footer.css', scriptURL);
+        cssURL.search = scriptURL.search;
+        link.href = cssURL.href;
         head.appendChild(link);
     }
 })();
@@ -110,6 +104,51 @@ class VCPFooter extends HTMLElement {
                 duns: 'D-U-N-S: 698368529',
                 address: '日本东京',
                 revision: 'VCP规范 v1.2.0 GA（标签 v1.2.0，b23acb266f88df81d960d36d58fb64ceaa0dd5ed。GA合并于2026-10-08 JST，修复合并于2026-10-09 JST）'
+            },
+            ko: {
+                publishing: "편집 및 운영 정보",
+                mission: "VSO의 개발 활동",
+                editorial: "편집 방침",
+                corrections: "정정 기록",
+                company: "운영 회사",
+                copyright: "© 2025 - 2026 VeritasChain Co., Ltd. 모든 권리 보유.",
+                independence: "VSO는 절차 공개, 이해 상충 관리 및 특정 대상에 대한 지지나 추천을 하지 않는 정책을 통해 중립성을 유지합니다. 거래 서비스는 제공하지 않습니다.",
+                disclaimer1: "VSO는 금융 성과에 관한 주장을 보증하거나 인증하지 않습니다.",
+                disclaimer2: "모든 사양은 어떠한 보증도 없이 있는 그대로 제공됩니다.",
+                organization: "VeritasChain Standards Organization (VSO) 운영사 · VeritasChain Co., Ltd.",
+                duns: "D-U-N-S: 698368529",
+                address: "일본 도쿄",
+                revision: "VCP 사양 v1.2.0 GA (태그 v1.2.0, b23acb266f88df81d960d36d58fb64ceaa0dd5ed, GA 병합 2026-10-08 JST, 수정 병합 2026-10-09 JST)"
+            },
+            es: {
+                publishing: "Publicación y gobernanza",
+                mission: "Qué desarrolla VSO",
+                editorial: "Política editorial",
+                corrections: "Historial de correcciones",
+                company: "Empresa",
+                copyright: "© 2025 - 2026 VeritasChain Co., Ltd. Todos los derechos reservados.",
+                independence: "La neutralidad se basa en procedimientos públicos, la gestión de conflictos de interés y una política de no otorgar avales. VSO no ofrece servicios de negociación financiera.",
+                disclaimer1: "VSO no avala ni certifica afirmaciones sobre resultados financieros.",
+                disclaimer2: "Todas las especificaciones se proporcionan tal cual, sin garantía de ningún tipo.",
+                organization: "VeritasChain Standards Organization (VSO), gestionada por VeritasChain Co., Ltd.",
+                duns: "D-U-N-S: 698368529",
+                address: "Tokio, Japón",
+                revision: "Especificación VCP v1.2.0 GA (etiqueta v1.2.0, b23acb266f88df81d960d36d58fb64ceaa0dd5ed, integración de la versión GA el 2026-10-08 JST y de la corrección el 2026-10-09 JST)"
+            },
+            fr: {
+                publishing: "Publication et gouvernance",
+                mission: "Travaux de VSO",
+                editorial: "Politique éditoriale",
+                corrections: "Historique des corrections",
+                company: "Entreprise",
+                copyright: "© 2025 - 2026 VeritasChain Co., Ltd. Tous droits réservés.",
+                independence: "La neutralité repose sur des procédures publiques, la gestion des conflits d’intérêts et une politique de non-recommandation. VSO ne fournit aucun service de négociation financière.",
+                disclaimer1: "VSO ne cautionne ni ne certifie les déclarations relatives aux performances financières.",
+                disclaimer2: "Toutes les spécifications sont fournies en l’état, sans garantie d’aucune sorte.",
+                organization: "VeritasChain Standards Organization (VSO), gérée par VeritasChain Co., Ltd.",
+                duns: "D-U-N-S: 698368529",
+                address: "Tokyo, Japon",
+                revision: "Spécification VCP v1.2.0 GA (étiquette v1.2.0, b23acb266f88df81d960d36d58fb64ceaa0dd5ed, intégration de la version GA le 2026-10-08 JST et du correctif le 2026-10-09 JST)"
             }
         };
     }
@@ -133,7 +172,7 @@ class VCPFooter extends HTMLElement {
         } else if (path.endsWith('/zh') || path.endsWith('/zh/')) {
             return 'zh';
         }
-        return 'en';
+        return path.match(/^\/(ko|es|fr)\/?$/)?.[1] || 'en';
     }
 
     render() {

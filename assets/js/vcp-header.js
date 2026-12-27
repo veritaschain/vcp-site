@@ -11,7 +11,7 @@
  *     <vcp-header theme="blue"></vcp-header>
  *   - design: "showcase" opts in to the compact homepage presentation
  *     <vcp-header theme="light" design="showcase"></vcp-header>
- *   - lang: "en" (default), "ja", or "zh" - sets active language
+ *   - lang: "en" (default), "ja", "zh", or homepage-only "ko", "es", "fr" - sets active language
  *     <vcp-header lang="ja"></vcp-header>
  *   - show-lang-switcher: "true" (default) or "false" - show/hide language switcher
  *     <vcp-header show-lang-switcher="false"></vcp-header>
@@ -432,6 +432,270 @@ class VCPHeader extends HTMLElement {
                 founder: '上村十胜（英文）',
                 demoValidation: '运行篡改检测演示（英文）',
                 support: '支持'
+            },
+            ko: {
+                frameworkGroup: "시작하기",
+                profilesGroup: "분야별 프로파일",
+                buildGroup: "사양 및 SDK",
+                integrateGroup: "개발자 자료",
+                tryGroup: "데모 체험",
+                applyGroup: "적용 분야",
+                learnGroup: "실무 가이드",
+                researchGroup: "연구 및 소식",
+                organizationGroup: "조직 소개",
+                governanceGroup: "정책 및 정보 공개",
+                explorerDescription: "합성 이벤트와 증거를 살펴봅니다.",
+                scorecardDescription: "감사 가능성 평가 결과를 확인합니다.",
+                tamperDescription: "기록 변경을 어떻게 탐지하는지 알아봅니다.",
+                explorerAboutDescription: "Explorer의 작동 방식과 한계를 알아봅니다.",
+                useCasesDescription: "상황에 맞는 활용 사례를 찾아봅니다.",
+                exchangeDescription: "거래 인프라에서 생성되는 증거를 확인합니다.",
+                evidectDescription: "보안 연구와 증거 설계에 관한 서비스입니다.",
+                veraSnap: "기업용 VeraSnap",
+                veraSnapDescription: "기업과 보험사를 위한 사진 증거입니다.",
+                veraSnapSdk: "VeraSnap Verify SDK (알파)",
+                veraSnapSdkDescription: "수신 측 검증, 키 등록 및 한계를 설명합니다.",
+                vapDescription: "프레임워크의 범위와 현재 상태를 알아봅니다.",
+                specDescription: "공개된 VCP 사양을 읽어 보세요.",
+                sdkDescription: "소스 코드와 예제, 개발 현황을 확인합니다.",
+                announcementsDescription: "날짜별 새 소식과 이전 기록을 확인합니다.",
+                specsSdk: "사양 및 SDK",
+                demosUsage: "데모 및 사례",
+                researchGuides: "연구 및 가이드",
+                aboutVsoNav: "VSO",
+                vapSpec: "VAP 프레임워크 (GitHub)",
+                sdk: "VCP SDK (개발 프리뷰)",
+                announcements: "최신 소식",
+                corrections: "정정 기록",
+                policies: "정책 및 공시",
+                editorial: "편집 방침",
+                evidect: "EVIDECT (일본어)",
+                language: "언어",
+                mainNavigation: "주 메뉴",
+                toggleNavigation: "메뉴 열기 또는 닫기",
+                whatIsVcp: "VCP란?",
+                specification: "VCP 사양",
+                explorer: "Explorer 소개",
+                launchExplorer: "Explorer 데모",
+                useCases: "활용 사례",
+                forExchanges: "거래소 및 중개사",
+                certifiedCabs: "적합성 평가 기관 (CAB)",
+                vap: "VAP",
+                vapOverview: "VAP 개요",
+                vapCap: "CAP · 콘텐츠 및 창작",
+                vapCpp: "CPP · 촬영 출처",
+                vapLap: "VAP-LAP · 법률 AI (외부 제안)",
+                vapAt: "VAP-AT",
+                vapLimits: "VAP의 한계",
+                vapIncidents: "AI 사고 검증 기록",
+                vapIncidentLibrary: "AI 사고 사례와 VAP 대응 관계",
+                applyCertification: "인증 현황 및 문의",
+                launchScorecard: "평가표 탐색기",
+                standardizationRoadmap: "표준화 로드맵",
+                tamperEvidenceDemo: "변조 탐지 개요",
+                developersIntegration: "개발자 및 연동",
+                explorerApi: "Explorer API",
+                openApiSpec: "OpenAPI 사양",
+                vccDemo: "VCC 데모",
+                vsoMission: "VSO의 역할",
+                aboutVso: "거버넌스 및 인증",
+                company: "회사 정보",
+                privacy: "개인정보 처리방침",
+                terms: "이용 약관",
+                blog: "블로그",
+                guides: "실무 가이드",
+                aiAgentGuide: "AI 에이전트 감사 로그",
+                aiGovernanceGuide: "AI 거버넌스 가이드",
+                aiAuditTrailGuide: "AI 감사 추적 가이드",
+                siteDirectory: "사이트맵",
+                allPages: "전체 페이지",
+                capSrp: "CAP-SRP",
+                ltep: "증거 장기 보존 (LTEP)",
+                ltepNote: "연구 제안 · 미채택",
+                researchIndex: "연구 자료실",
+                templates: "실무 양식",
+                securityGuide: "AI 에이전트 보안",
+                technicalStatus: "소프트웨어 현황",
+                verifyGuide: "Explorer 검증 가이드",
+                founder: "Tokachi Kamimura",
+                demoValidation: "검증 데모 실행",
+                support: "지원"
+            },
+            es: {
+                frameworkGroup: "Primeros pasos",
+                profilesGroup: "Perfiles por sector",
+                buildGroup: "Especificaciones y SDK",
+                integrateGroup: "Recursos para el desarrollo",
+                tryGroup: "Probar las demos",
+                applyGroup: "Aplicaciones",
+                learnGroup: "Guías prácticas",
+                researchGroup: "Investigación y novedades",
+                organizationGroup: "Organización",
+                governanceGroup: "Políticas y transparencia",
+                explorerDescription: "Examina eventos y evidencias sintéticos.",
+                scorecardDescription: "Consulta evaluaciones de auditabilidad.",
+                tamperDescription: "Descubre cómo detectar cambios en los registros.",
+                explorerAboutDescription: "Cómo funciona el explorador y cuáles son sus límites.",
+                useCasesDescription: "Busca un caso de uso para tu entorno.",
+                exchangeDescription: "Evidencias en infraestructuras de negociación.",
+                evidectDescription: "Investigación en seguridad y diseño de registros de evidencia.",
+                veraSnap: "VeraSnap para empresas",
+                veraSnapDescription: "Pruebas fotográficas para empresas y aseguradoras.",
+                veraSnapSdk: "VeraSnap Verify SDK (alfa)",
+                veraSnapSdkDescription: "Verificación por el receptor, registro de claves y límites.",
+                vapDescription: "Marco, alcance y estado actual.",
+                specDescription: "Consulta la especificación publicada de VCP.",
+                sdkDescription: "Código fuente, ejemplos y estado del desarrollo.",
+                announcementsDescription: "Novedades por fecha y archivo histórico.",
+                specsSdk: "Normas y SDK",
+                demosUsage: "Demos y usos",
+                researchGuides: "Estudios y guías",
+                aboutVsoNav: "VSO",
+                vapSpec: "Marco VAP (GitHub)",
+                sdk: "SDK de VCP (versión preliminar)",
+                announcements: "Últimas novedades",
+                corrections: "Historial de correcciones",
+                policies: "Políticas y declaraciones",
+                editorial: "Política editorial",
+                evidect: "EVIDECT (en japonés)",
+                language: "Idioma",
+                mainNavigation: "Navegación principal",
+                toggleNavigation: "Abrir o cerrar el menú",
+                whatIsVcp: "¿Qué es VCP?",
+                specification: "Especificación de VCP",
+                explorer: "Acerca del explorador",
+                launchExplorer: "Demo del explorador",
+                useCases: "Casos de uso",
+                forExchanges: "Bolsas y corredores",
+                certifiedCabs: "Organismos de evaluación de la conformidad (CAB)",
+                vap: "VAP",
+                vapOverview: "Introducción a VAP",
+                vapCap: "CAP · Contenidos y creación",
+                vapCpp: "CPP · Procedencia de la captura",
+                vapLap: "VAP-LAP · IA jurídica (propuesta externa)",
+                vapAt: "VAP-AT",
+                vapLimits: "Límites de VAP",
+                vapIncidents: "Registros de verificación de incidentes de IA",
+                vapIncidentLibrary: "Catálogo de incidentes de IA y correspondencia con VAP",
+                applyCertification: "Estado de la certificación y consultas",
+                launchScorecard: "Explorador de evaluaciones",
+                standardizationRoadmap: "Hoja de ruta de normalización",
+                tamperEvidenceDemo: "Introducción a la detección de alteraciones",
+                developersIntegration: "Desarrollo e integración",
+                explorerApi: "API del explorador",
+                openApiSpec: "Especificación OpenAPI",
+                vccDemo: "Demo de VCC",
+                vsoMission: "Qué hace VSO",
+                aboutVso: "Gobernanza y certificación",
+                company: "Empresa",
+                privacy: "Política de privacidad",
+                terms: "Condiciones de uso",
+                blog: "Blog",
+                guides: "Guías prácticas",
+                aiAgentGuide: "Registros de auditoría de agentes de IA",
+                aiGovernanceGuide: "Guía de gobernanza de la IA",
+                aiAuditTrailGuide: "Guía de trazabilidad de la IA",
+                siteDirectory: "Mapa del sitio",
+                allPages: "Todas las páginas",
+                capSrp: "CAP-SRP",
+                ltep: "Preservación de evidencias a largo plazo (LTEP)",
+                ltepNote: "Propuesta de investigación sin adoptar",
+                researchIndex: "Biblioteca de investigación",
+                templates: "Plantillas prácticas",
+                securityGuide: "Seguridad de los agentes de IA",
+                technicalStatus: "Estado del software",
+                verifyGuide: "Guía de verificación con el explorador",
+                founder: "Tokachi Kamimura",
+                demoValidation: "Probar la demo de validación",
+                support: "Ayuda"
+            },
+            fr: {
+                frameworkGroup: "Pour commencer",
+                profilesGroup: "Profils sectoriels",
+                buildGroup: "Spécifications et SDK",
+                integrateGroup: "Ressources de développement",
+                tryGroup: "Essayer les démos",
+                applyGroup: "Applications",
+                learnGroup: "Guides pratiques",
+                researchGroup: "Recherche et actualités",
+                organizationGroup: "Organisation",
+                governanceGroup: "Politiques et transparence",
+                explorerDescription: "Examinez des événements et des preuves synthétiques.",
+                scorecardDescription: "Consultez les évaluations d’auditabilité.",
+                tamperDescription: "Découvrez comment détecter les modifications des enregistrements.",
+                explorerAboutDescription: "Fonctionnement et limites de l’explorateur.",
+                useCasesDescription: "Trouvez un cas d’usage adapté à votre contexte.",
+                exchangeDescription: "Éléments de preuve pour les infrastructures de négociation.",
+                evidectDescription: "Recherche en sécurité et conception de dossiers de preuve.",
+                veraSnap: "VeraSnap pour les entreprises",
+                veraSnapDescription: "Preuves photographiques pour les entreprises et les assureurs.",
+                veraSnapSdk: "VeraSnap Verify SDK (alpha)",
+                veraSnapSdkDescription: "Vérification à la réception, enregistrement des clés et limites.",
+                vapDescription: "Cadre, périmètre et état d’avancement.",
+                specDescription: "Consultez la spécification publiée de VCP.",
+                sdkDescription: "Code source, exemples et état du développement.",
+                announcementsDescription: "Actualités datées et archives.",
+                specsSdk: "Spécifications et SDK",
+                demosUsage: "Démos et usages",
+                researchGuides: "Études et guides",
+                aboutVsoNav: "VSO",
+                vapSpec: "Cadre VAP (GitHub)",
+                sdk: "SDK de VCP (version préliminaire)",
+                announcements: "Dernières actualités",
+                corrections: "Historique des corrections",
+                policies: "Politiques et déclarations",
+                editorial: "Politique éditoriale",
+                evidect: "EVIDECT (en japonais)",
+                language: "Langue",
+                mainNavigation: "Navigation principale",
+                toggleNavigation: "Ouvrir ou fermer le menu",
+                whatIsVcp: "Qu’est-ce que VCP ?",
+                specification: "Spécification de VCP",
+                explorer: "À propos de l’explorateur",
+                launchExplorer: "Démo de l’explorateur",
+                useCases: "Cas d’usage",
+                forExchanges: "Bourses et courtiers",
+                certifiedCabs: "Organismes d’évaluation de la conformité (CAB)",
+                vap: "VAP",
+                vapOverview: "Présentation de VAP",
+                vapCap: "CAP · Contenus et création",
+                vapCpp: "CPP · Provenance de la capture",
+                vapLap: "VAP-LAP · IA juridique (proposition externe)",
+                vapAt: "VAP-AT",
+                vapLimits: "Limites de VAP",
+                vapIncidents: "Dossiers de vérification des incidents liés à l’IA",
+                vapIncidentLibrary: "Catalogue des incidents liés à l’IA et correspondance avec VAP",
+                applyCertification: "État de la certification et renseignements",
+                launchScorecard: "Explorateur des évaluations",
+                standardizationRoadmap: "Feuille de route de normalisation",
+                tamperEvidenceDemo: "Détection des altérations",
+                developersIntegration: "Développement et intégration",
+                explorerApi: "API de l’explorateur",
+                openApiSpec: "Spécification OpenAPI",
+                vccDemo: "Démo de VCC",
+                vsoMission: "Missions de VSO",
+                aboutVso: "Gouvernance et certification",
+                company: "Entreprise",
+                privacy: "Politique de confidentialité",
+                terms: "Conditions d’utilisation",
+                blog: "Blog",
+                guides: "Guides pratiques",
+                aiAgentGuide: "Journaux d’audit des agents d’IA",
+                aiGovernanceGuide: "Guide de gouvernance de l’IA",
+                aiAuditTrailGuide: "Guide des pistes d’audit de l’IA",
+                siteDirectory: "Plan du site",
+                allPages: "Toutes les pages",
+                capSrp: "CAP-SRP",
+                ltep: "Conservation à long terme des preuves (LTEP)",
+                ltepNote: "Proposition de recherche non adoptée",
+                researchIndex: "Bibliothèque de recherche",
+                templates: "Modèles pratiques",
+                securityGuide: "Sécurité des agents d’IA",
+                technicalStatus: "État des logiciels",
+                verifyGuide: "Guide de vérification avec l’explorateur",
+                founder: "Tokachi Kamimura",
+                demoValidation: "Lancer la démo de validation",
+                support: "Assistance"
             }
         };
     }
@@ -453,7 +717,7 @@ class VCPHeader extends HTMLElement {
         // Get translations for current language
         const t = this.translations[lang] || this.translations.en;
 
-        const languageNames = { zh: '中文', ja: '日本語', en: 'English' };
+        const languageNames = { zh: '中文', ja: '日本語', en: 'English', ko: '한국어', es: 'Español', fr: 'Français' };
         const editorialNav = this.classList.contains('vso-editorial-header')
             ? document.querySelector('header.vso-context-bar nav') : null;
         const editorialLinks = editorialNav ? [...editorialNav.querySelectorAll('a')] : [];
@@ -469,7 +733,7 @@ class VCPHeader extends HTMLElement {
             const urls = this.generateLangUrls();
             const available = (this.getAttribute('available-langs') || 'en,ja,zh').split(',').map(code => code.trim());
             for (const [tag, name] of Object.entries(languageNames)) {
-                if (available.includes(tag)) languageLinks.push({ tag, name, href: urls[tag] });
+                if (available.includes(tag) && urls[tag]) languageLinks.push({ tag, name, href: urls[tag] });
             }
         }
 
@@ -654,7 +918,7 @@ class VCPHeader extends HTMLElement {
         } else if (path.endsWith('/zh') || path.endsWith('/zh/')) {
             return 'zh';
         }
-        return 'en';
+        return path.match(/^\/(ko|es|fr)\/?$/)?.[1] || 'en';
     }
 
     generateLangUrls() {
@@ -662,7 +926,8 @@ class VCPHeader extends HTMLElement {
 
         // Remove existing language suffix to get the base path
         // Pattern: /path/to/page/ja or /path/to/page/zh
-        let basePath = path;
+        // The additional locales currently have homepages only.
+        let basePath = /^\/(en|ko|es|fr)\/?$/.test(path) ? '/' : path;
         if (path.endsWith('/ja') || path.endsWith('/ja/')) {
             basePath = path.replace(/\/ja\/?$/, '/');
         } else if (path.endsWith('/zh') || path.endsWith('/zh/')) {
@@ -679,7 +944,8 @@ class VCPHeader extends HTMLElement {
         return {
             en: this.getAttribute('en-url') || basePath,
             ja: this.getAttribute('ja-url') || basePath + 'ja/',
-            zh: this.getAttribute('zh-url') || basePath + 'zh/'
+            zh: this.getAttribute('zh-url') || basePath + 'zh/',
+            ...(basePath === '/' ? { ko: '/ko/', es: '/es/', fr: '/fr/' } : {})
         };
     }
 
@@ -719,7 +985,7 @@ class VCPHeader extends HTMLElement {
             event.preventDefault();
             closeGroups();
             try {
-                const { openDirectory } = await import('/assets/js/page-directory.js');
+                const { openDirectory } = await import('/assets/js/page-directory.js?v=20261227-i18n');
                 if (directory.isConnected) await openDirectory(directory);
             } catch {
                 location.assign(directory.href);

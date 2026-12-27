@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Validate published static SEO and regenerate the canonical, multilingual sitemap.
 
-Usage: python3 scripts/seo.py check | sitemap
+Usage: python3 scripts/seo.py check | sitemap | homepage-sitemap YYYY-MM-DD
 The sitemap is an explicit public-page allowlist: unlisted demos are not auto-added.
+Use homepage-sitemap for a homepage language rollout, then build-site-directory.py.
 """
 import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit, urljoin
@@ -15,6 +17,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://veritaschain.org'
+HOME_PATHS = {'en': '/', 'ja': '/ja/', 'zh-CN': '/zh/', 'ko': '/ko/', 'es': '/es/', 'fr': '/fr/'}
+HOME_URLS = {lang: ORIGIN + path for lang, path in HOME_PATHS.items()}
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 XHTML = 'http://www.w3.org/1999/xhtml'
 ET.register_namespace('', NS)
@@ -123,7 +127,8 @@ def check():
     for url, page in pages.items():
         for header in page.headers:
             if header.get('show-lang-switcher') == 'false': continue
-            base = re.sub(r'/(ja|zh)/$', '/', url)
+            # A localized homepage is rooted at /, even for homepage-only languages.
+            base = ORIGIN + '/' if url in HOME_URLS.values() else re.sub(r'/(ja|zh)/$', '/', url)
             for lang in header.get('available-langs', 'en,ja,zh').split(','):
                 suffix = '' if lang.strip() == 'en' else lang.strip() + '/'
                 page.refs.append(base + suffix)
@@ -182,6 +187,38 @@ def check():
     return bool(errors)
 
 
+def homepage_sitemap(day):
+    """Register the localized homes without regenerating unrelated sitemap entries."""
+    lastmod = date.fromisoformat(day).isoformat()
+    tree = ET.parse(ROOT / 'sitemap.xml')
+    root = tree.getroot()
+    entries = {entry.findtext(f'{{{NS}}}loc'): entry for entry in root.findall(f'{{{NS}}}url')}
+    if len(entries) != len(root) or ORIGIN + '/en/' in entries:
+        raise ValueError('Unexpected sitemap entries, duplicate URLs or English alias')
+    alternates = {**HOME_URLS, 'x-default': HOME_URLS['en']}
+    for lang, url in HOME_URLS.items():
+        page = Page(page_path(url))
+        if not page.indexable or page.lang != lang or page.canonical != [url] or page.alternates != alternates:
+            raise ValueError('Fix homepage language, canonical or alternates before adding: ' + url)
+        entry = entries.get(url)
+        if entry is None:
+            entry = ET.SubElement(root, f'{{{NS}}}url')
+        else:
+            entry.clear()
+        ET.SubElement(entry, f'{{{NS}}}loc').text = url
+        ET.SubElement(entry, f'{{{NS}}}lastmod').text = lastmod
+        for language, href in alternates.items():
+            ET.SubElement(entry, f'{{{XHTML}}}link', {'rel': 'alternate', 'hreflang': language, 'href': href})
+    directory = entries[ORIGIN + '/sitemap/']
+    modified = directory.find(f'{{{NS}}}lastmod')
+    if modified is None:
+        modified = ET.SubElement(directory, f'{{{NS}}}lastmod')
+    modified.text = lastmod
+    ET.indent(tree, space='  ')
+    tree.write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    print(f'Updated {len(HOME_URLS)} canonical homepages and the directory date')
+
+
 def sitemap():
     # Preserve existing lastmod values; content updates should set their own factual date.
     root = ET.Element(f'{{{NS}}}urlset')
@@ -204,5 +241,6 @@ def sitemap():
 
 if __name__ == '__main__':
     if len(sys.argv) == 2 and sys.argv[1] == 'sitemap': sitemap()
+    elif len(sys.argv) == 3 and sys.argv[1] == 'homepage-sitemap': homepage_sitemap(sys.argv[2])
     elif len(sys.argv) == 2 and sys.argv[1] == 'check': sys.exit(check())
     else: sys.exit(__doc__)

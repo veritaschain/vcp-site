@@ -9,14 +9,15 @@ import json
 from collections import OrderedDict
 from urllib.parse import urlsplit
 
-from seo import ORIGIN, NS, ROOT, Page, page_path, sitemap_entries
+from seo import HOME_PATHS, ORIGIN, NS, ROOT, Page, page_path, sitemap_entries
 from site_security import apply_csp
 
 URL = ORIGIN + '/sitemap/'
 TITLE = 'Site Directory | VeritasChain Protocol (VCP) & VSO'
 DESCRIPTION = ('Browse the official VSO website: AI governance and audit-trail guides, '
                'VAP and VCP specifications, developer resources, certification, research and multilingual articles.')
-LANGUAGES = {'en': 'English', 'ja': '日本語', 'es': 'Español', 'zh': '简体中文', 'zh-CN': '简体中文'}
+LANGUAGES = {'en': 'English', 'ja': '日本語', 'zh': '简体中文', 'zh-CN': '简体中文',
+             'ko': '한국어', 'es': 'Español', 'fr': 'Français'}
 GROUPS = OrderedDict((name, []) for name in (
     'Start here', 'AI governance and audit-trail guides',
     'Frameworks, profiles and developer resources', 'Tools and demonstrations',
@@ -27,7 +28,7 @@ GROUPS = OrderedDict((name, []) for name in (
 
 def category(url):
     path = urlsplit(url).path
-    if path in ('/', '/ja/', '/zh/', '/overview/', '/overview/ja/', '/overview/zh/', '/sitemap/'):
+    if path in HOME_PATHS.values() or path in ('/overview/', '/overview/ja/', '/overview/zh/', '/sitemap/'):
         return 'Start here'
     if path.startswith('/guides/'):
         return 'AI governance and audit-trail guides'
@@ -69,6 +70,8 @@ def main():
             entries[url] = (page.title, page.lang)
 
     entries[URL] = (TITLE, 'en')
+    homes = ''.join(f'<a href="{path}" lang="{lang}">{LANGUAGES[lang]}</a>'
+                    for lang, path in HOME_PATHS.items() if ORIGIN + path in entries)
     for url, (title, language) in sorted(entries.items()):
         GROUPS[category(url)].append((url, title, language))
 
@@ -131,12 +134,12 @@ def main():
   <a class="skip-link" href="#main">Skip to directory</a>
   <header class="site-header">
     <a class="brand" href="/">VeritasChain Standards Organization <span>VSO · VAP · VCP</span></a>
-    <nav aria-label="Homepage languages"><a href="/" lang="en">English home</a><a href="/ja/" lang="ja">日本語ホーム</a><a href="/zh/" lang="zh-CN">中文首页</a></nav>
+    <nav aria-label="Homepage languages">{homes}</nav>
   </header>
   <main id="main">
     <div class="intro"><p class="eyebrow">Explore VSO</p><h1>Site directory</h1>
       <p>Find the specifications, practical guides, research and organizational information published by VeritasChain Standards Organization (VSO).</p>
-      <p class="directory-note">{len(entries)} pages, including English, Japanese and Chinese editions. The language label identifies each page's language.</p>
+      <p class="directory-note">{len(entries)} pages. The language label identifies each page's language. Some resources are available in English only.</p>
     </div>
     <nav class="contents" aria-label="Directory sections">{"".join(contents)}</nav>
     {''.join(sections)}
