@@ -190,6 +190,11 @@ vcp-header[design="showcase"] .nav-toggle { border: 0; border-radius: 0; }
     border: 0; border-radius: 0; box-shadow: none; max-height: none; background: transparent;
   }
   vcp-header[design="showcase"] .dropdown-item { min-height: 48px; }
+  /* Keep six choices within easy reach, reverting to one column for large text. */
+  vcp-header[design="showcase"] .language-menu .dropdown-menu:has(> a:nth-child(6)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 46%)), 1fr));
+    column-gap: 8px;
+  }
   vcp-header[design="showcase"] .nav-group + .nav-group { padding-left: 0; }
 }
 
@@ -217,6 +222,12 @@ vcp-header[design="showcase"] .nav-toggle { border: 0; border-radius: 0; }
   body:has(#vso-cookie-settings:not([hidden])) vcp-header .nav-menu.active {
     padding-bottom: 72px;
     scroll-padding-bottom: 64px;
+  }
+  /* Padding alone lets the last row scroll behind the fixed settings button. */
+  body.home-page:has(#vso-cookie-settings:not([hidden])) vcp-header[design="showcase"] .nav-menu.active {
+    max-height: calc(100dvh - var(--vcp-mobile-header-height) - 68px);
+    padding-bottom: 12px;
+    scroll-padding-bottom: 12px;
   }
 }
 

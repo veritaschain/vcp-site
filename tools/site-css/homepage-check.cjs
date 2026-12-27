@@ -40,6 +40,18 @@ async function checkSkipLink(page) {
   return 'native target focus and next Tab to primary action passed';
 }
 
+async function checkMobileLanguageSpace(page) {
+  const panel = await page.locator('vcp-header .nav-menu.active').boundingBox();
+  const settings = await page.locator('#vso-cookie-settings').boundingBox();
+  assert.ok(panel && settings && panel.y + panel.height <= settings.y,
+    'The scrollable menu must end above the visible cookie settings button');
+  const last = page.locator('vcp-header .language-menu a[hreflang]').last();
+  await last.scrollIntoViewIfNeeded();
+  const box = await last.boundingBox();
+  assert.ok(box && box.y >= panel.y - 1 && box.y + box.height <= settings.y,
+    'The last language must be fully reachable without covering its label');
+}
+
 async function checkNavigation(page, language, viewport, name) {
   // Keep the initial screenshots and skip-link check in the first-visit state,
   // then use the normal decline action before testing links behind the banner.
@@ -97,6 +109,7 @@ async function checkNavigation(page, language, viewport, name) {
     { en: '/', ja: '/ja/', zh: '/zh/', ko: '/ko/', es: '/es/', fr: '/fr/' }, 'All options lead to the same page in the selected language');
   assert.equal(await entries.count(), 6);
   for (const link of await entries.all()) assert.ok(await link.isVisible(), 'Every language is visible in the open menu');
+  if (mobile) await checkMobileLanguageSpace(page);
   const current = languages.locator('a[aria-current="page"]');
   assert.equal(await current.count(), 1);
   assert.equal(await current.getAttribute('hreflang'), language, 'The menu identifies the current language');
@@ -286,6 +299,7 @@ async function checkLocalizedHome(browser, language, viewport) {
     assert.deepEqual(await menu.locator('a').evaluateAll(items => Object.fromEntries(
       items.map(link => [link.hreflang, link.getAttribute('href')])
     )), {en:'/',ja:'/ja/',zh:'/zh/',ko:'/ko/',es:'/es/',fr:'/fr/'});
+    if (mobile) await checkMobileLanguageSpace(page);
     await assertNoHorizontalOverflow(page, name + ' language panel');
     assert.deepEqual(errors, []);
     return {file, language, viewport, failures: []};
