@@ -8,10 +8,14 @@
   const hosts = ['veritaschain.org', 'www.veritaschain.org', 'vap.veritaschain.org'];
   const production = hosts.includes(location.hostname);
   const language = document.documentElement.lang.toLowerCase();
-  const lang = language.startsWith('ja') ? 'ja' : language.startsWith('zh') ? 'zh' : 'en';
+  const primary = language.split('-')[0];
+  const lang = ['ja', 'zh', 'ko', 'es', 'fr'].includes(primary) ? primary : 'en';
   const copy = {
     en: {title: 'Website analytics', body: 'With your permission, VSO uses Google Analytics cookies to understand visits and use of this website. We do not use this tag for advertising. You can change your choice at any time.', yes: 'Allow analytics', no: 'Decline', settings: 'Cookie settings', privacy: 'Privacy policy', path: '/privacy/'},
     ja: {title: 'アクセス解析の設定', body: 'VSOは、許可いただいた場合にGoogle AnalyticsのCookieでサイトの閲覧・利用状況を計測します。このタグは広告配信には使いません。設定はいつでも変更できます。', yes: '解析を許可', no: '許可しない', settings: 'Cookie設定', privacy: 'プライバシーポリシー', path: '/privacy/ja/'},
+    ko: {title: '웹사이트 분석 설정', body: '동의하시면 VSO가 Google Analytics 쿠키로 사이트 방문 및 이용 현황을 분석합니다. 이 태그는 광고에 사용하지 않습니다. 언제든지 설정을 변경할 수 있습니다.', yes: '분석 허용', no: '거부', settings: '쿠키 설정', privacy: '개인정보 처리방침(영어)', path: '/privacy/'},
+    es: {title: 'Análisis del sitio web', body: 'Con tu permiso, VSO utiliza cookies de Google Analytics para conocer las visitas y el uso del sitio. No utilizamos esta etiqueta con fines publicitarios. Puedes cambiar tu elección en cualquier momento.', yes: 'Permitir análisis', no: 'Rechazar', settings: 'Ajustes de cookies', privacy: 'Política de privacidad (en inglés)', path: '/privacy/'},
+    fr: {title: 'Mesure d’audience', body: 'Avec votre accord, VSO utilise des cookies Google Analytics pour comprendre les visites et l’utilisation du site. Cette balise ne sert pas à la publicité. Vous pouvez modifier votre choix à tout moment.', yes: 'Accepter la mesure d’audience', no: 'Refuser', settings: 'Gérer les cookies', privacy: 'Politique de confidentialité (en anglais)', path: '/privacy/'},
     zh: {title: '网站分析设置', body: '经您同意，VSO使用Google Analytics Cookie了解网站访问和使用情况。此标签不用于广告。您可以随时更改选择。', yes: '允许分析', no: '拒绝', settings: 'Cookie设置', privacy: '隐私政策', path: '/privacy/zh/'}
   }[lang];
   let choice = readChoice();
@@ -136,7 +140,7 @@
     buttons.append(no, yes); panel.append(title, body, privacy, buttons);
     panel.hidden = Boolean(choice);
     settings = document.createElement('button'); settings.id = 'vso-cookie-settings';
-    settings.type = 'button'; settings.textContent = copy.settings; settings.hidden = !choice;
+    settings.type = 'button'; settings.textContent = copy.settings; settings.title = copy.settings; settings.hidden = !choice;
     settings.addEventListener('click', () => { panel.hidden = false; settings.hidden = true; no.focus(); });
     document.body.append(panel, settings);
     window.addEventListener('focus', syncChoice);

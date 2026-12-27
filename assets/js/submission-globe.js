@@ -13,6 +13,14 @@ const limit = (n, min, max) => Math.max(min, Math.min(n, max));
 
 function mount({world, markers, records}) {
   if (!ctx || Object.keys(records).length !== Number(figure.dataset.count)) throw Error('Globe unavailable');
+  // Localize labels only. The published directory remains the source of
+  // country codes, inclusion, and VAP/VCP attribution.
+  if (['ko', 'fr', 'es'].includes(language) && typeof Intl.DisplayNames === 'function') {
+    const names = new Intl.DisplayNames([language], { type: 'region', fallback: 'none' });
+    for (const [code, item] of Object.entries(records)) {
+      if (/^[A-Z]{2}$/.test(code)) item[language] = names.of(code) || item.en;
+    }
+  }
   const countries = feature(world, world.objects.land).features;
   const points = Object.entries(markers);
   const projection = geoOrthographic().precision(0.45);
@@ -98,7 +106,7 @@ function mount({world, markers, records}) {
 
     label.hidden = !over;
     if (over) {
-      label.textContent = over[language] + ' · ' + over.kind;
+      label.textContent = (over[language] || over.en) + ' · ' + over.kind;
       const inset = label.offsetWidth / 2;
       label.style.left = limit(hit.x, inset, size - inset) + 'px';
       label.style.top = (hit.y > 65 ? hit.y - label.offsetHeight - 17 : hit.y + 20) + 'px';

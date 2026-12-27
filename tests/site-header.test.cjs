@@ -126,3 +126,46 @@ test('LTEP stays in each locale and the directory has a regular site map fallbac
     for (const path of ['/regtech/demo/', '/vcc/demo/']) assert.ok(paths.includes(path));
   }
 });
+
+test('all homepage locale paths resolve directly to the six canonical editions', () => {
+  const targets = { en: '/', ja: '/ja/', zh: '/zh/', ko: '/ko/', es: '/es/', fr: '/fr/' };
+  for (const [language, path] of Object.entries(targets)) {
+    for (const current of new Set([path, path + 'index.html', path.slice(0, -1) || '/'])) {
+      location.pathname = current;
+      assert.equal(Header.prototype.detectLanguage(), language);
+      const links = Header.prototype.generateLangUrls.call({ getAttribute: () => null });
+      assert.deepEqual({ ...links }, targets, current);
+    }
+  }
+  location.pathname = '/vap/ltep/zh/';
+  const links = Header.prototype.generateLangUrls.call({ getAttribute: () => null });
+  assert.deepEqual({ ...links }, { en: '/vap/ltep/', ja: '/vap/ltep/ja/', zh: '/vap/ltep/zh/' });
+});
+
+test('homepage-only translations cover the rendered menu and retain working English subpages', () => {
+  const keys = new Set([...source.matchAll(/\$\{t\.(\w+)\}/g)].map(match => match[1]));
+  const header = new Header();
+  for (const language of ['ko', 'es', 'fr']) {
+    for (const key of keys) assert.ok(header.translations[language][key]?.trim(), language + ': ' + key);
+    const links = linksFor(language);
+    assert.ok(links.some(link => link.path === '/vap/ltep/'));
+    for (const link of links) assert.ok(fs.existsSync('.' + link.path + 'index.html'), link.path);
+  }
+});
+
+test('versioned footer keeps the cache key after its stylesheet filename', () => {
+  const footerSource = fs.readFileSync('assets/js/vcp-footer.js', 'utf8');
+  for (const query of ['', '?v=homepage']) {
+    const assets = [];
+    vm.runInNewContext(footerSource, {
+      URL, HTMLElement: class {},
+      document: {
+        currentScript: { src: 'https://veritaschain.org/assets/js/vcp-footer.js' + query },
+        getElementById: () => null, createElement: () => ({}),
+        getElementsByTagName: () => [{ appendChild: element => assets.push(element) }]
+      },
+      customElements: { define() {} }
+    });
+    assert.deepEqual(assets.map(asset => asset.href), ['https://veritaschain.org/assets/css/vcp-footer.css' + query]);
+  }
+});

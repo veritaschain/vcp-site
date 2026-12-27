@@ -1,6 +1,6 @@
 'use strict';
 
-// Bounded, offline acceptance checks for the three public homepages.
+// Bounded, offline acceptance checks for the six public homepages.
 // Uses the same pinned browser and local-only routing as the CSS comparison;
 // screenshots are evidence for review, not a softened pixel-comparison gate.
 const assert = require('node:assert/strict');
@@ -94,8 +94,8 @@ async function checkNavigation(page, language, viewport, name) {
   }
   const entries = languages.locator('a[hreflang]');
   assert.deepEqual(await entries.evaluateAll(links => Object.fromEntries(links.map(a => [a.hreflang, a.getAttribute('href')]))),
-    { en: '/', ja: '/ja/', zh: '/zh/' }, 'All options lead to the same page in the selected language');
-  assert.equal(await entries.count(), 3);
+    { en: '/', ja: '/ja/', zh: '/zh/', ko: '/ko/', es: '/es/', fr: '/fr/' }, 'All options lead to the same page in the selected language');
+  assert.equal(await entries.count(), 6);
   for (const link of await entries.all()) assert.ok(await link.isVisible(), 'Every language is visible in the open menu');
   const current = languages.locator('a[aria-current="page"]');
   assert.equal(await current.count(), 1);
@@ -244,6 +244,54 @@ async function checkTouchGlobe(page) {
   await control.click();
   assert.equal(await control.getAttribute('data-spinning'), 'false');
   return 'interrupted touch, next swipe, pause and resume passed';
+}
+
+// These homepages deliberately link to English technical pages while those
+// translations are unavailable. Keep the complete homepage switcher local.
+async function checkLocalizedHome(browser, language, viewport) {
+  const file = language + '/index.html';
+  const instance = await openPage(browser, file, 'homepage', false, viewport, '');
+  const { page, errors } = instance;
+  const name = language + '-' + viewport.width;
+  try {
+    page.setDefaultTimeout(5000);
+    await page.waitForSelector('vcp-header .nav-toggle, vcp-header .main-nav', { state: 'attached' });
+    await settle(page);
+    const consent = page.locator('#vso-analytics-panel');
+    if (await consent.isVisible()) {
+      const decline = consent.locator('button').first();
+      assert.equal(await decline.innerText(), {ko:'거부', es:'Rechazar', fr:'Refuser'}[language]);
+      await decline.click();
+    }
+    await assertNoHorizontalOverflow(page, name);
+    assert.equal(await page.locator('main > section').count(), 8);
+    assert.equal(await page.locator('main h1').getAttribute('lang'), language);
+    assert.equal(await page.locator('.news-row').count(), 3);
+    assert.equal(await page.locator('vcp-header .nav-logo').getAttribute('href'), '/' + language + '/');
+    assert.equal(await page.locator('vcp-footer').getAttribute('lang'), language);
+    assert.equal(await page.locator('.home-actions a').last().getAttribute('href'), '/vcp/developers/');
+    assert.equal(await page.locator('#faq details').count(), 4);
+    assert.ok(await page.locator('.outreach-earth').isVisible());
+    await page.screenshot({ path: path.join(output, name + '-above-fold.png'), animations: 'disabled' });
+    if (viewport.width === 390) await checkTouchGlobe(page);
+    const mobile = viewport.width <= 1024;
+    if (mobile) await page.locator('vcp-header .nav-toggle').click();
+    const menu = page.locator('vcp-header .language-menu');
+    const toggle = menu.locator('.dropdown-toggle');
+    if (mobile) await toggle.click();
+    else await toggle.focus();
+    await menu.locator('a').first().waitFor({ state: 'visible' });
+    assert.equal(await menu.locator('a').count(), 6);
+    assert.equal(await menu.locator('[aria-current="page"]').getAttribute('hreflang'), language);
+    assert.deepEqual(await menu.locator('a').evaluateAll(items => Object.fromEntries(
+      items.map(link => [link.hreflang, link.getAttribute('href')])
+    )), {en:'/',ja:'/ja/',zh:'/zh/',ko:'/ko/',es:'/es/',fr:'/fr/'});
+    await assertNoHorizontalOverflow(page, name + ' language panel');
+    assert.deepEqual(errors, []);
+    return {file, language, viewport, failures: []};
+  } finally {
+    await instance.context.close();
+  }
 }
 
 async function checkPage(browser, language, viewport) {
@@ -583,7 +631,7 @@ async function main() {
   const report = {
     browser: browser.version(),
     network: 'All requests intercepted by openPage; local files only, external fonts/icons omitted.',
-    scope: 'EN/JA/ZH homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, seven contact/media pages at 320 pixels and the VAP disclosures at six widths from 320 to 2208 pixels, plus translated diagrams, FAQ answers, archive edges, timelines and historical statistics cards; content, routes, navigation, FAQ and horizontal overflow.',
+    scope: 'EN/JA/ZH/KO/ES/FR homepages at 1440, 390 and 360 pixels, plus the three Explorer landing pages, EIP/PAP status banners, the dated Japanese notice and six historical English posts at 1440 and 390 pixels, seven contact/media pages at 320 pixels and the VAP disclosures at six widths from 320 to 2208 pixels, plus translated diagrams, FAQ answers, archive edges, timelines and historical statistics cards; content, routes, navigation, FAQ and horizontal overflow.',
     cases: []
   };
   try {
@@ -593,6 +641,12 @@ async function main() {
         report.cases.push(result);
         console.log((result.failures.length ? 'FAIL' : 'PASS') + ' homepage ' + language + ' ' + viewport.width + 'px' + (result.failures.length ? ': ' + result.failures.join('; ') : ''));
         fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+      }
+    }
+    for (const language of ['ko', 'es', 'fr']) {
+      for (const viewport of widths) {
+        report.cases.push(await checkLocalizedHome(browser, language, viewport));
+        console.log('PASS homepage ' + language + ' ' + viewport.width + 'px');
       }
     }
     for (const language of ['en', 'ja', 'zh']) {
