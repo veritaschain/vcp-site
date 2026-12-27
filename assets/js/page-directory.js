@@ -53,7 +53,7 @@ const copy = {
 
 function groupFor(path) {
     if (/^\/(?:(?:ja|zh|ko|es|fr)\/)?$|^\/(overview|sitemap)\//.test(path)) return 1;
-    if (/^\/(explorer|benchmark|vcc|vap\/at\/vap-at-portal|vap\/cpp\/veracheck)\//.test(path)) return 6;
+    if (/^\/(evidence-lab|explorer|benchmark|vcc|vap\/at\/vap-at-portal|vap\/cpp\/veracheck)\//.test(path)) return 6;
     if (/^\/vap\/cpp\/verasnap\/(eula|docs\/android-privacy)\//.test(path)) return 9;
     if (path.startsWith('/vap/')) return 2;
     if (/^\/(vcp|what-is-vcp|software|v1-1)\//.test(path)) return 3;
