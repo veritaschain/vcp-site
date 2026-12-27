@@ -5,6 +5,7 @@ Sources (edit these, then run `python3 scripts/build_incidents.py`):
     incidents/incidents.json  -- the only source for /incidents/ and /incidents/ja/ (published, CC BY 4.0)
     incidents/vap-map.json    -- VSO's area and evidence-question classification of every record in
                                  incidents.json, for /incidents/library/ and /incidents/library/ja/
+    incidents/authorization/studies.json -- VSO's five bilingual T5 reading exercises
     vap/limits/limits.json    -- the only source for /vap/limits/ and /vap/limits/ja/
 
 Each record states what VSO verified on the date shown. Correct a record by
@@ -25,6 +26,7 @@ from incident_evidence import binding_html, followups_html, source_id, validate_
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://veritaschain.org'
 INCIDENTS = ROOT / 'incidents' / 'incidents.json'
+STUDIES = ROOT / 'incidents' / 'authorization' / 'studies.json'
 VAP_MAP = ROOT / 'incidents' / 'vap-map.json'
 LIMITS = ROOT / 'vap' / 'limits' / 'limits.json'
 
@@ -329,7 +331,7 @@ def validate_incidents(data):
     return ids
 
 
-def record_html(lang, r):
+def record_html(lang, r, studies=()):
     t = INC[lang]
     badges = [f'<span class="badge">{esc(r["publication_verdict"])}</span>',
               f'<span class="badge">{esc(t["status_reg"].get(r["registry_status"], r["registry_status"]))}</span>']
@@ -364,6 +366,8 @@ def record_html(lang, r):
         out += f'<h3>{t["sources"]}</h3><ul class="src">{sources}</ul>'
     if corr:
         out += f'<h3>{t["corr"]}</h3><ul class="src">{corr}</ul>'
+    if r['id'] in studies:
+        out += f'<p>{authorization_link(lang, r["id"])}</p>'
     back = '索引に戻る' if lang == 'ja' else 'Back to the index'
     return out + f'<p class="small">{a(back, "#records")}</p></li>'
 
@@ -421,7 +425,7 @@ def incident_index(lang, records):
             f'<nav class="case-links" aria-label="{topic}">{cards}</nav>')
 
 
-def incidents_page(lang, data):
+def incidents_page(lang, data, studies):
     t = dict(INC[lang])
     for key in ('title', 'intro', 'desc'):
         t[key] = t[key].format(n=len(data['records']))
@@ -442,6 +446,7 @@ def incidents_page(lang, data):
     heading = esc(t['h1']).replace('事例一覧', '<wbr>事例一覧')
     body = (f'<main><div class="eyebrow">{t["eyebrow"]} · {data["as_of"]}</div><h1>{heading}</h1>'
             f'<p class="intro">{esc(t["intro"])}</p>'
+            f'<p><strong>{authorization_link(lang)}</strong></p>'
             f'{incident_index(lang, records)}'
             f'<p>{a(t["jump"], "#review-method")} · {a(t["compare"], c["library_page"][1])}</p>'
             f'<p class="small">{a(t["data"], "/incidents/incidents.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n'
@@ -452,7 +457,7 @@ def incidents_page(lang, data):
             f'<p>{a(*t["delivery_example"])}</p>'
             + (f'<p class="small">{esc(t["excluded"].format(items=items))}</p>' if items else '') +
             '</section>\n' + section_16(lang) + status(lang) +
-            f'<ol class="records">{"".join(record_html(lang, r) for r in records)}</ol></main>\n')
+            f'<ol class="records">{"".join(record_html(lang, r, studies) for r in records)}</ol></main>\n')
     script = '<script defer src="/assets/js/incident-index.js"></script>'
     return head(lang, t['title'], t['desc'], t['url'], alt, ld, INDEX_CSS, script) + top(lang, alt) + body + footer()
 
@@ -677,10 +682,11 @@ def library_page(lang, data, vmap, limits):
             see = f'<p class="small">{t["limits_ref"]}{sep}{a(c["limits_page"][0], c["limits_page"][1] + "#" + q["limits"])}</p>'
         recs = ' '.join(f'<a class="chip" href="#lib-{esc(rid)}" title="{esc(records[rid]["title"][lang])}">{esc(rid)}</a>'
                         for rid in by_q[q['id']])
+        example = f'<p>{authorization_link(lang)}</p>' if q['id'] == 'T5' else ''
         qitems.append(
             f'<li class="entry" id="{esc(q["slug"])}"><div class="meta">{esc(q["id"])} · '
             f'{esc(t["n_fmt"].format(n=len(by_q[q["id"]])))}</div>'
-            f'<h2>{esc(q["label"][lang])}</h2><p>{esc(q["question"][lang])}</p>'
+            f'<h2>{esc(q["label"][lang])}</h2><p>{esc(q["question"][lang])}</p>{example}'
             f'<h3>{t["v12"]}</h3><p>{esc(q["v12"][lang])}</p>'
             f'<h3>{t["not_v12"]}</h3><p>{esc(q["not_v12"][lang])}</p>'
             f'<h3>{t["cand"]}</h3><p>{cand}</p>{see}'
@@ -719,6 +725,7 @@ def library_page(lang, data, vmap, limits):
     method = t['method'].format(n=len(anthropic), ids=('、' if lang == 'ja' else ', ').join(anthropic))
     body = (f'<main><div class="eyebrow">{t["eyebrow"]} · {max(data["as_of"], vmap["updated"])}</div><h1>{t["h1"]}</h1>'
             f'<p class="intro">{esc(t["intro"])}</p>' + links +
+            f'<p><strong>{authorization_link(lang)}</strong></p>'
             f'<section class="box"><h3>{t["read_h"]}</h3><ul>{read}</ul></section>\n'
             f'<section class="box"><h2>{t["find_h"]}</h2><ol>{findings}</ol></section>\n'
             f'<h2 id="questions">{t["q_h"]}</h2><p class="small">{q_intro}</p>'
@@ -733,6 +740,110 @@ def library_page(lang, data, vmap, limits):
               '<script defer src="/assets/js/site-motion.js?v=20261121"></script>\n')
     return (head(lang, t['title'], t['desc'], t['url'], alt, ld, LIB_STYLE, assets)
             + top(lang, alt, 'incident-library') + body + footer())
+
+
+# ---------------------------------------------------------------- authorization
+
+AUTH_URLS = {'en': '/incidents/authorization/', 'ja': '/incidents/authorization/ja/'}
+AUTH_STYLE = (
+    '.auth-guide{overflow-wrap:anywhere}.auth-guide h1{font-size:clamp(1.9rem,4.8vw,3.15rem);line-height:1.23}'
+    '.auth-guide h1:lang(ja){line-height:1.45;font-size:clamp(1.6rem,6.9vw,3.15rem)}'
+    '.auth-guide h1 span{display:inline-block}.auth-guide .box{background:#f2f7fd;border-color:#d2e0ee}'
+    '.auth-guide :is(article,[id]){scroll-margin-top:110px}.auth-guide .jump-list{margin:24px 0;padding:0;list-style:none}'
+    '.jump-list a{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:12px;'
+    'padding:12px 4px;border-top:1px solid #d8d8de;text-decoration:none;color:#142844;line-height:1.5}'
+    '.jump-list li:last-child a{border-bottom:1px solid #d8d8de}.jump-list a:hover{background:#f6f9fe}'
+    '.jump-list strong{text-wrap:balance}.jump-list small,.auth-guide .topic{font-weight:600;font-variant-numeric:tabular-nums;color:#095eac}'
+    '.jump-list span{font-size:.85rem;color:#465b74}.auth-guide article{padding:28px 0;border-top:1px solid #d8d8de}'
+    '.auth-guide article h2{font-size:clamp(1.28rem,3.6vw,1.72rem);letter-spacing:-.02em}'
+    '.auth-guide .refs{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9rem}'
+    '.auth-guide .review{display:grid;grid-template-columns:1fr 1fr;margin:20px 0;gap:12px}'
+    '.auth-guide .review>div{padding:18px;background:#f5f5f7;border-radius:14px}.auth-guide .review h3{margin:0}'
+    '.auth-guide blockquote{color:#173659}.auth-guide .review>div:last-child{background:#f0f6fd}'
+    '.auth-guide .review p{margin-bottom:0}.auth-guide .topic{font-size:.87rem;letter-spacing:.02em}'
+    '.auth-guide :focus-visible{outline:3px solid #0d65bc;outline-offset:3px}'
+    '@media(max-width:700px){.auth-guide .review{grid-template-columns:1fr}.jump-list a{grid-template-columns:1.55rem 1fr;'
+    'gap:4px 8px}.jump-list span{grid-column:2}.auth-guide section.box{padding:18px}}'
+    '@media print{.auth-guide article{break-before:page}.auth-guide :is(.back,.jump-list){display:none}}'
+)
+
+
+def authorization_link(lang, rid=''):
+    if rid:
+        label = 'この事例で照合する資料' if lang == 'ja' else 'Evidence to compare for this case'
+    else:
+        label = 'どこまで許可されたかを調べる5事例と資料の依頼文' if lang == 'ja' else 'How to audit permissions in five cases, with sample evidence requests'
+    return a(label, AUTH_URLS[lang] + ('#' + rid if rid else ''))
+
+
+def authorization_page(lang, records, vmap, guide):
+    def tr(en, ja):
+        return ja if lang == 'ja' else en
+
+    url = AUTH_URLS[lang]
+    suffix = 'ja/' if lang == 'ja' else ''
+    title = tr('How to audit AI agent permissions and human access in five cases | VSO',
+               'AIエージェントと人の権限をどう監査するか｜5事例と照会文例 | VSO')
+    desc = tr('Compare approved scope with actual actions in five public records. See what remains unknown and which evidence to request about access, signing and monitoring.',
+              '承認された範囲と実際の操作を、WorkOS、サンノゼ市、Discord、Binance、OpenAIの公表資料や報道から検討します。確認できない点、突き合わせる記録、資料の依頼文を5事例で紹介します。')
+    h1 = tr('Who approved this action, and what actually happened?', '誰が何を許可し、実際に何が起きたか')
+    intro = tr('Start with one action. Find the approval in force at the time, then compare the requested action with a record from the system that processed it. If that record is missing, the outcome may still be unknown.',
+               'まず、ひとつの操作に絞ります。その時点で有効だった承認内容を調べ、依頼された操作と処理先の記録を突き合わせます。処理先の記録がなければ、結果は不明なままかもしれません。')
+    page_heading = esc(h1)
+    if lang == 'ja':
+        first, second = h1.split('、', 1)
+        page_heading = f'<span>{esc(first)}、</span><span>{esc(second)}</span>'
+    t5 = next(q for q in vmap['questions'] if q['id'] == 'T5')
+    scope_url = LIB[lang]['url'] + '#' + t5['slug']
+    lab = a(tr('Try the purchase order exercise', '発注と台帳を見比べる'), '/evidence-lab/' + suffix)
+    sheet = a(tr('Blank observation worksheet (CSV)', '観測範囲シート・空欄版（CSV）'),
+              f'/downloads/practical-templates/observation-scope-{lang}-blank.csv')
+    contents, articles = [], []
+    for number, (rid, case) in enumerate(guide['studies'].items(), 1):
+        if 'T5' not in vmap['records'][rid]['questions']:
+            raise ValueError(f'{rid}: review the authorization guide after reclassification')
+        allowed = {s['url'] for s in records[rid]['sources']}
+        if not case['sources'] or any(s['url'] not in allowed for s in case['sources']):
+            raise ValueError(f'{rid}: authorization guide citations must belong to this record')
+        refs = ''.join(a(s[lang], s['url']) for s in case['sources'])
+        record = a(tr('Full record and history', '元の記録・更新履歴'), INC[lang]['url'] + '#' + rid)
+        heading, topic = esc(case['title'][lang]), esc(case['topic'])
+        contents.append(f'<li><a href="#{esc(rid)}"><small>{number:02d}</small><strong>{heading}</strong>'
+                        f'<span>{topic} ↓</span></a></li>')
+        articles.append(
+            f'<article id="{esc(rid)}"><p class="topic">{number:02d}　{topic} · {esc(rid)}</p>'
+            f'<h2>{heading}</h2><h3>{tr("Public account", "公表資料・報道")}</h3>'
+            f'<p>{esc(case["report"][lang])}</p><p class="refs">{refs}{record}</p>'
+            f'<div class="review"><div><h3>{tr("Limits of the evidence", "この記録の限界")}</h3>'
+            f'<p>{esc(case["limit"][lang])}</p></div>'
+            f'<div><h3>{tr("What VSO would check", "VSOが提案する照合方法")}</h3>'
+            f'<p>{esc(case["check"][lang])}</p></div></div>'
+            f'<h3>{tr("Sample request for your own review", "自社の確認に使う依頼文例")}</h3>'
+            f'<blockquote>{esc(case["ask"][lang])}</blockquote>'
+            f'<p class="back small">{a(tr("Back to five questions", "5つの問いに戻る"), "#questions")}</p></article>')
+    labels = tr('VSO selected five public records under its editorial tag T5. They include human actions and automated decisions. The questions and sample requests are VSO suggestions. They do not establish wrongdoing or use of VAP.',
+                'VSOの編集上の分類T5から、人の操作や自動判定を含む5件を選びました。照合方法や依頼文はVSOの提案です。不正の認定やVAPの導入を示すものではありません。')
+    privacy = tr('Use these examples only for records you are entitled to review. Ask for the minimum needed and exclude credentials and personal information.',
+                 '確認権限のある範囲に限り、必要最小限の資料を依頼してください。認証情報や個人情報は含めません。')
+    practice = tr('The system logged a block. Does the ledger agree?', '「ブロック」の判定と台帳は一致するか')
+    lab_intro = tr('Compare three attempts to send the same purchase order in the Interactive Evidence Lab. This separate exercise uses synthetic data and does not recreate any incident.',
+                   'Interactive Evidence Labで発注の3試行を比較できます。合成データを使う独立した演習です。上記の事例を再現したものではありません。')
+    limits = tr('Experimental extensions remain unadopted. VSO’s own CI runs and external reviews are distinct. Independent reproduction has not been established.',
+                '実験的拡張は未採択です。VSOの自社CIと外部レビューは区別します。第三者による独立再現は未成立です。')
+    date = guide['reviewed']
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': h1, 'description': desc,
+          'url': SITE + url, 'dateModified': date, 'inLanguage': lang,
+          'publisher': {'@type': 'Organization', 'name': 'VeritasChain Standards Organization (VSO)'}}
+    body = (
+        f'<main class="auth-guide"><div class="eyebrow">VSO · {tr("AUTHORIZATION", "権限の監査")} · {esc(date)}</div>'
+        f'<h1>{page_heading}</h1><p class="intro">{intro}</p><p class="refs">{lab}{sheet}</p>'
+        f'<ol class="jump-list" id="questions">{"".join(contents)}</ol>'
+        f'<p class="small">{labels} {a(tr("All T5 records", "T5の記録一覧"), scope_url)}</p>'
+        f'<p class="small">{privacy}</p>{"".join(articles)}'
+        f'<section class="box"><h2>{practice}</h2><p>{lab_intro}</p><p class="refs">{lab}{sheet}</p></section>'
+        f'<p class="small">{limits}</p><p class="refs">{a(*COMMON[lang]["records_page"])}'
+        f'{a(*COMMON[lang]["limits_page"])}{a(*COMMON[lang]["corrections"])}</p></main>\n')
+    return head(lang, title, desc, url, AUTH_URLS, ld, AUTH_STYLE) + top(lang, AUTH_URLS) + body + footer()
 
 
 # ---------------------------------------------------------------- limits
@@ -830,7 +941,9 @@ def main():
         for e in p['examples']:
             if e['record'] not in ids:
                 sys.exit(f'limits.json: pattern {p["id"]} cites unknown record {e["record"]}')
-    out = [write(INC[lang]['url'], incidents_page(lang, data), args.check) for lang in ('en', 'ja')]
+    guide = json.loads(STUDIES.read_text(encoding='utf-8'))
+    out = [write(AUTH_URLS[lang], authorization_page(lang, records, vmap, guide), args.check) for lang in ('en', 'ja')]
+    out += [write(INC[lang]['url'], incidents_page(lang, data, guide['studies']), args.check) for lang in ('en', 'ja')]
     out += [write(LIB[lang]['url'], library_page(lang, data, vmap, limits), args.check) for lang in ('en', 'ja')]
     out += [write(LIM[lang]['url'], limits_page(lang, limits, records), args.check) for lang in ('en', 'ja')]
     print(('Checked ' if args.check else 'Wrote ') + ', '.join(str(p) for p in out) + f' ({len(ids)} records)')

@@ -78,6 +78,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "Research & updates",
                 organizationGroup: "Organization",
                 governanceGroup: "Policies & transparency",
+                evidenceLab: "Interactive Evidence Lab", labDescription: "Review three synthetic purchase orders.",
+                authorizationCases: "Authorization case studies",
                 explorerDescription: "Inspect synthetic events and evidence.",
                 scorecardDescription: "Explore auditability assessments.",
                 tamperDescription: "See how changes to records are detected.",
@@ -200,6 +202,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "研究と更新情報",
                 organizationGroup: "運営組織",
                 governanceGroup: "方針と透明性",
+                evidenceLab: "発注記録を照合する", labDescription: "Interactive Evidence Lab · 合成3例",
+                authorizationCases: "認可を調べる5つの事例",
                 explorerDescription: "合成イベントと証拠を画面で確認",
                 scorecardDescription: "監査可能性の評価内容を確認",
                 tamperDescription: "記録の変更が検出される仕組み",
@@ -322,6 +326,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "研究与更新",
                 organizationGroup: "组织信息",
                 governanceGroup: "政策与透明度",
+                evidenceLab: "交互式证据实验室", labDescription: "对照三组模拟采购记录。",
+                authorizationCases: "授权案例分析（英文）",
                 explorerDescription: "查看合成事件与证据。",
                 scorecardDescription: "了解可审计性评估。",
                 tamperDescription: "了解如何检测记录变更。",
@@ -444,6 +450,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "연구 및 소식",
                 organizationGroup: "조직 소개",
                 governanceGroup: "정책 및 정보 공개",
+                evidenceLab: "Laboratorio de evidencias (EN)", labDescription: "Tres ejercicios de compra en inglés.",
+                authorizationCases: "Casos de autorización (EN)",
                 explorerDescription: "합성 이벤트와 증거를 살펴봅니다.",
                 scorecardDescription: "감사 가능성 평가 결과를 확인합니다.",
                 tamperDescription: "기록 변경을 어떻게 탐지하는지 알아봅니다.",
@@ -532,6 +540,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "Investigación y novedades",
                 organizationGroup: "Organización",
                 governanceGroup: "Políticas y transparencia",
+                evidenceLab: "증거 실습 (영문)", labDescription: "가상의 구매 기록 3건 비교",
+                authorizationCases: "권한 부여 사례 (영문)",
                 explorerDescription: "Examina eventos y evidencias sintéticos.",
                 scorecardDescription: "Consulta evaluaciones de auditabilidad.",
                 tamperDescription: "Descubre cómo detectar cambios en los registros.",
@@ -620,6 +630,8 @@ class VCPHeader extends HTMLElement {
                 researchGroup: "Recherche et actualités",
                 organizationGroup: "Organisation",
                 governanceGroup: "Politiques et transparence",
+                evidenceLab: "Atelier de vérification (EN)", labDescription: "Trois exemples d’achat en anglais.",
+                authorizationCases: "Études de cas sur les autorisations (EN)",
                 explorerDescription: "Examinez des événements et des preuves synthétiques.",
                 scorecardDescription: "Consultez les évaluations d’auditabilité.",
                 tamperDescription: "Découvrez comment détecter les modifications des enregistrements.",
@@ -800,6 +812,7 @@ class VCPHeader extends HTMLElement {
                         <div class="dropdown-menu" id="vcp-nav-panel-2" aria-labelledby="vcp-nav-toggle-2">
                             <div class="nav-group"><p class="nav-group-label">${t.tryGroup}</p>
                                 <a href="/explorer/app/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.launchExplorer}</span><span class="nav-item-description">${t.explorerDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/evidence-lab/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.evidenceLab}</span><span class="nav-item-description">${t.labDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/benchmark/app/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.launchScorecard}</span><span class="nav-item-description">${t.scorecardDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/regtech/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.tamperEvidenceDemo}</span><span class="nav-item-description">${t.tamperDescription}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/regtech/demo/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.demoValidation}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
@@ -833,6 +846,7 @@ class VCPHeader extends HTMLElement {
                                 <a href="/blog/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.blog}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/incidents/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapIncidents}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/incidents/library/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.vapIncidentLibrary}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
+                                <a href="/incidents/authorization/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.authorizationCases}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/standardization/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.standardizationRoadmap}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                                 <a href="/vso/corrections/" class="dropdown-item"><span class="nav-item-copy"><span class="nav-item-title">${t.corrections}</span></span><span class="nav-item-arrow" aria-hidden="true">→</span></a>
                             </div>
@@ -903,10 +917,10 @@ class VCPHeader extends HTMLElement {
     localizeNavigation(lang) {
         if (!['ja', 'zh'].includes(lang)) return;
         // Only route to translations that exist; English-only tools keep their working URL.
-        const translatedRoutes = new Set(["/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cap/srp/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/ltep/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/editorial/", "/vso/policies/", "/what-is-vcp/"]);
+        const translatedRoutes = new Set(["/evidence-lab/", "/about/", "/benchmark/", "/blog/", "/certified/", "/certified/apply/", "/certified/cab/", "/certified/faq/", "/company/", "/distributed-organization/", "/docs/brokers/", "/explorer/", "/impressum/", "/law/", "/media/", "/overview/", "/privacy/", "/propfirms/", "/regtech/", "/sec/", "/solutions/exchanges/", "/standardization/", "/support/", "/terms/", "/use-cases/", "/v1-1/", "/vap/", "/vap/at/", "/vap/cap/", "/vap/cap/srp/", "/vap/cpp/", "/vap/dvp/", "/vap/eip/", "/vap/gam/", "/vap/iap/", "/vap/lap/", "/vap/ltep/", "/vap/map/", "/vap/pap/", "/vcc/", "/vcp/developers/", "/verasnap/", "/vso/", "/vso/announcements/", "/vso/corrections/", "/vso/editorial/", "/vso/policies/", "/what-is-vcp/"]);
         this.querySelectorAll('.dropdown-menu a[href^="/"]:not([hreflang])').forEach(link => {
             const [path, fragment] = link.getAttribute('href').split('#');
-            if (translatedRoutes.has(path) || (lang === 'ja' && ['/research/', '/software/status/', '/vso/tokachi-kamimura/', '/explorer/verification-guide/', '/guides/templates/', '/guides/ai-agent-security/', '/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);
+            if (translatedRoutes.has(path) || (lang === 'ja' && ['/research/', '/software/status/', '/vso/tokachi-kamimura/', '/explorer/verification-guide/', '/guides/templates/', '/guides/ai-agent-security/', '/vcp/sdk/', '/guides/', '/guides/ai-agent-audit-log/', '/guides/ai-governance/', '/guides/ai-audit-trail/', '/vap/limits/', '/incidents/', '/incidents/library/', '/incidents/authorization/'].includes(path))) link.setAttribute('href', `${path}${lang}/${fragment ? `#${fragment}` : ''}`);
         });
     }
 

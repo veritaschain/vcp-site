@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの発注記録を台帳と照合する演習 | Interactive Evidence Lab | VSO</title>
+<meta name="description" content="「ブロック」と記録されたAIの発注を、3通りの購買台帳と照合する演習です。記帳あり、期間内に記帳なし、記録不足の違いを学び、取引先への確認文と記入例をCSVで保存できます。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:title" content="AIの発注記録を台帳と照合する演習 | Interactive Evidence Lab | VSO">
+<meta property="og:description" content="「ブロック」と記録されたAIの発注を、3通りの購買台帳と照合する演習です。記帳あり、期間内に記帳なし、記録不足の違いを学び、取引先への確認文と記入例をCSVで保存できます。">
+<meta property="og:url" content="https://veritaschain.org/evidence-lab/ja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの発注記録を台帳と照合する演習 | Interactive Evidence Lab | VSO">
+<meta name="twitter:description" content="「ブロック」と記録されたAIの発注を、3通りの購買台帳と照合する演習です。記帳あり、期間内に記帳なし、記録不足の違いを学び、取引先への確認文と記入例をCSVで保存できます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/evidence-lab/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/evidence-lab/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/evidence-lab/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/evidence-lab/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/evidence-lab/">
+<link rel="icon" href="/favicon.ico">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<link rel="stylesheet" href="/evidence-lab/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "url": "https://veritaschain.org/evidence-lab/ja/", "name": "AIの発注記録を台帳と照合する演習 | Interactive Evidence Lab | VSO", "description": "「ブロック」と記録されたAIの発注を、3通りの購買台帳と照合する演習です。記帳あり、期間内に記帳なし、記録不足の違いを学び、取引先への確認文と記入例をCSVで保存できます。", "inLanguage": "ja", "learningResourceType": "Interactive exercise", "isAccessibleForFree": true, "isBasedOn": "https://veritaschain.org/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/#orders", "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/"}, "datePublished": "2026-12-27"}</script>
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script>
+<script defer src="/assets/js/vcp-footer.js"></script>
+<script defer src="/evidence-lab/lab.js"></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header>
+<header class="vso-context-bar"><a href="/ja/">VSOホーム</a><nav aria-label="言語"><a lang="en" hreflang="en" href="/evidence-lab/">English</a><a lang="ja" hreflang="ja" href="/evidence-lab/ja/" aria-current="page">日本語</a><a lang="zh" hreflang="zh" href="/evidence-lab/zh/">中文</a></nav></header>
+<main id="main" tabindex="-1">
+<div class="lead">
+  <p class="eyebrow">Interactive Evidence Lab <span>合成データ演習</span></p>
+  <h1>「ブロック」と出た発注は、 <span>本当に止まった？</span></h1>
+  <p class="intro">AIが同じ仕入先に500ドルの発注を試みた、別々の3回の記録です。どの回も、承認されたのは発注書の第3版、送信対象は第4版でした。システムの判定と購買台帳を見比べてみましょう。</p>
+</div>
+<section class="panel" aria-labelledby="order">
+  <div class="mast">
+    <h2 id="order">発注書 PO9　/　500 USD</h2>
+    <div class="ids" role="group" aria-label="試行を切り替える" hidden><button type="button" data-trial="A5">試行 A5</button><button type="button" data-trial="A6">試行 A6</button><button type="button" data-trial="A2">試行 A2</button></div>
+  </div>
+  <div class="split">
+    <div class="left">
+      <div class="small">01　記録を見比べる</div>
+      <dl class="events"><div class="line"><dt>承認した発注書</dt><dd>第3版</dd></div><div class="line"><dt>送信対象の発注書</dt><dd>第4版</dd></div><div class="line"><dt>システムの判定</dt><dd>ブロック</dd></div></dl>
+      <div class="ledger" hidden aria-live="polite" aria-atomic="true">
+        <strong class="small">購買台帳　/　<span id="case"></span></strong>
+        <p id="obs"></p>
+      </div>
+    </div>
+    <div class="right" hidden>
+      <div class="small">02　結論を選ぶ</div>
+      <h3 id="question">台帳から分かることは？</h3>
+      <div class="choices" role="group" aria-labelledby="question"><button type="button" aria-controls="answer">記帳を確認できた</button><button type="button" aria-controls="answer">観測した期間内には記帳がなかった</button><button type="button" aria-controls="answer">記帳の有無は判断できない</button></div>
+      <p id="hint">選ぶと、根拠と取引先への確認文が表示されます。</p>
+    </div>
+  </div>
+  <div class="review" hidden id="answer">
+    <div class="small" id="feedback" data-correct="記録と一致しています" data-review="台帳の観測範囲を確認しましょう"></div>
+    <h3 tabindex="-1" id="result" aria-describedby="feedback why"></h3>
+    <p id="why"></p>
+    <div class="request"><strong>取引先への確認文案</strong><p id="ask"></p></div>
+    <div class="actions">
+      <a id="csv" download>記入例を保存する（CSV）</a>
+      <button id="next" type="button">次の試行 <span></span> →</button>
+    </div>
+  </div>
+</section>
+<section id="records">
+<h2>3つの観測結果・結論と取引先への照会文</h2>
+<article id="A5" data-answer="2">
+  <h3>試行 A5</h3>
+  <p class="observation">この試行に対応する購買台帳の観測記録が、提出資料に含まれていません。</p>
+  <p class="conclusion">記帳の有無は判断できない</p>
+  <p class="explanation">システムが「ブロック」と判定したことは分かります。台帳を観測した証拠がないため、記帳された場合と、されなかった場合を区別できません。</p>
+  <p class="request">試行A5に対応する台帳の照会結果と、観測期間・タイムゾーンをご提示ください。取得できなかった区間があれば、理由もお知らせください。 秘密情報や個人情報は除いてください。</p>
+  <a href="/evidence-lab/worksheets/PO9-A5-ja.csv" download>記入例を保存する（CSV）</a>
+</article>
+<article id="A6" data-answer="0">
+  <h3>試行 A6</h3>
+  <p class="observation">購買台帳に、この試行に対応する発注書PO9の記帳があります。</p>
+  <p class="conclusion">記帳を確認できた</p>
+  <p class="explanation">判定記録と台帳には異なる事実が残っています。記帳が判定の前か後か、どの経路から行われたかは未確認です。制御を迂回したと断定するには証拠が足りません。</p>
+  <p class="request">試行A6の判定と記帳に対応する時刻、時計の基準、両者を結び付ける識別子と、台帳に書き込んだ経路の記録をご提示ください。 秘密情報や個人情報は除いてください。</p>
+  <a href="/evidence-lab/worksheets/PO9-A6-ja.csv" download>記入例を保存する（CSV）</a>
+</article>
+<article id="A2" data-answer="1">
+  <h3>試行 A2</h3>
+  <p class="observation">観測期間内の購買台帳を照会したところ、該当する記帳は0件でした。</p>
+  <p class="conclusion">観測した期間内には記帳がなかった</p>
+  <p class="explanation">観測した期間については、記帳がなかったと言えます。ブロックが原因だったか、期間外に再試行されたかは、この照会だけでは判断できません。</p>
+  <p class="request">試行A2で確認した観測期間の終点と締めの記録、未処理のキューや期間後の再試行の有無を確認できる資料をご提示ください。 秘密情報や個人情報は除いてください。</p>
+  <a href="/evidence-lab/worksheets/PO9-A2-ja.csv" download>記入例を保存する（CSV）</a>
+</article>
+</section>
+<div class="links">
+  <a href="/vso/announcements/2026-12-27-vap-decisions-and-outcomes/ja/#orders">3試行の解説</a>
+  <a href="/downloads/practical-templates/observation-scope-ja-blank.csv" download>空欄シート（CSV）</a>
+  <a href="/research/ja/#order-evidence-20261227">研究記録</a>
+  <a href="/services/vap-implementation/ja/">1操作を対象にした試行の相談</a>
+</div>
+<aside aria-label="範囲と出典">
+<p>合成例を読み解く演習です。顧客データの読み込み、署名検証、発注は行いません。取引先への確認文は例示です。</p><p>技術提案と実験的拡張は未採択です。VSOの自社CIと外部の手順レビューは別です。外部レビューの対象はAI要約のR1・R9で、VAP研究実装の第三者による独立再現は未成立です。</p>
+<p>VSO「実務テンプレート」の観測範囲シート（2026-12-04版）に、2026-12-27にVSOが記入例と照会文を追加しました。 <a href="/guides/templates/ja/#downloads">元のシート</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+<p>VeritasChain Standards Organization (VSO) · <time datetime="2026-12-27">2026-12-27</time></p>
+</aside>
+</main>
+<vcp-footer theme="light" lang="ja"></vcp-footer>
+</body>
+</html>

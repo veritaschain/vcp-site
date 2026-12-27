@@ -406,6 +406,20 @@
       "path": "docs/reviews/2026-12-09-outerprise-composition-01-v10/README.md",
       "title": "Outerprise composition -01 · V4 and V10",
       "url": "https://github.com/veritaschain/vcp-site/blob/3025cfb0f2a0c7ea36e6b5f6a8c27d5fc4ddecff/docs/reviews/2026-12-09-outerprise-composition-01-v10/README.md"
+    },
+    "sdk-check-order": {
+      "repo": "vcp-sdk",
+      "commit": "adc72f0eadd3fb30e462b7d4ed51ec225e178c81",
+      "path": "README.md",
+      "title": "VCP SDK development features and one-order example",
+      "url": "https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/README.md"
+    },
+    "sdk-reproduction-kit": {
+      "repo": "vcp-reproduction-kit",
+      "commit": "c73edc99e313f88d86ba81dfebfa81f0b165edfb",
+      "path": "README.md",
+      "title": "VCP reproduction kit instructions and limitations",
+      "url": "https://github.com/veritaschain/vcp-reproduction-kit/blob/c73edc99e313f88d86ba81dfebfa81f0b165edfb/README.md"
     }
   },
   "pages": [
@@ -1029,6 +1043,16 @@
             "html": "<p>架空のドル円注文に価格 <code>151.230</code> で署名します。末尾の数字を1つ変えた場合と、価格を変えずに検証用の公開鍵を渡さなかった場合を比べてみましょう。</p><div class=\"table-wrap\"><table><caption>同じ注文から作る3つの検証例</caption><thead><tr><th scope=\"col\">検証条件</th><th scope=\"col\">判定</th><th scope=\"col\">確認できたこと</th></tr></thead><tbody><tr><th scope=\"row\">元の注文・信頼鍵あり</th><td><code class=\"result-code\">VALID</code></td><td>ハッシュと署名が一致。</td></tr><tr><th scope=\"row\">価格を <code>151.231</code> に変更・信頼鍵あり</th><td><code class=\"result-code\">INVALID</code></td><td>ハッシュと署名の両方が不一致。</td></tr><tr><th scope=\"row\">元の注文・信頼鍵なし</th><td><code class=\"result-code\">INDETERMINATE</code></td><td>ハッシュは一致。署名は検証できない。</td></tr></tbody></table></div><p>この例で検証するのは注文イベント1件です。実際の注文執行や認可、外部アンカー、規格適合は確認しません。</p><h3>Pythonで試す</h3><p><a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/README.ja.md#注文を1件検証する\">手順とソース</a>を開き、<a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/examples/check_order.py\">examples/check_order.py</a> を含む版（<code>adc72f0</code>）のリポジトリ直下で実行します。Python 3.10以上、Git、POSIXシェルを使います。ライブラリと依存パッケージを取得した後は、一時鍵をメモリに生成してオフラインで検証します。</p><pre><code>python3 -m venv .venv\n.venv/bin/python -m pip install \"git+https://github.com/veritaschain/vcp-sdk.git@59860c5d3180ac8bdc2e8b9df500af7ae2c162f7#subdirectory=python\"\n.venv/bin/python examples/check_order.py</code></pre><p>2026年12月14日に<a href=\"https://github.com/veritaschain/vcp-sdk/pull/30\">SDK #30</a>で <code>main</code> に追加したのは、例と説明、回帰試験です。ライブラリは11月28日と同じ <code>59860c5</code> を使います。固定プレリリース <code>v0.1.0</code> にこの例は含まれません。</p><p><a href=\"https://github.com/veritaschain/vcp-sdk/actions/runs/49229359790\">12月14日の自社CI</a>では、Python 3.10と3.13で各357テストと各6サブテスト、TypeScriptで169テストが成功しました。<a href=\"#install\">11月28日の記録</a>も日付別に掲載しています。<a href=\"/vso/announcements/2026-12-15-ca01-reviews-offline-kit/ja/\">12月15日のお知らせを読む</a></p>"
           },
           {
+            "id": "language-support",
+            "title": "Python・TypeScript・MQL5の対応機能",
+            "html": "<p>開発ソース <a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/README.md#what-it-does\"><code>adc72f0</code></a> で使える機能を比較します。固定プレリリース <code>v0.1.0</code> の対応表ではありません。</p><div class=\"table-wrap\" role=\"region\" aria-label=\"2026年12月27日確認 · 狭い画面では表を横にスクロールできます\" tabindex=\"0\"><table><caption>2026年12月27日確認 · 狭い画面では表を横にスクロールできます</caption><thead><tr><th scope=\"col\">機能</th><th scope=\"col\">Python</th><th scope=\"col\">TypeScript</th><th scope=\"col\">MQL5</th></tr></thead><tbody><tr><th scope=\"row\">EventHash</th><td>SHA-256, SHA3-256, BLAKE3</td><td>SHA-256, SHA3-256, BLAKE3</td><td>SHA-256</td></tr><tr><th scope=\"row\">Merkle木</th><td>根・包含証明・整合性証明</td><td>根・包含証明・整合性証明</td><td>根の計算と包含検証</td></tr><tr><th scope=\"row\">Ed25519署名</th><td>対応</td><td>対応</td><td>非対応</td></tr><tr><th scope=\"row\">三値の検証器</th><td>対応</td><td>対応</td><td>非対応</td></tr><tr><th scope=\"row\">コマンドライン</th><td><code>vcp</code></td><td>非対応</td><td>非対応</td></tr></tbody></table></div><p>MQL5は署名のないイベントをJSON Linesに書き出します。署名は別途Pythonの <code>vcp seal</code> で行います。Wineでの自己試験と、Windowsやログイン中の取引口座での動作確認は別です。後者の確認はこの記録に含まれません。</p><p><a href=\"/software/status/ja/#implementation-evidence\">固定版とmain、自社CIと外部レビューの範囲を比較する</a> · <a href=\"/evidence-lab/ja/\">合成例で発注の判定と台帳を読み比べる</a></p>"
+          },
+          {
+            "id": "vcp-reproduction-kit",
+            "title": "VCP再現キットでSDKの試験を再実行する",
+            "html": "<p><a href=\"https://github.com/veritaschain/vcp-reproduction-kit/tree/c73edc99e313f88d86ba81dfebfa81f0b165edfb/starter-kit\">スターターキット</a>は、SDKの <code>adc72f0</code> とVAPの <code>5f3ec28</code> を使います。Python 3.10以上とNode.js 24を用意し、<code>starter-kit/</code> で <code>./fetch.sh</code> を実行します。ソースと依存パッケージを取得したら、同じ環境で <code>./run.sh</code> をオフラインで実行できます。</p><p>12月17日の<a href=\"https://github.com/veritaschain/vcp-reproduction-kit/pull/1\">修正</a>で両スクリプトに実行権限を付けました。既定では依存パッケージの版を固定し、SHA-256を照合します。<code>--latest</code> を使う場合は、環境差が分かるように取得した版を報告に残してください。</p><p><a href=\"https://github.com/veritaschain/vcp-reproduction-kit/blob/c73edc99e313f88d86ba81dfebfa81f0b165edfb/conformance-checklist.md\">61項目の自己点検表</a>は、仕様の解釈と実装の違いを記録するための参考資料です。全項目を満たしても認証は得られません。</p><p><a href=\"/vso/announcements/2026-12-16-vcp-reproduction-kit/ja/#dec17-update\">12月17日の更新内容と検証範囲</a></p>"
+          },
+          {
             "id": "evaluation-guides-20261129",
             "title": "再現・復旧・試験導入を進める",
             "html": "<p>固定版とmainを区別し、実行結果・失敗・支援内容を残すための手順です。実験的拡張は未採択、独立再現は未成立です。</p><ul><li><a href=\"/research/independent-reproduction/ja/\">VAP再現ガイド：基準の選択・実行・結果報告</a></li><li><a href=\"/vcp/sdk/troubleshooting/ja/\">VCP SDKのエラー診断・復旧ガイド</a></li><li><a href=\"/vcp/pilot-guide/ja/\">金融機関・ブローカー向け VCP パイロット計画</a></li></ul>"
@@ -1085,6 +1109,16 @@
             "html": "<p>Sign a synthetic USD/JPY order at <code>151.230</code>. Compare a one-digit price change after signing with an unchanged order submitted without a trusted public key.</p><div class=\"table-wrap\"><table><caption>Three checks on one synthetic order</caption><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">Result</th><th scope=\"col\">What the verifier found</th></tr></thead><tbody><tr><th scope=\"row\">Original with trusted key</th><td><code class=\"result-code\">VALID</code></td><td>The hash and signature match.</td></tr><tr><th scope=\"row\">Price edited to <code>151.231</code> with trusted key</th><td><code class=\"result-code\">INVALID</code></td><td>Both the hash and signature checks fail.</td></tr><tr><th scope=\"row\">Original without a trusted key</th><td><code class=\"result-code\">INDETERMINATE</code></td><td>The hash matches. The verifier cannot check the signature.</td></tr></tbody></table></div><p>The verifier checks a single order event. It does not establish execution, authorization, external anchoring or conformance.</p><h3>Run the Python example</h3><p>Follow the <a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/README.md#try-one-order\">setup instructions</a> from the root of the SDK checkout containing <a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/examples/check_order.py\">examples/check_order.py</a> at <code>adc72f0</code>. Use Python 3.10+, Git and a POSIX shell. Setup downloads the library and its dependencies. The example then runs offline with a temporary key in memory.</p><pre><code>python3 -m venv .venv\n.venv/bin/python -m pip install \"git+https://github.com/veritaschain/vcp-sdk.git@59860c5d3180ac8bdc2e8b9df500af7ae2c162f7#subdirectory=python\"\n.venv/bin/python examples/check_order.py</code></pre><p>On 14 December 2026, <a href=\"https://github.com/veritaschain/vcp-sdk/pull/30\">SDK #30</a> added the example, documentation and a regression test to <code>main</code>. The library remains pinned to <code>59860c5</code>, the same revision used on 28 November. The fixed <code>v0.1.0</code> prerelease does not include the example.</p><p><a href=\"https://github.com/veritaschain/vcp-sdk/actions/runs/49229359790\">First-party CI on 14 December</a> passed 357 tests and 6 subtests on each of Python 3.10 and 3.13, plus 169 TypeScript tests. See the <a href=\"#install\">28 November record</a> for earlier results and the <a href=\"/vso/announcements/2026-12-15-ca01-reviews-offline-kit/\">15 December announcement</a> for the update.</p>"
           },
           {
+            "id": "language-support",
+            "title": "Compare Python, TypeScript and MQL5",
+            "html": "<p>These capabilities apply to development source <a href=\"https://github.com/veritaschain/vcp-sdk/blob/adc72f0eadd3fb30e462b7d4ed51ec225e178c81/README.md#what-it-does\"><code>adc72f0</code></a>. The fixed <code>v0.1.0</code> prerelease has a different scope.</p><div class=\"table-wrap\" role=\"region\" aria-label=\"27 December 2026 · Scroll across on small screens\" tabindex=\"0\"><table><caption>27 December 2026 · Scroll across on small screens</caption><thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Python</th><th scope=\"col\">TypeScript</th><th scope=\"col\">MQL5</th></tr></thead><tbody><tr><th scope=\"row\">EventHash</th><td>SHA-256, SHA3-256, BLAKE3</td><td>SHA-256, SHA3-256, BLAKE3</td><td>SHA-256</td></tr><tr><th scope=\"row\">Merkle tree</th><td>Root, inclusion and consistency proofs</td><td>Root, inclusion and consistency proofs</td><td>Root and inclusion verification</td></tr><tr><th scope=\"row\">Ed25519 signing</th><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope=\"row\">Three-valued verifier</th><td>Yes</td><td>Yes</td><td>No</td></tr><tr><th scope=\"row\">Command line</th><td><code>vcp</code></td><td>No</td><td>No</td></tr></tbody></table></div><p>MQL5 writes unsigned events as JSON Lines. Sign separately with the Python <code>vcp seal</code> command. The recorded Wine self-test does not cover Windows or a logged-in trading account.</p><p><a href=\"/software/status/#implementation-evidence\">Compare fixed versions, main, first-party CI and external reviews</a> · <a href=\"/evidence-lab/\">Read a synthetic order decision alongside the ledger</a></p>"
+          },
+          {
+            "id": "vcp-reproduction-kit",
+            "title": "Rerun SDK tests with the VCP reproduction kit",
+            "html": "<p>The <a href=\"https://github.com/veritaschain/vcp-reproduction-kit/tree/c73edc99e313f88d86ba81dfebfa81f0b165edfb/starter-kit\">starter kit</a> pins the SDK to <code>adc72f0</code> and VAP to <code>5f3ec28</code>. With Python 3.10 or later and Node.js 24, run <code>./fetch.sh</code> in <code>starter-kit/</code> to download the sources and dependencies. Then run <code>./run.sh</code> offline in the same environment.</p><p>The <a href=\"https://github.com/veritaschain/vcp-reproduction-kit/pull/1\">17 December update</a> added execute permissions on both scripts. By default, the kit pins dependency versions and checks their SHA-256 hashes. If you use <code>--latest</code>, report the versions you obtained so others can identify differences in the environment.</p><p>Use the <a href=\"https://github.com/veritaschain/vcp-reproduction-kit/blob/c73edc99e313f88d86ba81dfebfa81f0b165edfb/conformance-checklist.md\">61-item self-assessment checklist</a> to document interpretation choices and implementation differences. Completing it does not confer certification.</p><p><a href=\"/vso/announcements/2026-12-16-vcp-reproduction-kit/#dec17-update\">17 December update and scope of the checks</a></p>"
+          },
+          {
             "id": "evaluation-guides-20261129",
             "title": "Run a reproduction, diagnose errors and plan a pilot",
             "html": "<p>Procedures for selecting a fixed revision, keeping observed results and failures, and recording support. Experimental extensions remain unadopted; independent reproduction is not established.</p><ul><li><a href=\"/research/independent-reproduction/\">VAP reproduction: select a baseline, run checks and report results</a></li><li><a href=\"/vcp/sdk/troubleshooting/\">VCP SDK troubleshooting: diagnosis and recovery</a></li><li><a href=\"/vcp/pilot-guide/\">VCP pilot planning for financial institutions and brokers</a></li></ul>"
@@ -1127,12 +1161,14 @@
         ]
       },
       "sources": [
+        "sdk-reproduction-kit",
+        "sdk-check-order",
         "sdk",
         "interpretations",
         "sdk-demo",
         "sdk-previous"
       ],
-      "reviewed": "2026-12-15"
+      "reviewed": "2026-12-27"
     },
     {
       "path": "research/independent-reproduction",

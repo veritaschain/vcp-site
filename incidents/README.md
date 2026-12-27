@@ -20,6 +20,17 @@ question's "candidate" rows point to unadopted work in the vap-spec CHANGE-002
 preparation register. Each question's text describes VAP v1.2 as written; if
 the specification changes, update the question text and its pinned spec link.
 
+## Reading guide for the authorization question
+
+`authorization/studies.json` holds VSO’s editorial commentary and example requests
+for five selected T5 records. The same build produces the English and Japanese
+guides under `/incidents/authorization/` and links them from each original record.
+Each guide citation has to match a source URL on its own record. If a record is
+reclassified, corrected or receives a follow-up, review its guide entry too.
+The guide review date is separate from the underlying verification dates.
+Editing a study does not change the dataset, the registration status, or the
+record of earlier findings. The linked purchase-order exercise is synthetic.
+
 ## Registration labels
 
 Website publication and source review do not by themselves register a record in

@@ -30,7 +30,7 @@ def category(url):
     path = urlsplit(url).path
     if path in HOME_PATHS.values() or path in ('/overview/', '/overview/ja/', '/overview/zh/', '/sitemap/'):
         return 'Start here'
-    if path.startswith('/guides/'):
+    if path.startswith(('/guides/', '/incidents/authorization/')):
         return 'AI governance and audit-trail guides'
     if path.startswith('/vso/announcements/'):
         return 'Research announcements'
@@ -38,7 +38,7 @@ def category(url):
         return 'Blog and dated articles'
     if path.startswith('/certified/'):
         return 'Certification'
-    if path.startswith(('/explorer/', '/benchmark/', '/vcc/', '/vap/at/vap-at-portal/', '/vap/cpp/veracheck/')):
+    if path.startswith(('/evidence-lab/', '/explorer/', '/benchmark/', '/vcc/', '/vap/at/vap-at-portal/', '/vap/cpp/veracheck/')):
         return 'Tools and demonstrations'
     if path.startswith(('/use-cases/', '/solutions/', '/docs/brokers/', '/propfirms/', '/regtech/', '/sec/', '/verasnap/')):
         return 'Use cases and industry resources'

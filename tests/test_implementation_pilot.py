@@ -1,4 +1,5 @@
 """Keep the synthetic report, inquiry routes and localized pilot pages in sync."""
+import csv
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -52,7 +53,17 @@ class ImplementationPilot(unittest.TestCase):
                 self.assertIn('pilot-brief.pdf', [link['href'] for link in links])
                 self.assertTrue((BASE / directory / 'pilot-brief.pdf').read_bytes().startswith(b'%PDF-'))
                 downloads = [link['href'] for link in links if 'download' in link]
-                self.assertEqual(downloads, ['/services/vap-implementation/sample-report.json'])
+                self.assertEqual(downloads, ['/services/vap-implementation/sample-report.json', 'pilot-checklist.csv'])
+                with (BASE / directory / downloads[1]).open(encoding='utf-8-sig', newline='') as sheet:
+                    rows = list(csv.reader(sheet))
+                self.assertEqual(len(rows), 6)
+                self.assertIn(budget, rows[-1][1])
+                self.assertEqual(len(rows[0]), 6)
+                for row in rows[1:]:
+                    self.assertTrue(all(row[:3]))
+                    self.assertEqual(row[3:], ['', '', ''])
+                    self.assertIn(row[1], page)
+                self.assertIn('href="/trust/' + ('ja/' if directory else '') + '#pilot-data"', page)
                 routes = [urlsplit(link['href']) for link in links if link['href'].startswith('mailto:')]
                 self.assertTrue(routes)
                 self.assertEqual({route.path for route in routes}, {'enterprise@veritaschain.org'})
