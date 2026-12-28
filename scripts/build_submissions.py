@@ -60,11 +60,21 @@ OFFICE_INDEX = ('https://github.com/veritaschain/vap-spec/blob/'
 # Offices contacted in each follow-up series, in the order of the 27 December reports.
 ADDITIONAL_OFFICES = (53, 76, 83, 82, 92, 112, 41)
 # Separate office-level sending record. It does not extend the dated country CSV.
-WASTE_REPORT = ('https://github.com/veritaschain/vap-spec/blob/'
-                '83d1f6fc979222ef2cc1916196e1447fde3b7254/disclosures/'
-                '2026-12-27-vap-waste-tracking.md')
+DECEMBER_28_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
+                       '283cd4712db75382d6c3579852cdb442f7dfdaff/disclosures/')
+LATER_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
+                 '3dfe54cf6f6c1f1834b79b7c0ea59d2df3e2cd46/disclosures/')
+WASTE_REPORT = DECEMBER_28_RECORDS + '2026-12-27-vap-waste-tracking.md'
+# These series count forms, initial emails or follow-up correspondence separately.
+SCOPE_RECORDS = (
+    '2026-12-27-vap-manifest-return.md', '2026-12-27-vap-lender-registers.md',
+    '2026-12-28-vap-product-recovery.md', '2026-12-28-vap-water-records.md',
+    '2026-12-28-vap-agricultural-labels.md', '2026-12-26-vap-food-safety.md',
+    '2026-12-27-vap-ip-records.md',
+)
 WASTE_28 = {'US': 19, 'JP': 14, 'CA': 7, 'AU': 4, 'IE': 2, 'JE': 1, 'MU': 1, 'NZ': 1, 'GB': 1}
 WASTE_TOPICS = (21, 19, 10)
+WASTE_AFTERNOON_TOPICS = (15, 10, 5)
 ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                   '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
@@ -92,10 +102,26 @@ TEXT = {
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
         updated='2026年12月28日更新',
         waste_link='廃棄物の照会記録',
-        waste_title='廃棄物の記録をめぐる技術照会　計{total}通',
+        waste_title='廃棄物の記録をめぐる初回照会　計{total}通',
         waste_intro=('VSOは、廃棄物の処理実績に関するAI要約を確かめるため、参照できる公開資料や記載欄を各窓口に尋ねました。'
-                     '12月27日に日本国内の{first}窓口へ、28日に{places}か国・地域の{second}窓口へ、それぞれ1通ずつ送りました。'),
-        waste_breakdown='12月28日に送った{second}通の内訳',
+                     '12月27日に日本国内へ{first}通、28日午前に{places}か国・地域へ{second}通を送り、午前までに計{morning}通となりました。'
+                     '午後に14か国・地域へさらに{third}通を送りました。返信とフォームでの照会は含みません。'),
+        waste_breakdown='12月28日午前の{second}通の内訳',
+        waste_followup='14時05分（日本時間）時点で、午前の50窓口のうち1窓口から担当者の回答があり、10窓口は自動通知のみ、39窓口はどちらもありませんでした。',
+        waste_afternoon='12月28日午後の{third}通の内訳',
+        afternoon_topics=('同じ搬出分の記録の照合', '許可対象の業務と期間', '公表値の集計範囲と測定方法'),
+        afternoon_status='14時10分（日本時間）までに6窓口から自動通知が届きました。午後の照会に対する担当者の回答や不達通知は、この時点では確認していません。',
+        scope_heading='12月28日までの分野別の照会記録',
+        scope_labels=('廃棄物管理票', '貸金業者の登録', '製品の引取り・冷媒回収', '上下水道・水資源', '農産物の認証・表示', '食品安全', '知的財産'),
+        scope_forms='12月27日のフォーム送信分では、{0}について国内19市に照会し、8市の担当者から回答がありました。{1}については3か国・地域の21窓口に送り、3窓口から資料の案内、1窓口から回答時期の連絡がありました。',
+        scope_emails='12月28日の初回照会メールは、{2}が17か国・地域へ36通、{3}が12か国へ37通（うち1通は受信拒否）、{4}が17か国へ33通です。',
+        scope_updates='12月28日19時04分（日本時間）時点で、再送や返信を含むVSOの送信は、{5}が84機関へ89通、{6}が109窓口へ118回（メール117通とフォーム1件）です。',
+        scope_patent_label='特許文献の翻訳箇所をめぐる照会',
+        scope_patent='VSOは{link}の受付連絡に1通返信しました。12月28日19時13分（日本時間）時点で、知的財産の送信は計119回（メール118通とフォーム1件）です。照会先は109窓口のままで、引用元に関する回答を待っています。',
+        scope_dental_label='歯科・検眼・眼鏡関連の登録簿',
+        scope_dental='同日、{link}の読み方について、10か国・地域の48窓口に初回照会メールを48通送りました。19時14分36秒（日本時間）時点で、自動受付は4窓口、休業・不在の案内は3窓口、到達未確認は41窓口です。担当者からの回答は確認していません。',
+        scope_note='分野間で照会先が重なるため合算しません。公表資料の読み方についての回答から、VAPの技術評価や採択は確認できません。',
+        scope_more='照会の内容と、回答から分かること',
         waste_topics=('許可・登録が対象とする業務、車両、施設', '搬出・受入れ・訂正・処理の記録の照合', '公表された数量の集計期間と処理段階'),
         waste_uk='英国（北アイルランド）', waste_unit='{count}通',
         waste_status=('12月28日9時24分（日本時間）までに、この50通に対して11窓口から自動通知が12通届き、うち2窓口が受付番号を発行しました。'
@@ -168,10 +194,26 @@ TEXT = {
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
         updated='Updated 28 December 2026',
         waste_link='Waste enquiries',
-        waste_title='Waste tracking · {total} enquiries sent',
+        waste_title='Waste tracking · {total} initial enquiry emails',
         waste_intro=('VSO asked which public records and fields a reviewer could use to check an AI summary of waste treatment. '
-                     'We sent one email to each of {first} offices in Japan on 27 December and to {second} more offices across {places} countries and territories on 28 December.'),
-        waste_breakdown='What the {second} enquiries on 28 December covered',
+                     'We sent {first} emails in Japan on 27 December and {second} across {places} countries and territories the next morning, bringing the count to {morning}. '
+                     'We sent {third} more across 14 countries and territories that afternoon. The count excludes replies and form submissions.'),
+        waste_breakdown='Morning of 28 December · {second} enquiries',
+        waste_followup='By 14:05 JST, staff at one of those 50 offices had replied. Ten offices had sent only automated notices and 39 had sent neither.',
+        waste_afternoon='Afternoon of 28 December · {third} enquiries',
+        afternoon_topics=('Matching records for a single shipment', 'Activities and dates covered by permits', 'What published figures cover and how they were measured'),
+        afternoon_status='By 14:10 JST, six offices had sent automated notices. VSO had seen no staff reply or delivery failure for the afternoon round.',
+        scope_heading='Enquiries by topic through 28 December',
+        scope_labels=('waste manifests', 'lender registers', 'product take-back and refrigerant recovery', 'water and wastewater records', 'agricultural certification and labelling', 'food safety', 'intellectual property'),
+        scope_forms='On 27 December, VSO used official forms to ask 19 Japanese cities about {0}. Staff in eight cities replied. Of 21 offices in three jurisdictions contacted about {1}, three pointed to sources and one gave a response timeframe.',
+        scope_emails='On 28 December, VSO sent 36 initial emails across 17 countries and territories about {2}, 37 across 12 countries about {3} (one rejected), and 33 across 17 countries about {4}.',
+        scope_updates='As of 19:04 JST on 28 December, including resends and replies, VSO had sent 89 emails to 84 institutions about {5} and made 118 submissions (117 emails and one form) to 109 offices about {6}.',
+        scope_patent_label='enquiry about a translated patent passage',
+        scope_patent='VSO replied once to the acknowledgement of its {link}. By 19:13 JST on 28 December, VSO had made 119 transmissions on intellectual property (118 emails and one form) to the same 109 offices. The source of the passage remains an open question.',
+        scope_dental_label='dental, optometry and dispensing registers',
+        scope_dental='That day VSO also sent 48 initial enquiries by email to 48 offices in 10 jurisdictions about {link}. By 19:14:36 JST, four offices had acknowledged receipt automatically and three had reported closures or absences. Delivery to 41 offices remained unconfirmed. VSO had received no staff responses.',
+        scope_note='Recipients can overlap across topics, so we keep these figures separate. Guidance on public records does not establish technical assessment or adoption of VAP.',
+        scope_more='What VSO asked and what the replies establish',
         waste_topics=('Activities, vehicles and sites covered by permits or registrations', 'Matching shipments to receipts, corrections and treatment records', 'Reporting periods and processing stages behind published quantities'),
         waste_uk='United Kingdom (Northern Ireland)', waste_unit='{count}',
         waste_status=('By 09:24 JST on 28 December, 11 offices in that round had sent 12 automated notices. Two issued case numbers. '
@@ -244,10 +286,26 @@ TEXT = {
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
         updated='更新于 2026 年 12 月 28 日',
         waste_link='废弃物咨询记录',
-        waste_title='废弃物追踪 · 已发送 {total} 封技术咨询邮件',
+        waste_title='废弃物追踪 · 共发送 {total} 封首次咨询邮件',
         waste_intro=('VSO 就如何核对 AI 对废弃物处理情况的摘要，询问了可供查阅的公开资料和具体字段。'
-                     '12 月 27 日向日本的 {first} 个窗口发送邮件，28 日又向 {places} 个国家和地区的 {second} 个窗口发送邮件，每个窗口各一封。'),
-        waste_breakdown='12 月 28 日发送的 {second} 封邮件涉及哪些问题',
+                     '12 月 27 日向日本发送 {first} 封，28 日上午向 {places} 个国家和地区发送 {second} 封，至此共 {morning} 封。'
+                     '当天下午又向 14 个国家和地区发送 {third} 封。统计不含回复和表单咨询。'),
+        waste_breakdown='12 月 28 日上午的 {second} 封咨询邮件',
+        waste_followup='截至日本时间 14:05，上午联系的 50 个窗口中，1 个有工作人员回复，10 个只有自动通知，39 个两者均无。',
+        waste_afternoon='12 月 28 日下午的 {third} 封咨询邮件',
+        afternoon_topics=('如何核对同一批废弃物的记录', '许可证涵盖的业务及有效期', '公示数据的统计范围和测量方法'),
+        afternoon_status='截至日本时间 14:10，6 个窗口发出自动通知。下午这批咨询尚未收到工作人员的回复或退信通知。',
+        scope_heading='截至 12 月 28 日的分领域咨询记录',
+        scope_labels=('废弃物转移联单', '放贷机构登记', '产品回收与制冷剂回收', '供排水与水资源', '农产品认证与标签', '食品安全', '知识产权'),
+        scope_forms='12 月 27 日，VSO 通过官方表单向日本 19 个城市咨询{0}，其中 8 个城市的工作人员作了回复。关于{1}，VSO 向 3 个国家和地区的 21 个窗口提交表单，3 个窗口提供了资料来源，1 个告知了答复时间。',
+        scope_emails='12 月 28 日首次发送的咨询邮件按领域分别统计。{2}涉及 17 个国家和地区，共 36 封。{3}涉及 12 个国家，共 37 封（其中 1 封遭拒收）。{4}涉及 17 个国家，共 33 封。',
+        scope_updates='截至 12 月 28 日日本时间 19:04，计入重发和回复后，VSO 就{5}向 84 家机构发送了 89 封邮件，就{6}向 109 个窗口发送了 118 次（117 封邮件和 1 份表单）。',
+        scope_patent_label='专利文献译文引用问题',
+        scope_patent='VSO 就{link}的收件通知回复了 1 封邮件。截至 12 月 28 日日本时间 19:13，知识产权领域的发送次数增至 119 次（118 封邮件和 1 份表单），仍涉及原来的 109 个窗口。译文出处问题尚待答复。',
+        scope_dental_label='牙科、验光和配镜登记册',
+        scope_dental='同日，VSO 就如何解读{link}向 10 个国家和地区的 48 个窗口发送了 48 封首次咨询邮件。截至日本时间 19:14:36，4 个窗口自动确认收件，3 个窗口发来休假或缺席通知，另有 41 个窗口尚未确认送达。尚无工作人员回复。',
+        scope_note='不同领域的咨询对象可能重叠，因此不合并统计。对方关于公开资料的说明不能证明 VAP 已获技术评估或采纳。',
+        scope_more='查看咨询内容和回复能确认的事项',
         waste_topics=('许可或登记涵盖的业务、车辆和设施', '如何核对同一批废弃物的发运、接收、更正和处理记录', '公布的数量对应的统计期间和处理阶段'),
         waste_uk='英国（北爱尔兰）', waste_unit='{count} 封',
         waste_status=('截至 12 月 28 日日本时间 09:24，当天联系的 11 个窗口共发出 12 封自动通知，其中 2 个窗口提供了查询编号。'
@@ -374,15 +432,27 @@ def page(lang, rows, groups):
     split_at = len(DECEMBER_25_GROUPS)
     office_counts = [t['additional_count'].format(name=label, count=count)
                      for label, count in zip(t['additional_labels'], ADDITIONAL_OFFICES, strict=True)]
+    scope_links = [f'<a href="{DECEMBER_28_RECORDS}{record}{anchor or "#enquiry-results"}">{escape(label)}</a>'
+                   for record, label in zip(SCOPE_RECORDS, t['scope_labels'], strict=True)]
+    patent_anchor = '#翻訳文の引用に関する照会の続報' if lang == 'ja' else '#follow-up-on-the-translated-passage'
+    patent_url = LATER_RECORDS + '2026-12-27-vap-ip-records.md' + patent_anchor
+    dental_url = LATER_RECORDS + '2026-12-28-vap-dental-optical-registers.md' + (anchor or '#enquiry-results')
+    patent_link = f'<a href="{patent_url}">{t["scope_patent_label"]}</a>'
+    dental_link = f'<a href="{dental_url}">{t["scope_dental_label"]}</a>'
     waste_count = sum(WASTE_28.values())
     waste_first = ADDITIONAL_OFFICES[-1]
+    waste_morning = waste_first + waste_count
+    waste_afternoon = sum(WASTE_AFTERNOON_TOPICS)
     countries = {row['code']: row[lang] for row in rows}
     countries['GB'] = t['waste_uk']
     waste_places = ' · '.join(f"{escape(countries[code])}\u00a0{count}" for code, count in WASTE_28.items())
-    waste_topics = ''.join(
-        f"<li><strong>{t['waste_unit'].format(count=n)}</strong>{label}</li>"
-        for n, label in zip(WASTE_TOPICS, t['waste_topics'], strict=True)
-    )
+
+    def topic_items(counts, labels):
+        return ''.join(
+            f"<li><strong>{t['waste_unit'].format(count=n)}</strong>{label}</li>"
+            for n, label in zip(counts, labels, strict=True)
+        )
+
     newlines = '\n'
     return f'''<!doctype html>
 <!-- Generated by scripts/build_submissions.py from countries.csv -->
@@ -464,12 +534,16 @@ def page(lang, rows, groups):
 </section>
 <section id="waste-20261228" aria-labelledby="waste-title">
     <p class="kicker">VAP <span>/</span> 2026.12.27–28</p>
-    <h2 id="waste-title">{t['waste_title'].format(total=waste_first + waste_count)}</h2>
-    <p>{t['waste_intro'].format(first=waste_first, places=len(WASTE_28), second=waste_count)}</p>
+    <h2 id="waste-title">{t['waste_title'].format(total=waste_morning + waste_afternoon)}</h2>
+    <p>{t['waste_intro'].format(first=waste_first, places=len(WASTE_28), second=waste_count, morning=waste_morning, third=waste_afternoon)}</p>
     <h3>{t['waste_breakdown'].format(second=waste_count)}</h3>
-    <ul>{waste_topics}</ul>
+    <ul>{topic_items(WASTE_TOPICS, t['waste_topics'])}</ul>
     <p class="note">{waste_places}</p>
     <p>{t['waste_status']}</p>
+    <p>{t['waste_followup']}</p>
+    <h3>{t['waste_afternoon'].format(third=waste_afternoon)}</h3>
+    <ul>{topic_items(WASTE_AFTERNOON_TOPICS, t['afternoon_topics'])}</ul>
+    <p>{t['afternoon_status']}</p>
     <p class="note">{t['waste_scope']}</p>
     <div class="tools">
         <a href="/{suffix(lang)}#waste-review">{t['waste_demo']} →</a>
@@ -499,6 +573,14 @@ def page(lang, rows, groups):
     <p>{" · ".join(office_counts[:3])}<br>{" · ".join(office_counts[3:])}</p>
     <p>{t['additional_scope']}</p>
     <p><a href="{OFFICE_INDEX}">{t['additional_source']} ↗</a> · <a href="/vso/announcements/2026-12-27-records-and-corrections/{suffix(lang)}#enquiries">{t['additional_more']} →</a></p>
+    <h3 id="scope-20261228">{t['scope_heading']}</h3>
+    <p>{t['scope_forms'].format(*scope_links)}</p>
+    <p>{t['scope_emails'].format(*scope_links)}</p>
+    <p>{t['scope_updates'].format(*scope_links)}</p>
+    <p>{t['scope_patent'].format(link=patent_link)}</p>
+    <p>{t['scope_dental'].format(link=dental_link)}</p>
+    <p>{t['scope_note']}</p>
+    <p><a href="/vso/announcements/2026-12-28-evidence-scope/{suffix(lang)}#enquiries">{t['scope_more']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

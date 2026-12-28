@@ -78,7 +78,7 @@ class SubmissionDirectory(unittest.TestCase):
             for page in ('', 'standardization/', 'vap/', 'what-is-vcp/'):
                 source = (ROOT / page / lang / 'index.html').read_text(encoding='utf-8')
                 self.assertIn(f'href="/standardization/submissions/{lang}"', source)
-            contacts = html.split('<h3 id="institutions">')[1].split('<div class="sources">')[0]
+            contacts = html.split('<h3 id="institutions">')[1].split('<h3 id="scope-20261228">')[0]
             for value in ('1,026', '238', '1,264', '350', '341', '1,605'):
                 self.assertIn(value, contacts)
             reports = re.findall(r'/disclosures/2026-12-2[567]-vap-[a-z-]+\.md', contacts)
@@ -105,16 +105,55 @@ class SubmissionDirectory(unittest.TestCase):
                 self.assertEqual(html.count('id="waste-20261228"'), 1)
                 section = html.split('<section id="waste-20261228" aria-labelledby="waste-title">')[1].split('</section>')[0]
                 self.assertNotRegex(section, r'<details| hidden|mailto:|[A-Za-z0-9._-]+@')
-                self.assertRegex(section, r'<h2 id="waste-title">[^<]*91')
-                self.assertRegex(section, r'<p>[^<]*41[^<]*50')
-                topics = [int(v) for v in re.findall(r'<li><strong>([0-9]+)', section)]
-                self.assertEqual(topics, [21, 19, 10])
-                self.assertEqual(sum(topics), sum(destinations.values()))
+                self.assertRegex(section, r'<h2 id="waste-title">[^<]*?(?<!\d)121(?!\d)')
+                intro = section.split('<p>')[1].split('</p>')[0]
+                numbers = re.findall(r'\d+', intro)
+                self.assertEqual([n for n in numbers if n in ('41', '50', '91', '30')], ['41', '50', '91', '30'])
+                headings = re.findall(r'<h3>([^<]+)</h3>', section)
+                self.assertEqual(len(headings), 2)
+                self.assertIn('50', re.findall(r'\d+', headings[0]))
+                self.assertIn('30', re.findall(r'\d+', headings[1]))
+                rounds = [[int(v) for v in re.findall(r'<li><strong>([0-9]+)', group)]
+                          for group in re.findall(r'<ul>(.*?)</ul>', section, re.S)]
+                self.assertEqual(rounds, [[21, 19, 10], [15, 10, 5]])
+                self.assertEqual(sum(rounds[0]), sum(destinations.values()))
+                self.assertEqual(41 + sum(rounds[0]), 91)
+                self.assertEqual(sum(rounds[1]), 30)
+                self.assertEqual(91 + sum(rounds[1]), 121)
                 countries = section.split('<p class="note">')[1].split('</p>')[0].split(' · ')
                 self.assertEqual([int(v.split()[-1]) for v in countries], list(destinations.values()))
                 self.assertIn(f'href="/{lang}#waste-review"', section)
-                self.assertIn('83d1f6fc979222ef2cc1916196e1447fde3b7254/disclosures/2026-12-27-vap-waste-tracking.md', section)
+                self.assertIn('283cd4712db75382d6c3579852cdb442f7dfdaff/disclosures/2026-12-27-vap-waste-tracking.md', section)
                 self.assertIn('1,605', html.split('<section id="method"')[1])
+
+    def test_december_28_enquiry_records(self):
+        pin = 'https://github.com/veritaschain/vap-spec/blob/283cd4712db75382d6c3579852cdb442f7dfdaff/disclosures/'
+        records = ('27-vap-manifest-return', '27-vap-lender-registers', '28-vap-product-recovery',
+                   '28-vap-water-records', '28-vap-agricultural-labels', '26-vap-food-safety', '27-vap-ip-records')
+        for lang in ('', 'ja/', 'zh/'):
+            with self.subTest(lang=lang):
+                html = (PUBLIC / lang / 'index.html').read_text(encoding='utf-8')
+                self.assertEqual(html.count('id="scope-20261228"'), 1)
+                section = html.split('<h3 id="scope-20261228">')[1].split('<div class="sources">')[0]
+                anchor = '#日本語' if lang == 'ja/' else '#enquiry-results'
+                for record in records:
+                    self.assertIn(f'href="{pin}2026-12-{record}.md{anchor}"', section)
+                self.assertIn(f'href="/vso/announcements/2026-12-28-evidence-scope/{lang}#enquiries"', section)
+                latest = 'https://github.com/veritaschain/vap-spec/blob/3dfe54cf6f6c1f1834b79b7c0ea59d2df3e2cd46/disclosures/'
+                ip_anchor = '#翻訳文の引用に関する照会の続報' if lang == 'ja/' else '#follow-up-on-the-translated-passage'
+                self.assertIn(f'href="{latest}2026-12-27-vap-ip-records.md{ip_anchor}"', section)
+                self.assertIn(f'href="{latest}2026-12-28-vap-dental-optical-registers.md{anchor}"', section)
+                # Review visible figures by channel, excluding dates and hashes in URLs.
+                forms, emails, followups, patent, dental = re.findall(r'<p>(.*?)</p>', section, re.S)[:5]
+                self.assertIn('19時04分' if lang == 'ja/' else '19:04', followups)
+                self.assertIn('19時13分' if lang == 'ja/' else '19:13', patent)
+                self.assertIn('19時14分36秒' if lang == 'ja/' else '19:14:36', dental)
+                for paragraph, figures in ((forms, ('19', '21')), (emails, ('36', '37', '33')),
+                                           (followups, ('84', '89', '109', '118', '117')),
+                                           (patent, ('109', '119', '118')), (dental, ('10', '48', '41'))):
+                    values = re.findall(r'\d+', re.sub(r'<[^>]*>', '', paragraph))
+                    for figure in figures:
+                        self.assertIn(figure, values)
 
     def test_reproducible_build(self):
         # Generate in memory in a fresh process so the website stays read-only.
