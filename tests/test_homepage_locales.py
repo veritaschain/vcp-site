@@ -1,5 +1,6 @@
 """Keep the canonical homepage cluster separate from the English shortcut."""
 import json
+import re
 import unittest
 
 from scripts.seo import HOME_PATHS, HOME_URLS, NS, ORIGIN, XHTML, Page, page_path, sitemap_entries
@@ -52,6 +53,26 @@ class HomepageLocales(unittest.TestCase):
                 self.assertTrue(set(HOME_URLS).issubset(nodes['WebSite']['inLanguage']))
                 self.assertEqual(nodes['FAQPage']['@id'], url + '#faq')
                 self.assertEqual(nodes['FAQPage']['inLanguage'], lang)
+
+    def test_waste_review_matches_the_vap_example(self):
+        for lang, page in self.homes.items():
+            with self.subTest(lang=lang):
+                home = page.path.read_text(encoding='utf-8')
+                self.assertIn('href="#waste-review"', home)
+                self.assertEqual(home.count('id="waste-review"'), 1)
+                article = home.split('<article id="waste-review"', 1)[1].split('</article>', 1)[0]
+                self.assertIn('for="review-noon">12:00', article)
+                self.assertIn('for="review-later">16:15', article)
+                weights = re.findall(r'>([0-9][.,][0-9])&nbsp;t<', article)
+                self.assertEqual([x.replace(',', '.') for x in weights],
+                                 ['9.8', '9.8', '9.6', '7.2', '2.4'])
+                local = lang in ('en', 'ja', 'zh-CN')
+                suffix = HOME_PATHS[lang] if local else '/'
+                self.assertIn(f'href="/standardization/submissions{suffix}#waste-20261228"', article)
+                self.assertIn('2026-12-27-vap-waste-tracking.md', article)
+                if local:
+                    vap = page_path(ORIGIN + '/vap' + suffix).read_text(encoding='utf-8')
+                    self.assertIn('<article id="waste-review"' + article + '</article>', vap)
 
     def test_english_shortcut_is_not_an_indexable_duplicate(self):
         alias = ORIGIN + '/en/'
