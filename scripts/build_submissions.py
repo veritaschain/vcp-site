@@ -65,6 +65,8 @@ DECEMBER_28_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
 LATER_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
                  '3dfe54cf6f6c1f1834b79b7c0ea59d2df3e2cd46/disclosures/')
 # Dates in this section refer to correspondence, not additions to the map.
+UPDATED_DATES = ('https://github.com/veritaschain/vap-spec/blob/'
+                 '1f932c26091832d9d68a04a7b661247c5bafd0ab/disclosures/2026-12-29-vap-registry-dates.md')
 FOLLOWUP_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         'ecf45f267923dfe8fa2ff95b91d1bf56c335b12e/disclosures/2026-12-')
 FOLLOWUP_RECORDS = {
@@ -167,6 +169,9 @@ TEXT = {
         followup_drawings='{drawings}については2時11分25秒までに日本27・米国2の計29窓口への送信を確認しました。自動通知11通のうち8通は暫定照合です。',
         followup_plots=('{plots}を扱った回は2時32分11秒までに国内11道県の36窓口への送信を確認しました。自動通知は17通で、'
                         'うち14通は本文の引用がなく、送信元・窓口・時刻による暫定照合です。'),
+        later_label='3時05分には3窓口',
+        outgoing_label='VSOから送った返信16通',
+        followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
         register_limits='照会先が重なるため、これらの件数を地図や機関数に加えていません。送信完了や資料の案内は、VAPの技術評価や採択を示しません。',
         register_more='AIエージェントの書き込み先と権限を確かめる',
         scope_heading='12月28日までの分野別の照会記録',
@@ -292,6 +297,10 @@ TEXT = {
                            'Eight of 11 automated notices were provisional matches.'),
         followup_plots=('By 02:32:11, VSO had confirmed submissions to 36 offices across 11 Japanese prefectures in the round on '
                         '{plots}. Of 17 automated messages, 14 omitted the enquiry text. VSO matched them provisionally by sender, office and time.'),
+        later_label='three of the 31 offices',
+        outgoing_label='16 replies sent by VSO',
+        followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
+                        'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
         register_limits=('Offices can recur across groups. These figures leave the map and institution count unchanged. '
                          'Submission confirmations and guidance on sources do not establish technical review or adoption of VAP.'),
         register_more='Check where an AI agent wrote and whether it had permission',
@@ -414,6 +423,9 @@ TEXT = {
         followup_drawings='截至 2:11:25，{drawings}相关咨询已向日本 27 个、美国 2 个窗口提交，共 29 个窗口。11 封自动通知中有 8 封为暂定匹配。',
         followup_plots=('截至 2:32:11，{plots}这一批已确认向日本 11 个道县的 36 个窗口提交表单。17 封自动通知中有 14 封未引用咨询内容，'
                         'VSO 依据发件人、窗口及时间暂定匹配。'),
+        later_label='31 个窗口中有 3 个',
+        outgoing_label='VSO 发出的 16 封回复',
+        followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
         register_limits='各批次的咨询对象可能重叠，因此未将上述数字加入地图和机构统计。提交成功或获得资料指引并不代表 VAP 已通过技术评审或获采纳。',
         register_more='核查 AI 智能体的写入目标和授权范围',
         scope_heading='截至 12 月 28 日的分领域咨询记录',
@@ -564,6 +576,9 @@ def page(lang, rows, groups):
     for key, report in FOLLOWUP_RECORDS.items():
         source = f'{FOLLOWUP_DISCLOSURES}{report}.md' + ('#日本語' if lang == 'ja' else '')
         followup_links[key] = f'<a href="{source}">{escape(t["followup_labels"][key])}</a>'
+    dates_update = UPDATED_DATES + ('#日本語' if lang == 'ja' else '')
+    followup_links['later'] = f'<a href="{dates_update}">{escape(t["later_label"])}</a>'
+    followup_links['outgoing'] = f'<a href="https://github.com/veritaschain/vap-spec/pull/258">{escape(t["outgoing_label"])}</a>'
     register_links = {}
     for key, (report, en_id, ja_id) in REGISTER_RECORDS.items():
         fragment = ja_id if lang == 'ja' else en_id
@@ -724,6 +739,7 @@ def page(lang, rows, groups):
         <li>{t['followup_drawings'].format(**followup_links)}</li>
         <li>{t['followup_plots'].format(**followup_links)}</li>
     </ul>
+    <p>{t['followup_later'].format(**followup_links)}</p>
     <p>{t['register_limits']}</p>
     <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
     <div class="sources">
