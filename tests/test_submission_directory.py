@@ -94,6 +94,28 @@ class SubmissionDirectory(unittest.TestCase):
                 self.assertIn(value, separate)
         ET.parse(PUBLIC / 'world.svg')
 
+    def test_waste_enquiries_are_separate_from_country_snapshot(self):
+        destinations = {'US': 19, 'JP': 14, 'CA': 7, 'AU': 4, 'IE': 2, 'JE': 1, 'MU': 1, 'NZ': 1, 'GB': 1}
+        self.assertTrue(destinations.keys() <= self.vap)
+        for lang in ('', 'ja/', 'zh/'):
+            with self.subTest(lang=lang):
+                html = (PUBLIC / lang / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('download="VSO-submissions-2026-12-27.csv"', html)
+                self.assertIn('href="#waste-20261228"', html)
+                self.assertEqual(html.count('id="waste-20261228"'), 1)
+                section = html.split('<section id="waste-20261228" aria-labelledby="waste-title">')[1].split('</section>')[0]
+                self.assertNotRegex(section, r'<details| hidden|mailto:|[A-Za-z0-9._-]+@')
+                self.assertRegex(section, r'<h2 id="waste-title">[^<]*91')
+                self.assertRegex(section, r'<p>[^<]*41[^<]*50')
+                topics = [int(v) for v in re.findall(r'<li><strong>([0-9]+)', section)]
+                self.assertEqual(topics, [21, 19, 10])
+                self.assertEqual(sum(topics), sum(destinations.values()))
+                countries = section.split('<p class="note">')[1].split('</p>')[0].split(' · ')
+                self.assertEqual([int(v.split()[-1]) for v in countries], list(destinations.values()))
+                self.assertIn(f'href="/{lang}#waste-review"', section)
+                self.assertIn('83d1f6fc979222ef2cc1916196e1447fde3b7254/disclosures/2026-12-27-vap-waste-tracking.md', section)
+                self.assertIn('1,605', html.split('<section id="method"')[1])
+
     def test_reproducible_build(self):
         # Generate in memory in a fresh process so the website stays read-only.
         program = """

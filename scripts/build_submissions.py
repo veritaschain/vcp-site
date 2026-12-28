@@ -19,7 +19,8 @@ SITE = 'https://veritaschain.org'
 BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
-UPDATED = '2026-12-27'
+DIRECTORY_DATE = '2026-12-27'
+UPDATED = '2026-12-28'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -58,6 +59,12 @@ OFFICE_INDEX = ('https://github.com/veritaschain/vap-spec/blob/'
                 '4273205cba52538be3b144c5a6c20af61398e88d/README.md#for-regulators')
 # Offices contacted in each follow-up series, in the order of the 27 December reports.
 ADDITIONAL_OFFICES = (53, 76, 83, 82, 92, 112, 41)
+# Separate office-level sending record. It does not extend the dated country CSV.
+WASTE_REPORT = ('https://github.com/veritaschain/vap-spec/blob/'
+                '83d1f6fc979222ef2cc1916196e1447fde3b7254/disclosures/'
+                '2026-12-27-vap-waste-tracking.md')
+WASTE_28 = {'US': 19, 'JP': 14, 'CA': 7, 'AU': 4, 'IE': 2, 'JE': 1, 'MU': 1, 'NZ': 1, 'GB': 1}
+WASTE_TOPICS = (21, 19, 10)
 ENQUIRY_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
                   '95c8f6600c355d6a213527521ecd8a2012f2e99c/disclosures/2026-12-16-vap-enquiries.md')
 VAP_RECORD = ('https://github.com/veritaschain/vap-spec/blob/'
@@ -83,7 +90,18 @@ TEXT = {
         metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
         metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
-        updated='2026年12月27日更新',
+        updated='2026年12月28日更新',
+        waste_link='廃棄物の照会記録',
+        waste_title='廃棄物の記録をめぐる技術照会　計{total}通',
+        waste_intro=('VSOは、廃棄物の処理実績に関するAI要約を確かめるため、参照できる公開資料や記載欄を各窓口に尋ねました。'
+                     '12月27日に日本国内の{first}窓口へ、28日に{places}か国・地域の{second}窓口へ、それぞれ1通ずつ送りました。'),
+        waste_breakdown='12月28日に送った{second}通の内訳',
+        waste_topics=('許可・登録が対象とする業務、車両、施設', '搬出・受入れ・訂正・処理の記録の照合', '公表された数量の集計期間と処理段階'),
+        waste_uk='英国（北アイルランド）', waste_unit='{count}通',
+        waste_status=('12月28日9時24分（日本時間）までに、この50通に対して11窓口から自動通知が12通届き、うち2窓口が受付番号を発行しました。'
+                      '送信数には、窓口の移転により担当者が確認しない1通も含みます。送信数からは到達やVAPの正式受理・技術評価の有無を判断できません。'),
+        waste_scope='同じ機関の別部署を含むため、延べ機関数とは別に集計しています。地図とCSVの記録は12月27日までです。',
+        waste_demo='受入量と再生利用量を見比べる', waste_source='照会の公開記録を読む',
         dates27=('12月27日3時06分（日本時間）までの送信記録を照合しました。交通の43か国・地域と知的財産の97か国・地域のうち、35か国・地域が重なり、計105か国・地域に日付を記載しました。'
                  '不達や遅延の通知がない通常送信、自動受信確認、受付番号のある公式フォームを対象としました。休業や再送依頼の通知だけでは加えず、広域機関の加盟国にも広げていません。'),
         offices27='以下は部門を含む窓口単位の記録です。延べ機関数には加算しません。',
@@ -148,7 +166,20 @@ TEXT = {
         metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
         metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
-        updated='Updated 27 December 2026',
+        updated='Updated 28 December 2026',
+        waste_link='Waste enquiries',
+        waste_title='Waste tracking · {total} enquiries sent',
+        waste_intro=('VSO asked which public records and fields a reviewer could use to check an AI summary of waste treatment. '
+                     'We sent one email to each of {first} offices in Japan on 27 December and to {second} more offices across {places} countries and territories on 28 December.'),
+        waste_breakdown='What the {second} enquiries on 28 December covered',
+        waste_topics=('Activities, vehicles and sites covered by permits or registrations', 'Matching shipments to receipts, corrections and treatment records', 'Reporting periods and processing stages behind published quantities'),
+        waste_uk='United Kingdom (Northern Ireland)', waste_unit='{count}',
+        waste_status=('By 09:24 JST on 28 December, 11 offices in that round had sent 12 automated notices. Two issued case numbers. '
+                      'The total includes one email sent to an old address. Its automated reply said no one would read it. '
+                      'These figures do not establish delivery, formal acceptance or technical assessment of VAP.'),
+        waste_scope=('These counts include departments within the same institution, so we keep them separate from the institutional total. '
+                     'The map and CSV cover records through 27 December.'),
+        waste_demo='Compare received and recycled quantities', waste_source='Read the public enquiry record',
         dates27=('VSO checked its sending records through 03:06 JST on 27 December. Of 43 transport and 97 intellectual property destinations that qualified, 35 overlapped. The list records that date for 105 countries and territories. '
                  'We counted ordinary sends without a failure or delay notice, automated acknowledgements and official forms with reference numbers. Closure or resubmission notices alone did not qualify. We excluded regional offices from the geographic count.'),
         offices27='These figures count offices, including departments. They are separate from the institutional contact total.',
@@ -211,7 +242,18 @@ TEXT = {
         metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
         metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
-        updated='更新于 2026 年 12 月 27 日',
+        updated='更新于 2026 年 12 月 28 日',
+        waste_link='废弃物咨询记录',
+        waste_title='废弃物追踪 · 已发送 {total} 封技术咨询邮件',
+        waste_intro=('VSO 就如何核对 AI 对废弃物处理情况的摘要，询问了可供查阅的公开资料和具体字段。'
+                     '12 月 27 日向日本的 {first} 个窗口发送邮件，28 日又向 {places} 个国家和地区的 {second} 个窗口发送邮件，每个窗口各一封。'),
+        waste_breakdown='12 月 28 日发送的 {second} 封邮件涉及哪些问题',
+        waste_topics=('许可或登记涵盖的业务、车辆和设施', '如何核对同一批废弃物的发运、接收、更正和处理记录', '公布的数量对应的统计期间和处理阶段'),
+        waste_uk='英国（北爱尔兰）', waste_unit='{count} 封',
+        waste_status=('截至 12 月 28 日日本时间 09:24，当天联系的 11 个窗口共发出 12 封自动通知，其中 2 个窗口提供了查询编号。'
+                      '发送数包括一封发往旧邮箱的邮件，自动通知说明该邮箱已迁移，无人查收。上述数字不能证明邮件已送达或 VAP 已获正式受理或技术评估。'),
+        waste_scope='咨询对象包括同一机构的不同部门，因此这批邮件与机构累计数分开统计。地图和 CSV 的记录截至 12 月 27 日。',
+        waste_demo='对比接收量与回收利用量', waste_source='查阅公开咨询记录',
         dates27=('VSO 核对了截至 12 月 27 日日本时间 03:06 的发送记录。交通领域有 43 个国家和地区符合条件，知识产权领域有 97 个。其中 35 个重合，共为 105 个国家和地区标注了当日日期。'
                  '统计包括未收到退信或延迟通知的常规发送、自动收件确认和获得受理编号的官方表单。仅收到休假或重发通知的记录不计入，也不计入区域机构的成员国。'),
         offices27='以下按联络窗口统计，包括机构下属部门，与机构累计数分开计算。',
@@ -332,6 +374,15 @@ def page(lang, rows, groups):
     split_at = len(DECEMBER_25_GROUPS)
     office_counts = [t['additional_count'].format(name=label, count=count)
                      for label, count in zip(t['additional_labels'], ADDITIONAL_OFFICES, strict=True)]
+    waste_count = sum(WASTE_28.values())
+    waste_first = ADDITIONAL_OFFICES[-1]
+    countries = {row['code']: row[lang] for row in rows}
+    countries['GB'] = t['waste_uk']
+    waste_places = ' · '.join(f"{escape(countries[code])}\u00a0{count}" for code, count in WASTE_28.items())
+    waste_topics = ''.join(
+        f"<li><strong>{t['waste_unit'].format(count=n)}</strong>{label}</li>"
+        for n, label in zip(WASTE_TOPICS, t['waste_topics'], strict=True)
+    )
     newlines = '\n'
     return f'''<!doctype html>
 <!-- Generated by scripts/build_submissions.py from countries.csv -->
@@ -357,6 +408,21 @@ def page(lang, rows, groups):
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="{BASE}directory.css?v=20261224">
 {HEADER_ASSETS}
+<style>
+#waste-20261228 {{ scroll-margin-top: 1rem; margin-bottom: 2.5rem; line-height: 1.65 }}
+#waste-20261228 :is(h2, p, ul) {{ margin-bottom: .8rem }}
+#waste-20261228 h3 {{ font-size: 1.04rem; margin-block: 1.4rem .65rem }}
+#waste-20261228 ul {{ list-style: none; padding: 0; display: grid; gap: .9rem 1.6rem; grid-template-columns: repeat(3, minmax(0, 1fr)) }}
+#waste-20261228 li {{ padding-top: .55rem; border-top: 2px solid var(--teal) }}
+#waste-20261228 strong {{ display: block; font-size: 1.55rem; line-height: 1.4; color: var(--teal) }}
+#waste-20261228 .note {{ color: var(--muted); font-size: .92rem }}
+#waste-20261228 .tools {{ gap: .6rem 1.4rem }}
+@media (max-width: 740px) {{
+  #waste-20261228 ul {{ grid-template-columns: 1fr; gap: .55rem }}
+  #waste-20261228 li {{ display: flex; gap: .85rem; align-items: baseline; border-top: 1px solid var(--line) }}
+  #waste-20261228 strong {{ flex: 0 0 auto; font-size: 1.15rem }}
+}}
+</style>
 <script type="application/ld+json">{schema}</script>
 <script defer src="{BASE}directory.js"></script>
 <script defer src="/assets/js/analytics.js?v=20261103"></script>
@@ -375,14 +441,14 @@ def page(lang, rows, groups):
         <a class="institution-link" href="#institutions">{t['contact_link'].format(total=total)} <span aria-hidden="true">↓</span></a>
         <p class="summary">{t['note'].format(overlap=overlap)} {t['additions']}</p>
     </div>
-    <figure><img src="{BASE}world.svg?v={UPDATED}" width="720" height="360" alt="{t['map']}">
+    <figure><img src="{BASE}world.svg?v={DIRECTORY_DATE}" width="720" height="360" alt="{t['map']}">
         <figcaption>{legend}</figcaption>
     </figure>
 </div>
 <section id="directory" aria-labelledby="list-heading">
     <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
-        <div class="tools"><a href="#method">{t['info']}</a>
-        <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{UPDATED}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
+        <div class="tools"><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
+        <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{DIRECTORY_DATE}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
     </div>
     <div id="controls" hidden>
         <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12.1 12.1 5.4 5.4"/></svg>
@@ -395,6 +461,20 @@ def page(lang, rows, groups):
     </div>
     <p id="empty" hidden>{t['empty']}</p>
     {newlines.join(parts)}
+</section>
+<section id="waste-20261228" aria-labelledby="waste-title">
+    <p class="kicker">VAP <span>/</span> 2026.12.27–28</p>
+    <h2 id="waste-title">{t['waste_title'].format(total=waste_first + waste_count)}</h2>
+    <p>{t['waste_intro'].format(first=waste_first, places=len(WASTE_28), second=waste_count)}</p>
+    <h3>{t['waste_breakdown'].format(second=waste_count)}</h3>
+    <ul>{waste_topics}</ul>
+    <p class="note">{waste_places}</p>
+    <p>{t['waste_status']}</p>
+    <p class="note">{t['waste_scope']}</p>
+    <div class="tools">
+        <a href="/{suffix(lang)}#waste-review">{t['waste_demo']} →</a>
+        <a href="{WASTE_REPORT}{anchor or '#enquiry-results'}">{t['waste_source']} ↗</a>
+    </div>
 </section>
 <section id="method" aria-labelledby="method-title">
     <time datetime="{PUBLISHED}">{t['asof']}</time> · <time datetime="{UPDATED}">{t['updated']}</time>
