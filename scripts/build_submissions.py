@@ -65,6 +65,18 @@ DECEMBER_28_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
 LATER_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
                  '3dfe54cf6f6c1f1834b79b7c0ea59d2df3e2cd46/disclosures/')
 # Dates in this section refer to correspondence, not additions to the map.
+UPDATED_DATES = ('https://github.com/veritaschain/vap-spec/blob/'
+                 '1f932c26091832d9d68a04a7b661247c5bafd0ab/disclosures/2026-12-29-vap-registry-dates.md')
+FOLLOWUP_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
+                        'ecf45f267923dfe8fa2ff95b91d1bf56c335b12e/disclosures/2026-12-')
+FOLLOWUP_RECORDS = {
+    'farm': '28-vap-agricultural-labels',
+    'replies': '29-vap-us-state-replies',
+    'relationships': '29-vap-register-relationships',
+    'dates': '29-vap-registry-dates',
+    'drawings': '29-vap-referenced-records',
+    'plots': '29-vap-partial-completion',
+}
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -146,6 +158,20 @@ TEXT = {
         register_guidance=('同日、VSOは{signature}についてデジタル証明書の要否を尋ねました。{farm}については、'
                            '同じ窓口から担当者の返信が2通届きました。VSOの送信は初回照会33通と返信2通の計35通です。'
                            'フィンランド特許登録庁は、{ip}と公報掲載をそれぞれ調べるための資料を案内しました。'),
+        followup_labels=dict(farm='農産物', replies='米国7州の回答', relationships='登録情報の関係',
+                             dates='名簿の更新日', drawings='添付図面', plots='分割完了届'),
+        followup_heading='12月29日追記（日本時間）',
+        followup_existing=('{farm}については1時14分までに33窓口中2窓口の担当者から計3通の返信があり、VSOの送信は'
+                           '初回33通と返信3通の計36通になりました。{relationships}に関する22窓口のうち、1時54分までに'
+                           '1窓口から担当者の回答がありました。{replies}は既存のメール5件・フォーム2件に対応し、照会数に加えません。'),
+        followup_dates=('{dates}については1時51分05秒までに日米31窓口への送信を確認しました。自動通知10通のうち'
+                        '1通は暫定照合です。担当者から回答があったのは当初1窓口で、2時12分までに2窓口になりました。'),
+        followup_drawings='{drawings}については2時11分25秒までに日本27・米国2の計29窓口への送信を確認しました。自動通知11通のうち8通は暫定照合です。',
+        followup_plots=('{plots}を扱った回は2時32分11秒までに国内11道県の36窓口への送信を確認しました。自動通知は17通で、'
+                        'うち14通は本文の引用がなく、送信元・窓口・時刻による暫定照合です。'),
+        later_label='3時05分には3窓口',
+        outgoing_label='VSOから送った返信16通',
+        followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
         register_limits='照会先が重なるため、これらの件数を地図や機関数に加えていません。送信完了や資料の案内は、VAPの技術評価や採択を示しません。',
         register_more='AIエージェントの書き込み先と権限を確かめる',
         scope_heading='12月28日までの分野別の照会記録',
@@ -259,6 +285,22 @@ TEXT = {
         register_guidance=('That day, VSO asked whether {signature} called for a digital certificate. One office sent two staff replies about '
                            '{farm}. VSO sent 35 emails in that series, comprising 33 initial enquiries and two replies. The Finnish Patent and '
                            'Registration Office identified separate sources for {ip} and Gazette notices.'),
+        followup_labels=dict(farm='agricultural records', replies='seven US state offices', relationships='register relationships',
+                             dates='register dates', drawings='referenced drawings', plots='partial completion'),
+        followup_heading='29 December follow-up (JST)',
+        followup_existing=('By 01:14, staff at two of 33 offices had sent three replies about {farm}. VSO sent 33 initial emails and '
+                           'three replies, 36 in all. By 01:54, staff at one of 22 offices had replied about {relationships}. '
+                           'Replies from {replies} relate to five emails and two forms already counted.'),
+        followup_dates=('By 01:51:05, VSO had confirmed form submissions to 31 offices in Japan and the US in the round on {dates}. '
+                        'One of ten automated notices was a provisional match. Staff at one office had replied then and at two by 02:12.'),
+        followup_drawings=('By 02:11:25, VSO had confirmed submissions to 29 offices on {drawings}, 27 in Japan and two in the US. '
+                           'Eight of 11 automated notices were provisional matches.'),
+        followup_plots=('By 02:32:11, VSO had confirmed submissions to 36 offices across 11 Japanese prefectures in the round on '
+                        '{plots}. Of 17 automated messages, 14 omitted the enquiry text. VSO matched them provisionally by sender, office and time.'),
+        later_label='three of the 31 offices',
+        outgoing_label='16 replies sent by VSO',
+        followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
+                        'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
         register_limits=('Offices can recur across groups. These figures leave the map and institution count unchanged. '
                          'Submission confirmations and guidance on sources do not establish technical review or adoption of VAP.'),
         register_more='Check where an AI agent wrote and whether it had permission',
@@ -371,6 +413,19 @@ TEXT = {
                            '另一批关于{branch}的咨询在日本和美国共确认 10 份表单提交成功。'),
         register_guidance=('同日，VSO 就{signature}询问是否需要数字证书。关于{farm}，同一窗口的工作人员回复了两封邮件。'
                            '该批次 VSO 共发送 35 封邮件，包括 33 封初次咨询和 2 封回复。芬兰专利注册局分别介绍了查询{ip}和公告的资料来源。'),
+        followup_labels=dict(farm='农产品', replies='美国七个州的回复', relationships='登记关系',
+                             dates='名册更新日期', drawings='引用图纸', plots='分批完工申报'),
+        followup_heading='12 月 29 日补充（日本时间）',
+        followup_existing=('截至 1:14，{farm}相关的 33 个窗口中有 2 个窗口的工作人员共回复 3 封邮件。VSO 首次发信 33 封、回信 3 封，合计 36 封。'
+                           '截至 1:54，涉及{relationships}的 22 个窗口中有 1 个窗口的工作人员回复。{replies}对应已统计的 5 封邮件和 2 份表单，不另计咨询。'),
+        followup_dates=('截至 1:51:05，VSO 已确认向日美 31 个窗口提交涉及{dates}的表单。10 封自动通知中有 1 封为暂定匹配。'
+                        '当时有 1 个窗口的工作人员回复，到 2:12 增至 2 个窗口。'),
+        followup_drawings='截至 2:11:25，{drawings}相关咨询已向日本 27 个、美国 2 个窗口提交，共 29 个窗口。11 封自动通知中有 8 封为暂定匹配。',
+        followup_plots=('截至 2:32:11，{plots}这一批已确认向日本 11 个道县的 36 个窗口提交表单。17 封自动通知中有 14 封未引用咨询内容，'
+                        'VSO 依据发件人、窗口及时间暂定匹配。'),
+        later_label='31 个窗口中有 3 个',
+        outgoing_label='VSO 发出的 16 封回复',
+        followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
         register_limits='各批次的咨询对象可能重叠，因此未将上述数字加入地图和机构统计。提交成功或获得资料指引并不代表 VAP 已通过技术评审或获采纳。',
         register_more='核查 AI 智能体的写入目标和授权范围',
         scope_heading='截至 12 月 28 日的分领域咨询记录',
@@ -517,6 +572,13 @@ def page(lang, rows, groups):
     dental_url = LATER_RECORDS + '2026-12-28-vap-dental-optical-registers.md' + (anchor or '#enquiry-results')
     patent_link = f'<a href="{patent_url}">{t["scope_patent_label"]}</a>'
     dental_link = f'<a href="{dental_url}">{t["scope_dental_label"]}</a>'
+    followup_links = {}
+    for key, report in FOLLOWUP_RECORDS.items():
+        source = f'{FOLLOWUP_DISCLOSURES}{report}.md' + ('#日本語' if lang == 'ja' else '')
+        followup_links[key] = f'<a href="{source}">{escape(t["followup_labels"][key])}</a>'
+    dates_update = UPDATED_DATES + ('#日本語' if lang == 'ja' else '')
+    followup_links['later'] = f'<a href="{dates_update}">{escape(t["later_label"])}</a>'
+    followup_links['outgoing'] = f'<a href="https://github.com/veritaschain/vap-spec/pull/258">{escape(t["outgoing_label"])}</a>'
     register_links = {}
     for key, (report, en_id, ja_id) in REGISTER_RECORDS.items():
         fragment = ja_id if lang == 'ja' else en_id
@@ -670,6 +732,14 @@ def page(lang, rows, groups):
     <p>{t['register_mail'].format(**register_links)}</p>
     <p>{t['register_property'].format(**register_links)}</p>
     <p>{t['register_guidance'].format(**register_links)}</p>
+    <p id="followup-20261229"><strong>{t['followup_heading']}</strong></p>
+    <p>{t['followup_existing'].format(**followup_links)}</p>
+    <ul>
+        <li>{t['followup_dates'].format(**followup_links)}</li>
+        <li>{t['followup_drawings'].format(**followup_links)}</li>
+        <li>{t['followup_plots'].format(**followup_links)}</li>
+    </ul>
+    <p>{t['followup_later'].format(**followup_links)}</p>
     <p>{t['register_limits']}</p>
     <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
     <div class="sources">
