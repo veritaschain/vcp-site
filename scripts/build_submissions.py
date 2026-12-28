@@ -20,7 +20,7 @@ BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
 DIRECTORY_DATE = '2026-12-27'
-UPDATED = '2026-12-28'
+UPDATED = '2026-12-29'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -64,6 +64,23 @@ DECEMBER_28_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
                        '283cd4712db75382d6c3579852cdb442f7dfdaff/disclosures/')
 LATER_RECORDS = ('https://github.com/veritaschain/vap-spec/blob/'
                  '3dfe54cf6f6c1f1834b79b7c0ea59d2df3e2cd46/disclosures/')
+# Dates in this section refer to correspondence, not additions to the map.
+REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
+                        '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
+# Public report and the English and Japanese section identifiers.
+REGISTER_RECORDS = {
+    'scores': ('29-vap-contractor-scores', 'enquiry-results', '今回の照会結果'),
+    'forms': ('29-vap-register-relationships', 'enquiry-results', '今回の新規照会'),
+    'responses': ('29-vap-register-relationships', 'what-we-learned-from-nine-earlier-enquiries', '以前の照会に届いた9件の回答'),
+    'therapy': ('28-vap-therapy-registers', 'enquiry-results', '照会結果'),
+    'searches': ('28-vap-register-searches', 'enquiry-results', '照会結果'),
+    'projects': ('28-vap-project-credentials', 'enquiry-results', '照会結果'),
+    'property': ('28-vap-property-credentials', 'enquiry-results', '照会結果'),
+    'branch': ('28-vap-branch-records', 'enquiry-results', '照会結果'),
+    'signature': ('24-vap-accountancy-charities', 'which-signatures-did-the-registrar-specify', '登録官が示した署名の選択肢'),
+    'farm': ('28-vap-agricultural-labels', 'check-the-certificate-entry', '証明書のどの欄を確認するか'),
+    'ip': ('27-vap-ip-records', 'what-proves-the-registration-date', '実用新案の登録日は何で確かめるか'),
+}
 WASTE_REPORT = DECEMBER_28_RECORDS + '2026-12-27-vap-waste-tracking.md'
 # These series count forms, initial emails or follow-up correspondence separately.
 SCOPE_RECORDS = (
@@ -100,7 +117,7 @@ TEXT = {
         metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
         metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
-        updated='2026年12月28日更新',
+        updated='2026年12月29日更新',
         waste_link='廃棄物の照会記録',
         waste_title='廃棄物の記録をめぐる初回照会　計{total}通',
         waste_intro=('VSOは、廃棄物の処理実績に関するAI要約を確かめるため、参照できる公開資料や記載欄を各窓口に尋ねました。'
@@ -111,6 +128,26 @@ TEXT = {
         waste_afternoon='12月28日午後の{third}通の内訳',
         afternoon_topics=('同じ搬出分の記録の照合', '許可対象の業務と期間', '公表値の集計範囲と測定方法'),
         afternoon_status='14時10分（日本時間）までに6窓口から自動通知が届きました。午後の照会に対する担当者の回答や不達通知は、この時点では確認していません。',
+        register_link='12月29日の照会',
+        register_heading='12月29日　送信記録と、以前の照会に届いた回答',
+        register_labels=dict(scores='工事の評点や免許の履歴など', forms='申請段階や資格の対象期間など',
+                             responses='以前の照会に対する9件の回答', therapy='理学療法などの資格', searches='名簿検索の結果',
+                             projects='技術者や事業者の資格', property='米国の不動産免許', branch='支店の所在地や所属関係',
+                             signature='登録官の署名要件', farm='農産物の証明書', ip='実用新案の登録日'),
+        register_batches=('12月29日、VSOは日米の窓口に公式フォームで照会しました。{scores}については日本時間1時00分55秒までに'
+                          '送信完了表示を15件、自動通知を2通確認しました。{forms}については1時24分30秒までに送信完了表示を22件、'
+                          '自動通知を8通確認しました。完了を確認できなかった1件は除き、どちらの回も担当者からの回答はその時点で0件です。'),
+        register_responses=('{responses}は別に集計しました。たとえば米テキサス州の窓口によると、名簿には仲介業者とチーム名があっても、'
+                            '個々の担当者がどのチームに所属するかは記録されていません。'),
+        register_mail=('12月28日の照会メールは、{therapy}が4か国・地域の55窓口、{searches}が8か国・地域の66窓口、'
+                       '{projects}が11か国・地域の75窓口宛てです。技術者の免許履歴に関する同じ質問で、8秒差で届いた受付メール2通は照会1件にまとめました。'),
+        register_property=('{property}については12州の12窓口にメール11通とフォーム1件で照会しました。'
+                           '別の回に{branch}について日米で送信完了を確認したフォームは10件です。'),
+        register_guidance=('同日、VSOは{signature}についてデジタル証明書の要否を尋ねました。{farm}については、'
+                           '同じ窓口から担当者の返信が2通届きました。VSOの送信は初回照会33通と返信2通の計35通です。'
+                           'フィンランド特許登録庁は、{ip}と公報掲載をそれぞれ調べるための資料を案内しました。'),
+        register_limits='照会先が重なるため、これらの件数を地図や機関数に加えていません。送信完了や資料の案内は、VAPの技術評価や採択を示しません。',
+        register_more='AIエージェントの書き込み先と権限を確かめる',
         scope_heading='12月28日までの分野別の照会記録',
         scope_labels=('廃棄物管理票', '貸金業者の登録', '製品の引取り・冷媒回収', '上下水道・水資源', '農産物の認証・表示', '食品安全', '知的財産'),
         scope_forms='12月27日のフォーム送信分では、{0}について国内19市に照会し、8市の担当者から回答がありました。{1}については3か国・地域の21窓口に送り、3窓口から資料の案内、1窓口から回答時期の連絡がありました。',
@@ -192,7 +229,7 @@ TEXT = {
         metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
         metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
-        updated='Updated 28 December 2026',
+        updated='Updated 29 December 2026',
         waste_link='Waste enquiries',
         waste_title='Waste tracking · {total} initial enquiry emails',
         waste_intro=('VSO asked which public records and fields a reviewer could use to check an AI summary of waste treatment. '
@@ -203,6 +240,28 @@ TEXT = {
         waste_afternoon='Afternoon of 28 December · {third} enquiries',
         afternoon_topics=('Matching records for a single shipment', 'Activities and dates covered by permits', 'What published figures cover and how they were measured'),
         afternoon_status='By 14:10 JST, six offices had sent automated notices. VSO had seen no staff reply or delivery failure for the afternoon round.',
+        register_link='29 December enquiries',
+        register_heading='29 December · Form submissions and replies to earlier questions',
+        register_labels=dict(scores='contractor scores and licence history', forms='application stages and credential periods',
+                             responses='9 replies to earlier enquiries', therapy='therapy credentials', searches='register searches',
+                             projects='project credentials', property='US real estate licensing', branch='branch addresses and affiliations',
+                             signature='the registrar’s signature requirements', farm='agricultural certificates', ip='utility model registration dates'),
+        register_batches=('On 29 December, VSO used official forms to contact offices in Japan and the US. For questions including {scores}, '
+                          'we saw 15 submission confirmations and received 2 automated emails by 01:00:55 JST. For questions including {forms}, '
+                          'we saw 22 confirmations and received 8 automated emails by 01:24:30 JST. We excluded one unconfirmed submission. '
+                          'Neither group had a staff reply by its cutoff.'),
+        register_responses=('We counted {responses} separately. For example, the Texas licensing office explained that its records show sponsorship '
+                            'and team names under the broker but do not identify each agent’s team.'),
+        register_mail=('On 28 December, VSO emailed 55 offices in four jurisdictions about {therapy}, 66 in eight about {searches} and '
+                       '75 in 11 about {projects}. Two receipts eight seconds apart related to a single enquiry about an engineer’s licence history.'),
+        register_property=('VSO contacted 12 offices in 12 states about {property} by 11 emails and one form. A separate round covering '
+                           '{branch} produced 10 form confirmations in Japan and the US.'),
+        register_guidance=('That day, VSO asked whether {signature} called for a digital certificate. One office sent two staff replies about '
+                           '{farm}. VSO sent 35 emails in that series, comprising 33 initial enquiries and two replies. The Finnish Patent and '
+                           'Registration Office identified separate sources for {ip} and Gazette notices.'),
+        register_limits=('Offices can recur across groups. These figures leave the map and institution count unchanged. '
+                         'Submission confirmations and guidance on sources do not establish technical review or adoption of VAP.'),
+        register_more='Check where an AI agent wrote and whether it had permission',
         scope_heading='Enquiries by topic through 28 December',
         scope_labels=('waste manifests', 'lender registers', 'product take-back and refrigerant recovery', 'water and wastewater records', 'agricultural certification and labelling', 'food safety', 'intellectual property'),
         scope_forms='On 27 December, VSO used official forms to ask 19 Japanese cities about {0}. Staff in eight cities replied. Of 21 offices in three jurisdictions contacted about {1}, three pointed to sources and one gave a response timeframe.',
@@ -284,7 +343,7 @@ TEXT = {
         metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
         metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
-        updated='更新于 2026 年 12 月 28 日',
+        updated='更新于 2026 年 12 月 29 日',
         waste_link='废弃物咨询记录',
         waste_title='废弃物追踪 · 共发送 {total} 封首次咨询邮件',
         waste_intro=('VSO 就如何核对 AI 对废弃物处理情况的摘要，询问了可供查阅的公开资料和具体字段。'
@@ -295,6 +354,25 @@ TEXT = {
         waste_afternoon='12 月 28 日下午的 {third} 封咨询邮件',
         afternoon_topics=('如何核对同一批废弃物的记录', '许可证涵盖的业务及有效期', '公示数据的统计范围和测量方法'),
         afternoon_status='截至日本时间 14:10，6 个窗口发出自动通知。下午这批咨询尚未收到工作人员的回复或退信通知。',
+        register_link='12 月 29 日的咨询',
+        register_heading='12 月 29 日的表单提交记录与此前咨询的回复',
+        register_labels=dict(scores='承包商评分和执照历史', forms='申请阶段和资格有效期',
+                             responses='此前咨询收到的 9 份回复', therapy='康复治疗等专业资质', searches='名册查询结果',
+                             projects='项目人员和企业资质', property='美国房地产执照', branch='分支机构地址和隶属关系',
+                             signature='登记官的签名要求', farm='农产品证书', ip='实用新型注册日期'),
+        register_batches=('12 月 29 日，VSO 通过官方表单向日本和美国的相关部门咨询。关于{scores}等问题，截至日本时间 01:00:55，'
+                          '共确认 15 份表单提交成功，收到 2 封自动邮件。关于{forms}等问题，截至 01:24:30，'
+                          '共确认 22 份表单提交成功，收到 8 封自动邮件。未能确认提交成功的 1 份表单未计入。两个批次在各自的统计截止时间前均未收到工作人员回复。'),
+        register_responses=('{responses}单独统计。例如，美国得克萨斯州的执照管理部门说明，登记信息可显示经纪人的担保关系及其名下的团队名称，'
+                            '但该部门不记录每名从业人员所属的团队。'),
+        register_mail=('12 月 28 日，VSO 就{therapy}向 4 个国家和地区的 55 个窗口发送邮件，就{searches}向 8 个国家和地区的 66 个窗口发送邮件，'
+                       '就{projects}向 11 个国家和地区的 75 个窗口发送邮件。关于工程师执照历史的两封回执相隔 8 秒，均归入同一次咨询。'),
+        register_property=('关于{property}，VSO 向 12 个州的 12 个窗口发送了 11 封邮件，提交了 1 份表单。'
+                           '另一批关于{branch}的咨询在日本和美国共确认 10 份表单提交成功。'),
+        register_guidance=('同日，VSO 就{signature}询问是否需要数字证书。关于{farm}，同一窗口的工作人员回复了两封邮件。'
+                           '该批次 VSO 共发送 35 封邮件，包括 33 封初次咨询和 2 封回复。芬兰专利注册局分别介绍了查询{ip}和公告的资料来源。'),
+        register_limits='各批次的咨询对象可能重叠，因此未将上述数字加入地图和机构统计。提交成功或获得资料指引并不代表 VAP 已通过技术评审或获采纳。',
+        register_more='核查 AI 智能体的写入目标和授权范围',
         scope_heading='截至 12 月 28 日的分领域咨询记录',
         scope_labels=('废弃物转移联单', '放贷机构登记', '产品回收与制冷剂回收', '供排水与水资源', '农产品认证与标签', '食品安全', '知识产权'),
         scope_forms='12 月 27 日，VSO 通过官方表单向日本 19 个城市咨询{0}，其中 8 个城市的工作人员作了回复。关于{1}，VSO 向 3 个国家和地区的 21 个窗口提交表单，3 个窗口提供了资料来源，1 个告知了答复时间。',
@@ -439,6 +517,11 @@ def page(lang, rows, groups):
     dental_url = LATER_RECORDS + '2026-12-28-vap-dental-optical-registers.md' + (anchor or '#enquiry-results')
     patent_link = f'<a href="{patent_url}">{t["scope_patent_label"]}</a>'
     dental_link = f'<a href="{dental_url}">{t["scope_dental_label"]}</a>'
+    register_links = {}
+    for key, (report, en_id, ja_id) in REGISTER_RECORDS.items():
+        fragment = ja_id if lang == 'ja' else en_id
+        source = f'{REGISTER_DISCLOSURES}2026-12-{report}.md#{fragment}'
+        register_links[key] = f'<a href="{source}">{escape(t["register_labels"][key])}</a>'
     waste_count = sum(WASTE_28.values())
     waste_first = ADDITIONAL_OFFICES[-1]
     waste_morning = waste_first + waste_count
@@ -517,7 +600,7 @@ def page(lang, rows, groups):
 </div>
 <section id="directory" aria-labelledby="list-heading">
     <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
-        <div class="tools"><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
+        <div class="tools"><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
         <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{DIRECTORY_DATE}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
     </div>
     <div id="controls" hidden>
@@ -581,6 +664,14 @@ def page(lang, rows, groups):
     <p>{t['scope_dental'].format(link=dental_link)}</p>
     <p>{t['scope_note']}</p>
     <p><a href="/vso/announcements/2026-12-28-evidence-scope/{suffix(lang)}#enquiries">{t['scope_more']} →</a></p>
+    <h3 id="scope-20261229">{t['register_heading']}</h3>
+    <p>{t['register_batches'].format(**register_links)}</p>
+    <p>{t['register_responses'].format(**register_links)}</p>
+    <p>{t['register_mail'].format(**register_links)}</p>
+    <p>{t['register_property'].format(**register_links)}</p>
+    <p>{t['register_guidance'].format(**register_links)}</p>
+    <p>{t['register_limits']}</p>
+    <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>
