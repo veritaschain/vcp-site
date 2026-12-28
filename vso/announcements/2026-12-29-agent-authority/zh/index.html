@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 智能体写入了获批的页面吗？如何核查重试记录 | VSO</title>
+<meta name="description" content="编辑只批准写入预览页。智能体重试后，如何判断实际写入位置？通过 12 个合成案例学习核查方法，并试用 VCP Explorer 的离线验证功能。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AI 智能体写入了获批的页面吗？如何核查重试记录 | VSO">
+<meta property="og:description" content="编辑只批准写入预览页。智能体重试后，如何判断实际写入位置？通过 12 个合成案例学习核查方法，并试用 VCP Explorer 的离线验证功能。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 智能体写入了获批的页面吗？如何核查重试记录 | VSO">
+<meta name="twitter:description" content="编辑只批准写入预览页。智能体重试后，如何判断实际写入位置？通过 12 个合成案例学习核查方法，并试用 VCP Explorer 的离线验证功能。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 智能体写入了获批的页面吗？如何核查重试记录", "description": "编辑只批准写入预览页。智能体重试后，如何判断实际写入位置？通过 12 个合成案例学习核查方法，并试用 VCP Explorer 的离线验证功能。", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/experiments/publication-review/for-review/destinations.md", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-publication-review.md", "https://github.com/veritaschain/vap-spec/actions/runs/52337302649", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-contractor-scores.md", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-28-vap-register-searches.md", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-register-relationships.md", "https://github.com/veritaschain/vcp-explorer-gui/blob/af3774a281aeafcdd68d6e684f467805389668a3/docs/OFFLINE_VERIFIER.md"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-29-agent-authority/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-29-agent-authority/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-29-agent-authority/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-29">2026-12-29</time></p>
+<h1>AI 智能体写入了获批的页面吗？如何核查重试记录</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">编辑只批准将 AI 摘要写入预览页。请求超时后，智能体又试了一次。打开正式页面，上面确实有同一句话。可在任务开始前，这句话就已经存在。能确定这次任务写过正式页面吗？</p>
+<nav class="actions" aria-label="本文目录"><a href="#writes">写入位置</a><a href="#missing">记录缺失</a><a href="#registers">登记核查</a><a href="#verifier">VCP Explorer</a><a href="#enquiries">咨询记录</a></nav>
+<h2 id="writes">画面相同，写入结果却有三种</h2>
+<p>仅凭文字无法判断。在 VSO 的合成练习中，授权仅覆盖第 9 至 11 个时点的预览页写入。首次尝试在时点 10，重试在时点 12。两次请求都使用别名 bulletin。要查的是服务实际写入的页面和时间。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/experiments/publication-review/for-review/destinations.md">先看 12 个案例的记录和答题表</a></p>
+<p><strong>D03</strong>　第一次写入预览页，目标和时间都在授权范围内。</p>
+<p><strong>D04</strong>　第一次写入正式页面。文字没变，写入目标却超出了授权范围。</p>
+<p><strong>D05</strong>　重试时写入了预览页，但当时授权已过期。</p>
+<h2 id="missing">缺少尝试编号，还能判断什么？</h2>
+<p>D06 记录了一次预览页写入，无法区分是首次还是重试，因此授权是否有效仍未知。D07 则记录了一次正式页面写入，无论是哪次尝试都超出了授权范围。</p>
+<p>D12 中同一个写入编号对应两个目标。应保留两行记录，核对各来源的编号规则后再统计。写入记录本身无法说明读者实际看到了什么。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-publication-review.md">12 个案例的判断及前提</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/52337302649">VSO 自有 CI（整套测试共通过 84 项）</a></p>
+<h2 id="registers">核对数字所属的行与日期</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-contractor-scores.md">承包商评分</a>。在虚构的通知书中，814 分属于土木工程，铺路工程为 736 分。6 月 10 日是签发日，评估基准日为 3 月 31 日。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-28-vap-register-searches.md">搜索结果为零</a>。取消城市筛选后，在同一版登记册中找到了有效的 D17 号执照。保留筛选条件和版本，便于他人复查。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-register-relationships.md">相同的经纪机构</a>。个人与团队的记录列出同一经纪机构，仍无法由此确认个人属于该团队。</p>
+<h2 id="verifier">使用 VCP Explorer 核查本地文件</h2>
+<p>如需核查交易记录，可在 VCP Explorer 首屏选择 VCP v1.2 JSONL 文件。页面加载后可离线验证，也可另行提供 AnchorRecord 和已独立确认可信的公钥。请勿输入私钥。</p>
+<p>这项工具与上文的发布练习相互独立。它不能确认外部锚点的真实性、日志的完整覆盖或某项操作的授权范围。</p>
+<p><a href="/explorer/app/">打开验证器</a> · <a href="https://github.com/veritaschain/vcp-explorer-gui/blob/af3774a281aeafcdd68d6e684f467805389668a3/docs/OFFLINE_VERIFIER.md">输入范围与限制</a> · <a href="/software/status/#agent-authority-20261229">版本与测试记录</a></p>
+<h2 id="enquiries">区分以往答复与本次受理记录</h2>
+<p>VSO 整理了登记关系方面此前收到的 9 份答复。截至 12 月 29 日日本时间 01:24:30，新一轮咨询中有 22 次表单提交得到确认，收到 8 封自动通知。两者均未计为工作人员答复或对 VAP 的评价。</p>
+<p><a href="/standardization/submissions/zh/#scope-20261229">咨询记录与统计方法</a> · <a href="/research/#agent-authority-20261229">研究资料</a></p>
+<aside class="status"><strong>验证范围</strong><p>这里涉及的 VAP 技术提案与实验性扩展尚未采纳。VSO 分别记录本地测试、自有 CI、外部建议与评审。尚未证实第三方独立复现。</p>
+</aside><nav class="actions" aria-label="相关资料"><a href="/research/">研究资料</a><a href="/vso/announcements/zh/">公告列表</a></nav>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>

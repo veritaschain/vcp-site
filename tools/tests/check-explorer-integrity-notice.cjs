@@ -123,6 +123,21 @@ async function geometry(page) {
   page.setDefaultTimeout(20000);
   page.on('pageerror', e => report.errors.push(String(e)));
   await page.goto(url);
+  // The home page accepts local files. No synthetic events should be preloaded.
+  await page.getByRole('heading', { name: 'Offline Verifier', exact: true }).waitFor();
+  assert.equal(await page.locator('#offline-events[type="file"]').count(), 1);
+  assert.equal(await page.getByTestId('offline-results').count(), 0);
+  assert.equal(await page.locator('a[href*="#/events/"]').count(), 0);
+  const desktop = page.getByRole('complementary', { name: 'Desktop navigation' });
+  const active = desktop.locator('a[aria-current="page"]');
+  assert.equal(await active.count(), 1);
+  assert.equal((await active.innerText()).trim(), 'Offline Verifier');
+  await desktop.getByRole('link', { name: 'Dashboard', exact: true }).click();
+  await page.waitForURL(url + '#/dashboard');
+  await desktop.locator('a[href="#/dashboard"][aria-current="page"]').waitFor();
+  assert.equal(await active.count(), 1);
+  assert.equal((await active.innerText()).trim(), 'Dashboard');
+  report.checks.push({ name: 'offline-home-and-dashboard', passed: true });
   const first = page.locator('a[href*="#/events/"]').first();
   await first.waitFor();
   const href = await first.getAttribute('href');

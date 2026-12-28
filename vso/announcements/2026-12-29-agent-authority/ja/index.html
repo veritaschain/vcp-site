@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの書き込み先は承認どおり？ 再試行の記録を読み解く | VSO</title>
+<meta name="description" content="プレビューだけを許可したAIが再試行。公開ページの文面からは見分けられない12の合成事例と、VCP Explorerのオフライン検証を紹介します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AIの書き込み先は承認どおり？ 再試行の記録を読み解く | VSO">
+<meta property="og:description" content="プレビューだけを許可したAIが再試行。公開ページの文面からは見分けられない12の合成事例と、VCP Explorerのオフライン検証を紹介します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの書き込み先は承認どおり？ 再試行の記録を読み解く | VSO">
+<meta name="twitter:description" content="プレビューだけを許可したAIが再試行。公開ページの文面からは見分けられない12の合成事例と、VCP Explorerのオフライン検証を紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの書き込み先は承認どおり？ 再試行の記録を読み解く", "description": "プレビューだけを許可したAIが再試行。公開ページの文面からは見分けられない12の合成事例と、VCP Explorerのオフライン検証を紹介します。", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-29-agent-authority/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/experiments/publication-review/for-review/destinations.md", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-publication-review.md#日本語", "https://github.com/veritaschain/vap-spec/actions/runs/52337302649", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-contractor-scores.md#日本語", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-28-vap-register-searches.md#日本語", "https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-register-relationships.md#日本語", "https://github.com/veritaschain/vcp-explorer-gui/blob/af3774a281aeafcdd68d6e684f467805389668a3/docs/OFFLINE_VERIFIER.md"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2026-12-29-agent-authority/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-29-agent-authority/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2026-12-29-agent-authority/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-29">2026-12-29</time></p>
+<h1><span>AIの書き込み先は</span><span>承認どおり？ </span><span>再試行の記録を</span><span>読み解く</span></h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">編集者が許可したのは、AI要約をプレビューに書き込むことだけ。応答が届かず、エージェントは再試行しました。公開ページを開くと、そこには同じ要約が。ただし、その一文は処理の前からありました。今回、公開ページに書き込んだと言えるでしょうか。</p>
+<nav class="actions" aria-label="記事内の目次"><a href="#writes">書き込み先</a><a href="#missing">記録の欠落</a><a href="#registers">登録簿の照合</a><a href="#verifier">VCP Explorer</a><a href="#enquiries">照会記録</a></nav>
+<h2 id="writes">同じ画面に見える3通りの結果</h2>
+<p>文面だけでは判断できません。VSOの合成演習では、許可の有効期間を時点9から11までとし、初回を10、再試行を12に設定しました。宛先の名前はどちらも bulletin です。サービス側で実際に書き込んだページと時点を照合します。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/experiments/publication-review/for-review/destinations.md">全12例の記録と解答欄を開く</a></p>
+<p><strong>D03</strong>　初回にプレビューへ書き込みました。宛先も時点も許可範囲内です。</p>
+<p><strong>D04</strong>　初回に公開ページへ書き込みました。文面に変化がなくても、書き込み先は許可の範囲外です。</p>
+<p><strong>D05</strong>　再試行でプレビューへ書き込みました。宛先は合っていますが、許可はすでに切れていました。</p>
+<h2 id="missing">試行IDがないとき、どこまで言えるか</h2>
+<p>D06ではプレビューへの書き込みが1件あります。初回か再試行かを区別できず、許可が有効だったかは不明です。D07では公開ページへの書き込みが1件。どちらの試行でも、公開ページへの書き込みは許可されていません。</p>
+<p>D12では同じ書き込みIDに異なる宛先が記録されています。2行とも保全し、IDの付け方と記録元を調べるまで集計を保留します。書き込みが確認できても、読者が見た内容は別途確認が必要です。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-publication-review.md#日本語">12例の判定と前提条件</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/52337302649">VSO自社CI（関連スイート全体で84テスト成功）</a></p>
+<h2 id="registers">AI要約に原資料の数字があっても、行と日付を確認する</h2>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-contractor-scores.md#日本語">工事の評点</a>。架空の通知書で814点は土木一式、舗装は736点です。6月10日は通知書の発行日で、審査基準日は3月31日でした。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-28-vap-register-searches.md#日本語">検索結果が0件のとき</a>。市の絞り込みを外すと、同じ版の登録簿に有効な免許D17が見つかります。検索条件と対象の版を残せば、照合のやり直しができます。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/2026-12-29-vap-register-relationships.md#日本語">同じ仲介業者の記載</a>。個人とチームに同じ仲介業者の名前があっても、その個人がチームに所属した証拠にはなりません。</p>
+<h2 id="verifier">VCP Explorerで手元の記録を照合する</h2>
+<p>取引記録を検証する方は、VCP Explorerの最初の画面で、VCP v1.2のJSONLファイルを選べます。画面を読み込んだ後はオフラインで検証できます。必要に応じてAnchorRecordと、別途信頼を確認した公開鍵を指定してください。秘密鍵は使いません。</p>
+<p>この検証器は前述の公開演習とは別のツールです。外部アンカーの真正性、記録の網羅性、操作の承認範囲までは確認できません。</p>
+<p><a href="/explorer/app/">検証器を開く</a> · <a href="https://github.com/veritaschain/vcp-explorer-gui/blob/af3774a281aeafcdd68d6e684f467805389668a3/docs/OFFLINE_VERIFIER.md">対応範囲と制限</a> · <a href="/software/status/ja/#agent-authority-20261229">公開版と試験記録</a></p>
+<h2 id="enquiries">以前の照会への回答と新しい受付を分ける</h2>
+<p>登録情報の関係について、以前の照会への回答9件を整理しました。12月29日1時24分30秒（日本時間）時点の新しい照会では、フォーム送信の確認が22件、自動通知が8通です。これを担当者の回答やVAPへの評価として数えていません。</p>
+<p><a href="/standardization/submissions/ja/#scope-20261229">照会先と集計方法</a> · <a href="/research/ja/#agent-authority-20261229">研究資料</a></p>
+<aside class="status"><strong>検証の範囲</strong><p>ここで紹介したVAPの技術提案・実験的拡張は未採択です。VSOのローカル試験、自社CI、外部の方からの助言・レビューは区別しています。第三者による独立再現は未成立です。</p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vso/announcements/ja/">お知らせ一覧</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>

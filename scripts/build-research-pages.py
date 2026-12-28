@@ -52,8 +52,15 @@ def render(page, lang):
     for section in d['sections']:
         body = re.sub(r'\{\{source:([a-z-]+)\}\}', replace_source, section['html']).replace('{{cards}}', cards)
         sections.append('<section id="' + section['id'] + '"><h2>' + esc(section['title']) + '</h2>' + body + '</section>')
-    sources = [DATA['sources'][key] for key in page['sources']]
-    sources_html = '<ul>' + ''.join('<li><a href="' + esc(s['url']) + '">' + esc(s['title']) + '</a> · <code>' + esc(s['repo']) + '@' + s['commit'][:7] + '</code></li>' for s in sources) + '</ul>'
+    # Preserve localized, revision-pinned sources from historical editions.
+    sources = d.get('pinned_sources', []) + [DATA['sources'][key] for key in page['sources']]
+    def source_item(source):
+        link = '<a href="' + esc(source['url']) + '">' + esc(source['title'])
+        short = esc(source['commit'][:7])
+        if source.get('inline'):
+            return '<li>' + link + ' (<code>' + short + '</code>)</a></li>'
+        return '<li>' + link + '</a> · <code>' + esc(source['repo']) + '@' + short + '</code></li>'
+    sources_html = '<ul>' + ''.join(source_item(s) for s in sources) + '</ul>'
     sections.append('<section id="sources"><h2>' + ('参照した公開資料と版' if ja else 'Sources and reviewed revisions') + '</h2><p>' + ('このページは固定コミットの公開資料を整理した案内です。掲載のために研究試験を新規実行したものではありません。過去の試験記録・固定配布物はそのまま保持します。' if ja else 'This page summarizes public materials at pinned commits. Creating it is not a new research test run. Historical test records and fixed distributions remain unchanged.') + '</p>' + sources_html + '<p class="small">' + corrections + '</p></section>')
     toc = ''.join('<li><a href="#' + s['id'] + '">' + esc(s['title']) + '</a></li>' for s in d['sections']) + '<li><a href="#sources">' + ('参照資料' if ja else 'Sources') + '</a></li>'
     schema = {'@context':'https://schema.org','@graph':[{'@type':'CollectionPage' if page['path']=='research' else 'TechArticle','@id':absolute+'#page','url':absolute,'name':title,'headline':d['title'],'description':d['lead'],'inLanguage':lang,'datePublished':published,'dateModified':reviewed,'author':organization,'publisher':{'@id':organization['@id']},'citation':[s['url'] for s in sources]},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'VSO','item':ORIGIN+home},{'@type':'ListItem','position':2,'name':label,'item':ORIGIN+hub}]+([] if page['path']=='research' else [{'@type':'ListItem','position':3,'name':d['title'],'item':absolute}])}]}

@@ -155,6 +155,32 @@ class SubmissionDirectory(unittest.TestCase):
                     for figure in figures:
                         self.assertIn(figure, values)
 
+    def test_december_29_submissions_and_earlier_replies(self):
+        pin = 'https://github.com/veritaschain/vap-spec/blob/376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/'
+        for lang in ('', 'ja/', 'zh/'):
+            with self.subTest(lang=lang):
+                html = (PUBLIC / lang / 'index.html').read_text(encoding='utf-8')
+                self.assertIn('href="#scope-20261229"', html)
+                self.assertEqual(html.count('id="scope-20261229"'), 1)
+                section = html.split('<h3 id="scope-20261229">')[1].split('<div class="sources">')[0]
+                self.assertIn(f'href="/vso/announcements/2026-12-29-agent-authority/{lang}"', section)
+                self.assertEqual(section.count(pin), 11)
+                batch, previous, mail, housing, guidance = re.findall(r'<p>(.*?)</p>', section, re.S)[:5]
+                for part, reports, figures in (
+                    (batch, ('29-vap-contractor-scores', '29-vap-register-relationships'), ('15', '2', '22', '8')),
+                    (previous, ('29-vap-register-relationships',), ('9',)),
+                    (mail, ('28-vap-therapy-registers', '28-vap-register-searches', '28-vap-project-credentials'), ('55', '66', '75')),
+                    (housing, ('28-vap-property-credentials', '28-vap-branch-records'), ('12', '11', '10')),
+                    (guidance, ('24-vap-accountancy-charities', '28-vap-agricultural-labels', '27-vap-ip-records'), ('33', '35')),
+                ):
+                    for report in reports:
+                        self.assertIn(f'href="{pin}2026-12-{report}.md#', part)
+                    numbers = re.findall(r'\d+', re.sub(r'<[^>]*>', '', part))
+                    for number in figures:
+                        self.assertIn(number, numbers)
+                self.assertIn('1時00分55秒' if lang == 'ja/' else '01:00:55', batch)
+                self.assertIn('1時24分30秒' if lang == 'ja/' else '01:24:30', batch)
+
     def test_reproducible_build(self):
         # Generate in memory in a fresh process so the website stays read-only.
         program = """
