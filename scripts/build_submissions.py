@@ -77,6 +77,15 @@ FOLLOWUP_RECORDS = {
     'drawings': '29-vap-referenced-records',
     'plots': '29-vap-partial-completion',
 }
+REGISTRY_UPDATE = ('https://github.com/veritaschain/vap-spec/blob/'
+                   'd2561b4bb8fe88fc69c3c8cd8af747a5de300edf/disclosures/2026-12-')
+REGISTRY_SERIES = (
+    ('28-vap-dental-optical-registers', 'whose-specialty-license', '専門免許は誰のものか'),
+    ('29-vap-permit-dates', 'enquiry-results', '今回の照会結果'),
+    ('29-vap-credential-searches', 'enquiry-results', '照会結果'),
+    ('29-vap-registry-dates', 'separate-email-enquiry', 'メールによる追加照会'),
+    ('29-vap-mortgage-sponsorship', 'enquiry-results', '照会結果'),
+)
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -172,6 +181,14 @@ TEXT = {
         later_label='3時05分には3窓口',
         outgoing_label='VSOから送った返信16通',
         followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
+        registry_heading='2026年12月29日　資格・許可に関する照会と回答（日本時間）',
+        registry_notes=(
+            ('歯科・検眼・眼鏡関連の登録簿', '4時49分までに48窓口中2窓口の担当者から回答がありました。うち1窓口は先に自動通知を送っています。VSOの送信50通は初回48通と返信2通です。'),
+            ('許可の対象期間', '5時03分27秒時点で日米44窓口へのフォーム送信を確認しました。自動通知15通のうち7通は暫定照合です。送信後にエラーが出た1件は除外しました。'),
+            ('不動産関連の資格検索', '9時22分34秒時点で送信54通のうち1通は不達でした。13窓口から自動返信が14通届きました。残る53通すべての到達は未確認です。'),
+            ('投資顧問の州登録と届出', '10時46分に照会メールを1通送りました。先のフォーム送信31件とは別に記録しました。'),
+            ('住宅ローン担当者のスポンサー', '12時35分19秒時点で米国28州・カナダ5州の33窓口への送信を確認しました。自動返信は5窓口から届き、担当者の回答はありませんでした。'),
+        ),
         register_limits='照会先が重なるため、これらの件数を地図や機関数に加えていません。送信完了や資料の案内は、VAPの技術評価や採択を示しません。',
         register_more='AIエージェントの書き込み先と権限を確かめる',
         scope_heading='12月28日までの分野別の照会記録',
@@ -301,6 +318,14 @@ TEXT = {
         outgoing_label='16 replies sent by VSO',
         followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
                         'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
+        registry_heading='29 December 2026 · Licensing and permit enquiries (JST)',
+        registry_notes=(
+            ('Dental and optical registers', 'By 04:49, staff at two of 48 offices had replied. One had already sent an automated notice. VSO sent 48 initial emails and two replies, 50 in all.'),
+            ('Permit periods', 'By 05:03:27, VSO had confirmed form submissions to 44 offices in Japan and the US. Seven of 15 automated notices were provisional matches. One submission that returned an error was excluded.'),
+            ('Property credential searches', 'By 09:22:34, one of 54 emails had failed delivery. Thirteen offices sent 14 automated replies. Delivery of all 53 remaining emails was unconfirmed.'),
+            ('Investment adviser registration and notice filing', 'VSO sent one email at 10:46 and recorded it separately from the earlier 31 forms.'),
+            ('Mortgage sponsorship', 'By 12:35:19, VSO had emailed 33 desks in 28 US states and five Canadian provinces. Five desks sent automated replies. No staff replies had arrived.'),
+        ),
         register_limits=('Offices can recur across groups. These figures leave the map and institution count unchanged. '
                          'Submission confirmations and guidance on sources do not establish technical review or adoption of VAP.'),
         register_more='Check where an AI agent wrote and whether it had permission',
@@ -426,6 +451,14 @@ TEXT = {
         later_label='31 个窗口中有 3 个',
         outgoing_label='VSO 发出的 16 封回复',
         followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
+        registry_heading='2026 年 12 月 29 日 · 资质与许可咨询及回复（日本时间）',
+        registry_notes=(
+            ('牙科、验光及眼镜行业登记', '截至 4:49，48 个窗口中有 2 个窗口的工作人员回复，其中 1 个此前发过自动通知。VSO 首次发信 48 封、回信 2 封，共 50 封。'),
+            ('许可期限', '截至 5:03:27，VSO 已确认向日本和美国的 44 个窗口提交表单。15 封自动通知中有 7 封为暂定匹配。另有 1 次提交后报错，未计入。'),
+            ('房地产相关资质查询', '截至 9:22:34，发出的 54 封邮件中有 1 封投递失败。13 个窗口共发来 14 封自动回复。其余 53 封是否全部送达尚未确认。'),
+            ('投资顾问的州级注册与通知备案', 'VSO 于 10:46 发送了 1 封咨询邮件，与此前的 31 份表单分开记录。'),
+            ('住房贷款经办人的许可关联公司（sponsorship）', '截至 12:35:19，VSO 已向美国 28 个州和加拿大 5 个省的 33 个窗口发信。5 个窗口发来自动回复，尚未收到工作人员的答复。'),
+        ),
         register_limits='各批次的咨询对象可能重叠，因此未将上述数字加入地图和机构统计。提交成功或获得资料指引并不代表 VAP 已通过技术评审或获采纳。',
         register_more='核查 AI 智能体的写入目标和授权范围',
         scope_heading='截至 12 月 28 日的分领域咨询记录',
@@ -579,6 +612,11 @@ def page(lang, rows, groups):
     dates_update = UPDATED_DATES + ('#日本語' if lang == 'ja' else '')
     followup_links['later'] = f'<a href="{dates_update}">{escape(t["later_label"])}</a>'
     followup_links['outgoing'] = f'<a href="https://github.com/veritaschain/vap-spec/pull/258">{escape(t["outgoing_label"])}</a>'
+    registry_items = []
+    for (report, en_id, ja_id), (label, note) in zip(REGISTRY_SERIES, t['registry_notes'], strict=True):
+        fragment = ja_id if lang == 'ja' else en_id
+        source = f'{REGISTRY_UPDATE}{report}.md#{fragment}'
+        registry_items.append(f'<li><a href="{source}">{escape(label)}</a> · {escape(note)}</li>')
     register_links = {}
     for key, (report, en_id, ja_id) in REGISTER_RECORDS.items():
         fragment = ja_id if lang == 'ja' else en_id
@@ -740,6 +778,8 @@ def page(lang, rows, groups):
         <li>{t['followup_plots'].format(**followup_links)}</li>
     </ul>
     <p>{t['followup_later'].format(**followup_links)}</p>
+    <h3 id="registry-limits-20261229">{t['registry_heading']}</h3>
+    <ul>{"".join(registry_items)}</ul>
     <p>{t['register_limits']}</p>
     <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
     <div class="sources">
