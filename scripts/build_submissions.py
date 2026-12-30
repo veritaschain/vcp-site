@@ -95,6 +95,12 @@ REGISTRY_SERIES_30 = (
     ('30-vap-insurance-appointments', 'enquiry-results', '今回の照会結果'),
     ('27-vap-travel-registers', 'when-did-the-renewed-registration-begin', '更新後の登録期間はいつ始まったか'),
 )
+REGISTRY_FOLLOWUP_30 = ('https://github.com/veritaschain/vap-spec/blob/'
+                        'ae05890466718cfd3083867830b979655ddce558/disclosures/2026-12-')
+REGISTRY_FOLLOWUP_SERIES_30 = (
+    ('30-vap-notarial-records', 'enquiry-results', '今回の照会結果'),
+    ('27-vap-travel-registers', 'what-did-the-search-match', '検索で一致したのは何か'),
+)
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -197,6 +203,10 @@ TEXT = {
             ('エレベーターの許可', '10時06分時点で45窓口のうち、1窓口が資料の請求手順を案内し、14窓口は自動通知のみ、30窓口は返信未確認です。改修許可だけでは運転の可否は分かりません。'),
             ('保険募集人の登録', '50窓口に照会し、10時27分25秒までに自動返信・定型案内が20通届きました。個別の回答はまだありません。免許の有効期間と見積もり時点での保険会社からの委任を別々に確かめます。'),
             ('宿泊施設の登録更新', '12時01分までに112窓口中18窓口の担当者から返信がありました。演習では5月10日に更新期間が始まります。9日からの2泊のうち、最初の1泊は更新前の登録記録で確かめます。'),
+        ),
+        registry_followup30=(
+            ('公証手続きの照会', '13時18分36秒時点で、6か国の51窓口に照会し、14窓口から自動通知16通を受け取りました。個別の質問への回答は未確認です。'),
+            ('旅行代理店と販売窓口', '13時22分時点で、同じ112窓口のうち担当者から返信があったのは20窓口です。自動通知のみ28、案内の送信方法が不明なもの1、返信も不達通知も未確認のもの63。送信は照会112通と返信21通の計133通です。'),
         ),
         registry_limits30='件数は分野ごとの照会窓口数です。同じ機関の別部署を含むため、地図の国・地域数や機関数には加えていません。例はVSOが作成した架空の事例で、窓口の回答はVAPの評価や採択を示しません。',
         registry_more30='記録の対象と有効期間を確かめる演習',
@@ -345,6 +355,10 @@ TEXT = {
             ('Insurance appointments', 'VSO contacted 50 offices. By 10:27:25, 20 automated or routine notices had arrived, with no substantive replies. Check the licence term and the appointment with the insurer at the time of the quote separately.'),
             ('Accommodation registration', 'By 12:01, staff at 18 of 112 offices had replied. In the exercise, the renewed term starts on 10 May. For a two-night stay starting on 9 May, check the previous term for the first night.'),
         ),
+        registry_followup30=(
+            ('Notarial records', 'By 13:18:36, enquiries to 51 offices in six countries had produced 16 automatic notices from 14 offices. No answer to an individual question had been recorded.'),
+            ('Travel agencies and sales desks', 'At 13:22, staff at 20 of the same 112 offices had replied. Another 28 sent automated notices only. One notice had an unclear origin and 63 offices had neither a recorded reply nor a delivery failure. VSO sent 112 enquiries and 21 replies, totalling 133 messages.'),
+        ),
         registry_limits30=('Each series counts offices, including departments of the same institution. The map and the country, territory and institution totals are unchanged. '
                            'VSO wrote the fictional examples. Replies do not establish evaluation or adoption of VAP.'),
         registry_more30='Check what a record covers and when it applies',
@@ -488,6 +502,10 @@ TEXT = {
             ('电梯许可', '截至 10:06，45 个窗口中有 1 个介绍了如何申请查阅资料，14 个仅发出自动通知，其余 30 个尚未收到回复。仅凭改造许可，无法确认电梯是否获准运行。'),
             ('保险代理人登记', 'VSO 向 50 个窗口发出咨询。截至 10:27:25，共收到 20 封自动回复或例行通知，尚未收到针对具体问题的答复。应分别核实执照的有效期和报价时保险公司的委任关系。'),
             ('住宿登记续期', '截至 12:01，112 个窗口中有 18 个窗口的工作人员回复。练习中，续期从 5 月 10 日开始。5 月 9 日起连住两晚，第一晚需要查阅续期前的登记记录。'),
+        ),
+        registry_followup30=(
+            ('公证记录问询', '截至 13 时 18 分 36 秒，向六国的 51 个窗口发出问询，收到 14 个窗口的 16 封自动通知，尚未收到针对具体问题的答复。'),
+            ('旅行社和销售网点', '截至 13 时 22 分，上述 112 个窗口中有 20 个由工作人员回复，28 个仅有自动通知，1 个无法确定是否为自动通知，63 个未见回复或退信。VSO 共发送 133 封邮件，其中问询 112 封、回复 21 封。'),
         ),
         registry_limits30='各领域按咨询窗口分别统计，可能涉及同一机构的不同部门。地图及国家、地区和机构总数保持不变。案例由 VSO 虚构，窗口回复并不表明已评估或采纳 VAP。',
         registry_more30='核实记录的适用范围与有效期',
@@ -826,7 +844,7 @@ def page(lang, rows, groups):
     <p>{t['register_limits']}</p>
     <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
     <h3 id="registry-limits-20261230">{t['registry_heading30']}</h3>
-    <ul>{registry_list(REGISTRY_30, REGISTRY_SERIES_30, t['registry_notes30'])}</ul>
+    <ul>{registry_list(REGISTRY_30, REGISTRY_SERIES_30, t['registry_notes30'])}{registry_list(REGISTRY_FOLLOWUP_30, REGISTRY_FOLLOWUP_SERIES_30, t['registry_followup30'])}</ul>
     <p>{t['registry_limits30']}</p>
     <p><a href="/vso/announcements/2026-12-30-commit-window/{suffix(lang)}#registry">{t['registry_more30']} →</a></p>
     <div class="sources">
