@@ -20,7 +20,7 @@ BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
 DIRECTORY_DATE = '2026-12-27'
-UPDATED = '2026-12-29'
+UPDATED = '2026-12-30'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -86,6 +86,15 @@ REGISTRY_SERIES = (
     ('29-vap-registry-dates', 'separate-email-enquiry', 'メールによる追加照会'),
     ('29-vap-mortgage-sponsorship', 'enquiry-results', '照会結果'),
 )
+# Separate desk counts, including follow-ups at existing offices. No new map entries.
+REGISTRY_30 = ('https://github.com/veritaschain/vap-spec/blob/'
+               '67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-')
+REGISTRY_SERIES_30 = (
+    ('29-vap-credential-evidence', 'which-branch-does-the-entry-identify', '会社の登録から支店まで特定できるか'),
+    ('30-vap-elevator-records', 'what-did-the-permit-cover', '許可の対象は改修か運転か'),
+    ('30-vap-insurance-appointments', 'enquiry-results', '今回の照会結果'),
+    ('27-vap-travel-registers', 'when-did-the-renewed-registration-begin', '更新後の登録期間はいつ始まったか'),
+)
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -138,7 +147,7 @@ TEXT = {
         metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
         metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
-        updated='2026年12月29日更新',
+        updated='2026年12月30日更新',
         waste_link='廃棄物の照会記録',
         waste_title='廃棄物の記録をめぐる初回照会　計{total}通',
         waste_intro=('VSOは、廃棄物の処理実績に関するAI要約を確かめるため、参照できる公開資料や記載欄を各窓口に尋ねました。'
@@ -181,6 +190,16 @@ TEXT = {
         later_label='3時05分には3窓口',
         outgoing_label='VSOから送った返信16通',
         followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
+        registry_link30='12月30日の照会',
+        registry_heading30='2026年12月30日　窓口からの回答と登録記録の読み方（日本時間）',
+        registry_notes30=(
+            ('住宅ローンの支店登録', '6時07分までに33窓口中7窓口の担当者から回答がありました。演習では、同じ通りにある2支店を部屋番号で区別します。'),
+            ('エレベーターの許可', '10時06分時点で45窓口のうち、1窓口が資料の請求手順を案内し、14窓口は自動通知のみ、30窓口は返信未確認です。改修許可だけでは運転の可否は分かりません。'),
+            ('保険募集人の登録', '50窓口に照会し、10時27分25秒までに自動返信・定型案内が20通届きました。個別の回答はまだありません。免許の有効期間と見積もり時点での保険会社からの委任を別々に確かめます。'),
+            ('宿泊施設の登録更新', '12時01分までに112窓口中18窓口の担当者から返信がありました。演習では5月10日に更新期間が始まります。9日からの2泊のうち、最初の1泊は更新前の登録記録で確かめます。'),
+        ),
+        registry_limits30='件数は分野ごとの照会窓口数です。同じ機関の別部署を含むため、地図の国・地域数や機関数には加えていません。例はVSOが作成した架空の事例で、窓口の回答はVAPの評価や採択を示しません。',
+        registry_more30='記録の対象と有効期間を確かめる演習',
         registry_heading='2026年12月29日　資格・許可に関する照会と回答（日本時間）',
         registry_notes=(
             ('歯科・検眼・眼鏡関連の登録簿', '4時49分までに48窓口中2窓口の担当者から回答がありました。うち1窓口は先に自動通知を送っています。VSOの送信50通は初回48通と返信2通です。'),
@@ -272,7 +291,7 @@ TEXT = {
         metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
         metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
-        updated='Updated 29 December 2026',
+        updated='Updated 30 December 2026',
         waste_link='Waste enquiries',
         waste_title='Waste tracking · {total} initial enquiry emails',
         waste_intro=('VSO asked which public records and fields a reviewer could use to check an AI summary of waste treatment. '
@@ -318,6 +337,17 @@ TEXT = {
         outgoing_label='16 replies sent by VSO',
         followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
                         'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
+        registry_link30='30 December enquiries',
+        registry_heading30='30 December 2026 · Office replies and how to read the records (JST)',
+        registry_notes30=(
+            ('Mortgage branch records', 'By 06:07, staff at seven of 33 offices had replied. The exercise uses suite numbers to distinguish two branches on the same street.'),
+            ('Elevator permits', 'By 10:06, one of 45 offices had explained how to request records. Fourteen sent only automated notices and 30 had yet to reply. A permit for alterations alone leaves permission to operate unverified.'),
+            ('Insurance appointments', 'VSO contacted 50 offices. By 10:27:25, 20 automated or routine notices had arrived, with no substantive replies. Check the licence term and the appointment with the insurer at the time of the quote separately.'),
+            ('Accommodation registration', 'By 12:01, staff at 18 of 112 offices had replied. In the exercise, the renewed term starts on 10 May. For a two-night stay starting on 9 May, check the previous term for the first night.'),
+        ),
+        registry_limits30=('Each series counts offices, including departments of the same institution. The map and the country, territory and institution totals are unchanged. '
+                           'VSO wrote the fictional examples. Replies do not establish evaluation or adoption of VAP.'),
+        registry_more30='Check what a record covers and when it applies',
         registry_heading='29 December 2026 · Licensing and permit enquiries (JST)',
         registry_notes=(
             ('Dental and optical registers', 'By 04:49, staff at two of 48 offices had replied. One had already sent an automated notice. VSO sent 48 initial emails and two replies, 50 in all.'),
@@ -410,7 +440,7 @@ TEXT = {
         metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
         metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
-        updated='更新于 2026 年 12 月 29 日',
+        updated='更新于 2026 年 12 月 30 日',
         waste_link='废弃物咨询记录',
         waste_title='废弃物追踪 · 共发送 {total} 封首次咨询邮件',
         waste_intro=('VSO 就如何核对 AI 对废弃物处理情况的摘要，询问了可供查阅的公开资料和具体字段。'
@@ -451,6 +481,16 @@ TEXT = {
         later_label='31 个窗口中有 3 个',
         outgoing_label='VSO 发出的 16 封回复',
         followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
+        registry_link30='12 月 30 日的咨询',
+        registry_heading30='2026 年 12 月 30 日 · 窗口回复与登记记录解读（日本时间）',
+        registry_notes30=(
+            ('房贷业务网点登记', '截至 6:07，33 个窗口中有 7 个窗口的工作人员回复。练习中，同一条街上的两个网点需要根据房间号区分。'),
+            ('电梯许可', '截至 10:06，45 个窗口中有 1 个介绍了如何申请查阅资料，14 个仅发出自动通知，其余 30 个尚未收到回复。仅凭改造许可，无法确认电梯是否获准运行。'),
+            ('保险代理人登记', 'VSO 向 50 个窗口发出咨询。截至 10:27:25，共收到 20 封自动回复或例行通知，尚未收到针对具体问题的答复。应分别核实执照的有效期和报价时保险公司的委任关系。'),
+            ('住宿登记续期', '截至 12:01，112 个窗口中有 18 个窗口的工作人员回复。练习中，续期从 5 月 10 日开始。5 月 9 日起连住两晚，第一晚需要查阅续期前的登记记录。'),
+        ),
+        registry_limits30='各领域按咨询窗口分别统计，可能涉及同一机构的不同部门。地图及国家、地区和机构总数保持不变。案例由 VSO 虚构，窗口回复并不表明已评估或采纳 VAP。',
+        registry_more30='核实记录的适用范围与有效期',
         registry_heading='2026 年 12 月 29 日 · 资质与许可咨询及回复（日本时间）',
         registry_notes=(
             ('牙科、验光及眼镜行业登记', '截至 4:49，48 个窗口中有 2 个窗口的工作人员回复，其中 1 个此前发过自动通知。VSO 首次发信 48 封、回信 2 封，共 50 封。'),
@@ -612,11 +652,14 @@ def page(lang, rows, groups):
     dates_update = UPDATED_DATES + ('#日本語' if lang == 'ja' else '')
     followup_links['later'] = f'<a href="{dates_update}">{escape(t["later_label"])}</a>'
     followup_links['outgoing'] = f'<a href="https://github.com/veritaschain/vap-spec/pull/258">{escape(t["outgoing_label"])}</a>'
-    registry_items = []
-    for (report, en_id, ja_id), (label, note) in zip(REGISTRY_SERIES, t['registry_notes'], strict=True):
-        fragment = ja_id if lang == 'ja' else en_id
-        source = f'{REGISTRY_UPDATE}{report}.md#{fragment}'
-        registry_items.append(f'<li><a href="{source}">{escape(label)}</a> · {escape(note)}</li>')
+    def registry_list(base, records, notes):
+        items = []
+        for (report, en_id, ja_id), (label, note) in zip(records, notes, strict=True):
+            fragment = ja_id if lang == 'ja' else en_id
+            source = f'{base}{report}.md#{fragment}'
+            items.append(f'<li><a href="{source}">{escape(label)}</a> · {escape(note)}</li>')
+        return ''.join(items)
+
     register_links = {}
     for key, (report, en_id, ja_id) in REGISTER_RECORDS.items():
         fragment = ja_id if lang == 'ja' else en_id
@@ -700,7 +743,7 @@ def page(lang, rows, groups):
 </div>
 <section id="directory" aria-labelledby="list-heading">
     <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
-        <div class="tools"><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
+        <div class="tools"><a href="#registry-limits-20261230">{t['registry_link30']}</a><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
         <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{DIRECTORY_DATE}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
     </div>
     <div id="controls" hidden>
@@ -779,9 +822,13 @@ def page(lang, rows, groups):
     </ul>
     <p>{t['followup_later'].format(**followup_links)}</p>
     <h3 id="registry-limits-20261229">{t['registry_heading']}</h3>
-    <ul>{"".join(registry_items)}</ul>
+    <ul>{registry_list(REGISTRY_UPDATE, REGISTRY_SERIES, t['registry_notes'])}</ul>
     <p>{t['register_limits']}</p>
     <p><a href="/vso/announcements/2026-12-29-agent-authority/{suffix(lang)}">{t['register_more']} →</a></p>
+    <h3 id="registry-limits-20261230">{t['registry_heading30']}</h3>
+    <ul>{registry_list(REGISTRY_30, REGISTRY_SERIES_30, t['registry_notes30'])}</ul>
+    <p>{t['registry_limits30']}</p>
+    <p><a href="/vso/announcements/2026-12-30-commit-window/{suffix(lang)}#registry">{t['registry_more30']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

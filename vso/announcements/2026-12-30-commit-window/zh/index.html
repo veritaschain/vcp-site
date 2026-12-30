@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 智能体是否在授权到期前提交了修改？ | VSO</title>
+<meta name="description" content="AI 在授权到期前写入数据，到期后才读到结果。通过 10 个合成案例判断提交时间。VSO 自有 CI 通过 123 项测试。技术提案尚未采纳，独立复现尚未确认。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AI 智能体是否在授权到期前提交了修改？ | VSO">
+<meta property="og:description" content="AI 在授权到期前写入数据，到期后才读到结果。通过 10 个合成案例判断提交时间。VSO 自有 CI 通过 123 项测试。技术提案尚未采纳，独立复现尚未确认。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 智能体是否在授权到期前提交了修改？ | VSO">
+<meta name="twitter:description" content="AI 在授权到期前写入数据，到期后才读到结果。通过 10 个合成案例判断提交时间。VSO 自有 CI 通过 123 项测试。技术提案尚未采纳，独立复现尚未确认。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-30-commit-window/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:19%}
+main#main article .matrix th:last-child {width:26%}
+main#main article .matrix :is(th,td) {overflow-wrap:normal; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:20%}main#main article .matrix th:last-child{width:28%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI 智能体是否在授权到期前提交了修改？", "description": "AI 在授权到期前写入数据，到期后才读到结果。通过 10 个合成案例判断提交时间。VSO 自有 CI 通过 123 项测试。技术提案尚未采纳，独立复现尚未确认。", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-30-commit-window/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/experiments/publication-review/for-review/commits.md", "https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-commit-window.md", "https://github.com/veritaschain/vap-spec/actions/runs/52653356449/job/162943745466", "https://github.com/veritaschain/vap-spec/issues/273", "https://github.com/veritaschain/vcp-reproduction-kit/issues/2#issuecomment-8182698252", "https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-29-vcp-kit-runs.md", "https://github.com/veritaschain/vcp-sdk/issues/32", "https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-elevator-records.md", "https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-insurance-appointments.md", "https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-29-vap-credential-evidence.md", "https://github.com/veritaschain/homebrew-attestation-repro/blob/2321c8619976cf4739f61fcfe639c2c848adafdc/REPORT.md", "https://github.com/veritaschain/homebrew-attestation-repro/blob/2321c8619976cf4739f61fcfe639c2c848adafdc/repro-output.txt"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2026-12-30-commit-window/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-30-commit-window/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2026-12-30-commit-window/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-30">2026-12-30</time></p>
+<h1>AI 智能体是否在授权到期前提交了修改？</h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">AI 智能体重试保存。服务先确认编辑权限有效，再插入一行数据。另一个连接在授权到期后读到了这行数据。能据此断定保存超时吗？</p>
+<figure><dl class="timing"><div><dt>检查授权，插入一行</dt><dd>49</dd></div><div><dt>授权到期</dt><dd>50</dd></div><div><dt>另一连接读到该行</dt><dd>51</dd></div></dl><figcaption>时间为模拟刻度。授权从 40 起生效，到 50 即失效。</figcaption></figure>
+<p><strong>仅凭这三条记录，无法判断提交是否在有效期内。</strong> 数据库插入一行后，在事务提交前仍可回滚。提交时更改才会生效。稍后读到这一行，只能说明到那时它已存在。</p><nav class="actions" aria-label="本文目录"><a href="#window">练习</a> <a href="#kit">外部报告</a> <a href="#registry">登记记录</a> <a href="#homebrew">Homebrew</a></nav>
+<h2 id="window">到期前一刻，另一个连接看到了什么？</h2><p>在这项练习中，第一次尝试没有生效，只有重试可能在 49 或 50 提交。加入另一连接读取的一份历史快照，看看判断有何变化。</p><table class="matrix"><caption>四个案例中，51 时读到的内容相同。</caption><thead><tr><th scope="col">案例</th><th scope="col">补充记录</th><th scope="col">提交时间</th></tr></thead><tbody><tr><th scope="row">C01</th><td>49 结束时已有该行</td><td>有效期内</td></tr><tr><th scope="row">C02</th><td>49 结束时没有该行</td><td>已到期</td></tr><tr><th scope="row">C03<br>C04</th><td>52 仍可读到该行</td><td class="gap">未知</td></tr></tbody></table>
+<p>C03 和 C04 的实际提交时间一个是 49，另一个是 50，但在 51 和 52 导出的记录完全相同。给出“未知”时，应同时说明缺少 49 结束时的记录。</p><details><summary>按时提交就能证明服务复查过权限吗？</summary><p>C01 可以确认在期限内提交，但无法判断是否做过最终检查。C08 的记录把复查结果与提交关联起来，C09 则关联到回滚。若系统使用不同的时钟，应先确认事件顺序或时钟误差。</p></details><section class="window"><h2>分别判断提交与权限复查</h2><p>VSO 在 AI 辅助下运行了 5 种 SQLite 执行顺序，改变提供给评审者的记录，编成 10 个未签名的合成案例。时间采用模拟刻度。VSO 自有 CI 通过了 123 项相关测试。此前的 84、98 和 110 项属于不同版本的历史记录。</p><p><a href="https://github.com/veritaschain/vap-spec/issues/273">公开提案 #273</a>讨论了如何区分一次操作与每次尝试，并记录提交时的授权。本练习没有评估生产服务能否阻止过期写入。</p><nav class="actions"><a class="button" href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/experiments/publication-review/for-review/commits.md">练习全部 10 个合成案例</a><a href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-commit-window.md">判定表与重跑步骤</a></nav><p class="references"><a href="https://github.com/veritaschain/vap-spec/actions/runs/52653356449/job/162943745466">VSO 自有 CI 日志</a> · <a href="/vso/announcements/2026-12-29-agent-authority/zh/#retry-receipts">12 月 29 日的练习和历史记录</a></p></section>
+<h2 id="kit">VCP 复现工具包收到一份报告，涵盖两次运行</h2><p>报告人确认，自动化智能体在其服务器上运行了两次 VSO 提供的代码。这两次均未使用另行编写的实现来比对同一批测试向量。补充说明没有增加报告数或运行次数。</p><p class="references"><a href="https://github.com/veritaschain/vcp-reproduction-kit/issues/2#issuecomment-8182698252">报告人补充说明</a> · <a href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-29-vcp-kit-runs.md">VSO 核对记录</a></p><p>另有<a href="https://github.com/veritaschain/vcp-sdk/issues/32">SDK 公开问题 #32</a>讨论未列出的哈希算法和旧版的必需扩展。提交者在另一项比对中报告了 5,366 项匹配。VSO 尚未核实该结果，规范要求也未改变。</p><h2 id="registry">查阅登记记录时，核对对象和生效时间</h2><ul><li><a href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-elevator-records.md">电梯示例</a>　工单列出同一地址的两台电梯，报告只记录了对其中一台的检查。修订报告不会增加到访次数。</li><li><a href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-30-vap-insurance-appointments.md">保险代理人示例</a>　次日查询时没有委任记录，仍须核对报价当时该代理人与保险公司之间的委任有效期。</li><li><a href="https://github.com/veritaschain/vap-spec/blob/67f48540882b538ed1c7d1992c6582f40f581932/disclosures/2026-12-29-vap-credential-evidence.md">房贷示例</a>　核对交易中谁是经纪人、谁是贷款人。仅凭签名无法确认这两种角色。</li></ul><p><a href="/standardization/submissions/zh/#registry-limits-20261230">查看问询和答复记录</a></p><h2 id="homebrew">Homebrew 实验验证了哪些环节？</h2><p>12 月 29 日，VSO 在 Ubuntu x86_64 环境中使用镜像，启用 Homebrew 7.0.22 的来源证明验证并成功安装 hello 2.12.3。验证器拒绝了包括证明包缺失在内的 5 个反例。实验没有测量安装程序遇到这些情况时是否会阻止解包。</p><p class="references"><a href="https://github.com/veritaschain/homebrew-attestation-repro/blob/2321c8619976cf4739f61fcfe639c2c848adafdc/REPORT.md">实验报告（日文）</a> · <a href="https://github.com/veritaschain/homebrew-attestation-repro/blob/2321c8619976cf4739f61fcfe639c2c848adafdc/repro-output.txt">运行日志</a></p>
+<aside class="status"><strong>验证范围</strong><p>这里涉及的 VAP 技术提案与实验性扩展尚未采纳。VSO 分别记录本地测试、自有 CI、外部建议与评审。尚未证实第三方独立复现。</p>
+</aside><nav class="actions" aria-label="相关资料"><a href="/research/">研究资料</a><a href="/vso/announcements/zh/">公告列表</a></nav>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>
