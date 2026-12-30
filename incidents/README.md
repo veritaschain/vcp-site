@@ -103,8 +103,36 @@ by itself. Such records are listed in the library area that fits the system, wit
 question T1 and any other question that applies. The same rule is shown to readers
 in the "How to read a record" section, whose text is in `scripts/build_incidents.py`.
 
+## Scope: AI model assets reached in an intrusion (since 30 December 2026)
+
+Unauthorised access to an organisation that develops or hosts AI models can be
+recorded without any report that the attacker used AI when all of the following
+hold:
+
+1. The organisation itself or an authority has stated publicly that assets of one
+   or more AI models were accessed, copied, altered or deleted. Assets are the
+   model's weights or files, its source code, and the datasets used to train or
+   tune it. An attacker's claim, or a press report that rests only on unnamed
+   sources, does not meet this condition.
+2. The statement concerns those assets and not only the organisation's other files.
+   That the organisation is an AI company, or that a suspended service is an AI
+   service, is not enough by itself.
+3. The summary says that no use of AI by the attacker is reported, where that is
+   so, and says what the statement leaves open. If the statement does not say
+   whether weights were affected, the record says that it does not.
+4. The record does not link to, quote or say how to obtain the copied material.
+
+The rule adds a ground for recording a case. It does not limit the others, such as
+a stated use of AI by the attacker or misuse of an AI system. It applies to reviews
+from 30 December 2026 and does not reopen earlier HOLD decisions by itself. Such
+records are listed under the security of AI development platforms, with questions
+T1 and T3 and any other that applies; T13 is added when no record of an AI system's
+decisions is in dispute. The same rule is shown to readers in the "How to read a
+record" section, whose text is in `scripts/build_incidents.py`.
+
 ## Source review notes
 
+- [A scope rule for AI model assets reached in an intrusion — 30 December 2026, second review](reviews/2026-12-30-model-assets-scope.md). No new record and no change to any record. The rule writes down the ground on which V1224GEMINI4 was recorded the same day: an intrusion can be recorded without a report that the attacker used AI when the organisation itself or an authority states that a model's weights, files, source code or training datasets were accessed, copied, altered or deleted. Being an AI company is not enough by itself. V1024FIREWORKS is the earlier case of this kind; the note of 15 December on Preferred Networks described the register's practice without taking it into account. Preferred Networks stays on HOLD, because it has not said that a model's assets were among the files. This review note does not change historical exclusion counters.
 - [Google's account of copied Gemini 4 code, and the study in Science repeated — 30 December 2026](reviews/2026-12-30-google-gemini-code.md). One new record, PUBLISH WITH CORRECTIONS. V1224GEMINI4: Google (29 December) says that an attacker entered a standalone cloud testing environment on 24 and 25 December, exploited a vulnerability involving an employee credential and copied code from versions of Gemini 4 Hydrogen and Carbon; Alphabet filed nearly the same text under Item 1.05 of Form 8-K. The statement does not say what the code is, does not mention model weights either way, and gives no time of discovery. No source says that the attacker used AI; the case is recorded under the security of AI development platforms because the developer itself discloses an effect on its AI models, which is the condition set in the note on Preferred Networks (15 December, still on HOLD), and because V1024FIREWORKS is a precedent. The brief's “alterable access logs” and “no complete audit trail” are unconfirmed: no source describes Google's logs. Its “detect an unauthorised copy at once” is corrected: a copy has the same hash as the original. The EU AI Act is not applied. DO-NOT-PUBLISH-AS-NEW for the study in Science, which stays on HOLD. This review note does not change historical exclusion counters.
 - [Sworn statements in the four-state lawsuit, Amazon's Health AI, and the study in Science repeated — 29 December 2026](reviews/2026-12-29-four-states-declarations.md). No new record; one dated follow-up to V1216RIAG. The seven researchers' declarations that Reuters reported on 28 December were filed on 16 December with the states' motion (DO-NOT-PUBLISH-AS-NEW); VSO has now read all eight documents. The motion's figure of about 10% of transcripts rests on one paragraph that gives no calculation. The brief's "no tamper-evident trail" is unconfirmed: the declarations describe records that exist, and say that reasons for decisions were not seen, that access was closed or that material was taken out. The account of a refused promotion concerns OpenAI and is second-hand; one declarant says that he may have been retaliated against at Anthropic and is not certain. HOLD for Rein Security's report on Amazon's Health AI: no exploitation is reported, and the exception for defects in a system's own audit record does not fit. DO-NOT-PUBLISH-AS-NEW for the study in Science, which stays on HOLD: 95.6% and 82.6% belong to three primary models, and ten more models were added in an extension. No new candidate is opened. The EU AI Act and the GDPR are not applied. Anthropic is a defendant and the subject of two declarations, a Claude model was tested in the study, and Amazon is an investor in Anthropic; the review was prepared with Claude. This review note does not change historical exclusion counters.
 - [Singapore's joint advisory on ARTEX, a follow-up on Orlando Health, and the attacks in China repeated — 28 December 2026, second review](reviews/2026-12-28-singapore-artex-orlando-followup.md). One new record, PUBLISH WITH CORRECTIONS, and one dated follow-up. V1227SPFCSA: the Singapore Police Force and the Cyber Security Agency say in a joint advisory (27 December) that they have established that the recent data breaches involved AI-enabled tools and that the cybercriminals involved used agentic offensive frameworks, particularly ARTEX; the advisory names no affected organisation, gives no number of incidents and publishes no basis. ARTEX at Parking.sg is confirmed only as the operator's own statement, and ARTEX at NHG Health is unconfirmed. V1220ORLANDOHEALTH gains the group's two updates of 27 December: restoration of the health record system is under way with Epic, and the updates do not mention the attestation that was to come first. DO-NOT-PUBLISH-AS-NEW for the attacks in China (V1224BANKLINK). The review departs from the verification report, which judged “confirmed” contradicted without having read the advisory and found no update by Orlando Health after 26 December. The four test-case names in the brief are its own labels, and no new candidate is opened. VCP does not apply. The review was prepared with Claude. This review note does not change historical exclusion counters.
