@@ -12,7 +12,7 @@ VSO checked the register at vcp-site `bc1ae42` (148 records), and again at `85b3
 
 ### Mistral (V1227MISTRAL, new)
 
-**Why it is recorded.** Not under the rule on AI model assets that the register adopted on 30 December. That rule needs a statement by the organisation or an authority that a model's weights, files, source code or datasets were reached, and Mistral has made none. The ground is an older one: a provider says that the part of its AI service that holds customers' data was entered. The register recorded Notion's AI transcripts (V1102NOTION), PostHog's AI traces (V1206POSTHOG) and Pipedream's connections for AI agents (V1202PIPEDREAM) on that ground, and the [HOLD on Preferred Networks](2026-12-15-pfn-hold-nemesiis-agencies.md) names customer data processed by an AI service as something that would change its verdict. Here the place entered is the workspace in which an AI agent handles a customer's code and files.
+**Why it is recorded.** Not under the rule on AI model assets that the register adopted on 30 December. That rule needs a statement by the organisation or an authority that a model's weights, files, source code or datasets were reached, and Mistral has made none. The ground is an older one: a provider says that the part of its AI service that holds customers' data was entered. The register recorded PostHog's AI traces (V1206POSTHOG) and Pipedream's connections for AI agents (V1202PIPEDREAM) on that ground, and the [HOLD on Preferred Networks](2026-12-15-pfn-hold-nemesiis-agencies.md) names customer data processed by an AI service as something that would change its verdict. Here the place entered is the workspace in which an AI agent handles a customer's code and files.
 
 Corrections to the coverage:
 
@@ -39,6 +39,8 @@ The docket gave 30 December as the date for responses to the states' motion for 
 
 The VAP text consulted is v1.2.0 Draft 3 (SHA-256 `a35d5e08…19998`, recomputed at vap-spec `431b553`) and DAP v0.1.0 Draft 4. No specification text was changed. The historical `excluded_counts` are unchanged.
 
+**Correction, 1 January 2027 (Japan).** The first version of this note also named V1102NOTION as a record made on the same ground. That was wrong. Notion's data was exposed at its supplier, Fireworks AI, and Notion says that its own systems were not breached. The reference has been removed. The decision on V1227MISTRAL does not change.
+
 ## 日本語
 
 VSOは登録簿（vcp-site `bc1ae42`、148件）を確認し、日本時間2027年1月1日に統合する前にも、もう一度（`85b30c0`、149件）確認しました。Mistralの事案の記録はありませんでした。[12月30日のGoogleについての確認メモ](2026-12-30-google-gemini-code.md)には、VSOはこの事案を確認していないと書いていました。ブラウザで読んだ資料は次のとおりです。顧客宛ての通知を引用している[BleepingComputerの記事](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/)の全文と、Mistralの文書のうち[サンドボックス環境](https://docs.mistral.ai/vibe/code/web/sandbox-environment)、[データの扱い](https://docs.mistral.ai/vibe/code/web/security)、[監査ログ](https://docs.mistral.ai/admin/monitor-comply/audit-logs)、[セキュリティアドバイザリ](https://docs.mistral.ai/resources/security-advisories)です。抜粋で読んだのは、The Hacker News、The Next Web、WinBuzzer、MACCUS、The Starに転載されたReutersの記事、GDPRの第33条と第34条です。通知そのものは見ておらず、Le Figaroに載ったAFPの記事は開いていません。
@@ -47,7 +49,7 @@ VSOは登録簿（vcp-site `bc1ae42`、148件）を確認し、日本時間2027�
 
 ### Mistral（V1227MISTRAL、新規）
 
-**記録する理由。** 12月30日に登録簿が採用した、AIモデルの資産についての規則によるものではありません。その規則は、モデルの重み、ファイル、ソースコード、データセットに到達されたと、組織自身または当局が述べていることを求めています。Mistralはそう述べていません。根拠は、以前からあるものです。AIサービスのうち、顧客のデータを扱う部分に侵入されたと、提供者自身が述べている場合です。登録簿は、NotionのAIの会話記録（V1102NOTION）、PostHogのAIトレース（V1206POSTHOG）、PipedreamのAIエージェント向けの接続（V1202PIPEDREAM）を、この根拠で記録しています。[Preferred NetworksのHOLD](2026-12-15-pfn-hold-nemesiis-agencies.md)も、AIサービスが処理する顧客データへの影響を、判定が変わる条件に挙げています。本件で侵入されたのは、AIエージェントが顧客のコードやファイルを扱う作業環境です。
+**記録する理由。** 12月30日に登録簿が採用した、AIモデルの資産についての規則によるものではありません。その規則は、モデルの重み、ファイル、ソースコード、データセットに到達されたと、組織自身または当局が述べていることを求めています。Mistralはそう述べていません。根拠は、以前からあるものです。AIサービスのうち、顧客のデータを扱う部分に侵入されたと、提供者自身が述べている場合です。登録簿は、PostHogのAIトレース（V1206POSTHOG）と、PipedreamのAIエージェント向けの接続（V1202PIPEDREAM）を、この根拠で記録しています。[Preferred NetworksのHOLD](2026-12-15-pfn-hold-nemesiis-agencies.md)も、AIサービスが処理する顧客データへの影響を、判定が変わる条件に挙げています。本件で侵入されたのは、AIエージェントが顧客のコードやファイルを扱う作業環境です。
 
 報道への訂正：
 
@@ -73,3 +75,5 @@ VSOは登録簿（vcp-site `bc1ae42`、148件）を確認し、日本時間2027�
 - VAPの外部の実装はなく、手続で受理されたEvidence Packもありません。
 
 参照したVAP仕様は v1.2.0 Draft 3（SHA-256 `a35d5e08…19998`、vap-spec `431b553` で再計算）と、DAP v0.1.0 Draft 4です。仕様の本文は変更していません。過去の`excluded_counts`も変更していません。
+
+**訂正（日本時間2027年1月1日）。** このメモの最初の版は、同じ根拠による記録として V1102NOTION も挙げていました。これは誤りです。Notionのデータが露出したのは取引先のFireworks AIで、Notionは自社のシステムは侵害されていないと述べています。この記載を削除しました。V1227MISTRALの判断は変わりません。
