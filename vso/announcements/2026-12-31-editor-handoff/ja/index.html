@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの編集がタイムアウト。後任は再試行できるか？ | VSO</title>
+<meta name="description" content="保存履歴が0件でも、元の処理が後で書き込む可能性があります。VAPの合成10例で再試行の判断を解説し、VCP再現キットの報告方法と公的登録簿の照合例を紹介します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AIの編集がタイムアウト。後任は再試行できるか？ | VSO">
+<meta property="og:description" content="保存履歴が0件でも、元の処理が後で書き込む可能性があります。VAPの合成10例で再試行の判断を解説し、VCP再現キットの報告方法と公的登録簿の照合例を紹介します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの編集がタイムアウト。後任は再試行できるか？ | VSO">
+<meta name="twitter:description" content="保存履歴が0件でも、元の処理が後で書き込む可能性があります。VAPの合成10例で再試行の判断を解説し、VCP再現キットの報告方法と公的登録簿の照合例を紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:19%}
+main#main article .matrix th:last-child {width:26%}
+main#main article .matrix :is(th,td) {overflow-wrap:normal; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:20%}main#main article .matrix th:last-child{width:28%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの編集がタイムアウト。後任は再試行できるか？", "description": "保存履歴が0件でも、元の処理が後で書き込む可能性があります。VAPの合成10例で再試行の判断を解説し、VCP再現キットの報告方法と公的登録簿の照合例を紹介します。", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2026-12-31-editor-handoff/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/experiments/publication-review/for-review/handoff.md", "https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/disclosures/2026-12-31-vap-handoff.md#日本語", "https://github.com/veritaschain/vap-spec/actions/runs/52923871239/job/163850228594", "https://github.com/veritaschain/vcp-reproduction-kit/pull/5", "https://github.com/veritaschain/vcp-reproduction-kit/issues/2#issuecomment-8246424879", "https://github.com/veritaschain/vap-spec/issues/271", "https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/disclosures/2026-12-31-vap-collection-records.md#日本語"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2026-12-31-editor-handoff/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2026-12-31-editor-handoff/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2026-12-31-editor-handoff/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2026-12-31">2026-12-31</time></p>
+<h1>AIの編集がタイムアウト。後任は再試行できるか？</h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">AIが原稿を送ったところで応答が途絶えました。後任には公開権限があり、保存履歴は0件。もう一度送る前に、公開先で最初の依頼がまだ動いていないかを確かめます。</p>
+<nav class="actions" aria-label="記事内の項目"><a href="#window">引き継ぎ演習</a> <a href="#kit">再現報告</a> <a href="#registry">公的登録簿</a></nav>
+<h2 id="window">同じ「保存0件」で判断が分かれる3例</h2><p>VAPの合成演習10例のうち、次の3例では模擬時刻60まで書き込みがなく、再送の承認も有効です。違いは、最初の依頼がその後に書き込めるかどうかです。</p>
+<table class="matrix"><caption>公開先で確認できた記録と、後任の判断</caption><thead><tr><th scope="col">事例</th><th scope="col">元の依頼について分かること</th><th scope="col">次の対応</th></tr></thead><tbody><tr><th scope="row">H04</th><td>全履歴はあるが、処理が続いているかは不明</td><td>保留し照会</td></tr><tr><th scope="row">H05</th><td>待ち行列に残り、後から書き込める</td><td>再送を保留</td></tr><tr><th scope="row">H06</th><td>書き込まずに終了し、今後も書き込めない</td><td>再送を検討</td></tr></tbody></table>
+<p>この3例で再送を検討できるのはH06だけです。実行時に保存先、元の処理の終了、再送権限を再確認します。演習では再送を実行していません。</p>
+<details><summary>時刻64に履歴が届いたら、64まで確認済み？</summary><p>履歴の対象が時刻60までなら、それ以降の4単位は未確認です。対象期間と受取時刻を分け、判断に使った版を保存します。H08のように記録が矛盾したら、両方を残して調査します。</p>
+</details>
+<section class="window"><h2>今回の試験で確認した範囲</h2><p>VSOはAIの支援を受け、保存先を一つに限定し、メモリ上のSQLiteで書き込みが先、終了が先、どちらも未実施の3通りを試しました。その他の証拠は演習用に作成しました。実サービスの障害や分散環境での同時実行は試していません。</p>
+<p>12月31日のVSO自社CIでは、公開前レビューのテストが累計133件成功しました。12月30日の123件は前の版の結果です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/experiments/publication-review/for-review/handoff.md">合成10例の問題</a> · <a href="https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/disclosures/2026-12-31-vap-handoff.md#日本語">判定と手順</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/52923871239/job/163850228594">自社CIの記録</a> · <a href="/vso/announcements/2026-12-30-commit-window/ja/#window">12月30日の記録</a></p>
+</section>
+<h2 id="kit">VCP再現キットで自動実行を報告する</h2><p>mainの報告様式に、報告者自身が開始し責任を持つ自動エージェントやCIを選べる欄が加わりました。固定配布のZIPと試験内容は従来どおりです。</p>
+<p>外部から受け取った報告は1件です。報告者によると、自動エージェントが配布コードを2回実行しました。別実装との比較は行われていません。集計基準案は未採択で、報告は受領済み・集計外です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vcp-reproduction-kit/pull/5">報告様式の変更</a> · <a href="https://github.com/veritaschain/vcp-reproduction-kit/issues/2#issuecomment-8246424879">報告の扱い</a> · <a href="https://github.com/veritaschain/vap-spec/issues/271">集計基準案 #271</a></p>
+<h2 id="registry">許可番号が2つなら、事業者も2社？</h2><p>架空の債権回収業者の例では、同じ名義で許可番号71と92が見つかります。7月8日、発行元の記録が71から92への切り替えを裏付けました。翌日には、71の後継を87とする別の記録が見つかります。8日時点の判断を保存し、9日の記録に矛盾の内容を追記します。</p>
+<p>公的登録簿の照会記録には、資格更新や薬局、送金取扱窓口などの例も加えました。担当者からの返信には取次ぎも含みます。照会数や返信数から、提案先の純増や技術的な賛同は判断できません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/b82437dc994e7d59a821176ffbfb7e405264a685/disclosures/2026-12-31-vap-collection-records.md#日本語">許可番号を追う演習</a> · <a href="/standardization/submissions/ja/#registry-limits-20261231">照会記録と回答の内訳</a></p>
+
+<aside class="status"><strong>検証の範囲</strong><p>ここで紹介したVAPの技術提案・実験的拡張は未採択です。VSOのローカル試験、自社CI、外部の方からの助言・レビューは区別しています。第三者による独立再現は未成立です。</p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vso/announcements/ja/">お知らせ一覧</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>
