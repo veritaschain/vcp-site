@@ -1,6 +1,6 @@
 # Mistral AI's Vibe sandboxes, and the 30 December deadline in the four-state lawsuit — source review
 
-- Review date / 確認日: **2026-12-31 (Asia/Tokyo)**
+- Review date / 確認日: **2026-12-31 (Asia/Tokyo), second review**
 - Scope / 対象: **Two items left open on 30 December: the security incident that Mistral AI made public on 27 December, and the defendants' deadline in V1216RIAG**
 - Record decision / 登録判断: **one new record, V1227MISTRAL, PUBLISH WITH CORRECTIONS**; no change to V1216RIAG.
 
@@ -8,7 +8,7 @@ Disclosure: this review was prepared with Claude, a model made by Anthropic. Ant
 
 ## English
 
-VSO checked the register at vcp-site `bc1ae42` (148 records). It held no record of the Mistral incident; the [30 December note on Google](2026-12-30-google-gemini-code.md) said that VSO had not reviewed it. VSO read in a browser: [BleepingComputer's report](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) in full, which quotes the customer e-mail, and Mistral's documentation on the [sandbox environment](https://docs.mistral.ai/vibe/code/web/sandbox-environment), [data handling](https://docs.mistral.ai/vibe/code/web/security), [audit logs](https://docs.mistral.ai/admin/monitor-comply/audit-logs) and [security advisories](https://docs.mistral.ai/resources/security-advisories). It read as extracts: The Hacker News, The Next Web, WinBuzzer, MACCUS, Reuters as republished by The Star, and Articles 33 and 34 of the GDPR. It has not seen the e-mail itself or opened AFP's report in Le Figaro.
+VSO checked the register at vcp-site `bc1ae42` (148 records), and again at `85b30c0` (149 records) before this record was merged on 1 January 2027 in Japan. It held no record of the Mistral incident; the [30 December note on Google](2026-12-30-google-gemini-code.md) said that VSO had not reviewed it. VSO read in a browser: [BleepingComputer's report](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) in full, which quotes the customer e-mail, and Mistral's documentation on the [sandbox environment](https://docs.mistral.ai/vibe/code/web/sandbox-environment), [data handling](https://docs.mistral.ai/vibe/code/web/security), [audit logs](https://docs.mistral.ai/admin/monitor-comply/audit-logs) and [security advisories](https://docs.mistral.ai/resources/security-advisories). It read as extracts: The Hacker News, The Next Web, WinBuzzer, MACCUS, Reuters as republished by The Star, and Articles 33 and 34 of the GDPR. It has not seen the e-mail itself or opened AFP's report in Le Figaro.
 
 ### Mistral (V1227MISTRAL, new)
 
@@ -23,7 +23,7 @@ Corrections to the coverage:
 - **Models and weights (UNCONFIRMED).** Neither included nor excluded.
 - **A link with Google's incident (UNCONFIRMED).** Reuters could not determine one. The dates are about seven weeks apart.
 
-Not published: when the access was noticed, how it was gained, how many customers were told, whose credentials were stolen, and which authorities took part. On 31 December Mistral's page of security advisories had no entry for the incident.
+Not published: when the access was noticed, how it was gained, how many customers were told, whose credentials were stolen, and which authorities took part. On 31 December Mistral's page of security advisories had no entry for the incident. A further search early on 1 January 2027 in Japan found no newer statement by the company.
 
 **GDPR.** Mistral is a French company, so the regulation is named. The 72 hours in Article 33 run from when the controller becomes aware of a breach. That day is not published, nor is whether personal data was affected or in which role Mistral held it. VSO does not assess compliance.
 
@@ -41,7 +41,7 @@ The VAP text consulted is v1.2.0 Draft 3 (SHA-256 `a35d5e08…19998`, recomputed
 
 ## 日本語
 
-VSOは登録簿（vcp-site `bc1ae42`、148件）を確認しました。Mistralの事案の記録はありませんでした。[12月30日のGoogleについての確認メモ](2026-12-30-google-gemini-code.md)には、VSOはこの事案を確認していないと書いていました。ブラウザで読んだ資料は次のとおりです。顧客宛ての通知を引用している[BleepingComputerの記事](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/)の全文と、Mistralの文書のうち[サンドボックス環境](https://docs.mistral.ai/vibe/code/web/sandbox-environment)、[データの扱い](https://docs.mistral.ai/vibe/code/web/security)、[監査ログ](https://docs.mistral.ai/admin/monitor-comply/audit-logs)、[セキュリティアドバイザリ](https://docs.mistral.ai/resources/security-advisories)です。抜粋で読んだのは、The Hacker News、The Next Web、WinBuzzer、MACCUS、The Starに転載されたReutersの記事、GDPRの第33条と第34条です。通知そのものは見ておらず、Le Figaroに載ったAFPの記事は開いていません。
+VSOは登録簿（vcp-site `bc1ae42`、148件）を確認し、日本時間2027年1月1日に統合する前にも、もう一度（`85b30c0`、149件）確認しました。Mistralの事案の記録はありませんでした。[12月30日のGoogleについての確認メモ](2026-12-30-google-gemini-code.md)には、VSOはこの事案を確認していないと書いていました。ブラウザで読んだ資料は次のとおりです。顧客宛ての通知を引用している[BleepingComputerの記事](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/)の全文と、Mistralの文書のうち[サンドボックス環境](https://docs.mistral.ai/vibe/code/web/sandbox-environment)、[データの扱い](https://docs.mistral.ai/vibe/code/web/security)、[監査ログ](https://docs.mistral.ai/admin/monitor-comply/audit-logs)、[セキュリティアドバイザリ](https://docs.mistral.ai/resources/security-advisories)です。抜粋で読んだのは、The Hacker News、The Next Web、WinBuzzer、MACCUS、The Starに転載されたReutersの記事、GDPRの第33条と第34条です。通知そのものは見ておらず、Le Figaroに載ったAFPの記事は開いていません。
 
 開示：この確認メモは、AnthropicのモデルであるClaudeを使って作成しました。AnthropicはMistral AIの競合で、4州による訴訟の被告です。VSOの外部の者による確認は受けていません。VSOはVAPを開発しています。
 
@@ -58,7 +58,7 @@ VSOは登録簿（vcp-site `bc1ae42`、148件）を確認しました。Mistral�
 - **モデルと重み（UNCONFIRMED）。** 含まれるとも含まれないとも述べていません。
 - **Googleの事案との関係（UNCONFIRMED）。** Reutersは判断できなかったとしています。時期は約7週間離れています。
 
-公表されていないのは、いつ気づいたか、どう侵入されたか、何人の顧客に知らせたか、盗まれたのは誰の資格情報か、どの当局が関わったかです。12月31日の時点で、Mistralのセキュリティアドバイザリのページに、本件の項目はありませんでした。
+公表されていないのは、いつ気づいたか、どう侵入されたか、何人の顧客に知らせたか、盗まれたのは誰の資格情報か、どの当局が関わったかです。12月31日の時点で、Mistralのセキュリティアドバイザリのページに、本件の項目はありませんでした。日本時間2027年1月1日の未明にも検索しましたが、同社の新しい発表は見つかりませんでした。
 
 **GDPR。** Mistralはフランスの企業なので、この規則の名前を挙げています。第33条の72時間は、管理者が侵害を知った時から数えます。その日は公表されていません。個人データに影響があったか、Mistralがどの立場でデータを扱っていたかも公表されていません。VSOは、義務が守られたかどうかを評価しません。
 
