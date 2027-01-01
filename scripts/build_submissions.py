@@ -20,7 +20,7 @@ BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
 DIRECTORY_DATE = '2026-12-27'
-UPDATED = '2026-12-31'
+UPDATED = '2027-01-01'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -114,6 +114,18 @@ REGISTRY_SERIES_31 = (
     ('30-vap-credential-renewals', 'did-the-agency-change-its-name-or-its-legal-identity', '事業者の名称が変わったのか法人が変わったのか'),
     ('31-vap-collection-records', 'enquiry-results', '照会結果と過去の回答から得た知見'),
 )
+REGISTRY_JAN_1 = ('https://github.com/veritaschain/vap-spec/blob/'
+                  '224518ebc19852a07d2b769d19adc2b3a93edbc6/disclosures/')
+REGISTRY_SERIES_JAN_1 = (
+    ('2027-01-01-vap-credential-links', 'enquiry-results', '照会結果'),
+    ('2026-12-30-vap-credential-renewals', 'what-do-the-date-and-the-licence-number-identify', '日付と免許番号はそれぞれ何を示すか'),
+    ('2026-12-30-vap-money-transmission', 'did-the-same-party-control-the-company-throughout', '期間を通じて同じ者が会社を支配していたか'),
+    ('2026-12-30-vap-insurance-appointments', 'which-line-of-insurance-goes-with-which-insurer', 'どの保険種目と保険会社が対応するか'),
+    ('2026-12-30-vap-pharmacy-records', 'where-was-the-pharmacy-on-the-inspection-date', '検査日に薬局はどこにあったか'),
+    ('2026-12-30-vap-vehicle-dealers', 'which-location-does-the-manufacturer-list', 'メーカーの販売店一覧にはどの店舗が載っているか'),
+    ('2026-12-31-vap-collection-records', 'has-the-specialist-reviewed-the-question', '専門担当者の確認は済んだか'),
+    ('2026-12-30-vap-elevator-records', 'does-a-completed-checklist-establish-an-inspection', 'チェックリストの記入で検査の実施を確認できるか'),
+)
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -166,7 +178,7 @@ TEXT = {
         metrology_title='法定計量の照会（12月26日20時37分、日本時間）',
         metrology=('44か国の97窓口に再送2通を含む99通を送りました。部門単位の窓口を含むため、上記の機関数とは別集計です。'
                    '休業・不在やメール受付終了の通知しかなかった国を除く39か国のうち、24か国にはすでに26日の記録があり、残る15か国に日付を追記しました。'),
-        updated='2026年12月31日更新',
+        updated='2027年1月1日更新',
         waste_link='廃棄物の照会記録',
         waste_title='廃棄物の記録をめぐる初回照会　計{total}通',
         waste_intro=('VSOは、廃棄物の処理実績に関するAI要約を確かめるため、参照できる公開資料や記載欄を各窓口に尋ねました。'
@@ -209,6 +221,21 @@ TEXT = {
         later_label='3時05分には3窓口',
         outgoing_label='VSOから送った返信16通',
         followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
+        registry_link_jan1='1月1日の照会記録',
+        registry_heading_jan1='2027年1月1日\u3000資格・名簿・検査記録の照会（日本時間）',
+        registry_intro_jan1='個人と事業者の資格がどちらも有効でも、その人が対象日の事業者名簿に載っていたかは別の資料で確かめます。以下はVSOの照会状況と、公開資料を使った演習のポイントです。',
+        registry_notes_jan1=(
+            ('防除業務の資格', '1月1日8時52分48秒時点で、5か国40窓口のうち8窓口から受信確認、別の2窓口から休業・遅延の通知が届きました。残る30窓口は到達未確認で、担当者からの回答は全体で0件です。英国でのフォーム再送は元の照会に含めました。'),
+            ('警備会社の免許', '1月1日4時03分までに57窓口中7窓口の担当者から、挨拶を含む9通が届きました。同じ事業者の所属者が別の行に載っていても、各人に免許が交付されたとは限りません。'),
+            ('送金業者の支配関係', '1月1日4時03分までに22窓口中4窓口の担当者から、取次ぎを含む5通の返信が届きました。社名と免許番号が変わらなくても、経営権が移っている場合があります。'),
+            ('保険募集人', '1月1日2時02分までに50窓口中14窓口の担当者から計17通の連絡がありました。保険会社と種目が別々の一覧にある場合、その募集人がどの会社のどの種目を扱うかは、対象期間の記録で確かめます。'),
+            ('薬局の所在地', '1月1日0時58分までに27窓口中7窓口の担当者から返信がありました。移転前後のどちらで検査を受けたかは、検査記録の住所や日付のある移転履歴で確かめます。'),
+            ('自動車販売店', '1月1日0時03分までに48窓口中12窓口の担当者から計14通の返信が届きました。メーカーの一覧にある店舗と同じグループでも、別の店舗で同じメーカーの車を扱うかは個別に確認します。'),
+            ('債権回収業者の許可', '12月31日8時までに22窓口中4窓口から受付5通と転送予定の通知1通が届きました。専門担当者への転送や確認が済んだかは不明です。'),
+            ('エレベーターの検査', '12月31日7時03分までに45窓口中4窓口の担当者から計6通の返信が届きました。施工業者の事前チェック、検査官による検査の実施、合否の3点を分けて確かめます。'),
+        ),
+        registry_limits_jan1='同じ機関の別部署や過去の照会への返信を含むため、窓口数を地図やCSVの国・地域数、機関数には加えていません。受付や返信はVAPの技術評価や採択を示しません。',
+        registry_more_jan1='AIの編集と資格の照合に関する更新',
         registry_link31='12月31日の照会記録',
         registry_heading31='2026年12月31日　登録簿で確認できることと照会の続報（日本時間）',
         registry_notes31=(
@@ -328,7 +355,7 @@ TEXT = {
         metrology_title='Legal metrology enquiries (26 December, 20:37 JST)',
         metrology=('VSO sent 99 emails, including two repeat sends, to 97 offices in 44 countries. This count includes departments, so VSO reports it separately from institutions. '
                    'After excluding countries with only absence or channel closure notices, 39 qualified for the date list. Of these, 24 already had a 26 December entry and 15 gained the date.'),
-        updated='Updated 31 December 2026',
+        updated='Updated 1 January 2027',
         waste_link='Waste enquiries',
         waste_title='Waste tracking · {total} initial enquiry emails',
         waste_intro=('VSO asked which public records and fields a reviewer could use to check an AI summary of waste treatment. '
@@ -374,6 +401,21 @@ TEXT = {
         outgoing_label='16 replies sent by VSO',
         followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
                         'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
+        registry_link_jan1='1 January update',
+        registry_heading_jan1='1 January 2027 · Credentials, listings and inspection records (JST)',
+        registry_intro_jan1='A worker and a firm can each hold a valid credential. To establish that the firm listed that worker on a given date, look for a record linking them. These examples pair VSO’s enquiry results with questions from its exercises.',
+        registry_notes_jan1=(
+            ('Pest management credentials', 'As of 08:52:48 on 1 January, 8 of 40 desks in five countries had acknowledged receipt. Two others reported a closure or delay. Delivery to 30 remained unconfirmed. No staff had replied. VSO counted a UK form submission and the original email as one enquiry.'),
+            ('Security agency licences', 'By 04:03 on 1 January, staff at 7 of 57 desks had sent 9 messages, including a courtesy reply. Separate rows for people at one agency do not establish that each holds a personal licence.'),
+            ('Control of a money transmitter', 'By 04:03 on 1 January, staff at 4 of 22 desks had sent 5 replies, including a referral. Control can change while the company name and licence number stay the same.'),
+            ('Insurance agents', 'By 02:02 on 1 January, staff at 14 of 50 desks had sent 17 messages. When a register lists insurers and lines of insurance separately, look for a dated record linking the agent, insurer and line.'),
+            ('Pharmacy location', 'By 00:58 on 1 January, staff at 7 of 27 desks had replied. To identify the site visited before or after a move, check the inspection address or a dated address history.'),
+            ('Vehicle dealers', 'By 00:03 on 1 January, staff at 12 of 48 desks had sent 14 replies. A manufacturer’s listing for one dealership leaves the make sold by another branch of the same group unconfirmed.'),
+            ('Collection agency permits', 'By 08:00 on 31 December, 4 of 22 offices had sent 5 acknowledgements and one notice of planned routing. Whether a specialist received or reviewed the enquiry remained open.'),
+            ('Elevator inspections', 'By 07:03 on 31 December, staff at 4 of 45 desks had sent 6 replies. Check the contractor’s preparation, the inspector’s visit and the outcome separately.'),
+        ),
+        registry_limits_jan1='Some desks share an institution and some replies concern earlier enquiries. These figures leave the map and CSV totals unchanged. Acknowledgements and replies do not establish technical assessment or adoption of VAP.',
+        registry_more_jan1='Read the update on AI edits and credential checks',
         registry_link31='31 December update',
         registry_heading31='31 December 2026 · How to read register entries and replies (JST)',
         registry_notes31=(
@@ -496,7 +538,7 @@ TEXT = {
         metrology_title='法定计量咨询（12 月 26 日日本时间 20:37）',
         metrology=('VSO 向 44 个国家的 97 个联络窗口发送了 99 封邮件，其中 2 封为重发。由于窗口包括机构下属部门，这一数字与上面的机构数分开统计。'
                    '剔除仅收到休假、离岗或邮箱停止受理通知的国家后，39 个国家符合日期记录条件。24 个已有 26 日的记录，其余 15 个补充了日期。'),
-        updated='更新于 2026 年 12 月 31 日',
+        updated='更新于 2027 年 1 月 1 日',
         waste_link='废弃物咨询记录',
         waste_title='废弃物追踪 · 共发送 {total} 封首次咨询邮件',
         waste_intro=('VSO 就如何核对 AI 对废弃物处理情况的摘要，询问了可供查阅的公开资料和具体字段。'
@@ -537,6 +579,21 @@ TEXT = {
         later_label='31 个窗口中有 3 个',
         outgoing_label='VSO 发出的 16 封回复',
         followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
+        registry_link_jan1='1 月 1 日的咨询记录',
+        registry_heading_jan1='2027 年 1 月 1 日 · 资质、名册与检查记录的咨询进展（日本时间）',
+        registry_intro_jan1='个人和企业的资质都有效，也要另查记录才能确认该企业在指定日期是否将此人列入名册。以下列出 VSO 的咨询进展和练习要点。',
+        registry_notes_jan1=(
+            ('有害生物防治资质', '截至 1 月 1 日 8 时 52 分 48 秒，5 个国家的 40 个窗口中，8 个确认收件，另有 2 个发来休假或延迟通知。其余 30 个尚未确认送达，尚无工作人员回复。英国的一次表单补交与原邮件合计为一项咨询。'),
+            ('保安公司许可', '截至 1 月 1 日 4 时 03 分，57 个窗口中有 7 个窗口的工作人员共发来 9 封邮件，含问候。即使同一家公司的人员分行列出，也不能据此认定每个人都持有个人许可。'),
+            ('汇款机构的控制权', '截至 1 月 1 日 4 时 03 分，22 个窗口中有 4 个窗口的工作人员共回复 5 封，含转介。即使公司名称和许可证编号未变，控制权也可能已经转移。'),
+            ('保险代理人', '截至 1 月 1 日 2 时 02 分，50 个窗口中有 14 个窗口的工作人员共发来 17 封邮件。若保险公司和险种分别列示，须核对相关期间将代理人、公司和险种联系起来的记录。'),
+            ('药房地址', '截至 1 月 1 日 0 时 58 分，27 个窗口中有 7 个窗口的工作人员作了回复。要确认检查地点是新址还是旧址，应查阅检查记录中的地址或带日期的迁址记录。'),
+            ('汽车经销商', '截至 1 月 1 日 0 时 03 分，48 个窗口中有 12 个窗口的工作人员共回复 14 封。制造商列出某家门店，并不能证明同一集团的另一家门店也经销该品牌。'),
+            ('催收机构许可', '截至 12 月 31 日 8 时，22 个窗口中有 4 个共发来 5 封收件确认和 1 封拟转交通知。尚未确认专员是否收到或审阅了咨询。'),
+            ('电梯检查', '截至 12 月 31 日 7 时 03 分，45 个窗口中有 4 个窗口的工作人员共回复 6 封。需分别核实承包商的准备工作、检查员是否实施检查及检查结果。'),
+        ),
+        registry_limits_jan1='部分窗口属于同一机构，部分回复涉及此前的咨询。地图和 CSV 中的国家、地区及机构数量保持不变。收件确认或回复均不代表对方已对 VAP 作出技术评估或采纳 VAP。',
+        registry_more_jan1='查看有关 AI 编辑和资质核对的更新',
         registry_link31='12 月 31 日的咨询记录',
         registry_heading31='2026 年 12 月 31 日 · 登记记录解读与咨询进展（日本时间）',
         registry_notes31=(
@@ -817,7 +874,7 @@ def page(lang, rows, groups):
 </div>
 <section id="directory" aria-labelledby="list-heading">
     <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
-        <div class="tools"><a href="#registry-limits-20261231">{t['registry_link31']}</a><a href="#registry-limits-20261230">{t['registry_link30']}</a><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
+        <div class="tools"><a href="#registry-limits-20270101">{t['registry_link_jan1']}</a><a href="#registry-limits-20261231">{t['registry_link31']}</a><a href="#registry-limits-20261230">{t['registry_link30']}</a><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
         <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{DIRECTORY_DATE}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
     </div>
     <div id="controls" hidden>
@@ -907,6 +964,11 @@ def page(lang, rows, groups):
     <ul>{registry_list(REGISTRY_31, REGISTRY_SERIES_31, t['registry_notes31'])}</ul>
     <p>{t['registry_limits31']}</p>
     <p><a href="/vso/announcements/2026-12-31-editor-handoff/{suffix(lang)}#registry">{t['registry_more31']} →</a></p>
+    <h3 id="registry-limits-20270101">{t['registry_heading_jan1']}</h3>
+    <p>{t['registry_intro_jan1']}</p>
+    <ul>{registry_list(REGISTRY_JAN_1, REGISTRY_SERIES_JAN_1, t['registry_notes_jan1'])}</ul>
+    <p>{t['registry_limits_jan1']}</p>
+    <p><a href="/vso/announcements/2027-01-01-refusal-evidence/{suffix(lang)}">{t['registry_more_jan1']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>
