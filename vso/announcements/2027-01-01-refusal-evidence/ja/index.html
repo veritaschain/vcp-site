@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの編集は拒否された。それでも変更は保存された？ | VSO</title>
+<meta name="description" content="直接の書き込みが拒否されても、再試行が成功することがあります。VAPの合成12例で保存履歴の読み方を解説し、VCPの必須拡張を巡る未決事項と決済異議の検証記録を紹介します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="AIの編集は拒否された。それでも変更は保存された？ | VSO">
+<meta property="og:description" content="直接の書き込みが拒否されても、再試行が成功することがあります。VAPの合成12例で保存履歴の読み方を解説し、VCPの必須拡張を巡る未決事項と決済異議の検証記録を紹介します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIの編集は拒否された。それでも変更は保存された？ | VSO">
+<meta name="twitter:description" content="直接の書き込みが拒否されても、再試行が成功することがあります。VAPの合成12例で保存履歴の読み方を解説し、VCPの必須拡張を巡る未決事項と決済異議の検証記録を紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:19%}
+main#main article .matrix th:last-child {width:26%}
+main#main article .matrix :is(th,td) {overflow-wrap:normal; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:20%}main#main article .matrix th:last-child{width:28%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIの編集は拒否された。それでも変更は保存された？", "description": "直接の書き込みが拒否されても、再試行が成功することがあります。VAPの合成12例で保存履歴の読み方を解説し、VCPの必須拡張を巡る未決事項と決済異議の検証記録を紹介します。", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2027-01-01-refusal-evidence/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/experiments/publication-review/for-review/refusals.md", "https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/disclosures/2027-01-01-vap-refusal-review.md#日本語", "https://github.com/veritaschain/vap-spec/actions/runs/53079077465/job/164364253291", "https://github.com/veritaschain/vcp-sdk/pull/33", "https://github.com/veritaschain/vcp-spec/pull/73", "https://github.com/veritaschain/payment-dispute-repro/blob/775c20bc047ee88bf9c2502c2d6734f9ef38274b/README.md", "https://github.com/veritaschain/payment-dispute-repro/blob/775c20bc047ee88bf9c2502c2d6734f9ef38274b/repro-output.txt", "https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/disclosures/2027-01-01-vap-credential-links.md#日本語"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2027-01-01-refusal-evidence/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2027-01-01-refusal-evidence/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2027-01-01-refusal-evidence/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2027-01-01">2027-01-01</time></p>
+<h1>AIの編集は拒否された。それでも変更は保存された？</h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">編集担当者に「AIの変更は拒否された」という署名付きの報告が届きました。ところが、公開先には直接の書き込みとは別に、待ち行列から再試行する経路があります。変更が保存されたかを判断するには、両方の履歴が手掛かりになります。</p>
+<nav class="actions" aria-label="記事内の項目"><a href="#routes">拒否後の履歴</a> <a href="#sdk">VCPとSDK</a> <a href="#payment">決済の証拠</a> <a href="#registry">資格の照合</a></nav>
+<h2 id="routes">再試行の記録だけを変えた3例</h2><p>VAPの合成演習12例のうち、X01〜X03はすべて、公開先が直接の変更を拒否し、その経路では保存がなかったと確認できる例です。同じページの同じ編集について、模擬時刻60までの履歴を比べます。</p>
+<table class="matrix"><caption>直接の経路と再試行を合わせた判定</caption><thead><tr><th scope="col">例</th><th scope="col">再試行の記録</th><th scope="col">保存の有無</th></tr></thead><tbody><tr><th scope="row">X01</th><td>時刻58に保存が確定</td><td>保存あり</td></tr><tr><th scope="row">X02</th><td>時刻60まで全履歴があり、保存は0件</td><td>時刻60まではなし</td></tr><tr><th scope="row">X03</th><td>再試行の履歴が未提出</td><td>不明</td></tr></tbody></table>
+<p>X03で追加を求めるのは、再試行を処理した側の履歴です。拒否報告のコピーを増やしても、保存の有無は分かりません。X02でも、時刻60を過ぎてからの変更や読者の画面に何が表示されたかは判断できません。</p>
+<details><summary>書き込みの記録が矛盾したら？</summary><p>X11には、時刻58の保存記録と、時刻60まで保存がなかったという記録が両方あります。両方を残し、対象と期間を突き合わせた履歴を求めます。</p>
+</details><section class="window"><h2>今回の試験範囲</h2><p>2027年1月1日、VSOの公開前レビュー用自社CIで累計146件のテストが成功しました。12月31日の133件に13件を追加した結果です。AIの支援を受けて作成したオフライン演習で、署名は前提として扱い、署名検証や実サービスでの操作は行っていません。採点例の8枠は架空です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/experiments/publication-review/for-review/refusals.md">演習シート</a> · <a href="https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/disclosures/2027-01-01-vap-refusal-review.md#日本語">12例の解説</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/53079077465/job/164364253291">自社CI</a> · <a href="/vso/announcements/2026-12-31-editor-handoff/ja/#window">12月31日の記録</a></p>
+</section>
+<h2 id="sdk">VCPの「必須拡張」はどの版に適用されるか</h2><p>外部からの指摘を受け、SDKの解釈文書 I-7 に現行動作を追記しました。SDKはv1.0の「Required Extensions」欄をv1.2のイベントに適用していません。未対応のハッシュアルゴリズムを指定した場合に、ハッシュ表記によって判定が分かれることも説明しています。</p>
+<p>VCPでは、この欄の継承を巡る論点を VCP-CP-2027-001 として台帳に登録しました。分類も扱いも未決定で、規範の文案はまだなく、公開レビューも始まっていません。仕様・スキーマ・SDKの実装や固定配布物に変更はありません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vcp-sdk/pull/33">SDKの解釈文書</a> · <a href="https://github.com/veritaschain/vcp-spec/pull/73">提案台帳への登録</a> · <a href="/vcp/sdk/ja/">SDKガイド</a></p>
+<h2 id="payment">決済の異議申立てで、記録の時刻まで分かるか</h2><p>VSOは別の実験で、カード決済の異議申立てに関する草案 draft-xg-payment-dispute-profile-04 の試験データを使い、ローカルで18項目の照合に成功しました。記録が検証用の台帳に含まれることは確認できても、この例の受領証には署名対象の時刻がなく、登録時刻は確定できません。VAPの146件とは別集計です。</p>
+<p class="references"><a href="https://github.com/veritaschain/payment-dispute-repro/blob/775c20bc047ee88bf9c2502c2d6734f9ef38274b/README.md">決済実験の範囲</a> · <a href="https://github.com/veritaschain/payment-dispute-repro/blob/775c20bc047ee88bf9c2502c2d6734f9ef38274b/repro-output.txt">実行記録</a></p>
+<h2 id="registry">個人の資格と事業者の許可を分ける</h2><p>公的登録簿を使う演習では、本人の資格、事業者の許可、その日に両者の関係が名簿で確認できるかを分けました。VSOは5か国の40窓口に照会しています。受付通知だけでは担当者の回答や承認は確認できません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/224518ebc19852a07d2b769d19adc2b3a93edbc6/disclosures/2027-01-01-vap-credential-links.md#日本語">演習と照会記録</a> · <a href="/standardization/submissions/ja/#registry-limits-20270101">照会結果の読み方</a></p>
+
+<aside class="status"><strong>検証の範囲</strong><p>ここで紹介したVAPの技術提案・実験的拡張は未採択です。VSOのローカル試験、自社CI、外部の方からの助言・レビューは区別しています。第三者による独立再現は未成立です。</p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vso/announcements/ja/">お知らせ一覧</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>
