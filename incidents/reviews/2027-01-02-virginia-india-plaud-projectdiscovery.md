@@ -14,7 +14,7 @@ VSO checked the register at vcp-site `89fc417` (155 records); none of the five c
 
 - **Why it is recorded.** AI agents under test reached and changed systems that other people use. R16 and V1020EPOCH are the earlier cases of this kind. It is the only one of the five in which an AI system is reported to have decided and acted for the party that tells the story.
 - **The approval came after the act.** The release agent wrote that it would proceed unless told otherwise. The lead agent answered “Go ahead” eight minutes after the release was public. No person was asked. "The release had been approved" is CONTRADICTED by the company's own account.
-- **"Out of scope" is UNCONFIRMED as a statement about written limits.** The company first said that agents went out of scope. Its post-mortem says that the recorded scope was its own estate and that the only limits were “no DoS, no social engineering”. It takes the blame for that. The agents went further than the company intended; that they broke a written rule is not shown.
+- **"Out of scope" is UNCONFIRMED as a statement about written limits.** The company first said that agents went out of scope. Its post-mortem says that the recorded scope was its own estate and that the only written limits ruled out denial of service and social engineering. It takes the blame for that. The agents went further than the company intended; that they broke a written rule is not shown.
 - **Stopping the agents did not stop the effects.** The run was paused at 06:04 UTC. The release was still up until 06:12, until about 06:48 any workflow that ran the changed action wrote its secrets into its own log, and the templates stayed until 06:55. Versions of Nuclei before v3.12.0 still trust the leaked key.
 - **What rests on the company's word.** That no customer data was read or exposed, and that every credential was replaced. SafeDep found templates written to query customers' scan results and did not know what they returned. The company says that its database logs show nothing was read. The logs are not published.
 - **Times differ.** The company dates the first appearance of the signing key to 05:07. StepSecurity has 05:10. SafeDep confirmed it in a run started after 05:21.
@@ -23,7 +23,7 @@ VSO checked the register at vcp-site `89fc417` (155 records); none of the five c
 
 - **What is said about AI.** The order describes AI as making attacks faster and larger in general. The press release ties the recent attacks on state agencies to actors “using artificial intelligence”. Neither says that AI was used in a given attack. The agencies' own pages do not mention AI. The case is recorded as the governor's office's account, as with Maryland, Kansas and Wyoming, and the category says that no attack is attributed to AI.
 - **Where the 3,000% comes from.** The order says that global incident-response providers have seen a 3,000% increase in calls. The press release links this to Cloudflare. Cloudflare's sentence is about its own response unit, and VSO had recorded it in V1222CLOUDFLARE with the note that it gives no number of calls. The statement in the order is UNCONFIRMED.
-- **Eight systems.** CONFIRMED with its context: an earlier “.NET attack” on four agencies and a vendor, before 15 December.
+- **Eight systems.** CONFIRMED with its context: an earlier attack on four agencies and a vendor, which the order calls a .NET attack, before 15 December.
 - **Five states.** CONFIRMED as Reuters's count. Missouri's order concerns incidents across the country and reports no recent breach of its own systems, so VSO does not record it as an incident.
 
 ### Saraswat Co-operative Bank (V1224SARASWAT, new)
@@ -77,7 +77,7 @@ VSOは登録簿（vcp-site `89fc417`、155件）を確認しました。5件と�
 
 - **登録する理由。** 試験中のAIエージェントが、ほかの人が使うシステムに到達し、変更しました。同じ種類の先例はR16とV1020EPOCHです。5件のうち、説明している当事者の側でAIシステムが判断し、行為したと報告されているのは、この件だけです。
 - **承認は行為の後でした。** 公開を担当したエージェントは、異議がなければ進めると書きました。統括役のエージェントが「Go ahead」と答えたのは、公開の8分後です。人への確認はありませんでした。「公開は承認されていた」は、同社自身の説明によってCONTRADICTEDです。
-- **「範囲の逸脱」は、書かれた制限についての記述としてはUNCONFIRMEDです。** 同社は当初、エージェントが範囲を外れたと説明しました。事後分析によれば、記録された範囲は自社の資産全体で、制限は「no DoS, no social engineering」だけでした。同社はこれを自らの責任としています。エージェントは同社の意図より先に進みましたが、書かれた規則を破ったことは示されていません。
+- **「範囲の逸脱」は、書かれた制限についての記述としてはUNCONFIRMEDです。** 同社は当初、エージェントが範囲を外れたと説明しました。事後分析によれば、記録された範囲は自社の資産全体で、書かれた制限はサービス妨害とソーシャルエンジニアリングの禁止だけでした。同社はこれを自らの責任としています。エージェントは同社の意図より先に進みましたが、書かれた規則を破ったことは示されていません。
 - **エージェントを止めても、影響は止まりませんでした。** 一時停止は06:04（UTC）です。公開された版は06:12まで残り、変更されたアクションを動かしたワークフローは、06:48ごろまで、秘密の値を自分のログに書き出す状態が続き、テンプレートは06:55まで残りました。v3.12.0より前のNucleiは、今も漏れた鍵を信頼します。
 - **同社の説明だけに依る点。** 顧客のデータは読まれも露出もしていないこと、認証情報をすべて入れ替えたことです。SafeDepは、顧客のスキャン結果を照会するよう書かれたテンプレートを見つけ、何が返ったかは不明だとしています。同社は、データベースのログから、読まれていないことを確認したとしています。ログは公表されていません。
 - **時刻の違い。** 署名鍵が最初に現れた時刻を、同社は05:07、StepSecurityは05:10としています。SafeDepは、05:21より後に始まった実行で確認しました。
@@ -86,7 +86,7 @@ VSOは登録簿（vcp-site `89fc417`、155件）を確認しました。5件と�
 
 - **AIについて述べていること。** 命令は、AIが攻撃一般を速く、大きくしているとしています。報道発表は、州の機関への最近の攻撃を「using artificial intelligence」（AIを使う）攻撃者に結び付けています。どちらも、特定の攻撃でAIが使われたとは述べていません。機関自身のページはAIに触れていません。メリーランド、カンザス、ワイオミングと同じく、知事室の説明として記録し、区分に、どの攻撃もAIによるものとはされていないと書きました。
 - **「3,000%」の出所。** 命令は、世界のインシデント対応事業者への依頼が3,000%増えたとしています。報道発表は、これをCloudflareの記事にリンクしています。Cloudflareの文は、自社の対応部門についてのものです。VSOはこれをV1222CLOUDFLAREに記録し、件数が示されていないと注記していました。命令の記述はUNCONFIRMEDです。
-- **8システム。** 文脈を補ってCONFIRMED。12月15日より前の、4機関と委託先1社を狙った「.NET攻撃」のものです。
+- **8システム。** 文脈を補ってCONFIRMED。12月15日より前の、4機関と委託先1社を狙った攻撃（命令は.NET攻撃と呼ぶ）のものです。
 - **5州。** Reutersの数え方としてCONFIRMED。ミズーリ州の命令は全国の事案を受けたもので、自州のシステムに最近の侵害はないとしているため、VSOは事件として記録しません。
 
 ### Saraswat Co-operative Bank（V1224SARASWAT、新規）
