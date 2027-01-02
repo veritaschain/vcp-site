@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>再試行を決めたとき、確認記録は読めたか？ | VSO</title>
+<meta name="description" content="受信と判断が同じ秒に記録された4例を比較。確認記録のIDを判定時の入力と照合すると、再試行や取消しの判断はどう変わるでしょうか。VCP検証器の比較とFG-TIDAへの提出記録も紹介します。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="再試行を決めたとき、確認記録は読めたか？ | VSO">
+<meta property="og:description" content="受信と判断が同じ秒に記録された4例を比較。確認記録のIDを判定時の入力と照合すると、再試行や取消しの判断はどう変わるでしょうか。VCP検証器の比較とFG-TIDAへの提出記録も紹介します。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="再試行を決めたとき、確認記録は読めたか？ | VSO">
+<meta name="twitter:description" content="受信と判断が同じ秒に記録された4例を比較。確認記録のIDを判定時の入力と照合すると、再試行や取消しの判断はどう変わるでしょうか。VCP検証器の比較とFG-TIDAへの提出記録も紹介します。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:29%}
+main#main article .matrix th:last-child {width:33%}
+main#main article .matrix :is(th,td) {overflow-wrap:anywhere; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:29%}main#main article .matrix th:last-child{width:33%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "再試行を決めたとき、確認記録は読めたか？", "description": "受信と判断が同じ秒に記録された4例を比較。確認記録のIDを判定時の入力と照合すると、再試行や取消しの判断はどう変わるでしょうか。VCP検証器の比較とFG-TIDAへの提出記録も紹介します。", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#判定時に確認記録を読めたか", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#処理先はバッチを最後まで読み取ったか", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#四つの要求量でどの区間を特定できるか", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#どの保留を解除したか", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-29-vcp-kit-runs.md#初回の比較で何が分かったか", "https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8281147910", "https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8296325992", "https://github.com/veritaschain/vap-spec/issues/271#issuecomment-8295833242", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2027-01-02-fg-tida-contributions.md#日本語", "https://tida-datatracker.org/doc/fg-tida-fg-tida-wg0use-cases-issue104-c0b1ae4610/revision/0.0/", "https://github.com/moganakumaran/fg-tida-recovery-fixtures/releases/tag/can-c-v0.1", "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/36", "https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2027-01-02-decision-evidence/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2027-01-02-decision-evidence/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2027-01-02-decision-evidence/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2027-01-02">2027-01-02</time></p>
+<h1><span>再試行を決めたとき、</span><span>確認記録は読めたか？</span></h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">10秒目にサービスから確認が届きました。再試行を決めたのも10秒目です。二つのログの時刻は同じです。判断の直後に通知が届いた可能性を、どうすれば切り分けられるでしょうか。</p>
+<nav class="actions" aria-label="記事内の項目"><a href="#decision">同じ秒の4例</a> <a href="#limits">数量の上限</a> <a href="#comparison">VCPの比較</a> <a href="#fg-tida">FG-TIDA</a> <a href="#records">公開記録</a></nav>
+<h2 id="decision">判定に渡された入力から、確認記録のIDを探す</h2>
+<p>VeritasChain Standards Organization（VSO）は、再試行と取消しの審査について、各2例を合成データで比較しました。各組で時刻を固定し、判定時に読めた入力に該当する確認記録が含まれていたと証明できるかだけを変えました。</p>
+<table class="matrix"><caption>同じ時刻の記録から得られる判定（合成4例）</caption><thead><tr><th scope="col">判定時点</th><th scope="col">入力に含まれたと確認</th><th scope="col">前後関係が不明</th></tr></thead><tbody><tr><th scope="row">10秒後の再試行</th><td>許可</td><td class="gap">判定不能</td></tr><tr><th scope="row">20秒後の取消し審査</th><td>取消し成立</td><td class="gap">取消し未確認</td></tr></tbody></table>
+<p>IDを照合する方法は4例すべてで想定と一致しました。同じ秒なら間に合ったとする方法と、前の秒までの受信を求める方法は、それぞれ2例で一致しました。入力記録が部分的なら、そこにIDが見当たらなくても、読めなかったとは断定できません。IDがあっても、判断の根拠に使ったかは別に確認します。</p>
+<div class="window"><h3>受領したバッチは最後まで読まれたか</h3>
+<p>バッチB17の受領記録が1件あり、版番号にも変化がない。この条件は、読み取り完了、読み取り前の停止、結果不明の3例で共通でした。同じ要求IDに結び付いた完了記録や停止記録を確認します。時刻を照合する手順は検討中です。</p>
+</div>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#判定時に確認記録を読めたか">合成4例の記録</a> · <a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#処理先はバッチを最後まで読み取ったか">B17の比較</a> · <a href="/guides/ai-audit-trail/ja/#decision-example">監査証跡ガイド</a></p>
+<h2 id="limits">追加の30単位は保留、31単位は拒否になる理由</h2>
+<p>上限は60単位で、別件に10単位を確保済みです。先の処理は20単位まで進み、最大40単位を使う可能性があります。別の試行の完了報告が届いても、すでに確認した20単位の進捗は残します。</p>
+<p>30単位を足すと合計は60〜80単位。上限内に収まるか分からないので保留です。31単位なら最小でも61単位になり、拒否できます。VSOが0〜40の整数で作れる861通りの区間を調べると、11・30・31・50単位を別々に求めた際の判定の組み合わせは15通りだけでした。四つの判定から元の区間を常に特定できるわけではありません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#四つの要求量でどの区間を特定できるか">計算条件と比較表</a> · <a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#どの保留を解除したか">どの保留を解除したか</a></p>
+<h2 id="comparison">VCP検証器2本の比較で、何が一致したか</h2>
+<p>外部の報告者は、別々に作成したPythonとGoのVCP v1.2検証器に同じSDKのデータを入力しました。通常のデータでPythonが数えたのは5,200ケース、Goは5,219個の値です。単位が違うため、一致率をそのまま比べることはできません。異常系のデータは各114ケースです。</p>
+<p>両ファイルで全件が一致したのは、期待値を確認し、SDKの解釈文書を参照して設定を変えた後のPythonだけでした。VSOは結果表8件を集計し直し、報告値との一致を確認しました。検証器の再実行や、実行環境の確認は行っていません。先に報告された配布キットの実行は1報告・2回のままです。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-29-vcp-kit-runs.md#初回の比較で何が分かったか">比較表と限界</a> · <a href="https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8281147910">外部報告</a> · <a href="https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8296325992">VSOの集計確認</a></p>
+<p>別途、解説を読んだレビューと根拠ファイルまで照合したレビューを区別する案も公開しました。配布コードの再実行（2A）と独自実装による検証（2B）のどちらにも加算せず、確認した範囲を記録する案です。集計基準は変更していません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/issues/271#issuecomment-8295833242">集計外のレビューの記録案</a></p>
+<h2 id="fg-tida">FG-TIDAへの提出記録と、著者・貢献者の表記</h2>
+<p>「取消依頼を受け付けた」と返答があれば、代わりの注文を出してよいでしょうか。最初の注文がまだ成立し得る間に次の注文を出せば、両方が成立するおそれがあります。ITU-TのフォーカスグループFG-TIDAへの金融事例では、発注時にゲートウェイが実際に使った証拠を問います。</p>
+<p>1月2日に確認したWG0の3文書の状態はいずれも「Submitted（提出済み）」です。WG0-100 v0.0は著者に上村十勝、所属にVSOを記載。WG0-101 v0.1は本文で両者の貢献に言及し、WG0-102 v0.1はアカウント名 veritaschain で提案を参照しています。</p>
+<p>別途、CAN-C v0.1とWG2のGitHub上の提案 #36 v0.3にも上村とVSOの名前が記載されました。先に提出されたWG2-020 v0.0にはこの謝辞はありません。これらの記録はITU-TによるVAP・VCPの採択や推奨を示しません。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2027-01-02-fg-tida-contributions.md#日本語">提出文書と貢献記録</a> · <a href="https://tida-datatracker.org/doc/fg-tida-fg-tida-wg0use-cases-issue104-c0b1ae4610/revision/0.0/">WG0-100 v0.0</a> · <a href="https://github.com/moganakumaran/fg-tida-recovery-fixtures/releases/tag/can-c-v0.1">CAN-C v0.1</a> · <a href="https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/36">WG2 #36</a></p>
+<h2 id="records">料金表の年度訂正とAIインシデント台帳の追補</h2>
+<p>宿泊施設の料金区分に関する照会で、決定待ちの申請は2027–28年度分と分かりました。照会対象の2026–27年度には、利用条件付きの区分が公表済みでした。窓口からの説明は、料金表を読むための回答です。VAPの技術評価には数えていません。</p>
+<p>VSO AI Incident Ledger v1.3は5件の記録を対象とする追補です。出典に照らした31項目の内訳は確認21、未確認9、出典と矛盾1でした。出典から確認できるのが当事者の発言までの場合もあります。事例一覧の各ページで、根拠と訂正履歴を確認できます。</p>
+<p class="references"><a href="/standardization/submissions/ja/#tariff-correction-20270102">料金年度の訂正</a> · <a href="/incidents/ja/">事例一覧</a> · <a href="https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3">VSO AI Incident Ledger v1.3</a></p>
+<aside class="status"><strong>検証の範囲</strong><p>ここで紹介したVAPの技術提案・実験的拡張は未採択です。VSOのローカル試験、自社CI、外部の方からの助言・レビューは区別しています。第三者による独立再現は未成立です。</p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vso/announcements/ja/">お知らせ一覧</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>

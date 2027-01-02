@@ -128,6 +128,9 @@ REGISTRY_SERIES_JAN_1 = (
 )
 REGISTRY_JAN_2 = ('https://github.com/veritaschain/vap-spec/blob/'
                   'de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/')
+TARIFF_CORRECTION = ('https://github.com/veritaschain/vap-spec/blob/'
+                     'e11f0e5c898c784bdf55658393cddcb54670ca71/disclosures/'
+                     '2027-01-01-vap-tariff-eligibility.md')
 REGISTRY_SERIES_JAN_2 = (
     ('2027-01-01-vap-tariff-timeline', 'enquiry-results', '照会の集計'),
     ('2027-01-01-vap-tariff-eligibility', 'enquiry-results', '技術照会の状況'),
@@ -240,6 +243,11 @@ TEXT = {
         ),
         registry_limits_jan2='以前に照会した機関の別部署も含みます。提案先の国・地域数や機関数には加えず、地図とCSVの集計は維持しています。受付や回答はVAPへの支持、採択、独立再現を示しません。',
         registry_more_jan2='決済の引き継ぎと証拠の照合に関するお知らせ',
+        tariff_title='1月2日続報　電気料金の回答で訂正された年度',
+        tariff_finding='担当者が最初の回答で示した年度を訂正しました。2026–27年度の公表済み料金表には、用途に条件のある宿泊施設の区分が載っています。1月2日時点で決定待ちだったのは2027–28年度の申請です。個々の施設にどの料金を適用したかは、利用日とメーターの設定記録で確かめます。',
+        tariff_totals='2027年1月2日10時58分（日本時間）時点で、29窓口のうち2窓口から訂正を含め計3通の回答がありました。到達未確認は26件、転送未確認は1件のままです。3通ともVAPの技術評価は含んでいません。',
+        tariff_source='訂正の経緯と照会の集計',
+        decision_more='判定時に使えた証拠をどう確かめるか',
         registry_link_jan1='1月1日の照会記録',
         registry_heading_jan1='2027年1月1日\u3000資格・名簿・検査記録の照会（日本時間）',
         registry_intro_jan1='個人と事業者の資格がどちらも有効でも、その人が対象日の事業者名簿に載っていたかは別の資料で確かめます。以下はVSOの照会状況と、公開資料を使った演習のポイントです。',
@@ -431,6 +439,11 @@ TEXT = {
         ),
         registry_limits_jan2='Some offices belong to institutions contacted earlier. These enquiries add no proposal destinations or institutions to the map or CSV. Acknowledgements and replies establish no endorsement, adoption or independent reproduction.',
         registry_more_jan2='Payment handoffs and evidence review',
+        tariff_title='2 January follow-up · Which tariff year was pending?',
+        tariff_finding='An office corrected the year in its first reply. The published 2026–27 schedule lists the lodging category with a condition on use. The application still pending on 2 January concerned 2027–28. To check the rate a particular property received, match the service date to the meter’s tariff record.',
+        tariff_totals='By 10:58 JST on 2 January 2027, staff at two of 29 contacts had sent three replies, including the correction. Receipt remained unconfirmed for 26 enquiries and forwarding for one. None of the three replies assessed VAP.',
+        tariff_source='Correction and enquiry counts',
+        decision_more='How to check which evidence was available at decision time',
         registry_link_jan1='1 January update',
         registry_heading_jan1='1 January 2027 · Credentials, listings and inspection records (JST)',
         registry_intro_jan1='A worker and a firm can each hold a valid credential. To establish that the firm listed that worker on a given date, look for a record linking them. These examples pair VSO’s enquiry results with questions from its exercises.',
@@ -620,6 +633,11 @@ TEXT = {
         ),
         registry_limits_jan2='部分窗口属于此前已联系的机构。本次咨询不计入提案所涉国家、地区或机构数量，地图和 CSV 统计保持不变。收件确认或回复均不代表支持、采纳或独立复现。',
         registry_more_jan2='查看支付交接及证据核对公告',
+        tariff_title='1 月 2 日后续 · 哪一年度的电价申请仍待审批？',
+        tariff_finding='工作人员更正了首次回复中所指的年度。已公布的 2026–27 年度电价表列出了该住宿设施类别，并注明用途限制。截至 1 月 2 日，仍待审批的是 2027–28 年度的申请。核实某家住宿设施实际采用的电价，还要对照用电日期和电表的费率设置记录。',
+        tariff_totals='截至 2027 年 1 月 2 日 10:58（日本时间），29 个窗口中有 2 个窗口的工作人员共回复了 3 次，其中 1 次为更正。仍有 26 项咨询尚未确认送达，1 项尚未确认转交。这 3 次回复均未包含对 VAP 的技术评价。',
+        tariff_source='查看更正经过和咨询统计（英文）',
+        decision_more='如何核实作出决定时可用的证据',
         registry_link_jan1='1 月 1 日的咨询记录',
         registry_heading_jan1='2027 年 1 月 1 日 · 资质、名册与检查记录的咨询进展（日本时间）',
         registry_intro_jan1='个人和企业的资质都有效，也要另查记录才能确认该企业在指定日期是否将此人列入名册。以下列出 VSO 的咨询进展和练习要点。',
@@ -1015,6 +1033,10 @@ def page(lang, rows, groups):
     <ul>{registry_list(REGISTRY_JAN_2, REGISTRY_SERIES_JAN_2, t['registry_notes_jan2'])}</ul>
     <p>{t['registry_limits_jan2']}</p>
     <p><a href="/vso/announcements/2027-01-02-payment-handoffs/{suffix(lang)}">{t['registry_more_jan2']} →</a></p>
+    <h3 id="tariff-correction-20270102">{t['tariff_title']}</h3>
+    <p>{t['tariff_finding']}</p>
+    <p>{t['tariff_totals']}</p>
+    <p><a href="{TARIFF_CORRECTION}#{'提案された料金区分は承認されたか' if lang == 'ja' else 'has-the-proposed-category-been-approved'}">{t['tariff_source']} ↗</a> · <a href="/vso/announcements/2027-01-02-decision-evidence/{suffix(lang)}">{t['decision_more']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>
