@@ -2,7 +2,8 @@
 """Build the incident verification records, the incident library and the "What VAP does not do" page.
 
 Sources (edit these, then run `python3 scripts/build_incidents.py`):
-    incidents/incidents.json  -- the only source for /incidents/ and /incidents/ja/ (published, CC BY 4.0)
+    incidents/incidents.json  -- the only source for /incidents/, /incidents/ja/ and one page per record and
+                                 language under /incidents/records/ (published, CC BY 4.0)
     incidents/vap-map.json    -- VSO's area and evidence-question classification of every record in
                                  incidents.json, for /incidents/library/ and /incidents/library/ja/
     incidents/authorization/studies.json -- VSO's five bilingual T5 reading exercises
@@ -12,14 +13,23 @@ Each record states what VSO verified on the date shown. Correct a record by
 editing it and adding a dated entry to its "corrections" list. A record added to
 incidents.json must also be given an entry in vap-map.json; the build fails until
 it has one.
+
+The list pages carry the title and summary of each record; its checked claims,
+sources and corrections are on the record's own page. Googlebot indexes only the
+first 2 MB of an HTML file, which the single long page had outgrown. The build
+also keeps the sitemap entries of the record pages in step with incidents.json.
 """
 import argparse
 import html
 import json
+import re
+import shutil
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from editorial_header import HEADER_ASSETS, editorial_header
+from seo import NS, XHTML
 from site_security import apply_csp
 from incident_evidence import binding_html, followups_html, source_id, validate_evidence_metadata
 
@@ -29,6 +39,7 @@ INCIDENTS = ROOT / 'incidents' / 'incidents.json'
 STUDIES = ROOT / 'incidents' / 'authorization' / 'studies.json'
 VAP_MAP = ROOT / 'incidents' / 'vap-map.json'
 LIMITS = ROOT / 'vap' / 'limits' / 'limits.json'
+RECORDS = '/incidents/records/'
 
 # AI developers whose models VSO uses in its own verification work. Records in
 # which one of them is a party or the subject carry a note saying so.
@@ -324,6 +335,8 @@ def validate_incidents(data):
             assert c['verdict'] in VERDICTS, (rid, c['verdict'])
         for field in ('title', 'jurisdiction', 'summary', 'vap_would_not'):
             assert r[field]['en'].strip() and r[field]['ja'].strip(), (rid, field)
+        if 'search_description' in r:
+            assert all(r['search_description'][lang].strip() for lang in ('en', 'ja')), (rid, 'search_description')
         assert r['sources'] or r.get('references_without_url'), (rid, 'no sources')
         for s in r['sources']:
             assert s['url'].startswith('https://') or s['url'].startswith('http://'), (rid, s['url'])
@@ -331,7 +344,29 @@ def validate_incidents(data):
     return ids
 
 
-def record_html(lang, r, studies=()):
+def record_url(lang, rid):
+    return f'{RECORDS}{rid.lower()}/' + ('ja/' if lang == 'ja' else '')
+
+
+def record_modified(r):
+    """Date of the last dated change to a record: a check, a recheck, a correction or a follow-up."""
+    dates = [r['verified'], r.get('rechecked') or '']
+    dates += [x['date'] for x in r.get('corrections', [])]
+    dates += [x.get('claim_as_of') or x['date'] for x in r.get('later', [])]
+    dates += [x['claim_as_of'] for x in r['claims'] if x.get('claim_as_of')]
+    return max(dates)
+
+
+def record_meta(lang, r):
+    t = INC[lang]
+    event = t['undisclosed'] if r['event_date'] == 'undisclosed' else r['event_date']
+    return (f'<div class="meta">{esc(r["id"])} · {t["event"]} {esc(event)} · '
+            f'{t["verified"]} <time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time>'
+            + (f' ({t["rechecked"]} <time datetime="{esc(r["rechecked"])}">{esc(r["rechecked"])}</time>)' if r.get('rechecked') else '')
+            + f' · {esc(r["jurisdiction"][lang])}</div>')
+
+
+def record_badges(lang, r):
     t = INC[lang]
     badges = [f'<span class="badge">{esc(r["publication_verdict"])}</span>',
               f'<span class="badge">{esc(t["status_reg"].get(r["registry_status"], r["registry_status"]))}</span>']
@@ -340,36 +375,141 @@ def record_html(lang, r, studies=()):
     for party in r.get('ai_provider_party') or []:
         key = 'party_note' if party in VSO_USES_MODELS_FROM else 'party_other'
         badges.append(f'<span class="badge note">{esc(t[key].format(p=party))}</span>')
+    return f'<div class="badges">{"".join(badges)}</div>'
+
+
+def record_html(lang, r, studies=()):
+    """The full record, as shown on its own page."""
+    t = INC[lang]
     claims = ''.join(f'<tr><td>{esc(c["claim"][lang])}{binding_html(r, c, lang)}</td><td class="v">{esc(c["verdict"])}</td></tr>' for c in r['claims'])
     sources = ''.join(
-        '<li' + (f' id="{esc(source_id(r["id"], source["id"]))}"' if source.get("id") else '') + ' >'
+        '<li' + (f' id="{esc(source_id(r["id"], source["id"]))}"' if source.get("id") else '') + '>'
         + f'{a(source["label"], source["url"])} <span class="small">({t[source["kind"]]})</span></li>'
         for source in r['sources'])
     sources += ''.join(f'<li>{esc(x)} <span class="small">({t["no_link"]})</span></li>' for x in r.get('references_without_url', []))
     corr = ''.join(f'<li><time datetime="{esc(c["date"])}">{esc(c["date"])}</time> — {esc(c[lang])}</li>'
                    for c in r.get('corrections', []))
-    event = t['undisclosed'] if r['event_date'] == 'undisclosed' else r['event_date']
-    out = (f'<li class="entry" id="{esc(r["id"])}"><div class="meta">{esc(r["id"])} · {t["event"]} {esc(event)} · '
-           f'{t["verified"]} <time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time>'
-           + (f' ({t["rechecked"]} <time datetime="{esc(r["rechecked"])}">{esc(r["rechecked"])}</time>)' if r.get('rechecked') else '')
-           + f' · {esc(r["jurisdiction"][lang])}</div>'
-           f'<h2>{esc(r["title"][lang])}</h2><div class="badges">{"".join(badges)}</div>'
-           + followups_html(r, lang)
-           + (f'<h3>{"初回の検証記録" if lang == "ja" else "Initial verification snapshot"} ({esc(r["verified"])})</h3>' if r.get('later') else '')
+    out = (f'<article class="record" id="{esc(r["id"])}">{record_meta(lang, r)}'
+           f'<h1>{esc(r["title"][lang])}</h1>{record_badges(lang, r)}'
+           + followups_html(r, lang, 'h2')
+           + (f'<h2>{"初回の検証記録" if lang == "ja" else "Initial verification snapshot"} ({esc(r["verified"])})</h2>' if r.get('later') else '')
            + f'<p>{esc(r["summary"][lang])}</p>')
     if claims:
-        out += f'<h3>{t["claims"]}</h3><table>{claims}</table>'
+        out += f'<h2>{t["claims"]}</h2><table>{claims}</table>'
     if r.get('vap_relevance', {}).get(lang, '').strip():
-        out += f'<h3>{t["relevance"]}</h3><p>{esc(r["vap_relevance"][lang])}</p>'
-    out += f'<h3>{t["would_not"]}</h3><p>{esc(r["vap_would_not"][lang])}</p>'
+        out += f'<h2>{t["relevance"]}</h2><p>{esc(r["vap_relevance"][lang])}</p>'
+    out += f'<h2>{t["would_not"]}</h2><p>{esc(r["vap_would_not"][lang])}</p>'
     if sources:
-        out += f'<h3>{t["sources"]}</h3><ul class="src">{sources}</ul>'
+        out += f'<h2>{t["sources"]}</h2><ul class="src">{sources}</ul>'
     if corr:
-        out += f'<h3>{t["corr"]}</h3><ul class="src">{corr}</ul>'
+        out += f'<h2>{t["corr"]}</h2><ul class="src">{corr}</ul>'
     if r['id'] in studies:
         out += f'<p>{authorization_link(lang, r["id"])}</p>'
-    back = '索引に戻る' if lang == 'ja' else 'Back to the index'
-    return out + f'<p class="small">{a(back, "#records")}</p></li>'
+    return out + '</article>'
+
+
+def record_entry(lang, r):
+    """The record on the list page: what it is about, and where the full record is."""
+    ja = lang == 'ja'
+    url = record_url(lang, r['id'])
+    n_claims, n_sources = len(r['claims']), len(r['sources']) + len(r.get('references_without_url', []))
+    follow = ''
+    if r.get('later'):
+        latest = max(x['date'] for x in r['later'])
+        text = (f'続報{len(r["later"])}件を記録しています（最新は{latest}）。以下は初回検証時の要約です。' if ja else
+                f'Recorded follow-ups: {len(r["later"])} (latest {latest}). The summary below is the initial snapshot.')
+        follow = f'<p class="small"><strong>{esc(text)}</strong></p>'
+    counts = [f'検証した主張{n_claims}件' if ja else f'{n_claims} checked claim' + ('' if n_claims == 1 else 's')] if n_claims else []
+    counts.append(f'情報源{n_sources}件' if ja else f'{n_sources} source' + ('' if n_sources == 1 else 's'))
+    full = f'記録の全文（{"、".join(counts)}）' if ja else f'Full record ({", ".join(counts)})'
+    back = '索引に戻る' if ja else 'Back to the index'
+    meta = (f'<div class="meta">{esc(r["id"])} · {INC[lang]["verified"]} '
+            f'<time datetime="{esc(r["verified"])}">{esc(r["verified"])}</time></div>')
+    return (f'<li class="entry" id="{esc(r["id"])}">{meta}<h2>{a(r["title"][lang], url)}</h2>'
+            f'{record_badges(lang, r)}{follow}<p>{esc(r["summary"][lang])}</p>'
+            f'<p class="small">{a(full, url)} · {a(back, "#records")}</p></li>')
+
+
+GUIDES = {
+    'en': (('AI audit trail: example and checklist', '/guides/ai-audit-trail/'),
+           ('AI agent audit logs', '/guides/ai-agent-audit-log/'),
+           ('Auditing AI agent permissions', '/guides/ai-agent-security/')),
+    'ja': (('AI監査証跡の例と確認項目', '/guides/ai-audit-trail/ja/'),
+           ('AIエージェントの監査ログ', '/guides/ai-agent-audit-log/ja/'),
+           ('AIエージェントの権限の調べ方', '/guides/ai-agent-security/ja/')),
+}
+
+
+RECORD_CSS = ('.crumbs{font-size:.9rem}.record h1{font-size:clamp(1.35rem,3.2vw,1.95rem);letter-spacing:0;line-height:1.5;margin:12px 0 16px}'
+              '.record h2{font-size:1.05rem;margin:26px 0 6px}.record{overflow-wrap:anywhere}'
+              '@media(max-width:600px){td.v{white-space:normal}}')
+
+
+def clip(text, limit, lang):
+    """Shorten to whole sentences where possible; otherwise mark the cut."""
+    text = re.sub(r'\s+', ' ', text).strip()
+    if len(text) <= limit:
+        return text
+    stop = r'。' if lang == 'ja' else r'(?<=[a-z0-9)”]{2})\.(?= [A-Z])'
+    ends = [m.end() for m in re.finditer(stop, text[:limit + 1])]
+    if ends and ends[-1] >= limit * .55:
+        return text[:ends[-1]]
+    cut = text[:limit - 1]
+    return (cut if lang == 'ja' else cut.rsplit(' ', 1)[0].rstrip(' ,;:—-')) + '…'
+
+
+def related_records(r, records, vmap):
+    """Earlier records in the same area. Looking only backwards keeps published pages stable."""
+    mine = vmap['records'][r['id']]
+    key = lambda x: (x['verified'], x['id'])
+    earlier = [x for x in records if key(x) < key(r) and vmap['records'][x['id']]['area'] == mine['area']]
+    shared = lambda x: len(set(mine['questions']) & set(vmap['records'][x['id']]['questions']))
+    return sorted(earlier, key=lambda x: (shared(x), *key(x)), reverse=True)[:4]
+
+
+def record_page(lang, r, records, vmap, studies):
+    ja = lang == 'ja'
+    t, c = INC[lang], COMMON[lang]
+    alt = {code: record_url(code, r['id']) for code in ('en', 'ja')}
+    url = alt[lang]
+    # Search results and shared links may show only the start of a title. In Japanese the verb that marks a
+    # claim as an allegation comes last, so the label goes first.
+    label = ('【主張・未検証】' if ja else 'Allegations: ') if r.get('allegations') else ''
+    dated = (f'{r["verified"]}の初回検証時：' if ja else f'As first verified on {r["verified"]}: ') if r.get('later') else ''
+    title = f'{label}{r["title"][lang]} | VSO'
+    # An optional search_description replaces the opening of the summary where that opening is not about the event.
+    about = (r.get('search_description') or r['summary'])[lang]
+    desc = clip(label + dated + about, 120 if ja else 158, lang)
+    page = SITE + url
+    org = {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'VeritasChain Standards Organization (VSO)',
+           'url': SITE + '/'}
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', '@id': page + '#article', 'mainEntityOfPage': page, 'url': page,
+         'headline': r['title'][lang], 'description': desc, 'inLanguage': lang, 'identifier': r['id'],
+         'dateModified': record_modified(r), 'author': org, 'publisher': {'@id': SITE + '/#organization'},
+         'image': SITE + '/assets/OGP.png', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+         'isPartOf': {'@type': 'Dataset', 'name': t['h1'], 'url': SITE + t['url']},
+         'citation': [s['url'] for s in r['sources']]},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'VSO', 'item': SITE + ('/ja/' if ja else '/')},
+            {'@type': 'ListItem', 'position': 2, 'name': t['h1'], 'item': SITE + t['url']},
+            {'@type': 'ListItem', 'position': 3, 'name': r['id'], 'item': page}]}]}
+    area = next(x for x in vmap['areas'] if x['id'] == vmap['records'][r['id']]['area'])
+    library = LIB[lang]['url']
+    related = related_records(r, records, vmap)
+    more = ''
+    if related:
+        heading = '同じ分野の過去の記録' if ja else 'Earlier records in the same area'
+        rows = ''.join(f'<li>{a(x["title"][lang], record_url(lang, x["id"]))} <span class="small">({esc(x["id"])})</span></li>' for x in related)
+        more = (f'<section class="box"><h2>{heading}</h2><p class="small">{a(area[lang], library + "#area-" + area["id"])}</p>'
+                f'<ul class="src">{rows}</ul></section>')
+    body = (f'<main><nav class="crumbs" aria-label="{"パンくず" if ja else "Breadcrumb"}">{a(t["h1"], t["url"])} › {esc(r["id"])}</nav>'
+            f'{record_html(lang, r, studies)}'
+            f'<section class="box"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p>'
+            f'<p class="small">{a(t["jump"], t["url"] + "#review-method")} · {a(t["data"], "/incidents/incidents.json")} · {a(*c["corrections"])}</p>'
+            f'<p class="small">{"記録の調べ方" if ja else "Guides"}{"：" if ja else ": "}{" · ".join(a(*x) for x in GUIDES[lang])}</p></section>'
+            f'{more}<p class="small">{a("一覧でこの記録を見る" if ja else "This record in the list", t["url"] + "#" + r["id"])}</p></main>\n')
+    return head(lang, title, desc, url, alt, ld, RECORD_CSS) + top(lang, alt) + body + footer()
 
 
 INDEX_CSS = (
@@ -425,7 +565,7 @@ def incident_index(lang, records):
             f'<nav class="case-links" aria-label="{topic}">{cards}</nav>')
 
 
-def incidents_page(lang, data, studies):
+def incidents_page(lang, data):
     t = dict(INC[lang])
     for key in ('title', 'intro', 'desc'):
         t[key] = t[key].format(n=len(data['records']))
@@ -457,7 +597,7 @@ def incidents_page(lang, data, studies):
             f'<p>{a(*t["delivery_example"])}</p>'
             + (f'<p class="small">{esc(t["excluded"].format(items=items))}</p>' if items else '') +
             '</section>\n' + section_16(lang) + status(lang) +
-            f'<ol class="records">{"".join(record_html(lang, r, studies) for r in records)}</ol></main>\n')
+            f'<ol class="records">{"".join(record_entry(lang, r) for r in records)}</ol></main>\n')
     script = '<script defer src="/assets/js/incident-index.js"></script>'
     return head(lang, t['title'], t['desc'], t['url'], alt, ld, INDEX_CSS, script) + top(lang, alt) + body + footer()
 
@@ -642,7 +782,7 @@ def library_page(lang, data, vmap, limits):
             {'@type': 'ListItem', 'position': 2, 'name': INC[lang]['h1'], 'item': SITE + inc['url']},
             {'@type': 'ListItem', 'position': 3, 'name': t['h1'], 'item': page_id}]},
         {'@type': 'ItemList', '@id': page_id + '#records', 'name': t['lib_h'], 'numberOfItems': len(order),
-         'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['title'][lang], 'url': SITE + inc['url'] + '#' + r['id']}
+         'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': r['title'][lang], 'url': SITE + record_url(lang, r['id'])}
                              for i, r in enumerate(order, 1)]},
         {'@type': 'Dataset', '@id': SITE + '/incidents/vap-map.json', 'name': t['dataset_name'], 'description': vmap['about'][lang],
          'url': page_id, 'inLanguage': lang, 'dateModified': vmap['updated'], 'creator': org,
@@ -709,7 +849,7 @@ def library_page(lang, data, vmap, limits):
             body += f'<h3>{t["would_not"]}</h3><p>{esc(r["vap_would_not"][lang])}</p>'
             body += (f'<h3>{t["questions"]}</h3><p>'
                      + ' '.join(f'{chip(q)} {esc(qdefs[q]["label"][lang])}' for q in m['questions']) + '</p>')
-            body += f'<p class="small">{a(t["full"], inc["url"] + "#" + r["id"])}</p>'
+            body += f'<p class="small">{a(t["full"], record_url(lang, r["id"]))}</p>'
             items.append(
                 f'<li id="lib-{esc(r["id"])}" data-reveal><details><summary><span class="meta">{esc(r["id"])} · {t["event"]} {esc(event)} · '
                 f'{esc(r["jurisdiction"][lang])}</span><span class="t">{esc(r["title"][lang])}</span>'
@@ -806,7 +946,7 @@ def authorization_page(lang, records, vmap, guide):
         if not case['sources'] or any(s['url'] not in allowed for s in case['sources']):
             raise ValueError(f'{rid}: authorization guide citations must belong to this record')
         refs = ''.join(a(s[lang], s['url']) for s in case['sources'])
-        record = a(tr('Full record and history', '元の記録・更新履歴'), INC[lang]['url'] + '#' + rid)
+        record = a(tr('Full record and history', '元の記録・更新履歴'), record_url(lang, rid))
         heading, topic = esc(case['title'][lang]), esc(case['topic'])
         contents.append(f'<li><a href="#{esc(rid)}"><small>{number:02d}</small><strong>{heading}</strong>'
                         f'<span>{topic} ↓</span></a></li>')
@@ -892,12 +1032,11 @@ def limits_page(lang, limits, records):
         decl += f'<p class="small">{c["ref_tr"]}：{esc(DECLARATION_JA)}</p>'
     decl += '</section>\n'
     items = []
-    rec_base = INC[lang]['url']
     for p in limits['patterns']:
         ex = ''
         if p['examples']:
             lis = ''.join(
-                f'<li>{a(e["record"] + " " + records[e["record"]]["title"][lang], rec_base + "#" + e["record"])} — {esc(e[lang])}</li>'
+                f'<li>{a(e["record"] + " " + records[e["record"]]["title"][lang], record_url(lang, e["record"]))} — {esc(e[lang])}</li>'
                 for e in p['examples'])
             ex = f'<h3>{t["examples"]}</h3><ul class="src">{lis}</ul>'
         if p.get('illustration'):
@@ -927,6 +1066,53 @@ def write(rel, text, check=False):
     return path.relative_to(ROOT)
 
 
+def prune_records(expected, check=False):
+    """A record removed from incidents.json must not leave its page behind."""
+    base = ROOT / RECORDS.strip('/')
+    for path in sorted(base.iterdir()) if base.exists() else []:
+        if path.name not in expected:
+            if check:
+                raise SystemExit(f'Stale record page: {path.relative_to(ROOT)}; run python3 scripts/build_incidents.py')
+            shutil.rmtree(path) if path.is_dir() else path.unlink()
+
+
+def sync_sitemap(data, records, check=False):
+    """Keep the sitemap entries of the record pages, and the dates of the lists, in step with the data."""
+    path = ROOT / 'sitemap.xml'
+    root = ET.parse(path).getroot()
+    loc = lambda entry: entry.findtext(f'{{{NS}}}loc')
+    for entry in root.findall(f'{{{NS}}}url'):
+        if loc(entry).startswith(SITE + RECORDS):
+            root.remove(entry)
+    lists = {SITE + x[lang]['url'] for x in (INC, LIB) for lang in ('en', 'ja')}
+    position = None
+    for index, entry in enumerate(root):
+        if loc(entry) in lists:
+            modified = entry.find(f'{{{NS}}}lastmod')
+            modified.text = max(modified.text, data['as_of'])
+        if loc(entry) == SITE + INC['ja']['url']:
+            position = index + 1
+    if position is None:
+        raise ValueError('The incident list is missing from sitemap.xml')
+    for r in records:
+        urls = {code: SITE + record_url(code, r['id']) for code in ('en', 'ja')}
+        for lang in ('en', 'ja'):
+            entry = ET.Element(f'{{{NS}}}url')
+            ET.SubElement(entry, f'{{{NS}}}loc').text = urls[lang]
+            ET.SubElement(entry, f'{{{NS}}}lastmod').text = record_modified(r)
+            for code, href in {**urls, 'x-default': urls['en']}.items():
+                ET.SubElement(entry, f'{{{XHTML}}}link', {'rel': 'alternate', 'hreflang': code, 'href': href})
+            root.insert(position, entry)
+            position += 1
+    ET.indent(root, space='  ')
+    expected = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+    if check:
+        if path.read_bytes() != expected:
+            raise SystemExit('Stale incident entries: sitemap.xml; run python3 scripts/build_incidents.py')
+    else:
+        path.write_bytes(expected)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Check generated pages without writing them')
@@ -943,10 +1129,16 @@ def main():
                 sys.exit(f'limits.json: pattern {p["id"]} cites unknown record {e["record"]}')
     guide = json.loads(STUDIES.read_text(encoding='utf-8'))
     out = [write(AUTH_URLS[lang], authorization_page(lang, records, vmap, guide), args.check) for lang in ('en', 'ja')]
-    out += [write(INC[lang]['url'], incidents_page(lang, data, guide['studies']), args.check) for lang in ('en', 'ja')]
+    out += [write(INC[lang]['url'], incidents_page(lang, data), args.check) for lang in ('en', 'ja')]
     out += [write(LIB[lang]['url'], library_page(lang, data, vmap, limits), args.check) for lang in ('en', 'ja')]
     out += [write(LIM[lang]['url'], limits_page(lang, limits, records), args.check) for lang in ('en', 'ja')]
-    print(('Checked ' if args.check else 'Wrote ') + ', '.join(str(p) for p in out) + f' ({len(ids)} records)')
+    ordered = sorted(data['records'], key=lambda r: (r['verified'], r['id']), reverse=True)
+    for r in ordered:
+        for lang in ('en', 'ja'):
+            write(record_url(lang, r['id']), record_page(lang, r, ordered, vmap, guide['studies']), args.check)
+    prune_records({r['id'].lower() for r in ordered}, args.check)
+    sync_sitemap(data, ordered, args.check)
+    print(('Checked ' if args.check else 'Wrote ') + ', '.join(str(p) for p in out) + f' and {2 * len(ids)} record pages ({len(ids)} records)')
 
 
 if __name__ == '__main__':

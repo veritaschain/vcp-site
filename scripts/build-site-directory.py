@@ -49,9 +49,14 @@ def category(url):
 
 def main():
     entries = {}
+    records = 0
     for entry in sitemap_entries():
         url = entry.findtext(f'{{{NS}}}loc')
         if url == URL:
+            continue
+        # One page per incident record and language: listed on the incident pages, not here.
+        if url.startswith(ORIGIN + '/incidents/records/'):
+            records += 1
             continue
         page = Page(page_path(url))
         if not page.indexable or page.canonical != [url]:
@@ -139,7 +144,7 @@ def main():
   <main id="main">
     <div class="intro"><p class="eyebrow">Explore VSO</p><h1>Site directory</h1>
       <p>Find the specifications, practical guides, research and organizational information published by VeritasChain Standards Organization (VSO).</p>
-      <p class="directory-note">{len(entries)} pages. The language label identifies each page's language. Some resources are available in English only.</p>
+      <p class="directory-note">{len(entries)} pages. The language label identifies each page's language. Some resources are available in English only. A further {records} pages hold the individual incident records; find them in the lists in <a href="/incidents/">English</a> and <a href="/incidents/ja/" lang="ja">日本語</a>.</p>
     </div>
     <nav class="contents" aria-label="Directory sections">{"".join(contents)}</nav>
     {''.join(sections)}
