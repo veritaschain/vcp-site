@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统决定重试时，能否读到确认记录？ | VSO</title>
+<meta name="description" content="当接收和决策发生在同一秒，如何判断系统当时能否读取确认记录？本文比较四个 VAP 模拟案例，介绍两套 VCP 验证器的对比结果及 ITU-T FG-TIDA 提交记录。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="系统决定重试时，能否读到确认记录？ | VSO">
+<meta property="og:description" content="当接收和决策发生在同一秒，如何判断系统当时能否读取确认记录？本文比较四个 VAP 模拟案例，介绍两套 VCP 验证器的对比结果及 ITU-T FG-TIDA 提交记录。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/zh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="系统决定重试时，能否读到确认记录？ | VSO">
+<meta name="twitter:description" content="当接收和决策发生在同一秒，如何判断系统当时能否读取确认记录？本文比较四个 VAP 模拟案例，介绍两套 VCP 验证器的对比结果及 ITU-T FG-TIDA 提交记录。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/zh/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:29%}
+main#main article .matrix th:last-child {width:33%}
+main#main article .matrix :is(th,td) {overflow-wrap:anywhere; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:29%}main#main article .matrix th:last-child{width:33%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "系统决定重试时，能否读到确认记录？", "description": "当接收和决策发生在同一秒，如何判断系统当时能否读取确认记录？本文比较四个 VAP 模拟案例，介绍两套 VCP 验证器的对比结果及 ITU-T FG-TIDA 提交记录。", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "zh", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2027-01-02-decision-evidence/zh/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/zh/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#could-the-decision-maker-read-the-confirmation-in-time", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#did-the-target-finish-reading-the-batch", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#which-ranges-can-four-requests-identify", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#which-hold-did-the-reviewer-release", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-29-vcp-kit-runs.md#what-did-the-first-comparisons-show", "https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8281147910", "https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8296325992", "https://github.com/veritaschain/vap-spec/issues/271#issuecomment-8295833242", "https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2027-01-02-fg-tida-contributions.md", "https://tida-datatracker.org/doc/fg-tida-fg-tida-wg0use-cases-issue104-c0b1ae4610/revision/0.0/", "https://github.com/moganakumaran/fg-tida-recovery-fixtures/releases/tag/can-c-v0.1", "https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/36", "https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">跳到正文</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="zh" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/zh/">全部公告</a><nav aria-label="语言"><a href="/vso/announcements/2027-01-02-decision-evidence/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2027-01-02-decision-evidence/ja/" lang="ja" hreflang="ja">日本語</a><a href="/vso/announcements/2027-01-02-decision-evidence/zh/" lang="zh" hreflang="zh" aria-current="page">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2027-01-02">2027-01-02</time></p>
+<h1><span>系统决定重试时，</span><span>能否读到确认记录？</span></h1>
+<div class="vso-attribution"><span>发布 <a rel="author" href="/vso/zh/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/zh/">编辑方针</a> · <a href="/vso/corrections/zh/">更正记录</a></span></div>
+<p class="intro">服务在第 10 秒发来确认，系统也在第 10 秒决定是否重试。两个时间戳相同。如果确认在决策之后才到，怎样才能看出差别？</p>
+<nav class="actions" aria-label="本文目录"><a href="#decision">同一秒的四个案例</a> <a href="#limits">数量上限</a> <a href="#comparison">VCP 对比</a> <a href="#fg-tida">FG-TIDA</a> <a href="#records">公开记录</a></nav>
+<h2 id="decision">在决策输入中查找确认记录的 ID</h2>
+<p>VeritasChain Standards Organization（VSO）用合成数据比较了两例重试和两例取消审核。每组的时间戳保持不变，只改变一项条件，即证据能否将确认记录与当时可读的输入关联起来。</p>
+<table class="matrix"><caption>示例规则下的四种模拟结果</caption><thead><tr><th scope="col">决策时点</th><th scope="col">确认输入包含该记录</th><th scope="col">先后顺序不明</th></tr></thead><tbody><tr><th scope="row">第 10 秒重试</th><td>允许</td><td class="gap">无法判定</td></tr><tr><th scope="row">第 20 秒审核取消</th><td>确认已取消</td><td class="gap">取消尚未确认</td></tr></tbody></table>
+<p>核对 ID 的结果与四例预期均一致。仅依据时间的两种方法，一种接受同秒到达，另一种要求提前至少一秒，两者各符合两例。输入日志可能不全，查不到 ID 时仍无法判断当时能否读取。即使查到，还要单独确认决策是否实际采用了这项输入。</p>
+<div class="window"><h3>接收方读完了整批数据吗？</h3>
+<p>批次 B17 的三个场景都有一份收据，版本号也没有变化。一个场景读完了，另一个在读取前停止，第三个结果不明。拟议方法是核对同一请求 ID 对应的完成或停止记录。</p>
+</div>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#could-the-decision-maker-read-the-confirmation-in-time">四例记录</a> · <a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#did-the-target-finish-reading-the-batch">B17 对比</a> · <a href="/guides/ai-audit-trail/#decision-example">审计记录指南（英文）</a></p>
+<h2 id="limits">为什么追加 30 个单位要暂缓，31 个却要拒绝</h2>
+<p>上限为 60 个单位，另有任务已预留 10 个。先前请求至少已使用 20 个，最多可能用到 40 个。另一轮尝试的完成报告不能确定这次的用量，已经确认的 20 个仍须计入。</p>
+<p>追加 30 个后合计为 60 至 80，能否满足上限还不确定。追加 31 个后最少为 61，足以拒绝。VSO 检查了 0 至 40 内全部 861 个整数区间。分别请求 11、30、31 和 50 个单位时，判定组合只有 15 种，无法总是从结果反推出原区间。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#which-ranges-can-four-requests-identify">计算条件与对照表</a> · <a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-16-vap-enquiries.md#which-hold-did-the-reviewer-release">解除的是哪一项暂缓？</a></p>
+<h2 id="comparison">两套 VCP 验证器的哪些结果一致？</h2>
+<p>外部报告者用同一组 SDK 数据测试了分别编写的 Python 和 Go 版 VCP v1.2 验证器。常规数据中，Python 按 5,200 个案例计数，Go 按 5,219 个值计数，不能直接比较一致率。异常输入文件则各有 114 个案例。</p>
+<p>仅最后一次 Python 运行与两个文件的全部预期一致。此时报告者已查看预期值，并参考 SDK 解释文档调整了设置。VSO 重新统计了八份结果表，确认总数吻合。VSO 未重新运行验证器，也未核实运行环境。此前的复现工具包仍为一份报告、两次运行。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2026-12-29-vcp-kit-runs.md#what-did-the-first-comparisons-show">结果与局限</a> · <a href="https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8281147910">外部报告</a> · <a href="https://github.com/veritaschain/vcp-sdk/issues/32#issuecomment-8296325992">VSO 复核</a></p>
+<p>另一项提案建议区分阅读说明和核对底层文件的审阅，分别记录审阅范围。两者均不计入运行所发布代码（2A）或使用独立实现验证（2B）。当前统计规则保持不变。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/issues/271#issuecomment-8295833242">未计入统计的审阅记录提案</a></p>
+<h2 id="fg-tida">FG-TIDA 提交记录与署名</h2>
+<p>经纪商确认收到撤单请求，网关能立即发出替代订单吗？如果原订单仍然有效，两笔订单可能同时成交。提交给 ITU-T 焦点组 FG-TIDA 的金融案例关注网关发出第二笔订单时实际使用的证据。</p>
+<p>截至 1 月 2 日，三份 WG0 文稿的状态均为 Submitted（已提交）。WG0-100 v0.0 的作者为上村十勝（Tokachi Kamimura），所属机构为 VSO。WG0-101 v0.1 在正文中提到双方的贡献。WG0-102 v0.1 通过账号 veritaschain 引用了提案。</p>
+<p>CAN-C v0.1 配套资料和 GitHub 上的 WG2 提案 #36 v0.3 也列出了上村和 VSO。较早提交的 WG2-020 v0.0 没有这项致谢。上述记录不代表 ITU-T 采纳或推荐 VAP 或 VCP。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/aa7abd06bbb49a993f5999646a342444dcb79fe2/disclosures/2027-01-02-fg-tida-contributions.md">提交与贡献记录</a> · <a href="https://tida-datatracker.org/doc/fg-tida-fg-tida-wg0use-cases-issue104-c0b1ae4610/revision/0.0/">WG0-100 v0.0</a> · <a href="https://github.com/moganakumaran/fg-tida-recovery-fixtures/releases/tag/can-c-v0.1">CAN-C v0.1</a> · <a href="https://github.com/fg-tida-wg2/wg2-ibea-charter/issues/36">WG2 #36</a></p>
+<h2 id="records">费率年度更正与 AI 事件台账补编</h2>
+<p>对方澄清，待决定的申请属于 2027–28 年度。所查询的 2026–27 年度费率表已列明住宿类别及适用条件。该答复仅涉及费率解释，未计入 VAP 技术评估。</p>
+<p>VSO AI Incident Ledger v1.3 补编涵盖五条记录。对照来源核查的 31 项说法中，21 项有来源支持，9 项未确认，1 项与来源矛盾。部分来源仅能证实当事方曾作出某项陈述。各条记录的独立页面列出依据及更正历史。</p>
+<p class="references"><a href="/standardization/submissions/zh/#tariff-correction-20270102">费率年度更正</a> · <a href="/incidents/">事件列表（英文）</a> · <a href="https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3">VSO AI Incident Ledger v1.3</a></p>
+<aside class="status"><strong>验证范围</strong><p>这里涉及的 VAP 技术提案与实验性扩展尚未采纳。VSO 分别记录本地测试、自有 CI、外部建议与评审。尚未证实第三方独立复现。</p>
+</aside><nav class="actions" aria-label="相关资料"><a href="/research/">研究资料</a><a href="/vso/announcements/zh/">公告列表</a></nav>
+</article></main>
+<footer><p><strong>媒体联系</strong><br>VeritasChain Co., Ltd.　上村十胜<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/zh/">VSO 公告归档</a></p></footer>
+</body></html>
