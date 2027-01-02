@@ -4,6 +4,15 @@
 
 Source for the official VeritasChain Standards Organization (VSO) website. The homepage introduces VAP (Verifiable AI Provenance Framework) for AI evidence and domain specifications including VeritasChain Protocol (VCP) for algorithmic and AI-driven trading. It connects visitors to public demos, specifications, SDK resources and current implementation and certification disclosures.
 
+## Evidence checks — 21 December 2026
+
+[What does a matching seal establish?](docs/reviews/2026-12-21-evidence-checks/README.md) · [日本語](docs/reviews/2026-12-21-evidence-checks/README-ja.md)
+
+We rebuilt two statements from public drafts and recalculated two synthetic
+billing examples. The [results](docs/reviews/2026-12-21-evidence-checks/verification-results.json)
+separate the values we reproduced from the questions that need other evidence,
+including signer authority, receipt and source completeness.
+
 ## Outerprise composition review — 9 December 2026
 
 [Reproduce V10 with the published revision 01 inputs](docs/reviews/2026-12-09-outerprise-composition-01-v10/README.md). The package digest matches, while the five-field comparison catches the changed relationship scope. The review includes the V4 baseline and the recorded JSON results.
