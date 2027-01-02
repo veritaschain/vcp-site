@@ -91,13 +91,13 @@
 <div><dt>后量子签名与包含证明 · P 系列 32 项</dt><dd>实际验证 Ed25519、ML-DSA-65 和 SLH-DSA-SHA2-192s 签名，并检查嵌套 COSE 签名和本地包含回执。实验未连接外部 SCITT 服务。</dd></div>
 <div><dt>跨代更新 · G 系列 16 项</dt><dd>用新清单绑定早期各代的原始对象、证明字节和验证资料，再取得新的本地时间戳。覆盖不全时，即使新证明本身有效，也不足以支持全部历史记录的主张。</dd></div>
 <div><dt>历史策略与证书状态 · H 系列 28 项、X 系列 12 项</dt><dd>分别检验策略切换、密钥可能失去可信度的时间区间，以及本地证书路径和吊销列表。部分时间、权限与范围由样本预设。</dd></div>
-</dl><p class="ltep-note">L01–L18 是尚未执行的 18 个设计评审案例，与上述实验分开记录。该提交的 VSO 自有 CI 已通过，第三方独立复现尚未成立。LTEP 仍是工作名称，正式标识、发布版本、互操作格式和更新策略仍待审议。实验也尚未验证生产部署或真实算法退役情形。</p>
+</dl><p class="ltep-note">L01–L18 是尚未执行的 18 个设计评审案例，与上述实验分开记录。该提交的 VSO 自有 CI 已通过。LTEP 仍是工作名称，正式标识、发布版本、互操作格式和更新策略仍待审议。实验也尚未验证生产部署或真实算法退役情形。</p>
 </div></section>
 <section id="rerun-environment-20261207" class="ltep-section" aria-labelledby="rerun-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-07">2026年12月7日</time></p>
 <h2 id="rerun-heading">LTEP 实验复跑</h2>
 <p>PR #103 将 LTEP 实验工作流和复跑说明使用的库更新为 <code>cryptography 50.0.2</code>。<a href="https://github.com/veritaschain/vap-spec/actions/runs/47667185339">VSO 在 main 分支上运行的自有 CI</a> 中，四项任务全部通过。</p>
-<p>12月5日的五份 JSON 文件保留了当时的试验结果。其中四份记录了 <code>cryptography 46.0.4</code>，后量子签名试验只记录了 OpenSSL 版本。<a href="https://github.com/veritaschain/vap-spec/blob/44515d975c6e3bc3ebb2ae0417403c9ff4539b31/experiments/ltep/dependency-update-2026-12-07.md">12月7日的复跑记录</a>列出了本地复跑的项目和结果。LTEP 尚未采纳，第三方独立复现仍未得到确认。</p>
+<p>12月5日的五份 JSON 文件保留了当时的试验结果。其中四份记录了 <code>cryptography 46.0.4</code>，后量子签名试验只记录了 OpenSSL 版本。<a href="https://github.com/veritaschain/vap-spec/blob/44515d975c6e3bc3ebb2ae0417403c9ff4539b31/experiments/ltep/dependency-update-2026-12-07.md">12月7日的复跑记录</a>列出了本地复跑的项目和结果。LTEP 尚未采纳。</p>
 <p>12 月 7 日，<a href="https://github.com/veritaschain/vap-spec/pull/104">PR #104</a> 还调整了本地时间戳测试的顺序。测试程序先签发全部三枚对照用时间戳令牌，再记录验证时刻。这样，即使操作跨过整秒，令牌的签发时间也不会晚于验证时刻。</p>
 </div></section>
 <section id="ca01" class="ltep-section" aria-labelledby="ca01-heading"><div class="ltep-wrap">
@@ -126,13 +126,13 @@
 </div>
 <p>S1 的两个副本只计一次。去掉尝试标识后仍可统计次数，但无法区分前两种情况。如果最后一条记录可能缺失，仅凭 S1 只能确认至少启动了一次。同一启动标识若指向相互矛盾的尝试，计数就不可靠。</p>
 <p>在此前 50 项测试的基础上，VSO 增加了<a href="https://github.com/veritaschain/vap-spec/pull/123">8 项重试合成测试</a>。<a href="https://github.com/veritaschain/vap-spec/actions/runs/49689371246">7 组共 58 项测试均在 VSO 自有 CI 中通过</a>。 <a href="https://github.com/veritaschain/vap-spec/blob/fff7cd27624bac921c22910944f2218d9a934e94/experiments/ltep/ca01/first-party-results.md#retry-evidence">测试记录和前提条件</a></p>
-<p class="ltep-note">这些合成测试由 VSO 在 AI 辅助下离线完成，未在实际系统上部署。公开案例 R-042 中是否发生重试、审批是否早于部署、网关是否强制执行审批，仍未确定。LTEP 技术提案尚未采纳，第三方独立复现尚未得到确认。</p>
-<p id="kit-20261217">在<a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/ltep/ca01/first-party-results.md#recheck-on-17-december-2026">12 月 17 日的复核（英文）</a>中，VSO 核对了两处回执引用，复跑的 58 项测试全部通过。签名与部署的先后顺序仍不确定。12 月 16 日发布的<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#dec17-update">VCP 复现工具包</a>可在指定版本上复跑 CA01。工具包和未参考 SDK 源码编写的验证器均由 VSO 制作。LTEP 尚未获采纳，第三方独立复现尚未得到确认。</p>
+<p class="ltep-note">这些合成测试由 VSO 在 AI 辅助下离线完成，未在实际系统上部署。公开案例 R-042 中是否发生重试、审批是否早于部署、网关是否强制执行审批，仍未确定。LTEP 技术提案尚未采纳。</p>
+<p id="kit-20261217">在<a href="https://github.com/veritaschain/vap-spec/blob/77fc2b1e5b2c1efb9b2cc2604e13c63bff49f035/experiments/ltep/ca01/first-party-results.md#recheck-on-17-december-2026">12 月 17 日的复核（英文）</a>中，VSO 核对了两处回执引用，复跑的 58 项测试全部通过。签名与部署的先后顺序仍不确定。12 月 16 日发布的<a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/zh/#dec17-update">VCP 复现工具包</a>可在指定版本上复跑 CA01。工具包和未参考 SDK 源码编写的验证器均由 VSO 制作。LTEP 尚未获采纳。</p>
 </div></section>
 <section id="missing-originals-20261226" class="ltep-section" aria-labelledby="missing-originals-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-26">2026-12-26</time> · LTEP · Q01 / Q02</p><h2 id="missing-originals-heading">少了一份原件，还能确认保存状态吗？</h2><p>按照 LTEP 练习规则，Q01 缺少执行回执，保存状态无法确定。Q02 缺少证书状态记录，保存判定为有效。两例均无法确定当时的授权和当前的可接受性。</p>
 <p>两例保存的字节均通过检查。Q01 缺少执行回执，无法计算首个保存期限。Q02 缺少的记录不参与该计算，所以首个期限为时刻70000。</p>
-<p>这两例独立于 CA01 的71项测试，尚未确认 VSO 自有 CI 执行过这两例。LTEP 尚未采纳，第三方独立复现尚未成立。</p>
+<p>这两例独立于 CA01 的71项测试，尚未确认 VSO 自有 CI 执行过这两例。LTEP 尚未采纳。</p>
 <p><a href="https://github.com/veritaschain/vap-spec/blob/cb3cb863e1d0be417e63663d1e136de87407b372/experiments/ltep/round-2027-01/q-series/README.md">合成输入和判定规则</a> · <a href="/vso/announcements/2026-12-26-ai-summary-review/zh/#originals">12月26日更新</a></p>
 </div></section>
 <section id="observation-order-20261219" class="ltep-section ltep-tint" aria-labelledby="observation-order-heading"><div class="ltep-wrap">
@@ -140,7 +140,7 @@
 <h2 id="observation-order-heading">要提前几秒观察到批准文件才能确定先后顺序？</h2>
 <p>在<a href="https://github.com/veritaschain/vap-spec/blob/5c45e1465d0b5d262a8c089877e20344df87ec75/experiments/ltep/ca01/observation-order.md">五个模拟场景</a>中，每个时钟的误差最多为一秒。只有在 09:59:57 观察到同一份已签名批准文件时，才能确定该文件在 10:00:00 的部署观测之前已经存在。如果读数是 09:59:58，两次观测可能同时发生。签名时间和部署时是否使用了该文件仍然未知。</p>
 <p>在另一项发布实验中，<a href="https://github.com/veritaschain/vap-spec/blob/ace75d933260c464ad5b1002b51115ddd391339a/experiments/publication-review/for-review/README.md#recovery">两条确认消息</a>同时到达，只有一次写入按时完成。需要将<a href="https://github.com/veritaschain/vap-spec/blob/cd455affb2cc99c6ba64e21227c201357aeaedf0/experiments/publication-review/for-review/README.md#deadlines">各项期限</a>与对应的事件逐一核对。</p>
-<p>VSO 在本地和内部 CI 分别运行了<a href="https://github.com/veritaschain/vap-spec/actions/runs/50448097301">63 项 CA01 测试</a>和<a href="https://github.com/veritaschain/vap-spec/actions/runs/50425935111">51 项发布测试</a>，均已通过。技术提案尚未获采纳，独立第三方复现尚未得到确认。<a href="/vso/announcements/2026-12-19-approval-and-execution/zh/">查看 12 月 19 日的结果和验证范围</a></p>
+<p>VSO 在本地和内部 CI 分别运行了<a href="https://github.com/veritaschain/vap-spec/actions/runs/50448097301">63 项 CA01 测试</a>和<a href="https://github.com/veritaschain/vap-spec/actions/runs/50425935111">51 项发布测试</a>，均已通过。技术提案尚未获采纳。<a href="/vso/announcements/2026-12-19-approval-and-execution/zh/">查看 12 月 19 日的结果和验证范围</a></p>
 <p><time datetime="2026-12-20">2026 年 12 月 20 日</time> · 同一份批准文件在两次观测时均有效，期间仍可能一度暂停。即使网关拒绝重试的记录相同，目标端的启动次数也可能为零次、一次或两次。VSO <a href="https://github.com/veritaschain/vap-spec/blob/08a867616a8e10a3843266ab8698d4ac99471ed0/experiments/ltep/ca01/first-party-results.md#release-history">新增 8 项模拟测试</a>，在本地和<a href="https://github.com/veritaschain/vap-spec/actions/runs/50567720575">内部 CI 中通过了全部 71 项 CA01 测试</a>。第三方独立验证尚未得到确认。<a href="/vso/announcements/2026-12-20-policy-history/zh/#continuity">查看授权持续性和启动次数的示例</a></p>
 </div></section>
 <section id="publication-retry-20261218" class="ltep-section" aria-labelledby="publication-retry-heading"><div class="ltep-wrap">
@@ -152,7 +152,7 @@
 <section id="publication-review-20261217" class="ltep-section ltep-tint" aria-labelledby="publication-review-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-17">2026 年 12 月 17 日</time> · 单独的发布实验</p>
 <h2 id="publication-review-heading">超时之前写入是否已提交？</h2>
-<p><a href="https://github.com/veritaschain/vap-spec/blob/5acd97975a838a62464f504d5ef9d13795b08393/experiments/publication-review/README.md">9 个发布案例（英文）</a>对比了审批结果、发布方回执和观察者看到的页面。<a href="https://github.com/veritaschain/vap-spec/blob/5acd97975a838a62464f504d5ef9d13795b08393/experiments/publication-review/README.md#did-the-write-commit-before-the-timeout">5 次 SQLite 试验（英文）</a>最终保存的文字相同。其中两次试验的写入提交与模拟超时先后顺序相反，但观测记录完全一致。这组实验中，<a href="https://github.com/veritaschain/vap-spec/actions/runs/49835379563">VSO 自有 CI 通过了 18 项测试</a>，与 LTEP-CA01 的 58 项测试分开统计。第三方独立复现尚未得到确认。可先使用<a href="https://github.com/veritaschain/vap-spec/blob/7ac27d1ecdcebb5ab270916aa6aa441bcc19e464/experiments/publication-review/for-review/README.md">练习表（英日双语）</a>自行判断。VSO 增加两项材料核对后，在本地运行的 20 项测试均通过。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/5acd97975a838a62464f504d5ef9d13795b08393/experiments/publication-review/README.md">9 个发布案例（英文）</a>对比了审批结果、发布方回执和观察者看到的页面。<a href="https://github.com/veritaschain/vap-spec/blob/5acd97975a838a62464f504d5ef9d13795b08393/experiments/publication-review/README.md#did-the-write-commit-before-the-timeout">5 次 SQLite 试验（英文）</a>最终保存的文字相同。其中两次试验的写入提交与模拟超时先后顺序相反，但观测记录完全一致。这组实验中，<a href="https://github.com/veritaschain/vap-spec/actions/runs/49835379563">VSO 自有 CI 通过了 18 项测试</a>，与 LTEP-CA01 的 58 项测试分开统计。可先使用<a href="https://github.com/veritaschain/vap-spec/blob/7ac27d1ecdcebb5ab270916aa6aa441bcc19e464/experiments/publication-review/for-review/README.md">练习表（英日双语）</a>自行判断。VSO 增加两项材料核对后，在本地运行的 20 项测试均通过。</p>
 </div></section>
 <section id="ca01-build-20261215" class="ltep-section" aria-labelledby="ca01-build-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-16">2026 年 12 月 16 日更新</time> · LTEP-CA01</p>
@@ -166,7 +166,7 @@
 </div>
 <p>当研究人员移除实际采用的批准记录 ID 后，使用 A 的批准记录放行 A 和误用 B 的批准记录放行 A 留下的证据无法区分。批准记录 ID 说明系统依据哪份记录作出决定。要判断拒绝是否生效，还需要查看启动观测记录。</p>
 <p>在原有 5 组 43 项测试上，VSO 新增了<a href="https://github.com/veritaschain/vap-spec/pull/122">7 项批准对象核对测试</a>。12 月 15 日日本时间 22:21，<a href="https://github.com/veritaschain/vap-spec/actions/runs/49549751116">VSO 内部 CI 的 6 组共 50 项测试全部通过</a>。 <a href="https://github.com/veritaschain/vap-spec/blob/bdbd670e8a29b89905e5fa4fde3a19a59e2b9875/experiments/ltep/ca01/first-party-results.md#approval-scope">查看合成试验记录及前提条件</a></p>
-<p class="ltep-note">试验未执行真实部署。原案例 R-042 的批准时间和实际控制启动的检查仍不明确。LTEP 尚未采纳。此前的外部案例评审与本次内部测试分开记录，新增测试的第三方独立复现尚未得到确认。</p>
+<p class="ltep-note">试验未执行真实部署。原案例 R-042 的批准时间和实际控制启动的检查仍不明确。LTEP 尚未采纳。此前的外部案例评审与本次内部测试分开记录。</p>
 </div></section>
 <section id="ca01-attempts-20261215" class="ltep-section ltep-tint" aria-labelledby="ca01-attempts-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-15">2026 年 12 月 15 日</time> · LTEP-CA01</p>
@@ -184,7 +184,7 @@
 <p class="ltep-note">新增的两份外部评审仅涉及合成案例。LTEP 尚未采纳。第三方对这九项模拟测试及完整 VAP 研究实现的独立复现均未得到确认。</p>
 <p><a href="https://github.com/veritaschain/vap-spec/blob/a4de378d9ef9a56eb4aa71f7bd99c5af565072c6/experiments/ltep/ca01/README.md#external-reviews-of-the-synthetic-case">外部评审摘要</a> · <a href="https://github.com/veritaschain/vap-spec/blob/a06626ed5e8689caebe1172aeb089a8904274090/research-distribution/2026-12-14-vap-review/README.md">三份英文离线 PDF 和 SHA-256 清单</a> · <a href="/vso/announcements/2026-12-15-ca01-reviews-offline-kit/zh/">12 月 15 日公告</a></p>
 <h3 id="ca01-counting-20261215">如何统计外部贡献</h3>
-<p><a href="https://github.com/veritaschain/vap-spec/blob/dfa9d95578d72e7ad56d1b0daa5834e97d0379d1/disclosures/2026-12-15-ca01-external-reviews.md">12 月 15 日日本时间 18:00 的披露记录</a>列出了一个可单独运行的外部验证器和三项针对合成案例的评审。它们不计入外部实现。谁管理运行环境、是否获得协助等信息尚不完整，因此 VSO 未公布独立验证或复现的次数。LTEP 尚未采纳，新增测试和整个研究实现均未确立第三方独立复现。</p>
+<p><a href="https://github.com/veritaschain/vap-spec/blob/dfa9d95578d72e7ad56d1b0daa5834e97d0379d1/disclosures/2026-12-15-ca01-external-reviews.md">12 月 15 日日本时间 18:00 的披露记录</a>列出了一个可单独运行的外部验证器和三项针对合成案例的评审。它们不计入外部实现。谁管理运行环境、是否获得协助等信息尚不完整，因此 VSO 未公布独立验证或复现的次数。LTEP 尚未采纳。</p>
 </div></section>
 <section id="ca01-receipts-20261214" class="ltep-section" aria-labelledby="ca01-receipts-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-14">2026 年 12 月 14 日</time> · LTEP-CA01</p>
@@ -192,7 +192,7 @@
 <p>移除初次回执后，续期签名仍然有效，但无法追溯到审批记录。针对 12 月 6 日版合成案例的测试中，两种情况支持两次观察，两种只支持初次观察，五种均无法确认任何一次观察。</p>
 <p><a href="/vso/announcements/2026-12-14-ltep-receipts-review/zh/#receipts">查看九项结果</a> · <a href="https://github.com/veritaschain/vap-spec/blob/807bbfa98dad952a93373aaf8d439b4564ce24f3/experiments/ltep/ca01/first-party-results.md#receipt-controls">VSO 测试记录</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/49141717704">VSO 内部 CI</a></p>
 <p id="ca01-deployment-20261214"><strong>12 月 14 日补充</strong>　未提供审批记录时，两条模拟路径都记录了拒绝。只有必须取得许可的路径停止了启动。这八项 VSO 内部测试与九项回执检查分开记录，无法据此确认生产环境的行为。 <a href="/vso/announcements/2026-12-14-ltep-receipts-review/zh/#deployment">核对决策与启动记录</a> · <a href="https://github.com/veritaschain/vap-spec/blob/fd1240549f5a9895e8a8724dd4c46b20537673cd/experiments/ltep/ca01/first-party-results.md#deployment-controls">模拟测试结果</a></p>
-<p class="ltep-note">本次检查由 VSO 内部完成，与先前的外部评审分开记录。LTEP 尚未采纳，第三方尚未独立复现完整的研究实现。</p>
+<p class="ltep-note">本次检查由 VSO 内部完成，与先前的外部评审分开记录。LTEP 尚未采纳。</p>
 </div></section>
 <section id="ca01-review-20261213" class="ltep-section" aria-labelledby="ca01-review-heading"><div class="ltep-wrap">
 <p class="ltep-kicker"><time datetime="2026-12-13">2026年12月13日</time> · LTEP-CA01</p>

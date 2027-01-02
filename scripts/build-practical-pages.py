@@ -187,7 +187,7 @@ def render(document, lang, documents):
     ]}
     alternates = ''.join('<link rel="alternate" hreflang="' + language + '" href="' + ORIGIN + page_url(page['path'], 'en' if language == 'x-default' else language) + '">' for language in ['en', 'ja', 'x-default'])
     langlinks = ''.join('<a href="' + page_url(page['path'], language) + '" lang="' + language + '" hreflang="' + language + '"' + (' aria-current="page"' if language == lang else '') + '>' + text + '</a>' for language, text in [('en', 'English'), ('ja', '日本語')])
-    status = ('実験的拡張・修正案は未採択で、第三者によるVAPの独立再現は未成立です。自社の実行確認・CI、保存証拠の再検証、独立した新規実行を区別し、対象の版と条件を確認してください。' if ja else 'Experimental extensions and proposed repairs remain unadopted; independent third-party VAP reproduction has not been established. Distinguish first-party runs and CI, saved-evidence rechecks and independent fresh execution, and check the selected revision and conditions.')
+    status = ('自社の実行確認・CI、保存証拠の再検証、独立した新規実行を区別し、対象の版と条件を確認してください。' if ja else 'Distinguish first-party runs and CI, saved-evidence rechecks and independent fresh execution, and check the selected revision and conditions.')
     jsonld = json.dumps(schema, ensure_ascii=False).replace('</', '<\\/')
     text = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

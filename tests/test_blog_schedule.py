@@ -355,7 +355,7 @@ class ScheduledBlogTests(unittest.TestCase):
 
     def test_template_has_status_metadata_and_no_fake_languages(self):
         text = blog.render_article(self.items[0], self.when).decode()
-        for required in ('未採択', '独立した第三者による再現は未成立', '自社CI', '固定配布物', 'data-site-csp="1"', 'BlogPosting', '/assets/blog/scheduled/', '/assets/js/analytics.js'):
+        for required in ('固定配布物', '保証しません', 'data-site-csp="1"', 'BlogPosting', '/assets/blog/scheduled/', '/assets/js/analytics.js'):
             self.assertIn(required, text)
         self.assertNotIn('hreflang=', text)
         self.assertEqual(text.count('<h1>'), 1)

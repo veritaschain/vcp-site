@@ -43,7 +43,7 @@ def render(page, lang):
     hub = url('research', lang)
     home = '/ja/' if ja else '/'
     label = '研究資料' if ja else 'Research resources'
-    status = ('実験的拡張・修正案は未採択、第三者による独立再現は未成立です。自社CI、保存証拠の再検証、独立した環境での新規実行を区別します。研究上の一致は完全適合・本番安全性・認証を示しません。' if ja else 'Experimental extensions and proposed repairs remain unadopted; independent third-party reproduction has not been established. First-party CI, historical evidence rechecks and independent fresh execution are distinct. Research agreement is not full conformance, production safety or certification.')
+    status = ('自社CI、保存証拠の再検証、独立した環境での新規実行を区別します。研究上の一致は完全適合・本番安全性・認証を示しません。' if ja else 'First-party CI, historical evidence rechecks and independent fresh execution are distinct. Research agreement is not full conformance, production safety or certification.')
     def replace_source(m):
         s = DATA['sources'][m[1]]
         return '<a href="' + esc(s['url']) + '">' + esc(s['title']) + '</a>'

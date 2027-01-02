@@ -86,9 +86,8 @@ COMMON = {
         'langname': 'English',
         'spec_vs': 'VAP v1.2 §1.6 (verbatim)',
         'decl_vs': 'VAP v1.2, Declaration (verbatim)',
-        'status_h': 'Implementation status',
-        'status': ('As of 25 October 2026: zero external implementations of VAP or any VAP profile, and zero Evidence Packs '
-                   'accepted in any proceeding. The previously published paid-service contract figure was withdrawn on '
+        'status_h': 'Contract figure correction',
+        'status': ('The previously published paid-service contract figure was withdrawn on '
                    '24 October 2026 pending reconciliation with primary records; this does not establish a count of zero.'),
         'status_link': ('Dated correction', 'https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-commercial-contracts.md'),
         'corrections': ('Corrections log', '/vso/corrections/'),
@@ -102,9 +101,8 @@ COMMON = {
         'langname': '日本語',
         'spec_vs': 'VAP v1.2 §1.6（原文）',
         'decl_vs': 'VAP v1.2 Declaration（原文）',
-        'status_h': '実装状況',
-        'status': ('2026年10月25日時点で、VAP または VAP プロファイルの外部実装はゼロ、手続で受理された Evidence Pack もゼロです。'
-                   '以前に公表した有償契約の件数は、一次記録との照合が済むまで2026年10月24日に取り下げました。これは件数がゼロだという意味ではありません。'),
+        'status_h': '契約件数の訂正',
+        'status': ('以前に公表した有償契約の件数は、一次記録との照合が済むまで2026年10月24日に取り下げました。これは件数がゼロだという意味ではありません。'),
         'status_link': ('日付入りの訂正（英語）', 'https://github.com/veritaschain/vap-spec/blob/main/disclosures/2026-10-24-commercial-contracts.md'),
         'corrections': ('訂正記録', '/vso/corrections/ja/'),
         'records_page': ('事件検証記録', '/incidents/ja/'),
@@ -830,8 +828,8 @@ def authorization_page(lang, records, vmap, guide):
     practice = tr('The system logged a block. Does the ledger agree?', '「ブロック」の判定と台帳は一致するか')
     lab_intro = tr('Compare three attempts to send the same purchase order in the Interactive Evidence Lab. This separate exercise uses synthetic data and does not recreate any incident.',
                    'Interactive Evidence Labで発注の3試行を比較できます。合成データを使う独立した演習です。上記の事例を再現したものではありません。')
-    limits = tr('Experimental extensions remain unadopted. VSO’s own CI runs and external reviews are distinct. Independent reproduction has not been established.',
-                '実験的拡張は未採択です。VSOの自社CIと外部レビューは区別します。第三者による独立再現は未成立です。')
+    limits = tr('VSO’s own CI runs and external reviews are distinct.',
+                'VSOの自社CIと外部レビューは区別します。')
     date = guide['reviewed']
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': h1, 'description': desc,
           'url': SITE + url, 'dateModified': date, 'inLanguage': lang,
