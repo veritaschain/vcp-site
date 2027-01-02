@@ -57,15 +57,24 @@ record of earlier findings. The linked purchase-order exercise is synthetic.
 
 ## Registration labels
 
-Website publication and source review do not by themselves register a record in
-the separately versioned VSO incident ledger. Before changing a pending label,
-publish a dated ledger version containing the stable record ID, source-review
-scope and caveats, and retain both the maintainer's registration decision and a
-public reference to that version. Until then, preserve `verified, pending
-registration`. The website does not assert that ledger v1.3 has been published.
-This is a site-publication requirement, not regulatory approval, cryptographic
-verification or endorsement of a claim. The same explanation is rendered on
-the English and Japanese record pages at `#registration-criteria`.
+VSO records a source review and a ledger registration separately. A dated ledger
+edition must identify the records, scope of review, caveats and maintainer's
+decision. Publish the edition before changing a pending label and link the
+registration to that public version. Registration conveys no regulatory approval
+or independent confirmation of the claims.
+
+The [v1.3 addendum](ledger/v1.3/README.md), issued on 2 January 2027, registers
+only its five listed IDs. Its [versioned release](https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3)
+contains the edition, the decision and file checksums. The internal v1.2 ledger
+remains separate. Its existing labels are unchanged. All other pending records
+keep their status. The earlier [source review](reviews/2027-01-02-virginia-india-plaud-projectdiscovery.md)
+describes the status when those five records were first published.
+
+The site's `registration.date` and `registration.reference` identify the dated
+decision and public version for the new registrations. The edition preserves the
+claims as reviewed. Later updates belong in the live records. Do not edit an
+issued edition in place. Both lists explain the distinction at
+`#registration-criteria`.
 
 The dataset's `as_of` is its last edit date. An editorial clarification does not
 refresh any record's source-verification date or remove a pending registration.
