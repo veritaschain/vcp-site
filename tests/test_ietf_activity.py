@@ -77,7 +77,6 @@ class IetfActivityRecordTest(unittest.TestCase):
         en = b.page('en', self.data)
         self.assertIn('none has IETF standing', en)
         self.assertIn('Replies from other participants are not endorsement', en)
-        self.assertIn('no Evidence Pack has been accepted in any proceeding', en)
         ja = b.page('ja', self.data)
         self.assertIn('賛同を意味しません', ja)
 

@@ -89,8 +89,6 @@ T = {
              'discussed here has been adopted by an IETF Working Group, and none has IETF standing.'),
             ('Replies from other participants are not endorsement. This page links to them but does not quote or '
              'summarize them.'),
-            ('No external implementation of VCP or of the VAP framework has been reported to VSO, and no Evidence Pack '
-             'has been accepted in any proceeding.'),
         ],
         'method_h': 'How the record was compiled',
         'scope_rule': 'Scope: every message from {sender} to {list}. Nothing is selected or left out.',
@@ -141,7 +139,6 @@ T = {
             ('IETF のメーリングリストには誰でも投稿でき、投稿は個人としての参加です。ここで扱う VSO の個人ドラフトはどれも IETF の'
              'ワーキンググループに採択されておらず、IETF での公式な地位を持っていません。'),
             ('他の参加者からの返信は賛同を意味しません。このページは返信にリンクするだけで、引用も要約もしていません。'),
-            ('VCP と VAP フレームワークの外部実装は VSO に報告されておらず、手続で受理された Evidence Pack はありません。'),
         ],
         'method_h': '記録の作り方',
         'scope_rule': '範囲：{sender} から {list} へのすべてのメッセージ。選別や除外はしていません。',

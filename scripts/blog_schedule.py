@@ -35,8 +35,7 @@ JST = ZoneInfo('Asia/Tokyo')
 EXPECTED_COUNT = 60
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 HEX = re.compile(r'[0-9a-f]{64}\Z')
-STATUS = ('本記事はVSOによる実務上の考察です。実験的拡張・候補案は未採択であり、'
-          '本サイトで扱うVAP研究実装の独立した第三者による再現は未成立です。自社CIの成功と独立再現は別の状態です。'
+STATUS = ('本記事はVSOによる実務上の考察です。'
           'mainの変更は固定配布物に自動反映されません。記録の検証は、実世界の事実、'
           'AIの判断の正しさ、安全性、法令適合、保険での受理を保証しません。')
 ARTICLE_FIELDS = {'id', 'title', 'slug', 'description', 'cluster', 'intent', 'body_html',
