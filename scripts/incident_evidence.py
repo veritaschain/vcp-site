@@ -84,7 +84,7 @@ def binding_html(record, item, lang):
     return out
 
 
-def followups_html(record, lang):
+def followups_html(record, lang, heading='h3'):
     """Show known later disclosures first without overwriting the first account."""
     later = record.get('later', [])
     if not later:
@@ -104,5 +104,5 @@ def followups_html(record, lang):
             label = '出典' if lang == 'ja' else 'Source'
             row += f' (<a href="{esc(item["url"])}">{label}</a>)'
         rows.append(row + '</li>')
-    return (f'<section class="box follow-ups" aria-label="{title}"><h3>{title}</h3>'
+    return (f'<section class="box follow-ups" aria-label="{title}"><{heading}>{title}</{heading}>'
             f'<p class="small">{notice}</p><ul class="src">{"".join(rows)}</ul></section>')

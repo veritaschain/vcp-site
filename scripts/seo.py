@@ -21,6 +21,8 @@ HOME_PATHS = {'en': '/', 'ja': '/ja/', 'zh-CN': '/zh/', 'ko': '/ko/', 'es': '/es
 HOME_URLS = {lang: ORIGIN + path for lang, path in HOME_PATHS.items()}
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 XHTML = 'http://www.w3.org/1999/xhtml'
+# https://developers.google.com/search/docs/crawling-indexing/googlebot (uncompressed, per file)
+MAX_HTML_BYTES = 2_000_000
 ET.register_namespace('', NS)
 ET.register_namespace('xhtml', XHTML)
 
@@ -108,6 +110,7 @@ def check():
         except (ValueError, OSError) as exc:
             errors.append(str(exc)); continue
         rel = str(page.path.relative_to(ROOT))
+        if page.path.stat().st_size > MAX_HTML_BYTES: errors.append(f'{rel}: over {MAX_HTML_BYTES} bytes; Googlebot does not index past the first 2 MB')
         if not page.indexable: errors.append(f'{rel}: noindex URL in sitemap')
         if page.canonical != [url]: errors.append(f'{rel}: canonical does not match sitemap')
         if not page.title.strip(): errors.append(f'{rel}: missing title')

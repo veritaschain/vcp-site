@@ -10,6 +10,7 @@ from collections import OrderedDict
 from urllib.parse import urlsplit
 
 from seo import HOME_PATHS, ORIGIN, NS, ROOT, Page, page_path, sitemap_entries
+from build_incidents import clip
 from site_security import apply_csp
 
 URL = ORIGIN + '/sitemap/'
@@ -22,14 +23,20 @@ GROUPS = OrderedDict((name, []) for name in (
     'Start here', 'AI governance and audit-trail guides',
     'Frameworks, profiles and developer resources', 'Tools and demonstrations',
     'Certification', 'Use cases and industry resources',
-    'VSO, governance and policies', 'Research announcements', 'Blog and dated articles',
+    'VSO, governance and policies', 'Research announcements', 'AI incident records', 'Blog and dated articles',
 ))
+
+
+def is_record(url):
+    return urlsplit(url).path.startswith('/incidents/records/')
 
 
 def category(url):
     path = urlsplit(url).path
     if path in HOME_PATHS.values() or path in ('/overview/', '/overview/ja/', '/overview/zh/', '/sitemap/'):
         return 'Start here'
+    if is_record(url):
+        return 'AI incident records'
     if path.startswith(('/guides/', '/incidents/authorization/')):
         return 'AI governance and audit-trail guides'
     if path.startswith('/vso/announcements/'):
@@ -56,7 +63,10 @@ def main():
         page = Page(page_path(url))
         if not page.indexable or page.canonical != [url]:
             raise ValueError('Directory requires an indexable canonical page: ' + url)
-        entries[url] = (page.title, page.lang)
+        title = page.title
+        if is_record(url):  # Record titles are full sentences; the list needs only enough to recognise one.
+            title = clip(title.removesuffix(' | VSO'), 60 if page.lang == 'ja' else 120, page.lang)
+        entries[url] = (title, page.lang)
 
     # These four guide routes are authored with this directory. If the XML
     # addition is still pending, include their real metadata once files exist.
@@ -96,6 +106,10 @@ def main():
             body = ('<p>These articles are dated records. Check the current specification and the editorial notes '
                     'on each article for subsequent corrections.</p>'
                     f'<details><summary>Browse all {len(rows)} blog pages</summary>{body}</details>')
+        if name == 'AI incident records':
+            body = ('<p>One page for each record. To search by organization or month, use the lists in '
+                    '<a href="/incidents/">English</a> and <a href="/incidents/ja/" lang="ja">日本語</a>.</p>'
+                    f'<details><summary>Browse all {len(rows)} record pages</summary>{body}</details>')
         sections.append(f'<section id="{section_id}" aria-labelledby="heading-{index}">'
                         f'<h2 id="heading-{index}">{html.escape(name)} <span>{len(rows)}</span></h2>{body}</section>')
 

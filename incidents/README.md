@@ -5,6 +5,30 @@ pages. Edit the JSON, add a dated correction when changing an existing account,
 then run `python3 scripts/build_incidents.py`. CI uses `--check` to detect stale
 output without overwriting it.
 
+## Lists and record pages
+
+The lists at `/incidents/` and `/incidents/ja/` show each record's title, summary
+and labels. Checked claims, sources, corrections and follow-ups are on the
+record's own page: `/incidents/records/<id in lower case>/` and `…/ja/`. Existing
+links of the form `/incidents/#<ID>` still open the entry in the list, which links
+to the full record.
+
+Until 2 January 2027 everything was on the two long pages. Googlebot indexes only
+[the first 2 MB of an HTML file](https://developers.google.com/search/docs/crawling-indexing/googlebot),
+and the Japanese page had passed that size. `scripts/seo.py check` now fails for
+any page over the limit.
+
+`build_incidents.py` writes the record pages, removes pages of deleted records and
+keeps their entries in `sitemap.xml` up to date. Commit `incidents/records/`,
+`sitemap.xml` and `tools/site-security/policies.json` together with the data, after
+running `build-site-directory.py` and `site_security.py build`.
+
+`search_description` (`en` and `ja`) is optional. It replaces the opening of the
+summary in search descriptions when that opening is not about the event, for
+example when the summary starts with a disclosure. The page itself is unchanged.
+Records marked `allegations` get a label in front of the page title and the
+description, so that a shortened search result does not read as a finding.
+
 ## Incident library and VAP mapping
 
 `vap-map.json` classifies every record in `incidents.json` for the incident

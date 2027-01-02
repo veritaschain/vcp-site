@@ -59,3 +59,12 @@ Indexing, ranking, rich-result eligibility and actual Core Web Vitals are determ
 - [Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
 - [Useful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 - [AI search features: existing SEO foundations](https://developers.google.com/search/docs/appearance/ai-features)
+
+## Update, 2 January 2027
+
+- Incident records moved from two long pages to one page per record and language, because the Japanese list had passed the 2 MB that Googlebot reads. See `incidents/README.md`. `seo.py check` enforces the limit for every page in the sitemap.
+- Page titles that still ended in "Cryptographic Audit Standard" were replaced with short titles that name the page's subject.
+- The AI audit trail guides answer three more questions (EN and JA).
+- The VSO entity lists the official profiles; the company pages carry the full address and corporate number.
+- `/llms.txt` gives a short factual summary of the site. [Google states that Search does not use such files](https://developers.google.com/search/docs/appearance/ai-features), so no effect on Google is expected.
+- The VCC and RegTech demo applications are marked `noindex`; their landing pages remain indexable.
