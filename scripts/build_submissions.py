@@ -20,7 +20,7 @@ BASE = '/standardization/submissions/'
 DIRECTORY = ROOT / BASE.strip('/')
 PUBLISHED = '2026-12-16'
 DIRECTORY_DATE = '2026-12-27'
-UPDATED = '2027-01-01'
+UPDATED = '2027-01-02'
 DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                '8b90c56070221e47cea8c6f5ef7980ccc8e7ce07/disclosures/')
 DECEMBER_REPORT = DISCLOSURES + '2026-12-16-vap-enquiries.md'
@@ -126,6 +126,14 @@ REGISTRY_SERIES_JAN_1 = (
     ('2026-12-31-vap-collection-records', 'has-the-specialist-reviewed-the-question', '専門担当者の確認は済んだか'),
     ('2026-12-30-vap-elevator-records', 'does-a-completed-checklist-establish-an-inspection', 'チェックリストの記入で検査の実施を確認できるか'),
 )
+REGISTRY_JAN_2 = ('https://github.com/veritaschain/vap-spec/blob/'
+                  'de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/')
+REGISTRY_SERIES_JAN_2 = (
+    ('2027-01-01-vap-tariff-timeline', 'enquiry-results', '照会の集計'),
+    ('2027-01-01-vap-tariff-eligibility', 'enquiry-results', '技術照会の状況'),
+    ('2027-01-01-vap-remittance-allocation', 'enquiry-results', '技術照会の集計'),
+    ('2026-12-31-vap-collection-records', 'does-a-shared-manager-identify-the-same-agency', '管理者が同じなら同じ事業者か'),
+)
 REGISTER_DISCLOSURES = ('https://github.com/veritaschain/vap-spec/blob/'
                         '376723d84ca29f63fcbcaa233db92ac069a66a26/disclosures/')
 # Public report and the English and Japanese section identifiers.
@@ -221,6 +229,17 @@ TEXT = {
         later_label='3時05分には3窓口',
         outgoing_label='VSOから送った返信16通',
         followup_later='31窓口のうち、担当者からの回答は{later}に増えました。自動通知は10通のままです。4時39分時点の別集計で、{outgoing}は既存の照会12件に対応します。新たな照会には加えていません。',
+        registry_link_jan2='1月2日の追記',
+        registry_heading_jan2='2027年1月2日追記　電気料金・入金の配分・登録名義',
+        registry_intro_jan2='以下は1月1日（日本時間）の技術照会の記録です。公開資料の探し方や、個別の事実を確かめるために必要な記録を尋ねました。',
+        registry_notes_jan2=(
+            ('利用日に有効だった料金表', '14時14分57秒時点で31窓口のうち、自動受付が3件、不在・遅延の案内が2件、到達未確認が26件です。同じ機関への宛先変更は1件の照会として扱いました。'),
+            ('料金区分の適用条件と実際の設定', '18時01分時点で29窓口のうち2窓口から担当者の回答がありました。26件は到達未確認、1件は不達後の転送が未確認です。VAPの技術評価は含まれていません。'),
+            ('1件の入金を複数の報告書に配分する方法', '14時43分39秒時点で57窓口のうち8窓口から自動返信があり、49窓口は到達未確認です。実際の送金や財産報告は行っていません。'),
+            ('債権回収業者の登録名義', '12月31日の照会の続報です。6時時点で22窓口のうち1窓口から、公開資料では管理者と事業者の関係を確認できないとの回答がありました。'),
+        ),
+        registry_limits_jan2='以前に照会した機関の別部署も含みます。提案先の国・地域数や機関数には加えず、地図とCSVの集計は維持しています。受付や回答はVAPへの支持、採択、独立再現を示しません。',
+        registry_more_jan2='決済の引き継ぎと証拠の照合に関するお知らせ',
         registry_link_jan1='1月1日の照会記録',
         registry_heading_jan1='2027年1月1日\u3000資格・名簿・検査記録の照会（日本時間）',
         registry_intro_jan1='個人と事業者の資格がどちらも有効でも、その人が対象日の事業者名簿に載っていたかは別の資料で確かめます。以下はVSOの照会状況と、公開資料を使った演習のポイントです。',
@@ -401,6 +420,17 @@ TEXT = {
         outgoing_label='16 replies sent by VSO',
         followup_later=('By 03:05, staff at {later} had responded. The automated count stayed at ten. A separate tally at 04:39 '
                         'covers {outgoing} on 12 existing enquiries. These follow-ups added no new enquiries.'),
+        registry_link_jan2='2 January update',
+        registry_heading_jan2='2 January 2027 · Tariffs, payment allocation and licence holders',
+        registry_intro_jan2='These snapshots cover technical enquiries on 1 January (JST). VSO asked where to find public guidance and which records could establish a particular fact.',
+        registry_notes_jan2=(
+            ('Tariff sheet in force on the service date', 'By 14:14:57, three of 31 offices had sent automated acknowledgements and two had sent absence or delay notices. Delivery to 26 remained unconfirmed. A rerouted message to the same authority counted once.'),
+            ('Tariff eligibility and assignment', 'By 18:01, staff at two of 29 contacts had replied. Receipt was unconfirmed for 26 and forwarding after a delivery failure for one. Neither reply assessed VAP.'),
+            ('Allocating one transfer across reports', 'By 14:43:39, eight of 57 offices had sent automated replies. Delivery to the other 49 remained unconfirmed. VSO made no payment and filed no property report.'),
+            ('Collection agency licences', 'Follow-up to the 31 December enquiries. By 06:00, one of 22 offices had explained that public records could not establish a link between the manager and the agency.'),
+        ),
+        registry_limits_jan2='Some offices belong to institutions contacted earlier. These enquiries add no proposal destinations or institutions to the map or CSV. Acknowledgements and replies establish no endorsement, adoption or independent reproduction.',
+        registry_more_jan2='Payment handoffs and evidence review',
         registry_link_jan1='1 January update',
         registry_heading_jan1='1 January 2027 · Credentials, listings and inspection records (JST)',
         registry_intro_jan1='A worker and a firm can each hold a valid credential. To establish that the firm listed that worker on a given date, look for a record linking them. These examples pair VSO’s enquiry results with questions from its exercises.',
@@ -579,6 +609,17 @@ TEXT = {
         later_label='31 个窗口中有 3 个',
         outgoing_label='VSO 发出的 16 封回复',
         followup_later='截至 3:05，{later}已由工作人员答复，自动通知仍为 10 封。另据 4:39 的统计，{outgoing}对应 12 项既有咨询，不计作新咨询。',
+        registry_link_jan2='1 月 2 日补充',
+        registry_heading_jan2='2027 年 1 月 2 日补充 · 电价、入账分配及许可证持有人',
+        registry_intro_jan2='以下是 1 月 1 日（日本时间）的技术咨询记录。VSO 询问了公开指南的查找方法，以及核实具体事实所需的记录。',
+        registry_notes_jan2=(
+            ('用电日生效的电价表', '截至 14:14:57，31 个窗口中有 3 个自动确认收件，2 个发来不在岗或延迟回复通知，另有 26 个尚未确认送达。改发至同一机构其他地址的咨询只计一次。'),
+            ('电价适用条件与实际设置', '截至 18:01，VSO 收到了 29 个窗口中 2 个窗口的工作人员回复，26 个尚未确认送达，1 个退信后尚未确认转交。两份回复均未对 VAP 作技术评价。'),
+            ('一笔汇款如何分配至多份报告', '截至 14:43:39，57 个窗口中有 8 个发来自动回复，49 个尚未确认送达。VSO 没有实际汇款或提交财产报告。'),
+            ('债务催收机构的许可证持有人', '这是 12 月 31 日咨询的后续记录。截至 06:00，22 个窗口中有 1 个回复称，无法通过公开记录确认管理人与企业的关系。'),
+        ),
+        registry_limits_jan2='部分窗口属于此前已联系的机构。本次咨询不计入提案所涉国家、地区或机构数量，地图和 CSV 统计保持不变。收件确认或回复均不代表支持、采纳或独立复现。',
+        registry_more_jan2='查看支付交接及证据核对公告',
         registry_link_jan1='1 月 1 日的咨询记录',
         registry_heading_jan1='2027 年 1 月 1 日 · 资质、名册与检查记录的咨询进展（日本时间）',
         registry_intro_jan1='个人和企业的资质都有效，也要另查记录才能确认该企业在指定日期是否将此人列入名册。以下列出 VSO 的咨询进展和练习要点。',
@@ -874,7 +915,7 @@ def page(lang, rows, groups):
 </div>
 <section id="directory" aria-labelledby="list-heading">
     <div class="list-head"><h2 id="list-heading">{t['list']}</h2>
-        <div class="tools"><a href="#registry-limits-20270101">{t['registry_link_jan1']}</a><a href="#registry-limits-20261231">{t['registry_link31']}</a><a href="#registry-limits-20261230">{t['registry_link30']}</a><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
+        <div class="tools"><a href="#registry-limits-20270102">{t['registry_link_jan2']}</a><a href="#registry-limits-20270101">{t['registry_link_jan1']}</a><a href="#registry-limits-20261231">{t['registry_link31']}</a><a href="#registry-limits-20261230">{t['registry_link30']}</a><a href="#scope-20261229">{t['register_link']}</a><a href="#waste-20261228">{t['waste_link']}</a><a href="#method">{t['info']}</a>
         <a class="download" href="{BASE}countries.csv" download="VSO-submissions-{DIRECTORY_DATE}.csv"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>{t['download']}</a></div>
     </div>
     <div id="controls" hidden>
@@ -969,6 +1010,11 @@ def page(lang, rows, groups):
     <ul>{registry_list(REGISTRY_JAN_1, REGISTRY_SERIES_JAN_1, t['registry_notes_jan1'])}</ul>
     <p>{t['registry_limits_jan1']}</p>
     <p><a href="/vso/announcements/2027-01-01-refusal-evidence/{suffix(lang)}">{t['registry_more_jan1']} →</a></p>
+    <h3 id="registry-limits-20270102">{t['registry_heading_jan2']}</h3>
+    <p>{t['registry_intro_jan2']}</p>
+    <ul>{registry_list(REGISTRY_JAN_2, REGISTRY_SERIES_JAN_2, t['registry_notes_jan2'])}</ul>
+    <p>{t['registry_limits_jan2']}</p>
+    <p><a href="/vso/announcements/2027-01-02-payment-handoffs/{suffix(lang)}">{t['registry_more_jan2']} →</a></p>
     <div class="sources">
         <div><h3>VAP</h3><p>{t['vap']}</p><a href="{vap_note}">{t['vaplink']} ↗</a><p id="enquiry-update-20261217">{t['enquiry_update']} <a href="/vso/announcements/2026-12-16-vcp-reproduction-kit/{suffix(lang)}#enquiries-20261217">{t['enquiry_label']} →</a></p>
         <p id="enquiry-update-20261218">{t['enquiry_followup']} <a href="{ENQUIRY_RECORD}">{t['enquiry_source']} ↗</a> · <a href="/vso/announcements/2026-12-18-publication-retry/{suffix(lang)}">{t['followup_label']} →</a></p>

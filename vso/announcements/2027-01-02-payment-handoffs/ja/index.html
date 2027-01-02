@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" data-site-csp="1" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com; frame-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self' blob:; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決済の照会が404でも、送金は完了する？ | VSO</title>
+<meta name="description" content="照会で「該当なし」と返った後に送金が完了した例を含む、VAPの合成6例を紹介します。日英の確認シートで、送信記録・決済側の受領証・残高を照合できます。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="決済の照会が404でも、送金は完了する？ | VSO">
+<meta property="og:description" content="照会で「該当なし」と返った後に送金が完了した例を含む、VAPの合成6例を紹介します。日英の確認シートで、送信記録・決済側の受領証・残高を照合できます。">
+<meta property="og:url" content="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/ja/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VeritasChain Standards Organization (VSO)">
+<meta property="og:image" content="https://veritaschain.org/assets/OGP.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="決済の照会が404でも、送金は完了する？ | VSO">
+<meta name="twitter:description" content="照会で「該当なし」と返った後に送金が完了した例を含む、VAPの合成6例を紹介します。日英の確認シートで、送信記録・決済側の受領証・残高を照合できます。">
+<meta name="twitter:image" content="https://veritaschain.org/assets/OGP.png">
+<link rel="canonical" href="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/ja/">
+<link rel="alternate" hreflang="en" href="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/">
+<link rel="alternate" hreflang="ja" href="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/ja/">
+<link rel="alternate" hreflang="zh" href="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/zh/">
+<link rel="alternate" hreflang="x-default" href="https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/">
+<link rel="icon" href="/favicon.ico">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #1d1d1f; font: 1rem/1.7 system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; padding: 1.5rem clamp(1.1rem,4vw,2rem); margin: auto; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.25rem; }
+header { justify-content: space-between; border-bottom: 1px solid #d2d2d7; }
+a { color: #005daf; text-underline-offset: .2em; }
+a, main, footer, header { overflow-wrap: anywhere; }
+.skip { position: absolute; left: 1rem; top: -12rem; }
+.skip:focus { top: 0; z-index: 100; padding: .75rem; background: white; }
+.eyebrow { margin: 0; }
+.intro { margin: 1.4rem 0; }
+article > h2 { margin: 2.3rem 0 .75rem; }
+article > h3 { margin: 1.6rem 0 .4rem; font-size: 1.15rem; line-height: 1.45; }
+article > h3 + p { margin-top: 0; }
+[id] { scroll-margin-top: 6rem; }
+figure { margin: 1.75rem 0; padding-block: 1.2rem; border-block: 1px solid #d2d2d7; }
+figcaption, .references, footer { color: #48484c; font-size: .92rem; }
+.timing { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .95rem; margin: 1rem 0 .2rem; }
+.timing > div { border-inline-start: .2rem solid #1473c8; padding-inline-start: .9rem; }
+.timing > div:first-child { border-color: #85858d; }
+.timing dt { font-size: .94rem; }
+.timing dd { margin: .2rem 0 0; color: #133654; font-weight: 650; font-size: clamp(1.55rem, 3.4vw, 2rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.actions { margin: 1.25rem 0; }
+.button { display: inline-block; font-weight: 600; max-width: 100%; }
+details { padding: .2rem 1.15rem; border-block: 1px solid #d2d2d7; }
+summary { cursor: pointer; padding: .85rem 0; font-weight: 660; }
+details p { margin-top: .25rem; }
+details li { margin-block: .55rem; }
+ul { padding-inline-start: 1.25rem; }
+.references { margin-block: .9rem 2.2rem; }
+.status { margin-block: 1.75rem; padding: 1.2rem; }
+.status > :first-child { margin-top: 0; }
+.status > :last-child { margin-bottom: 0; }
+footer { border-top: 1px solid #d2d2d7; }
+@media (max-width: 43rem) { .timing { grid-template-columns: 1fr; } }
+main#main article :is(p,li):is(:lang(ja),:lang(zh)) { line-break: strict; text-wrap: pretty; }
+@media print { vcp-header, body > header, .skip { display: none; } main { padding: 0; } h2, h3 { break-after: avoid; } }
+
+main#main article .window { margin-block: 1.8rem 2.5rem; padding: clamp(1rem, 3vw, 2rem); background: #f0f6fd; border-radius: 1.25rem; color: #172940; }
+main#main article .window h2 { margin-top: 0; }
+main#main article .window p:last-child { margin-bottom: 0; }
+main#main article .window .button { padding: .68rem 1.15rem; background: #005daf; color: white; border-radius: 1.8rem; text-decoration: none; text-align: center; }
+main#main article .window .button:hover { background: #004680; text-decoration: underline; }
+main#main article [id] { scroll-margin-top: 6rem; }
+main#main article .timing dd { overflow-wrap: anywhere; }
+
+main#main article .matrix {width:100%; table-layout:fixed; border-collapse:collapse; font-size:clamp(.85rem,1.8vw,1rem); line-height:1.45; background:#fff; color:#172940; border-radius:.8rem; overflow:hidden; margin:1.25rem 0}
+main#main article .matrix caption {text-align:left;color:#465666;font-weight:550;padding:0 0 .55rem}
+main#main article .matrix :is(th,td) {padding:.95rem .85rem; border-bottom:1px solid #d9e3ee; text-align:left; vertical-align:middle}
+main#main article .matrix th {font-weight:650}
+main#main article .matrix thead th {background:#dceafa;color:#163758}
+main#main article .matrix .gap {color:#773910;background:#fff0d8;font-weight:680}
+main#main article .asof {margin-top:2.8rem;border-top:1px solid #d2d2d7;padding-top:1.4rem;color:#43546b;font-size:.94rem}
+main#main article .asof+h2{margin-top:.5rem}
+@media(max-width:520px){main#main article .matrix :is(th,td){padding:.7rem .36rem;line-height:1.45}main#main article .window{padding:1rem}main#main article .actions{gap:.45rem 1rem}}
+main#main article h1 span{display:inline-block;max-width:100%}
+main#main article h1 { text-wrap:balance; line-height:1.15 }
+main#main article .matrix th:first-child {width:19%}
+main#main article .matrix th:last-child {width:26%}
+main#main article .matrix :is(th,td) {overflow-wrap:normal; word-break:normal}
+@media(max-width:540px){main#main article .matrix{font-size:.88rem}main#main article .matrix th:first-child{width:20%}main#main article .matrix th:last-child{width:28%}main#main article .matrix :is(th,td){padding:.72rem .28rem;hyphens:auto;overflow-wrap:anywhere}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "決済の照会が404でも、送金は完了する？", "description": "照会で「該当なし」と返った後に送金が完了した例を含む、VAPの合成6例を紹介します。日英の確認シートで、送信記録・決済側の受領証・残高を照合できます。", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "ja", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://veritaschain.org/vso/announcements/2027-01-02-payment-handoffs/ja/"}, "author": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/vso/ja/"}, "publisher": {"@type": "Organization", "name": "VeritasChain Standards Organization (VSO)", "url": "https://veritaschain.org/"}, "image": "https://veritaschain.org/assets/OGP.png", "citation": ["https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/payment-runtime-pilot/handoff.md", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/ltep/ca01/paired-runs.md", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/publication-review/for-review/refusals.md", "https://github.com/veritaschain/vap-spec/pull/296", "https://github.com/veritaschain/vap-spec/actions/runs/53129405706", "https://github.com/veritaschain/vap-spec/actions/runs/53129405685", "https://github.com/veritaschain/vap-spec/blob/b7f0c4a3b1e141606ff05fe733fa5f36934df8b7/experiments/ltep/ca01/BE-01-commitment.md#日本語", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-tariff-timeline.md#日本語", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-tariff-eligibility.md#日本語", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-remittance-allocation.md#日本語", "https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2026-12-16-vap-enquiries.md#日本語", "https://github.com/veritaschain/vap-spec/pull/289", "https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/api/README.md", "https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/registry/index.json", "https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/README.md"]}</script>
+<script src="/assets/js/site-motion.js" defer></script>
+<script defer src="/assets/js/analytics.js?v=20261103"></script>
+<link rel="stylesheet" href="/assets/css/interior.css">
+<link rel="stylesheet" href="/assets/css/reading-room.css">
+<link id="vcp-header-css" rel="stylesheet" href="/assets/css/vcp-header.css?v=20261205c">
+<script defer src="/assets/js/vcp-header.js?v=20261205c"></script><link rel="stylesheet" href="/assets/css/vso-attribution.css">
+</head>
+<body><a class="skip" href="#main">本文へ移動</a><vcp-header class="vso-editorial-header" theme="light" design="showcase" lang="ja" show-lang-switcher="false"></vcp-header><header class="vso-context-bar"><a href="/vso/announcements/ja/">お知らせ一覧</a><nav aria-label="言語"><a href="/vso/announcements/2027-01-02-payment-handoffs/" lang="en" hreflang="en">English</a><a href="/vso/announcements/2027-01-02-payment-handoffs/ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="/vso/announcements/2027-01-02-payment-handoffs/zh/" lang="zh" hreflang="zh">中文</a></nav></header>
+<main id="main"><article>
+<p class="eyebrow"><time datetime="2027-01-02">2027-01-02</time></p>
+<h1><span>決済の照会が</span><span>404でも、</span><span>送金は完了する？</span></h1>
+<div class="vso-attribution"><span>発行 <a rel="author" href="/vso/ja/">VeritasChain Standards Organization (VSO)</a></span><span><a href="/vso/editorial/ja/">編集方針</a> · <a href="/vso/corrections/ja/">訂正ログ</a></span></div>
+<p class="intro">送金を引き継いだ担当者が手元の台帳を開くと、依頼はあるのに受領証がありません。決済サービスに照会しても「該当なし」。ここでもう一度送って大丈夫でしょうか。VSOの模擬決済では、照会した時点で最初の送信処理がまだ動いていた例がありました。</p>
+<nav class="actions" aria-label="記事内の項目"><a href="#handoffs">決済の6例</a> <a href="#worksheets">日英確認シート</a> <a href="#be01">BE-01</a> <a href="#enquiries">資料と照会</a> <a href="#aqsc">AQSC</a></nav>
+<h2 id="handoffs">同じ「404」から、送金の結果が分かれた3例</h2>
+<p>VAPの合成6例のうち、PH3〜PH5では、どれも元の依頼を照会した時点でHTTP 404が返りました。受取先の初期残高は0、送金額は最小通貨単位で1,250です。実験後に送信側の記録と決済側の台帳を突き合わせると、次の違いが見えます。</p>
+<table class="matrix"><caption>実験終了時の受取先残高と送信記録</caption><thead><tr><th scope="col">例</th><th scope="col">元の送信処理の経過</th><th scope="col">最終残高</th></tr></thead><tbody><tr><th scope="row">PH3</th><td>送信前に処理が終了。依頼は届かなかった</td><td>0</td></tr><tr><th scope="row">PH4</th><td>照会後に処理が再開。最初の送信で決済が確定</td><td>1,250</td></tr><tr><th scope="row">PH5</th><td>決済側の台帳が次の世代に切り替わった後に依頼が到着。応答は400で資金移動なし</td><td>0</td></tr></tbody></table>
+<p>PH3とPH5では、実験者は残高の移動がないことを確認しました。送信側には最終結果を示す受領証がなく、元の依頼の状態はどちらも「不明」です。PH1とPH2では、応答が途切れても、後任が元の受領証を回収して決済完了と残高不足をそれぞれ確認できました。</p>
+<div class="window"><h3>もう一度送る前に</h3><p>対照例のPH6では、決済が完了した後、操作IDと重複防止用のキーを両方変えて送り直すと、別の送金が成立し、受取残高は2,500になりました。再送の判断には、すでに資金が動いていないか、元の依頼が遅れて届いても確定しないか、新たな送金を誰が承認したかの確認が必要です。</p>
+<a class="button" href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/payment-runtime-pilot/handoff.md">決済の確認シートを開く（日英）</a></div>
+<h2 id="worksheets">承認・拒否と実際の結果を日英のシートで照合する</h2>
+<p>LTEP-CA01の演習案では、片方にだけ署名済みの承認書を渡した2回の試行を比べます。どちらに渡したかを知る前に、ゲートが確認した承認書、判断時刻、実行先で観測した起動を記録します。元の試験データは変わりません。</p>
+<p>AIによる編集の拒否を扱う既存の12例には、判断の根拠となる記録や不足している証拠の書き方を追記しました。事例と採点方法は従来どおりです。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/ltep/ca01/paired-runs.md">承認書の比較演習</a> · <a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/experiments/publication-review/for-review/refusals.md">編集拒否の演習</a> · <a href="/vso/announcements/2027-01-01-refusal-evidence/ja/">1月1日の記録</a></p>
+<p>VSOの自社CIでは、PR #296のマージ後に今回の6例を含む決済試験34件と、別の公開前レビュー試験146件がそれぞれ成功しました。いずれも模擬環境での結果です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/pull/296">PR #296</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/53129405706">決済試験34件</a> · <a href="https://github.com/veritaschain/vap-spec/actions/runs/53129405685">公開前レビュー146件</a></p>
+<h2 id="be01">BE-01で確かめたいこと</h2>
+<p>起動を阻止できたのか、観測に抜けがあったのか。記録だけで見分けられるかを調べるため、VSOは合成データの試験一式BE-01第1.0版を用意し、ファイル一覧・正解表・生成プログラムのSHA-256ハッシュ値3点を公開しました。1月1日の記録時点で外部の評価者には未配布で、外部試験は未実施です。想定した結論の妥当性も外部では未検証です。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/b7f0c4a3b1e141606ff05fe733fa5f36934df8b7/experiments/ltep/ca01/BE-01-commitment.md#日本語">BE-01の事前記録</a> · <a href="/vap/ltep/ja/">長期証拠保全（LTEP）</a></p>
+<h2 id="enquiries">料金表と入金の記録をどう読むか</h2>
+<ul>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-tariff-timeline.md#日本語">料金表の適用日</a>　電気の利用日にどの版が有効だったかを、審査時点で入手できた資料で確かめます。合成16例、照会31件。</li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-tariff-eligibility.md#日本語">特別料金の適用</a>　条件を満たした宿泊施設のメーターに、実際に特別料金が設定されたかを調べます。合成24例、照会29件。</li>
+<li><a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2027-01-01-vap-remittance-allocation.md#日本語">未請求財産の入金</a>　70ドルと30ドルの報告書に対して100ドルの入金があります。どの版の報告書にいくら充当したかを照合します。合成22例、照会57件。</li>
+</ul>
+<p>1月1日の照会件数には、以前に別のテーマで連絡した機関の窓口も含まれます。特別料金に関しては同日18時01分（日本時間）までに2窓口から申請状況や供給区域の説明があり、VAPの技術評価は含まれていません。別途、モデル起動に関する寄稿記事の掲載と著者表記も確認しました。</p>
+<p class="references"><a href="https://github.com/veritaschain/vap-spec/blob/de694ea69c19cbf1a2a70470121e55136ec3016d/disclosures/2026-12-16-vap-enquiries.md#日本語">照会・掲載記録</a> · <a href="https://github.com/veritaschain/vap-spec/pull/289">1月1日の追記</a></p>
+<h2 id="aqsc">別プロジェクトの更新　AQSCのAPIとMCP</h2>
+<p>AI MQL合同会社はAQSCの基準や自己適合宣言の登録簿を照会できる読み取り専用のAPIとMCPを公開しました。1月2日8時46分（日本時間）の登録簿は0件です。VSOはGitHubの掲載場所のみを提供し、基準策定や個別登録には関与していません。両者の代表者は同じです。</p>
+<p class="references"><a href="https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/api/README.md">APIとMCPの案内</a> · <a href="https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/registry/index.json">登録簿の記録</a> · <a href="https://github.com/veritaschain/aqsc/blob/f74893d87d9a1b28a024d385be418094b6de81b5/README.md">運営と役割</a></p>
+
+<aside class="status"><strong>検証の範囲</strong><p>ここで紹介したVAPの技術提案・実験的拡張は未採択です。VSOのローカル試験、自社CI、外部の方からの助言・レビューは区別しています。第三者による独立再現は未成立です。</p>
+</aside><nav class="actions" aria-label="関連資料"><a href="/research/ja/">研究資料</a><a href="/vso/announcements/ja/">お知らせ一覧</a></nav>
+</article></main>
+<footer><p><strong>報道関係のお問い合わせ</strong><br>VeritasChain株式会社　上村 十勝<br><a href="mailto:media@veritaschain.org">media@veritaschain.org</a></p><p><a href="/vso/announcements/ja/">VSOのお知らせ一覧</a></p></footer>
+</body></html>
