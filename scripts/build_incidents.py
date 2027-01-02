@@ -672,7 +672,7 @@ LIB = {
         'allegations': 'Allegations — untested',
         'excluded': 'Not listed, as on the verification records page: {items}.',
         'method_h': 'Method and interests',
-        'method': ('This classification was prepared by VSO with AI assistance, using Anthropic’s Claude. Anthropic is a party '
+        'method': ('VSO used AI tools including Anthropic’s Claude and OpenAI’s Codex to help classify records. Anthropic is a party '
                    'to, or its models are central in, {n} of these records ({ids}). The classification has not been reviewed '
                    'by anyone outside VSO. VSO develops VAP and has an interest in how these incidents are read; that is why '
                    'each question states what the current specification does not address.'),
@@ -728,7 +728,7 @@ LIB = {
         'allegations': '主張（未検証）',
         'excluded': '事件検証記録のページと同じく、次のものは掲載していません：{items}。',
         'method_h': '方法と利害',
-        'method': ('この分類は、Anthropic の Claude を使い、AI の支援を受けて VSO が作成しました。Anthropic は、これらの記録のうち {n} 件（{ids}）で'
+        'method': ('VSO は分類作業に Anthropic の Claude や OpenAI の Codex などの AI ツールを使っています。Anthropic は、これらの記録のうち {n} 件（{ids}）で'
                    '当事者であるか、そのモデルが記録の中心にあります。分類は VSO の外部の査読を受けていません。VSO は VAP を開発しており、'
                    'これらの事件がどう読まれるかに利害があります。各問いに現行の仕様が扱っていないことを示しているのはそのためです。'),
     },
