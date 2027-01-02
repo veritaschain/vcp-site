@@ -37,6 +37,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://veritaschain.org'
 INCIDENTS = ROOT / 'incidents' / 'incidents.json'
 STUDIES = ROOT / 'incidents' / 'authorization' / 'studies.json'
+LEDGER_13 = ROOT / 'incidents' / 'ledger' / 'v1.3' / 'ledger.json'
+RELEASE_13 = 'https://github.com/veritaschain/vcp-site/releases/tag/vso-incident-ledger-v1.3'
+REGISTERED_13 = 'registered (ledger v1.3)'
 VAP_MAP = ROOT / 'incidents' / 'vap-map.json'
 LIMITS = ROOT / 'vap' / 'limits' / 'limits.json'
 RECORDS = '/incidents/records/'
@@ -223,10 +226,11 @@ INC = {
         ],
         'method_h': 'Method',
         'registration_h': 'What changes a record to registered?',
+        'ledger_link': 'VSO AI Incident Ledger v1.3 · Registration decision and five records',
         'registration': ('Publication on this website is not itself ledger registration. Before a pending record is relabelled, '
                          'a dated, versioned VSO ledger must include its stable record ID, source-review scope and caveats; '
                          'the maintainer’s registration decision and a public reference to that ledger version must also be recorded. '
-                         'Until that publication exists, the record remains pending. Ledger v1.3 is not asserted as published here. '
+                         'The 2 January 2027 addendum registers five records and preserves the earlier decisions. '
                          'These are site-publication requirements, not a regulatory approval, cryptographic verification or endorsement of an incident claim.'),
         'method': ('VSO’s verification is AI-assisted: VSO uses AI models, including Anthropic’s Claude, to search for and '
                    'compare sources. Each record lists the sources it relies on, linked wherever VSO has confirmed the address, '
@@ -255,7 +259,7 @@ INC = {
         'rechecked': 'sources rechecked',
         'src_label': 'source',
         'undisclosed': 'date not disclosed',
-        'status_reg': {'registered (ledger v1.2)': 'Registered', 'verified, pending registration': 'Verified, pending registration'},
+        'status_reg': {'registered (ledger v1.2)': 'Registered', REGISTERED_13: 'Registered · Ledger v1.3', 'verified, pending registration': 'Verified, pending registration'},
     },
     'ja': {
         'url': '/incidents/ja/',
@@ -289,9 +293,10 @@ INC = {
         ],
         'method_h': '方法',
         'registration_h': '「登録済み」へ変更する条件',
+        'ledger_link': 'VSO AI事件台帳 v1.3 · 登録決定と追補5件',
         'registration': ('本サイトへの掲載だけでは台帳登録になりません。登録待ちの記録の表示を変更するには、日付と版を明示したVSO台帳に、'
                          '固定の記録ID、出典確認の範囲、留保事項を収録し、管理者の登録判断と、その台帳版を参照できる公開先を記録する必要があります。'
-                         'それまでは登録待ちのままです。ここで台帳v1.3を発行済みとは扱いません。これはサイト上の掲載要件であり、'
+                         '2027年1月2日付の追補で5件を登録し、それ以前の登録判断は維持しています。これはサイト上の掲載要件であり、'
                          '規制当局の承認、暗号学的な検証、事件の主張へのお墨付きを意味しません。'),
         'method': ('VSO の検証は AI の支援を受けています。Anthropic の Claude を含む AI モデルを、情報源の検索と照合に使っています。'
                    '各記録には根拠とした情報源を挙げ、所在を確認できたものにはリンクを付けて、読み手が自ら確かめられるようにしています。'
@@ -318,9 +323,38 @@ INC = {
         'rechecked': '情報源を再確認',
         'src_label': '出典',
         'undisclosed': '時期は非公表',
-        'status_reg': {'registered (ledger v1.2)': '登録済み', 'verified, pending registration': '検証済み・登録待ち'},
+        'status_reg': {'registered (ledger v1.2)': '登録済み', REGISTERED_13: '登録済み · 台帳v1.3', 'verified, pending registration': '検証済み・登録待ち'},
     },
 }
+
+
+def validate_registrations(data, ledger):
+    # Later follow-ups can change a live record without changing its original registration.
+    decision = ledger['decision']
+    ids = [r['id'] for r in ledger['records']]
+    if (ledger['version'] != '1.3' or ledger['edition_type'] != 'addendum'
+            or ledger['public_reference'] != RELEASE_13 or not decision['maintainer'].strip()
+            or decision['action'] != 'register' or decision['date'] != ledger['issued_on']
+            or decision['record_ids'] != ids or not ids or len(ids) != len(set(ids))):
+        raise ValueError('Invalid ledger v1.3 registration decision')
+    validate_evidence_metadata({'as_of': ledger['issued_on'], 'records': ledger['records']})
+    for entry in ledger['records']:
+        for field in ('source_review_scope', 'caveats'):
+            if not all(entry.get(field, {}).get(lang, '').strip() for lang in ('en', 'ja')):
+                raise ValueError(f"{entry['id']}: missing ledger {field}")
+    expected = {'date': decision['date'], 'reference': RELEASE_13}
+    registered = set()
+    for r in data['records']:
+        state = r['registry_status']
+        if state == REGISTERED_13:
+            if (r.get('registration') != expected
+                    or not r['verified'] <= decision['date'] <= data['as_of']):
+                raise ValueError(f"{r['id']}: invalid registration date or reference")
+            registered.add(r['id'])
+        elif 'registration' in r or state not in ('registered (ledger v1.2)', 'verified, pending registration'):
+            raise ValueError(f"{r['id']}: unsupported registration")
+    if registered != set(ids):
+        raise ValueError('Website registration IDs do not match ledger v1.3')
 
 
 def validate_incidents(data):
@@ -349,8 +383,8 @@ def record_url(lang, rid):
 
 
 def record_modified(r):
-    """Date of the last dated change to a record: a check, a recheck, a correction or a follow-up."""
-    dates = [r['verified'], r.get('rechecked') or '']
+    """Date of the last dated change to a record: a check, a recheck, a correction, a follow-up or registration."""
+    dates = [r['verified'], r.get('rechecked') or '', r.get('registration', {}).get('date', '')]
     dates += [x['date'] for x in r.get('corrections', [])]
     dates += [x.get('claim_as_of') or x['date'] for x in r.get('later', [])]
     dates += [x['claim_as_of'] for x in r['claims'] if x.get('claim_as_of')]
@@ -368,8 +402,11 @@ def record_meta(lang, r):
 
 def record_badges(lang, r):
     t = INC[lang]
+    state = r['registry_status']
+    label = t['status_reg'][state]
+    registration = (a(label, r['registration']['reference']) if state == REGISTERED_13 else esc(label))
     badges = [f'<span class="badge">{esc(r["publication_verdict"])}</span>',
-              f'<span class="badge">{esc(t["status_reg"].get(r["registry_status"], r["registry_status"]))}</span>']
+              f'<span class="badge">{registration}</span>']
     if r.get('allegations'):
         badges.append(f'<span class="badge alleg">{t["allegations"]}</span>')
     for party in r.get('ai_provider_party') or []:
@@ -592,6 +629,7 @@ def incidents_page(lang, data):
             f'<p class="small">{a(t["data"], "/incidents/incidents.json")} · {a(*c["limits_page"])} · {a(*c["corrections"])}</p>\n'
             f'<section class="box" id="review-method"><h2>{t["rules_h"]}</h2><p>{esc(t["scope"])}</p><ul>{rules}</ul>'
             f'<h3 id="registration-criteria">{t["registration_h"]}</h3><p>{esc(t["registration"])}</p>'
+            f'<p>{a(t["ledger_link"], RELEASE_13)}</p>'
             f'<h3>{t["method_h"]}</h3><p>{esc(t["method"])}</p><p>{a(*t["guide"])}</p>'
             f'<p>{a(*t["example"])}</p>'
             f'<p>{a(*t["delivery_example"])}</p>'
@@ -1121,6 +1159,7 @@ def main():
     vmap = json.loads(VAP_MAP.read_text(encoding='utf-8'))
     limits = json.loads(LIMITS.read_text(encoding='utf-8'))
     ids = validate_incidents(data)
+    validate_registrations(data, json.loads(LEDGER_13.read_text(encoding='utf-8')))
     records = {r['id']: r for r in data['records']}
     validate_map(vmap, records)
     for p in limits['patterns']:
