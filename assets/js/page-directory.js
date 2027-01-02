@@ -210,9 +210,11 @@ function createDirectory(lang, trigger) {
     document.body.append(host);
     const load = readPages().then(pages => {
         // Prefer the visitor's language. Within news and blog, keep the index
-        // first and show recent articles before older records.
+        // first and show recent articles before older records. Individual incident
+        // records are found by searching, so they follow the other pages.
+        const incident = row => Number(row.path.startsWith('/incidents/records/'));
         entries = pages.sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang)
-            || a.group - b.group || (b.date || '9999').localeCompare(a.date || '9999'));
+            || incident(a) - incident(b) || a.group - b.group || (b.date || '9999').localeCompare(a.date || '9999'));
         const links = document.createDocumentFragment();
         for (const row of entries) {
             const link = document.createElement('a');
